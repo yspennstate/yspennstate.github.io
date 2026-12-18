@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When a fixed point hides in a two-cycle | Yitzchak Shmalo</title>
+<meta name="description" content="Compare direct and averaged iteration on four types, then change the rule and compute a fixed point with a rigorous error bound using integer arithmetic.">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="guide.css">
+<script defer src="fixed-point.js"></script>
+<script defer src="guide.js"></script>
+</head>
+<body>
+<nav class="nav" aria-label="Main"><div class="wrap">
+<a class="brand" href="../index.html">Yitzchak Shmalo</a>
+<ul><li><a href="../research.html">Papers and preprints</a></li><li><a href="../teaching.html">Teaching</a></li></ul>
+</div></nav>
+<main class="guide">
+<article>
+<header>
+<p class="eyebrow">Dynamical systems &nbsp;·&nbsp; 18 December 2026</p>
+<h1>When a fixed point hides in a two-cycle</h1>
+<p class="lead">A system can have exactly one fixed point and still alternate forever. In this example, keeping three fifths of the current distribution at each step makes the iteration converge.</p>
+<nav aria-label="On this page" class="jump"><a href="#cycle">Explore the cycle</a><a href="#solver">Compute a fixed point</a><a href="#paper">Paper and code</a></nav>
+</header>
+
+<section id="cycle" aria-labelledby="cycle-title">
+<h2 id="cycle-title">A rule on four types</h2>
+<p>Pick two parents independently from a distribution <i>x</i> on types 1, 2, 3 and 4. The offspring must have a type different from either parent. Write <i>V</i>(<i>x</i>) for the resulting distribution.</p>
+<p>Pair type 1 with 2 and type 3 with 4. If the two parents have the same type, their offspring gets the paired type. If they differ, choose equally between the two remaining types. Start with everyone of type 1.</p>
+<figure class="experiment" id="plot">
+<figcaption><h3>Share of type 1 after each update</h3>
+<p>Direct iteration alternates between 100% and 0%. The averaged update tends to 25%.</p></figcaption>
+<div id="chart-live" hidden>
+<div class="readout">
+<div class="series direct"><span>Direct</span><strong id="direct">100%</strong></div>
+<div class="series average"><span>Averaged</span><strong id="average">27.00%</strong></div>
+<div class="series limit"><span>Fixed point</span><strong>25%</strong></div>
+</div>
+<svg id="chart" role="img" aria-labelledby="chart-title chart-desc">
+<title id="chart-title">Direct and averaged shares by update</title>
+<desc id="chart-desc">Direct iteration repeats the cycle 1, 0. The averaged share starts at 1, then 0.6, 0.424, and tends to 0.25. Use the step control or open the data table below.</desc>
+<g id="axes"></g><g id="paths"></g><g id="current"></g>
+</svg>
+<div class="control">
+<label for="step">Step <output id="number" for="step">6</output></label>
+<button type="button" id="less" aria-label="Previous step">−</button>
+<input type="range" id="step" min="0" max="12" step="1" value="6" aria-label="Update number">
+<button type="button" id="more" aria-label="Next step">+</button>
+</div>
+<p id="selected" class="selected" role="status"></p>
+</div>
+<details id="table-steps">
+<summary>Values by step</summary>
+<table><caption class="sr">Type 1, starting at 100%. Values rounded to four decimal places as percentages.</caption>
+<thead><tr><th scope="col">Step</th><th scope="col">Direct</th><th scope="col">Averaged</th></tr></thead>
+<tbody>
+<tr><th scope="row">0</th><td>100%</td><td>100.0000%</td></tr>
+<tr><th scope="row">1</th><td>0%</td><td>60.0000%</td></tr>
+<tr><th scope="row">2</th><td>100%</td><td>42.4000%</td></tr>
+<tr><th scope="row">3</th><td>0%</td><td>34.6560%</td></tr>
+<tr><th scope="row">4</th><td>100%</td><td>30.6342%</td></tr>
+<tr><th scope="row">5</th><td>0%</td><td>28.3486%</td></tr>
+<tr><th scope="row">6</th><td>100%</td><td>27.0027%</td></tr>
+<tr><th scope="row">7</th><td>0%</td><td>26.2004%</td></tr>
+<tr><th scope="row">8</th><td>100%</td><td>25.7200%</td></tr>
+<tr><th scope="row">9</th><td>0%</td><td>25.4319%</td></tr>
+<tr><th scope="row">10</th><td>100%</td><td>25.2591%</td></tr>
+<tr><th scope="row">11</th><td>0%</td><td>25.1555%</td></tr>
+<tr><th scope="row">12</th><td>100%</td><td>25.0933%</td></tr>
+</tbody></table>
+</details>
+</figure>
+<p>The direct update sends an all-1 population to all 2 and back. The averaged rule uses <i>V</i>(<i>x</i>) for two fifths of the next population and keeps the other three fifths in place.</p>
+<p class="equation" aria-label="T of x equals three fifths x plus two fifths V of x"><i>T</i>(<i>x</i>) = ⅗ <i>x</i> + ⅖ <i>V</i>(<i>x</i>)</p>
+<p>Both updates have the same fixed points. In this example, <i>V</i> reverses the sign of the difference between the shares of types 1 and 2. Under <i>T</i>, that difference shrinks to one fifth of its old value. The same happens for types 3 and 4. The total share of the first pair tends to one half, so all four shares tend to one quarter.</p>
+</section>
+
+<section id="solver" aria-labelledby="solver-title">
+<h2 id="solver-title">Change the rule and find its fixed point</h2>
+<p>The convergence argument in the paper works for every four-type rule that excludes both parents and treats their order symmetrically. This calculator starts from the uniform distribution. It rounds each averaged update to a fixed grid and stops as soon as the error bound meets your tolerance.</p>
+<p id="fallback">The interactive calculator uses JavaScript with integer support. You can also run the <a href="https://github.com/yspennstate/four-type-quadratic-fixed-point-iteration/blob/main/code/qso_exact_solver.py">Python solver</a>.</p>
+<div class="lab" id="lab" hidden>
+<div class="settings">
+<label>Example rule<select id="preset">
+<option value="asymmetric">Weights 1, 2, 3, 4</option>
+<option value="paired">Paired types from the plot</option>
+<option value="cap">Favor type 1 whenever allowed</option>
+<option value="boundary">Only types 1, 2 and 3</option>
+</select></label>
+<label>Error tolerance<select id="tolerance">
+<option value="1/10000">0.0001</option>
+<option value="7/1000000">0.000007</option>
+<option value="1/100000000" selected>0.00000001</option>
+<option value="1/1000000000000">0.000000000001</option>
+</select></label>
+</div>
+<div class="result" id="result">
+<div class="result-title"><h3>Computed shares</h3><span id="example-tag"></span></div>
+<ol id="shares"></ol>
+<p class="stats" id="stats" role="status"></p>
+<details id="exact">
+<summary>Exact coordinates and error bound</summary>
+<dl id="exact-list"></dl>
+<p>The error bound applies to the fractions above. The bars and percentages use rounded values.</p>
+<button id="download" type="button">Save inputs and result as JSON</button>
+</details>
+</div>
+<p id="problem" role="alert" hidden></p>
+<details class="edit">
+<summary>Edit the ten pairs</summary>
+<p>Enter whole numbers from 0 to 999. Each row is divided by its sum. For example, weights 1 and 3 give chances of 25% and 75%. A dash marks an excluded parent type. Give at least one allowed type a positive weight in each row.</p>
+<table id="matrix"><caption>Weights for each possible offspring type</caption>
+<thead><tr><th scope="col">Parents</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th></tr></thead>
+<tbody id="weights"></tbody></table>
+<button type="button" id="reset">Restore example weights</button>
+</details>
+<p class="local">Your browser does the arithmetic locally. This page sends no inputs to a server.</p>
+</div>
+<h3>Why the calculator can stop</h3>
+<p>For a candidate distribution <i>x</i>, compute its residual by adding the four absolute differences between <i>V</i>(<i>x</i>) and <i>x</i>. The paper bounds the distance from the unique fixed point <i>p</i> by four times this residual.</p>
+<p class="equation">‖<i>x</i> − <i>p</i>‖<sub>1</sub> ≤ 4 ‖<i>V</i>(<i>x</i>) − <i>x</i>‖<sub>1</sub></p>
+<p>The right side uses only the rule and the current point. Integer arithmetic lets the calculator compare four times the residual with the tolerance exactly.</p>
+<details class="method">
+<summary>How the grid works</summary>
+<p>For tolerance ε the denominator is <i>N</i> = 20 ⌈30/ε⌉. At each step the four probabilities have integer counts adding up to <i>N</i>. The calculator rounds each updated count down, then gives the leftover units to the largest remainders, breaking ties by type number.</p>
+<p>The grid is chosen so that the rounding error stays small through repeated updates. Starting with equal counts, the paper gives an upper bound of 9 ⌈log<sub>2</sub>(48/ε)⌉ steps for the tolerances offered here. The calculator tests the residual at every step, including the starting point.</p>
+</details>
+</section>
+
+<section id="paper" aria-labelledby="paper-title">
+<h2 id="paper-title">Paper and code</h2>
+<p>Yitzchak Shmalo, <a href="https://github.com/yspennstate/four-type-quadratic-fixed-point-iteration/blob/main/Averaging.pdf"><cite>Averaging and error bounds for four-type strictly non-Volterra quadratic stochastic operators</cite></a>. December 2026 preprint, available for review.</p>
+<p>The <a href="https://doi.org/10.5281/zenodo.23329731">earlier paper</a> proves uniqueness. The <a href="https://github.com/yspennstate/four-type-quadratic-fixed-point-iteration/tree/main/code">Python implementation and tests</a> reproduce the numerical examples. The <a href="fixed-point.js">browser implementation</a> uses the same grid and tie rule.</p>
+<p class="disclosure">AI assisted with the mathematics, writing, examples and software. The preprint describes the contributions in detail.</p>
+</section>
+</article>
+</main>
+<footer><div class="wrap"><span>© Yitzchak Shmalo</span><a href="../research.html">All papers and preprints →</a></div></footer>
+</body>
+</html>

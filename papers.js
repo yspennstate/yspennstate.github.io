@@ -200,6 +200,14 @@ const PAPERS = [
 
   // ---------- dynamical systems ----------
   {
+    id: "four-type-averaging", theme: "top", year: 2026,
+    title: "Averaging and error bounds for four-type strictly non-Volterra quadratic stochastic operators",
+    authors: "Yitzchak Shmalo", venue: "Preprint · December 2026",
+    preprint: "https://github.com/yspennstate/four-type-quadratic-fixed-point-iteration/blob/main/Averaging.pdf",
+    reading: "four-type-iteration/",
+    abstract: "Direct iteration of a four-type rule can cycle even when the fixed point is unique. Averaging two fifths of the update with three fifths of the current distribution gives convergence from every starting point. A residual estimate bounds the error of any candidate and yields an algorithm with exact integer checks."
+  },
+  {
     id: "omega-norm", theme: "top", year: 2026,
     title: "Norm convergence of multiple ergodic averages for nilpotent multiplicative actions",
     authors: "Yitzchak Shmalo", venue: "Preprint · December 2026",
@@ -350,6 +358,7 @@ const THESES = [
 
 // Code and data.
 const CODE = [
+  { name: "Four-type fixed point solver", url: "https://github.com/yspennstate/four-type-quadratic-fixed-point-iteration/tree/main/code", what: "Exact rational iteration with a residual certificate, examples and tests." },
   { name: "RMT_pruning_ViT", url: "https://github.com/yspennstate/RMT_pruning_ViT", what: "Marchenko-Pastur pruning of Vision Transformers, the code behind the pruning papers and the dissertation." },
   { name: "RMT_pruning_2", url: "https://github.com/yspennstate/RMT_pruning_2", what: "The fully connected and convolutional pruning experiments, as a notebook." },
   { name: "DNNaic canonical simulation dataset", url: "https://doi.org/10.5281/zenodo.21233067", what: "Simulated data for ADZE-based introgression prediction with deep networks (Zenodo)." }
