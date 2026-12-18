@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One average, two kinds of convergence | Yitzchak Shmalo</title>
+<meta name="description" content="How a double ergodic average along the number of prime factors can be constant in L² and have every number from −1 to 1 as a limit at a single point.">
+<link rel="stylesheet" href="../style.css">
+<style>
+main.read{max-width:780px;margin:clamp(32px,6vw,65px) auto;padding:0 clamp(18px,5vw,36px);font:1.13rem/1.65 var(--serif)}
+.read h1{font-size:clamp(2.15rem,5.6vw,3.28rem);line-height:1.1;margin-bottom:.45em;letter-spacing:-.025em}
+.read h2{margin:1.6em 0 .55em;font-size:1.62rem}
+.read .detail,.read .context,.read button,.read figcaption{font:normal .92rem/1.55 var(--sans);color:var(--muted)}
+.read .context{margin-bottom:1.2em;color:var(--link)}
+.read .lead{font-size:1.21em;line-height:1.48}
+.read a{text-decoration:underline;text-decoration-thickness:1px}
+.math{font:1em/1.6 Cambria,"Times New Roman",serif;letter-spacing:.01em}
+.formula{display:block;border-left:2px solid #265986;background:#f5f8fb;padding:.7em 1em;margin:1.1em 0;font-size:1.11em;overflow-wrap:anywhere}
+sub,sup{line-height:0}
+.read figure{border:1px solid var(--line);padding:clamp(14px,3vw,24px);margin:1.5em 0;border-radius:6px}
+figure h3{font-size:1.31rem;margin:0 0 .45em}
+.read button{border:1px solid #a5b3c2;border-radius:4px;color:var(--ink);padding:.5em .85em;background:white;min-height:42px;cursor:pointer}
+.read button[aria-pressed=true]{color:white;background:#204f77;border-color:#204f77}
+.choice{display:flex;flex-wrap:wrap;gap:.45rem;margin:.8em 0}
+#distribution{display:block;width:100%;height:auto;max-height:270px}
+#summary{margin:.6em 0;min-height:3.8em;color:var(--ink)}
+.read figcaption{margin-top:1em;border-top:1px solid var(--line);padding-top:.9em}
+.read li{margin:0 0 .85em}
+.read ol{padding-left:1.25em}
+.read .legend span{display:inline-block;margin-right:1.1em}
+.pos{color:#154c7a}.neg{color:#a1411b}
+@media print{.nav,.choice,footer{display:none}figure,.formula{break-inside:avoid}main.read{margin:0 auto;font-size:11pt}.read h1{font-size:22pt}}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Main"><div class="wrap">
+<a class="brand" href="../index.html">Yitzchak Shmalo</a>
+<ul><li><a href="../research.html">Papers and preprints</a></li><li><a href="../teaching.html">Teaching</a></li></ul>
+</div></nav>
+<main class="read">
+<article>
+<p class="context">Ergodic theory &nbsp;·&nbsp; 18 December 2026</p>
+<h1>One average, two kinds of convergence</h1>
+<p class="lead">An average can stay exactly the same in L² at every step and still swing from −1 to 1 at a particular point. A count of prime factors tells us when to look.</p>
+<p>Write Ω(<i>n</i>) for the number of prime factors of <i>n</i>, counting repetitions. For example, 12 = 2 × 2 × 3, so Ω(12) = 3. At step <i>n</i>, observe a dynamical system after Ω(<i>n</i>) iterates and again after twice that many. Multiply the two readings and average.</p>
+<div class="math formula" aria-label="A sub N of y is the average over n from one to N of F of T to the Omega n of y times G of T to the two Omega n of y.">
+<i>A</i><sub>N</sub>(<i>y</i>) = (1/<i>N</i>) ∑<sub>1 ≤ <i>n</i> ≤ <i>N</i></sub>
+<i>F</i>(<i>T</i><sup>Ω(<i>n</i>)</sup><i>y</i>) <i>G</i>(<i>T</i><sup>2Ω(<i>n</i>)</sup><i>y</i>).
+</div>
+<p>The first <a href="#papers">paper below</a> proves convergence in L² for a wider class of averages. Here the two actions use powers of one invertible measure-preserving map, so they commute. Each prime acts by <i>T</i> in one action and <i>T</i>² in the other. The second paper asks what happens if we specify the starting point. Its example lets us see both answers in a single calculation.</p>
+<h2>A rotation with occasional half-turns</h2>
+<p>Choose an irrational number α. Start with the sequence <span class="math"><i>m</i>α</span> on the circle, for all integers <i>m</i>. Set <span class="math"><i>a</i><sub>j</sub> = 4<sup><i>j</i></sup></span>. For each odd positive <i>j</i>, add a half-turn at every position in <span class="math">[2<i>a</i><sub>j</sub>, 3<i>a</i><sub>j</sub>)</span>. Write <span class="math"><i>b</i><sub>m</sub></span> for the added amount, either 0 or ½, and <span class="math"><i>x</i><sub>m</sub> = <i>m</i>α + <i>b</i><sub>m</sub></span> modulo one.</p>
+<p>Let <i>T</i> shift this sequence one place to the left. The space consists of the shifts of <i>x</i> and all their limits. Only the ends of the modified blocks change the increment between adjacent entries. These boundaries grow so far apart that their proportion tends to zero uniformly over long intervals, even when sampling at any fixed positive step.</p>
+<p>Consequently, every invariant probability for each positive power of <i>T</i> gives full mass to ordinary rotation sequences <span class="math"><i>y</i>(<i>t</i>)<sub>m</sub> = <i>t</i> + <i>m</i>α</span>. These sequences occur as limits of shifts far into the negative indices, where there are no half-turns. Each positive power acts on them by an irrational rotation, so the only invariant law uses uniform <i>t</i>.</p>
+<h2>Two readings at the same times</h2>
+<p>Write <span class="math"><i>e</i>(<i>t</i>) = exp(2π<i>i</i><i>t</i>)</span>. Use <span class="math"><i>F</i>(<i>y</i>) = <i>e</i>(2<i>y</i><sub>0</sub>)</span> and <span class="math"><i>G</i>(<i>y</i>) = <i>e</i>(−<i>y</i><sub>0</sub>)</span>. For an ordinary rotation sequence the phase cancels at every pair of times <i>k</i> and 2<i>k</i>.</p>
+<div class="math formula"><i>e</i>(2(<i>t</i> + <i>k</i>α) − (<i>t</i> + 2<i>k</i>α)) = <i>e</i>(<i>t</i>).</div>
+<p>This holds on a set of full measure, so every average equals <span class="math"><i>e</i>(<i>y</i><sub>0</sub>)</span> in L². The distance to its limit is zero even for <i>N</i> = 1.</p>
+<p>At the original point <i>x</i>, the same cancellation leaves a sign. Doubling the first reading removes the half-turn at <i>k</i>. The second reading keeps the half-turn at 2<i>k</i>.</p>
+<div class="math formula"><i>c</i>(<i>k</i>) = <i>e</i>(2<i>b</i><sub><i>k</i></sub> − <i>b</i><sub>2<i>k</i></sub>) = <i>e</i>(−<i>b</i><sub>2<i>k</i></sub>) ∈ {−1, +1}.</div>
+<p>For <span class="math"><i>a</i><sub>j</sub> ≤ <i>k</i> &lt; 3<i>a</i><sub>j</sub>/2</span>, the sign is −1 when <i>j</i> is odd and +1 when it is even. Which block carries most of the weight?</p>
+<figure aria-labelledby="figure-heading">
+<h3 id="figure-heading">Where the prime-factor counts concentrate</h3>
+<p class="detail">Choose a block. The bars show a Poisson model for the count <i>k</i>. Dashed lines enclose the selected block. The height shows probability and the color identifies the sign.</p>
+<div id="controls" hidden>
+<div class="choice" role="group" aria-label="Choose the block index j"></div>
+<div class="legend detail"><span class="pos">■ &nbsp;+1 contribution</span><span class="neg">■ &nbsp;−1 contribution</span></div>
+<svg id="distribution" viewBox="0 0 640 226" role="img" aria-labelledby="chart-title chart-desc"></svg>
+<p class="detail" id="summary" aria-live="polite"></p>
+</div>
+<noscript><p>The Poisson mean is 5, 20, 80, 320, 1,280 and 5,120 for the first six blocks. Their signs alternate, starting at −1. The probability inside each selected block tends to one as the index increases.</p></noscript>
+<figcaption>The model uses mean 5<i>a</i><sub>j</sub>/4. The plotted range is local to that mean. The signed average uses weights out to twice the mean plus 64, where the remaining tail is negligible at the precision shown. The model illustrates the limiting argument. At <i>j</i> = 1 only 35% of the mass has the negative sign, so the average is still positive. <a href="https://arxiv.org/abs/2609.00405v2">Charamaras, Koutsogiannis and Tsinas, Corollary 2.7</a>, gives the approximation used in the papers.</figcaption>
+</figure>
+<h2>Why the averages reach both signs</h2>
+<p>Pick <i>n</i> uniformly from 1 through <i>N</i>. The distribution of Ω(<i>n</i>) approaches a Poisson law in total variation with parameter <span class="math"><i>H</i>(<i>N</i>) = ∑<sub><i>p</i> ≤ <i>N</i>, <i>p</i> prime</sub> 1/<i>p</i></span>. This sum grows without bound in jumps of at most ½. Choose the first <i>N</i> for which it reaches the midpoint of the selected block.</p>
+<p>The distance from the midpoint to an edge is <span class="math"><i>a</i><sub>j</sub>/4</span>. The standard deviation grows only as the square root of the mean. The probability of leaving the block therefore tends to zero. Along odd blocks the averages approach −1 and along even blocks they approach +1.</p>
+<p>One new summand can change the average by at most 2/(<i>N</i> + 1). Each trip between the two extremes must therefore approach every number in between. At this one point the full interval [−1, 1] is the set of limit points.</p>
+<h2 id="papers">The two preprints</h2>
+<ol>
+<li><a href="https://doi.org/10.5281/zenodo.25167876">Norm convergence of multiple ergodic averages for nilpotent multiplicative actions</a><br><span class="detail">Yitzchak Shmalo · December 2026 · <a href="https://github.com/yspennstate/nilpotent-multiplicative-actions">Source and PDF</a></span></li>
+<li><a href="https://doi.org/10.5281/zenodo.25167903">Divergence of double ergodic averages along the number of prime factors</a><br><span class="detail">Yitzchak Shmalo · December 2026 · <a href="https://github.com/yspennstate/double-averages-prime-factors">Source and PDF</a></span></li>
+</ol>
+<p class="detail">The example above comes from Section 3 of the second paper. This reading guide and its interactive illustration were prepared with AI assistance.</p>
+</article>
+</main>
+<footer><div class="wrap"><span>© Yitzchak Shmalo</span><a href="../research.html">All papers and preprints</a></div></footer>
+<script>
+(() => {
+  "use strict";
+  function sign(k) {
+    for (let a = 4; a <= k; a *= 16) if (k < 1.5 * a) return -1;
+    return 1;
+  }
+  function sample(j) {
+    const a = 4 ** j, mean = 5 * a / 4, weights = new Float64Array(2 * mean + 65);
+    weights[mean] = 1;
+    for (let k = mean; k > 0; --k) weights[k-1] = weights[k] * k / mean;
+    for (let k = mean + 1; k < weights.length; ++k) weights[k] = weights[k-1] * mean / k;
+    const total = weights.reduce((x, y) => x + y, 0);
+    let within = 0, average = 0;
+    for (let k = 0; k < weights.length; ++k) {
+      weights[k] /= total;
+      if (a <= k && k < 1.5 * a) within += weights[k];
+      average += sign(k) * weights[k];
+    }
+    return { a, mean, weights, within, average: Math.min(1, Math.max(-1, average)) };
+  }
+  const root = document.getElementById("controls");
+  const plot = document.getElementById("distribution");
+  const caption = document.getElementById("summary");
+  const group = root.querySelector(".choice");
+  const buttons = [];
+  function svg(type, attrs, title) {
+    const el = document.createElementNS("http://www.w3.org/2000/svg", type);
+    for (const [name, value] of Object.entries(attrs)) el.setAttribute(name, value);
+    if (title) el.textContent = title;
+    plot.append(el);
+  }
+  function draw(j) {
+    const { a, mean, weights, within, average } = sample(j);
+    buttons.forEach((b,i) => b.setAttribute("aria-pressed", String(i + 1 === j)));
+    const span = Math.ceil(Math.max(4.8 * Math.sqrt(mean), .32 * a));
+    const left = Math.max(0, mean - span), right = mean + span;
+    const step = 576 / (right - left + 1);
+    const x = k => 32 + step * (k - left);
+    const top = weights[mean];
+    const mass = within > .99995 ? "Over 99.99%" : (100 * within).toFixed(2) + "%";
+    const value = (average < 0 ? "−" : "+") + Math.abs(average).toFixed(4);
+    const description = mass + " of the model probability lies in the block " + a + " ≤ k < " + (1.5*a)
+      + ". Its sign is " + (sign(a) < 0 ? "−1" : "+1") + ". The model average across all blocks is about " + value + ".";
+    caption.textContent = description;
+    plot.replaceChildren();
+    svg("title", {id:"chart-title"}, "Prime-factor count model with Poisson mean " + mean);
+    svg("desc", {id:"chart-desc"}, description);
+    svg("rect", {x:x(a), y:38, width:step*.5*a, height:138, fill:"#eff3f7"});
+    for (let k = left; k <= right; k++) {
+      const h = 130 * weights[k] / top;
+      if (!(h >= .1)) continue;
+      svg("rect", {x:x(k), y:176-h, width:Math.max(step-.9, step*.89), height:h,
+        fill:sign(k)>0 ? "#20558a" : "#a1411b"});
+    }
+    for (const k of [a, 1.5*a]) svg("line", {x1:x(k),x2:x(k),y1:34,y2:181,
+      stroke:"#273749","stroke-width":1.5,"stroke-dasharray":"5 4"});
+    svg("line",{x1:32,y1:176,x2:608,y2:176,stroke:"#4c5864"});
+    const label = (cx,cy,str,align="middle") => svg("text",{x:cx,y:cy,"text-anchor":align,
+      "font-family":"system-ui, sans-serif","font-size":19,fill:"#273749"},str);
+    label(32,23,"peak " + (100*top).toFixed(2) + "%","start");
+    label(608,23,"mean " + mean,"end");
+    label(x(left),205,String(left),"start");
+    label(x(right+1),205,String(right),"end");
+    label(x(mean+.5),205,"k = " + mean);
+  }
+  for (let j=1; j<=6; j++) {
+    const b=document.createElement("button");
+    b.type="button";
+    b.textContent="j = " + j;
+    b.setAttribute("aria-controls","distribution summary");
+    b.addEventListener("click",()=>draw(j));
+    buttons.push(b);
+    group.append(b);
+  }
+  draw(3);
+  root.hidden=false;
+})();
+</script>
+</body>
+</html>

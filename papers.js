@@ -200,6 +200,20 @@ const PAPERS = [
 
   // ---------- dynamical systems ----------
   {
+    id: "omega-norm", theme: "top", year: 2026,
+    title: "Norm convergence of multiple ergodic averages for nilpotent multiplicative actions",
+    authors: "Yitzchak Shmalo", venue: "Preprint · December 2026",
+    zenodo: "25167876", reading: "prime-factor-averages/",
+    abstract: "Consider a product of bounded functions, each sampled by its own finitely generated multiplicative action. If the invertible measure-preserving maps together generate a nilpotent group, the averages converge in L². The proof groups primes by how they act and uses approximate translation invariance of their counts."
+  },
+  {
+    id: "omega-double", theme: "top", year: 2026,
+    title: "Divergence of double ergodic averages along the number of prime factors",
+    authors: "Yitzchak Shmalo", venue: "Preprint · December 2026",
+    zenodo: "25167903", reading: "prime-factor-averages/",
+    abstract: "Sample a system after Ω(n) and 2Ω(n) steps, where Ω counts prime factors with multiplicity. Even when every positive power of the map is uniquely ergodic, a double average can have the whole interval [−1, 1] as its limit set at a single point."
+  },
+  {
     id: "1706.08960", theme: "top", year: 2018,
     title: "Combinatorial approach to detection of fixed points, periodic orbits, and symbolic dynamics",
     authors: "Marian Gidea, Yitzchak Shmalo",

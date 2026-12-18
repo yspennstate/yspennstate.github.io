@@ -28,6 +28,8 @@
     if (p.pdf) acts.push(`<a class="pdf" href="papers/${esc(p.pdf)}" download>PDF</a>`);
     if (p.arxiv) acts.push(`<a href="https://arxiv.org/abs/${esc(p.arxiv)}" target="_blank" rel="noopener">arXiv</a>`);
     if (p.doi) acts.push(`<a href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener">Journal</a>`);
+    if (p.zenodo) acts.push(`<a href="https://doi.org/10.5281/zenodo.${esc(p.zenodo)}" target="_blank" rel="noopener">Preprint</a>`);
+    if (p.reading) acts.push(`<a href="${esc(p.reading)}">Reading guide</a>`);
     if (rg) acts.push(`<a href="${esc(rg)}" target="_blank" rel="noopener">ResearchGate</a>`);
     if (lk.ssrn) acts.push(`<a href="${esc(lk.ssrn)}" target="_blank" rel="noopener">SSRN</a>`);
     if (lk.rsq) acts.push(`<a href="${esc(lk.rsq)}" target="_blank" rel="noopener">Research Square</a>`);
