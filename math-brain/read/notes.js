@@ -12,7 +12,7 @@ const start=t=>`<p class="kicker">${esc(t)}</p>`;
 
 export function markLink(m,s,subtitle=''){
   const on=m.page===s.page&&s.item===m.id;
-  return `<a class="list-link" href="${esc(anchor(s.p,s.ed,m.page,m.id))}" data-jump data-kind="${m.kind}"${on?' aria-current="true"':''}>
+  return `<a class="list-link" href="${esc(anchor(s.p,s.ed,m.page,m.id,s.scroll))}" data-jump data-kind="${m.kind}"${on?' aria-current="true"':''}>
     <strong>${esc(m.label)}<b>p. ${m.page}</b></strong><span>${esc(subtitle||m.snippet)}</span></a>`;
 }
 
@@ -51,9 +51,9 @@ function smallCase(p){
 function bridge(s){
   const g=guides[s.p.id],e=lessons[s.p.id];
   if(!g&&!e)return '';
-  const jump=g&&s.ed.primary?href(anchor(s.p,s.ed,g.theorem[3]),'Main result · p. '+g.theorem[3]):'';
+  const jump=g&&s.ed.primary?href(anchor(s.p,s.ed,g.theorem[3],'',s.scroll),'Main result · p. '+g.theorem[3]):'';
   return links([jump,g?.walk?href('../'+g.walk,'Detailed guide'):g?href(main(s.p),'Proof guide'):'',
-    !s.ed.primary&&g?href(anchor(s.p,s.choices[0],g.theorem[3]),'Use guide edition'):'',
+    !s.ed.primary&&g?href(anchor(s.p,s.choices[0],g.theorem[3],'',s.scroll),'Use guide edition'):'',
     e?href('../#examples/'+slug(s.p.id),'Paper example'):'']);
 }
 
@@ -67,7 +67,7 @@ export function study(s){
     ${!ed.primary?`<p class="small">The study links use ${esc(mainEd.title)}. Pagination can differ between files.</p>`:''}
     ${bridge(s)}
     ${g?`<h3>Follow the argument</h3>
-      ${g.steps.map(([label,explain,n,ref],i)=>`<a class="list-link" data-jump href="${esc(anchor(p,mainEd,n))}">
+      ${g.steps.map(([label,explain,n,ref],i)=>`<a class="list-link" data-jump href="${esc(anchor(p,mainEd,n,'',s.scroll))}">
         <strong>${i+1}. ${esc(label)}<b>p. ${n}</b></strong><span>${esc(ref)}</span></a>`).join('')}`:''}
     ${smallCase(p)}
     <h3>Paper and author</h3>

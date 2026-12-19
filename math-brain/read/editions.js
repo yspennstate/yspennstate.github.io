@@ -55,7 +55,7 @@ export function selection(hash){
   const item=args.get('item')||'',ed=args.get('edition')||'';
   return {id,page:Number.isSafeInteger(n)&&n>0&&n<=50000?n:1,
     item:/^[a-z0-9.-]{1,100}$/.test(item)?item:'',
-    ed:/^[a-z0-9-]{1,35}$/.test(ed)?ed:''};
+    ed:/^[a-z0-9-]{1,35}$/.test(ed)?ed:'',...(args.get('view')==='scroll'?{scroll:true}:{})};
 }
 // Retain the original route as an alias for a revised preprint.
 export function choiceForLink(p,choices,hash){
@@ -63,10 +63,11 @@ export function choiceForLink(p,choices,hash){
   if(!ed||ed==='github'&&p.preprintEdition===2)return choices[0];
   return choices.find(d=>d.id===ed);
 }
-export function anchor(p,edition,page=1,item=''){
+export function anchor(p,edition,page=1,item='',scroll=false){
   const args=new URLSearchParams({page:String(page)});
   if(!edition.primary||edition.versioned)args.set('edition',edition.id);
   if(item)args.set('item',item);
+  if(scroll)args.set('view','scroll');
   return '#paper/'+slug(p.id)+'?'+args;
 }
 

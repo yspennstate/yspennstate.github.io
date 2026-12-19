@@ -69,6 +69,7 @@
           <form id="jump"><label for="page">Page</label><input id="page" type="number" min="1" value="1" required inputmode="numeric"><span id="pages"></span><button id="go">Go</button></form>
           <button id="forward" aria-label="Next page" title="Next page">→</button>
         </div>
+        <button id="continuous" aria-pressed="false" aria-controls="stage" title="Switch between single pages and a continuous reading view">Scroll all pages</button>
         <div class="group">
           <button id="smaller" title="Zoom out" aria-label="Zoom out">−</button>
           <button id="fit" title="Fit to width">Fit width</button>
@@ -93,6 +94,7 @@
           </div>
           <div id="stage" tabindex="0" aria-label="Scrollable PDF page" role="region">
             <div id="sheet"></div>
+            <div id="scroll-pages" hidden></div>
           </div>
           <details id="transcript" hidden>
             <summary>Plain text from this page</summary>
@@ -141,6 +143,7 @@
   <dialog id="guide" aria-labelledby="guide-title">
     <button data-close type="button">Close</button><h2 id="guide-title">Reading a paper</h2>
     <p>Choose a paper and an edition. A colored underline marks a possible heading. Select it on the page or in <strong>Headings</strong> to see nearby examples, matching proof labels and any guide to that page.</p>
+    <p>Turn on <strong>Scroll all pages</strong> to read straight through a document. The page number and notes follow along. Choose <strong>Reading notes</strong> below a page to study it, or switch back to one page at a time. The link you copy remembers the reading view.</p>
     <p><strong>Explore</strong> opens the paper’s study materials. The guides and original examples are separate from the PDF. Page references use the position in the file, counting from one.</p>
     <p>Heading detection uses text and position. It can miss statements or pick up references in prose. A nearby example can address another result. Check the original for the exact statement and assumptions.</p>
     <p>Use the left and right arrow keys to turn pages when the page fits. Press / to search. Use <strong>Copy link</strong> to share this page or heading.</p>
