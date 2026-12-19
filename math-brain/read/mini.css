@@ -1,0 +1,28 @@
+.math-note{color:var(--ink);line-height:1.58;overflow-wrap:anywhere;margin:16px 0 25px;min-width:0}
+.math-note .kicker{font-size:12px;letter-spacing:.055em;color:var(--green)}
+.math-note h3,.panel .math-note h3{font:590 clamp(23px,2.1vw,30px)/1.15 var(--serif);margin:7px 0 14px;color:var(--ink);letter-spacing:-.02em}
+.math-note h4{font-size:17px;line-height:1.35;letter-spacing:-.015em;margin:20px 0 7px;color:var(--ink)}
+.math-note p{margin:10px 0}
+.math-note .statement,.math-note .statement strong{color:var(--ink);font-weight:610}
+.math-note .formula{overflow:auto;max-width:100%;background:#f1f5fc;color:#122f60;font-size:1.07rem;line-height:1.3;padding:16px 12px;margin:17px 0 12px;border-radius:9px;scrollbar-width:thin}
+.math-note .formula .katex-display,.math-note math{display:block;margin-inline:auto;width:max-content;min-width:max-content}
+.math-note math{display:block math;font-family:math}
+.math-note details,.panel .math-note details,.panel details.more-notes{padding:10px 0;border-bottom:1px solid var(--faint);margin:0 0 10px}
+.math-note details[open]{padding-bottom:4px}
+.math-note summary{padding-block:2px;line-height:1.5;font-weight:630;cursor:pointer;color:var(--blue)}
+.mini{min-width:0;padding:15px 13px;background:#f5f9fa;border-radius:13px;border:1px solid #d5e4e1;margin:14px 0 2px;font-size:15px;break-inside:avoid;font-variant-numeric:tabular-nums}
+.mini-line{display:flex;align-items:baseline;gap:12px;justify-content:space-between}
+.mini label{font-weight:630;color:var(--ink);font-size:15px}
+.mini output{font-size:17px;font-weight:690;color:var(--green)}
+.mini input[type="range"]{width:100%;min-width:0;min-height:37px;padding:0;background:none;accent-color:var(--green);display:block;cursor:pointer;margin:0 0 5px;touch-action:pan-y}
+.mini-draw{padding:6px 0;background:#fff;border-radius:7px}
+.mini-draw svg{display:block;width:100%;height:auto;max-width:465px;margin:0 auto}
+.mini-draw text{stroke:#fff;stroke-width:3px;paint-order:stroke fill;stroke-linejoin:round}
+.mini .mini-answer,.panel .mini .mini-answer{color:#133c36;line-height:1.5;margin:12px 0 8px}
+.mini button{display:block;border:0;min-height:36px;font-weight:620;font-size:14px;cursor:pointer;color:var(--blue);padding:6px 0;background:transparent;text-decoration:underline;text-underline-offset:.19em}
+.mini button:hover{color:var(--ink)}
+.note-links{border-top:1px solid var(--faint);margin-block:20px}
+.panel .note-links .list-link,.panel .note-links .list-link span{line-height:1.4}
+.panel .all-examples{font-size:14px;margin:6px 0;background:#edf8f4;color:var(--green);border:1px solid #cfe3df}
+@media(max-width:380px){.mini{padding:13px 8px}.mini label{font-size:14px}.math-note .formula{font-size:1rem}}
+@media print{.mini input,.mini button{display:none!important}.math-note .formula{overflow:visible;font-size:11pt}}

@@ -4,6 +4,7 @@ import {lessons} from '../readings.js';
 import {illustration} from '../diagrams.js';
 import {nearby,normal} from './landmarks.js';
 import {anchor} from './editions.js';
+import {notesFor,selectedNote,noteList,explain} from './interact.js';
 
 const main=(p,query='')=>'../'+paperHref(p)+query;
 const href=(url,body,cl='')=>`<a class="${cl}" href="${esc(url)}">${esc(body)}</a>`;
@@ -66,6 +67,7 @@ export function study(s){
     ${g?`<p>${esc(g.insight)}</p>`:''}
     ${!ed.primary?`<p class="small">The study links use ${esc(mainEd.title)}. Pagination can differ between files.</p>`:''}
     ${bridge(s)}
+    ${noteList(s)}
     ${g?`<h3>Follow the argument</h3>
       ${g.steps.map(([label,explain,n,ref],i)=>`<a class="list-link" data-jump href="${esc(anchor(p,mainEd,n,'',s.scroll))}">
         <strong>${i+1}. ${esc(label)}<b>p. ${n}</b></strong><span>${esc(ref)}</span></a>`).join('')}`:''}
@@ -79,21 +81,29 @@ export function study(s){
 
 export function notes(s) {
   const info=s.index.get(s.page),m=info?.markers.find(m=>m.id===s.item);
+  const r=selectedNote(s),list=notesFor(s),choices=noteList(s,true);
+  const deck=r?'<button data-tab-link="study">All examples in this paper</button>':'';
   const intro=m?`<div class="selected">${start('Detected in the PDF · p. '+s.page)}
       <h2 tabindex="-1" id="selected">${esc(m.label)}</h2>
-      <p>${esc(m.snippet)}</p>
-      <button data-look>Find this label</button><button data-tab-link="study">Paper materials</button></div>
-    <div id="nearby"></div>`:
+      ${r?'':`<p>${esc(m.snippet)}</p>`}
+      <button data-look>Find this label</button>${deck||'<button data-tab-link="study">Paper materials</button>'}</div>`:
+    r?`<div class="selected">${start('Reading note · p. '+s.page)}
+      <h2 tabindex="-1" id="selected">${esc(r.label)}</h2>${deck}</div>`:
     `${start('Reading notes · p. '+s.page)}<h2>${esc(s.item?'Check this page':'On this page')}</h2>
-    ${s.item&&info?'<p class="small">The requested label could not be identified. Check the printed statement.</p>':''}`;
+    ${s.item&&info?'<p class="small">The requested label could not be identified. Check the printed statement.</p>':''}
+    ${list.length?`<button class="all-examples" data-tab-link="study">Explore ${list.length} interactive examples</button>`:''}`;
   const others=info?.markers.filter(t=>t!==m)||[];
   const overview=others.length?`<section class="evidence"><p class="small">${m?'Other labels detected here':'Choose a label here or on the page.'}</p>
      ${others.map(t=>markLink(t,s)).join('')}</section>`:
-    !m&&info?`<p>No numbered heading detected. Try <button data-tab-link="outline">Headings</button> for the rest of the paper or <button data-tab-link="find">Find</button> for text.</p>`:'';
+    !m&&info&&!r&&!choices?`<p>No numbered heading detected. Try <button data-tab-link="outline">Headings</button> for the rest of the paper or <button data-tab-link="find">Find</button> for text.</p>`:'';
   const guide=detail(s,m?.label);
   const feature=s.ed.primary&&lessons[s.p.id]?smallCase(s.p):'';
-  return intro+
-    (m?guide+feature+overview:overview+guide+feature)+
+  const nearby=m?'<div id="nearby"></div>':'';
+  const more=overview+guide+feature;
+  const body=r?explain(s,r)+nearby+
+    (more?`<details class="more-notes"><summary>More on this paper and page</summary>${more}</details>`:''):
+    choices+nearby+(m?guide+feature+overview:more);
+  return intro+body+
     `<section class="entry">${start('Continue reading')}<h3>${esc(guides[s.p.id]?.title||'Follow a connection')}</h3>
     ${bridge(s)}${links([href(main(s.p),'Paper overview'),href('../workbench/'+paperHref(s.p),'Develop a question')])}
     <p><button data-tab-link="study">Explore topics and related papers</button></p></section>

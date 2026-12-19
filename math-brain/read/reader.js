@@ -5,6 +5,7 @@ import { cancelPage, renderPage, position } from './page.js';
 import { continuous } from './flow.js';
 import { sortPages, matches, describePage, labelBox } from './landmarks.js';
 import { markLink, notes, study, near } from './notes.js';
+import { selectedNote, wireLabs } from './interact.js';
 
 const wait=ms=>new Promise(done=>setTimeout(done,ms));
 const narrow=()=>window.matchMedia('(max-width:919px)').matches;
@@ -28,6 +29,7 @@ const pagesText=n=>n+' page'+(n===1?'':'s');
 export async function start(engine){
   const [catalog,checks]=await Promise.all([json('../catalog.json'),json('./editions.json')]);
   loadData(catalog);
+  wireLabs($('#notes'));
   const title=document.title,per=12;
   let state=null,browsePage=0,resizeTimer;
   const active=s=>s&&state===s;
@@ -176,7 +178,7 @@ export async function start(engine){
     $('#notes').innerHTML=notes(s);
     if($('#nearby'))$('#nearby').innerHTML=near(s);
     if(s.tab==='notes')$('#aside').scrollTop=0;
-    if(s.intent==='inspect'){
+    if(s.intent==='inspect'||s.intent==='example'){
       tab(s,'notes',true);
       $('#selected')?.focus({preventScroll:true});
     }else if(s.intent==='visit'){
@@ -322,7 +324,7 @@ export async function start(engine){
     set('file-info',(s.ed.name||s.ed.title)+' · '+s.ed.bytes.toLocaleString('en')+' bytes. No upload.');
     $('#download').href=s.ed.source;
     $('#file').disabled=false;
-    tab(s,'study');
+    tab(s,selectedNote(s)?'notes':'study');
   }
   async function load(s,file=null) {
     if(!active(s))return;
@@ -358,7 +360,7 @@ export async function start(engine){
         $('#no-engine').hidden=false;
         set('progress','PDF viewer unavailable');
         set('index-status','The study links remain available.');
-        tab(s,'study');
+        tab(s,selectedNote(s)?'notes':'study');
         return;
       }
       if(!keep())return;
@@ -377,7 +379,7 @@ export async function start(engine){
       s.loading?.destroy().catch(()=>{});s.loading=null;
       set('progress','File matched. This browser could not display it. Use Original PDF or try a newer browser.');
       set('index-status','PDF view unavailable. The paper materials are still available.');
-      tab(s,'study');
+      tab(s,selectedNote(s)?'notes':'study');
     }
   }
   function route(){
@@ -397,9 +399,13 @@ export async function start(engine){
       if(prev.page!==page)history.replaceState(null,'',locator(prev));
       controls(prev);
       if(prev.pdf){
-        prev.intent='visit';
+        prev.intent=selectedNote(prev)?'example':'visit';
         if(!prev.scroll&&prev.rendered===prev.page)focusPage(prev);
         else draw(prev);
+      }else{
+        $('#notes').innerHTML=notes(prev);
+        tab(prev,'notes',true);
+        $('#selected')?.focus({preventScroll:true});
       }
       return;
     }
@@ -495,7 +501,7 @@ export async function start(engine){
     if(b.hasAttribute('data-jump')&&s.pdf&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey){
       const t=selection(b.hash);
       if(t.id===s.p.id&&choiceForLink(s.p,s.choices,b.hash)?.id===s.ed.id){
-        e.preventDefault();go(s,t.page,t.item);
+        e.preventDefault();go(s,t.page,t.item,b.hasAttribute('data-note')?'example':'visit');
       }
     }
   });

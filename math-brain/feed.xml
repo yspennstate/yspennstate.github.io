@@ -2,11 +2,20 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
   <title>Math Brain · Updates to the research atlas</title>
   <id>https://yspennstate.github.io/math-brain/feed.xml</id>
-  <updated>2026-12-19T18:47:18.000Z</updated>
+  <updated>2026-12-19T19:06:58.000Z</updated>
   <link rel="self" type="application/atom+xml" href="https://yspennstate.github.io/math-brain/feed.xml"/>
   <link href="https://yspennstate.github.io/math-brain/updates.html"/>
   <icon>https://yspennstate.github.io/math-brain/mark.svg</icon>
   <author><name>Math Brain</name><uri>https://yspennstate.github.io/math-brain/</uri></author>
+  <entry>
+    <id>https://yspennstate.github.io/math-brain/updates.html#examples-beside-theorem</id>
+    <title>Change the numbers beside a theorem</title>
+    <updated>2026-12-19T19:06:58.000Z</updated>
+    <category term="Interactive reader"/>
+    <link href="https://yspennstate.github.io/math-brain/updates.html#examples-beside-theorem"/>
+    <summary>Try twenty examples in six papers. Turn to a theorem, vary one quantity and follow its effect on the calculation. Open the conditions to see where the argument applies. Choose Explore in the reader for the other examples in that paper.</summary>
+    <content type="html">&lt;p&gt;Try twenty examples in six papers. Turn to a theorem, vary one quantity and follow its effect on the calculation. Open the conditions to see where the argument applies. Choose Explore in the reader for the other examples in that paper.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://yspennstate.github.io/math-brain/read/#paper/2503.01922?page=14&amp;amp;item=theorem-4.2&amp;amp;view=scroll&quot;&gt;Check a pruning bound&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://yspennstate.github.io/math-brain/read/#paper/z25408391?page=3&amp;amp;item=note-jump&amp;amp;view=scroll&quot;&gt;Vary the two jumps&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://yspennstate.github.io/math-brain/read/#paper/2303.08986?page=12&amp;amp;item=example-4.1&amp;amp;view=scroll&quot;&gt;Count the weights&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://yspennstate.github.io/math-brain/read/#paper/2210.08415?page=15&amp;amp;item=definition-3.5&amp;amp;view=scroll&quot;&gt;Adjust a margin&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
   <entry>
     <id>https://yspennstate.github.io/math-brain/updates.html#comparison-clock</id>
     <title>What changes in the last 1.725 seconds?</title>
