@@ -14,6 +14,10 @@ The [citation map](https://yspennstate.github.io/math-brain/#citations) links th
 
 The main map connects papers by editorial topic. The illustrated idea network explains more specific relationships and gives a route to the worked example and source page. A shared topic by itself says nothing about whether one theorem proves the other.
 
+## Solve an example
+
+The [illustrated examples](https://yspennstate.github.io/math-brain/#examples) open with a question, a figure and a small case to work out. Search within the questions, explanations and paper titles, or narrow the list by research area. The link to an individual question keeps the current filters. Open the answer before copying the link to share the worked solution as well.
+
 ## Find a passage
 
 Use the [paper index](https://yspennstate.github.io/math-brain/#papers) to search within a title, author, topic, abstract or publication record. Quotation marks keep the words together. For instance, [“random walk”](https://yspennstate.github.io/math-brain/#papers?q=%22random%20walk%22) is a phrase search. You can paste a DOI link, enter a symbol such as λ, use TeX notation or type its name. The search box shows when it has expanded an abbreviation. Search covers the catalogue and the available abstracts and overviews. Open the PDF to search the complete article.
@@ -25,6 +29,7 @@ Use the [paper index](https://yspennstate.github.io/math-brain/#papers) to searc
 - `map.js` lays out the atlas and exports the paper and topic network.
 - `citations.js` pairs bibliography labels with pages and draws the citation diagrams.
 - `readings.js` contains concise introductions with original examples, separate from the author abstracts. `first-reading.js` and `diagrams.js` present the same material in the interactive and printable editions.
+- `examples.js` builds the illustrated gallery and shareable question pages from the same material. Figures are local SVG with text descriptions.
 - `guides.js` links each proof step to the PDF page used by the reader.
 - `ideas.js` stores the illustrated concepts and the explanation of each comparison.
 - `notation.js` matches delimited formulas to `equations.js`, a local dictionary of MathML built with [KaTeX](https://katex.org/). Readers do not load an external math service.

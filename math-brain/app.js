@@ -1,3 +1,4 @@
+import { gallery, bindGallery, exercise, bindExercise } from './examples.js';
 import { firstReading, firstRead } from './first-reading.js';
 import { bibliography, referencePage, labels as citationLabels } from './citations.js';
 import { normalizeSearch, passage, searchTerms } from './search.js';
@@ -70,7 +71,7 @@ function row(p,text='',scope='all'){
     <div class="row-info">
       <div class="meta">${areaLink(p.area)}<span>·</span><span>${p.year}${p.yearType?' record':''}</span>
       ${guides[p.id]?`<a class="guide-badge" href="${paperHref(p)}">${icon('book',15)} Guided reading</a>`:''}
-      ${firstRead(p.id)?`<a class="guide-badge sketch-badge" href="${paperHref(p)}">${icon('network',15)} Illustrated example</a>`:''}</div>
+      ${firstRead(p.id)?`<a class="guide-badge sketch-badge" href="#examples/${slug(p.id)}">${icon('network',15)} Illustrated example</a>`:''}</div>
       <h3><a href="${paperHref(p)}">${esc(p.title)}</a></h3>
       <p class="authors">${esc(p.authors)}</p>
       ${excerpt(p,text,scope)}
@@ -92,7 +93,7 @@ function papersPage(params,topic) {
     `<h1>${esc(topic)}</h1><p class="lead">${plural(deck.length)} filed under this topic. ${areaLink(db.topics[topic])}</p>`:
     `<div class="heading-row"><h1>Paper index</h1><a class="button compact" href="#connect">${icon('path')}Find a path</a></div>
       <p class="lead">Browse ${db.papers.length} titles across ${db.areas.length} research areas. Search the collection or <a href="library/">browse by subject and year</a>.</p>
-      <nav class="tabs" aria-label="Index views"><a href="#papers" ${mode==='papers'?'aria-current="page"':''}>Papers <span>${db.papers.length}</span></a><a href="#papers?view=topics" ${mode==='topics'?'aria-current="page"':''}>Topics <span>${db.members.size}</span></a></nav>`;
+      <nav class="tabs" aria-label="Index views"><a href="#papers" ${mode==='papers'?'aria-current="page"':''}>Papers <span>${db.papers.length}</span></a><a href="#papers?view=topics" ${mode==='topics'?'aria-current="page"':''}>Topics <span>${db.members.size}</span></a><a href="#examples">Examples</a></nav>`;
   setPage(topic||'Paper index',box(`${header}
     <div class="filters research-filters">
       <div class="scope-row">
@@ -458,7 +459,7 @@ function about() {
     <p>This edition brings together the <a href="../research.html">academic bibliography</a>, selected public preprints and ${db.n} open Zenodo records. Identical normalized titles appear together with their separate source links. A title can have several versions and supplementary files. The archive year describes the record and may differ from the year a paper first appeared.</p>
     <p>Entries include preprints and a dissertation. Their presence here does not imply peer review or independent verification. Read the linked edition for exact hypotheses, proofs and corrections. The guides distinguish a paper’s claims from examples written to explain them.</p>
     <p>Where available, author abstracts come from the linked public edition. The <a href="https://support.datacite.org/docs/rest-api">DataCite public index</a> supplies DOI metadata. Each imported abstract identifies its source. An “Overview” is a short introduction from the academic bibliography or an editorial summary of a public preprint.</p>
-    <p>An <a href="#papers?material=illustrated">illustrated reading</a> gives you a starting question, a diagram and a short exercise. Its scope note states which assumptions matter. The longer <a href="#guides">proof guides</a> also cite the pages that support each step.</p>
+    <p>An <a href="#examples">illustrated reading</a> gives you a starting question, a diagram and a short exercise. Its scope note states which assumptions matter. The longer <a href="#guides">proof guides</a> also cite the pages that support each step.</p>
     <h2>Following a connection</h2>
     <p>Each title has a primary research area and one or more editorial topics. A <a href="#connect">topic path</a> follows shared subjects. The <a href="#citations">citation map</a> lists references checked against the bibliographies. Neither kind of link alone establishes a proof dependency. A guide describes stronger relationships individually and gives the relevant source pages.</p>
     <p>The <a href="#ideas">network of ideas</a> has a separate set of illustrated definitions, worked examples and side-by-side comparisons. Every card links to a proof guide and its source page. Its export includes both ends of each link and the reason for the comparison.</p>
@@ -479,7 +480,7 @@ function route(){
   const [view,...pieces]=hash.split('/');
   let id;
   try{id=decodeURIComponent(pieces.join('/'));}catch{id='';}
-  const active=({paper:'papers',topic:'papers',connect:'atlas',citations:'atlas',idea:'ideas',link:'ideas'})[view]||view;
+  const active=({examples:'papers',paper:'papers',topic:'papers',connect:'atlas',citations:'atlas',idea:'ideas',link:'ideas'})[view]||view;
   $$('.bar a[href^="#"]').forEach(a=>{
     const chosen=a.getAttribute('href')==='#'+active;
     a.classList.toggle('active',chosen);
@@ -489,6 +490,14 @@ function route(){
   else if(view==='papers')papersPage(query(qs));
   else if(view==='topic')papersPage(query(qs),id);
   else if(view==='paper')paperPage(db.byId.get(id),query(qs));
+  else if(view==='examples'){
+    const opts=query(qs);
+    if(id){
+      const item=exercise(id,opts);
+      if(!item)notFound();
+      else{setPage(item.title,item.html);bindExercise(id,opts,page.signal);}
+    }else{setPage('Illustrated examples',gallery(opts));bindGallery(opts);}
+  }
   else if(view==='ideas'){
     setPage('Network of ideas',ideasHome(query(qs).get('view')||''));
     bindIdeas();

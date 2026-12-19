@@ -9,10 +9,10 @@ export function firstReading(p,print=false,shown=false){
   const [question,setting,reason,image,challenge,solution,caution]=unit;
   const source=p.abstractSource?'Based on the author abstract':'Based on the linked paper';
   const link=new URL(recordURL(p),home).href;
-  const other=print?'/math-brain/'+paperHref(p)+'?worked=1':'#papers?material=illustrated';
+  const other=print?'/math-brain/'+paperHref(p)+'?worked=1':'#examples';
   const example=`<div class="work-through"><p>${esc(solution)}</p></div>`;
   return `<section class="first-reading" aria-label="Illustrated reading">
-    <div class="reading-heading"><span>Illustrated reading</span><a href="${esc(other)}">${print?'Open the interactive edition':'Browse more examples'} →</a></div>
+    <div class="reading-heading"><span>Illustrated reading</span>${print?'':`<a href="#examples/${esc(p.id)}">Open this question</a>`}<a href="${esc(other)}">${print?'Open the interactive edition':'Browse more examples'} →</a></div>
     <h2>${esc(question)}</h2>
     <div class="study-columns">
       <div class="study-argument"><h3>Where to start</h3><p>${esc(setting)}</p>

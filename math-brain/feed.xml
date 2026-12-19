@@ -2,11 +2,20 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
   <title>Math Brain · Updates to the research atlas</title>
   <id>https://yspennstate.github.io/math-brain/feed.xml</id>
-  <updated>2026-12-19T14:11:37.000Z</updated>
+  <updated>2026-12-19T14:24:47.000Z</updated>
   <link rel="self" type="application/atom+xml" href="https://yspennstate.github.io/math-brain/feed.xml"/>
   <link href="https://yspennstate.github.io/math-brain/updates.html"/>
   <icon>https://yspennstate.github.io/math-brain/mark.svg</icon>
   <author><name>Math Brain</name><uri>https://yspennstate.github.io/math-brain/</uri></author>
+  <entry>
+    <id>https://yspennstate.github.io/math-brain/updates.html#picture-gallery</id>
+    <title>Start with a question</title>
+    <updated>2026-12-19T14:24:47.000Z</updated>
+    <category term="Examples"/>
+    <link href="https://yspennstate.github.io/math-brain/updates.html#picture-gallery"/>
+    <summary>Can three tokens look more alike without moving closer? What does an 80% prediction mean? Choose one of 26 illustrated problems, work out a small case and open the solution. Copy a link with the answer visible or leave the question for someone else to try.</summary>
+    <content type="html">&lt;p&gt;Can three tokens look more alike without moving closer? What does an 80% prediction mean? Choose one of 26 illustrated problems, work out a small case and open the solution. Copy a link with the answer visible or leave the question for someone else to try.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://yspennstate.github.io/math-brain/#examples&quot;&gt;Browse the gallery&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://yspennstate.github.io/math-brain/#examples/z24326594&quot;&gt;Move three tokens&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://yspennstate.github.io/math-brain/#examples/z24156239?answer=1&quot;&gt;Compare the memory tools&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
   <entry>
     <id>https://yspennstate.github.io/math-brain/updates.html#cycle-in-disguise</id>
     <title>A cycle in disguise</title>

@@ -98,7 +98,56 @@ function phase(rings,shift){
  many(rings,i=>circle(...f(i),6,i===0?blue:white,blue))+circle(...p,6,rust,rust)+
  circle(245,85,5,blue,blue)+txt(258,90,'Shift',14,blue,550,'start')+circle(245,121,5,rust,rust)+txt(258,126,'Midpoint',14,rust,550,'start');
 }
-const renderers={layers,split,matrix:matrices,bars,signs,intervals,tokens,tile,binary,ring:phase};
+
+function signsCount(n,names){
+ const pts=Array.from({length:2**n},(_,k)=>Array.from({length:n},(_,i)=>k>>i&1?1:-1));
+ const w=n<=3?4:8,d=n<=3?22:10;
+ const step=316/w;
+ const body=pts.map((v,k)=>{
+   const x=22+step*(k%w+.5),y=65+Math.floor(k/w)*64;
+   return rect(x-step*.45,y-20,step*.9,40,'#edf4ff')+v.map((s,j)=>txt(x+(j-(n-1)/2)*d,y+6,s>0?'+':'−',n<=3?20:13,s>0?teal:rust,660)).join('');
+ }).join('');
+ return txt(180,24,names[0],15,ink)+body+txt(180,191,names[1],15,mid);
+}
+function scalarPlot(series,labels){
+ const [ymin,ymax,fmtMin,fmtMax]=labels;
+ const pts=series.map(([label,value],i)=>[55+273*i/(series.length-1),165-125*(value-ymin)/(ymax-ymin)]);
+ const rule=[0,1].map((k)=>seg(52,165-125*k,333,165-125*k,faint,1.2,k?'4 6':'')+txt(44,170-125*k,k?fmtMax:fmtMin,13,mid,520,'end')).join('');
+ const strokes=pts.slice(1).map((p,i)=>line(pts[i],p,blue,2.8)).join('');
+ return rule+seg(52,40,52,165,mid,1.4)+strokes+pts.map(([x,y],i)=>circle(x,y,5.6,white,blue,2.8)+txt(x,191,series[i][0],14,ink)+txt(x,y-12,series[i][2]||'',14,teal,640)).join('');
+}
+function translateDots(points,shift){
+ const pos=([x,y])=>[40+37*x,148-27*y];
+ const centroid=points[0].map((_,d)=>points.reduce((s,p)=>s+p[d],0)/points.length);
+ const plus=([x,y])=>[x+shift[0],y+shift[1]];
+ let out=seg(20,148,335,148,faint,1.5)+seg(40,14,40,167,faint,1.5);
+ for(const p of points)out+=line(pos(p),pos(plus(p)),mid,1.4);
+ for(const [set,m,c] of [[points,centroid,blue],[points.map(plus),plus(centroid),teal]]){
+   const [x,y]=pos(m);
+   out+=set.map(p=>circle(...pos(p),7,white,c)).join('')+rect(x-6,y-6,12,12,c,c,1);
+ }
+ return out+txt(180,192,'Squares mark the two means',15,mid);
+}
+function numberAxis(marks,labels){
+ const [lo,hi,start,end,top,bottom]=labels;
+ const x=v=>38+284*(v-lo)/(hi-lo);
+ return txt(180,31,top,15,teal)+seg(38,82,322,82,teal,6)+[lo,hi].map((a,i)=>circle(x(a),82,4.5,white,teal)+txt(x(a),60,i?end:start,14,mid)).join('')+
+ marks.map(([v,label],i)=>{
+   const y=[116,140,112,149,117][i],xx=x(v)+[0,-21,-18,0,18][i];
+   return seg(x(v),82,xx,y-16,mid,1.4)+circle(x(v),82,3.6,white,blue,2.1)+txt(xx,y,label,13,ink,600);
+ }).join('')+txt(180,184,bottom,15,blue);
+}
+function vectors(sets,names){
+ return sets.map((values,i)=>{
+   const x=80+200*i,y=107,h=64/Math.max(1,...values.map(Math.abs)),w=50/values.length;
+   return txt(x,29,names[i],15,ink)+seg(x-60,y,x+60,y,mid,1.5)+values.map((v,j)=>{
+     const X=x+(j-(values.length-1)/2)*w*2,c=v<0?rust:blue;
+     const h0=v*h;
+     return seg(X,y,X,y-h0,c,5)+circle(X,y-h0,5,white,c)+txt(X,197,v,15,c);
+   }).join('');
+ }).join('')+seg(161,107,198,107,mid,2)+curve('M192 101L199 107L192 113',mid,2);
+}
+const renderers={choices:signsCount,series:scalarPlot,translate:translateDots,strip:numberAxis,vectors,layers,split,matrix:matrices,bars,signs,intervals,tokens,tile,binary,ring:phase};
 export function illustration([kind,a,b,caption]){
  const render=renderers[kind];
  if(typeof render!=='function'||!caption)throw Error('Check illustration '+kind);
