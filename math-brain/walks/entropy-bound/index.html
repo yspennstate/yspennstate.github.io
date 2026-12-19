@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>How far does the entropy bound go? · Math Brain</title>
+<meta name="description" content="Explore an explicit Fourier entropy bound for Boolean functions. Compare four classes and work out the two-level estimate.">
+<link rel="stylesheet" href="walk.css">
+<script defer src="walk.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the guide</a>
+<header><div class="shell top">
+<a class="brand" href="https://yspennstate.github.io/math-brain/#paper/z24453740"><svg viewBox="0 0 42 36" width="39" height="34" aria-hidden="true"><g stroke="currentColor" fill="none" stroke-width="2.4"><circle cx="14" cy="18" r="11"/><circle cx="28" cy="18" r="11"/></g><circle cx="21" cy="18" r="3" fill="#ab471d"/></svg>Math Brain</a>
+<nav aria-label="Guide"><a href="#explore">Explore</a><a href="#two">Worked example</a><a class="paper" href="https://doi.org/10.5281/zenodo.24453740">Read the paper <span aria-hidden="true">↗</span></a></nav>
+</div></header>
+<main class="shell" id="content">
+<div class="intro">
+<p class="tag">Boolean functions &nbsp; / &nbsp; A guided proof</p>
+<h1>How far does the entropy bound go?</h1>
+<p class="lead">A Boolean function can spread its Fourier weight across many sets. How much spread can there be for each unit of influence? Change the degree and watch one estimate cross <strong>7.77078</strong>.</p>
+<p class="credit">A reading guide to <a href="#source">Yitzchak Shmalo’s paper</a> of 23 November 2026.</p>
+</div>
+<noscript>The interactive figures need JavaScript. The definitions, printed bounds and worked example below can be read without it.</noscript>
+<section id="explore" aria-label="Fourier entropy bound explorer">
+<div class="experiment">
+<div class="paneltop"><span class="figureid">01</span><h2>Find the crossing</h2><button type="button" id="reset" class="linkbtn">Reset</button></div>
+<div class="options" aria-label="Function class" role="group">
+<button type="button" data-class="0" aria-pressed="true">All functions</button>
+<button type="button" data-class="1" aria-pressed="false">Odd</button>
+<button type="button" data-class="2" aria-pressed="false">Even</button>
+<button type="button" data-class="3" aria-pressed="false">Balanced even</button>
+</div>
+<div class="lab">
+<div class="plot">
+<div class="legend"><span><i class="dot"></i>Profile bound <em>R</em></span><span><i class="dash"></i>Target</span><button type="button" id="zoom" class="linkbtn" aria-pressed="false">Full range</button></div>
+<svg role="img" aria-label="Profile bound by degree" id="chart"></svg>
+<div class="axis">Fourier degree <em>d</em></div>
+</div>
+<div class="reader">
+<p class="deg"><label for="degree">Degree</label> <output id="degreeLabel" for="degree">41</output></p>
+<div class="controls">
+<button type="button" class="adjust" id="minus" aria-label="Previous degree">−</button>
+<input type="range" id="degree" min="2" max="60" step="1" value="41">
+<button type="button" class="adjust" id="plus" aria-label="Next degree">+</button>
+</div>
+<div aria-live="polite" aria-atomic="true"><p class="tiny">Estimated profile bound</p><div id="value" class="readout">7.731784</div>
+<p id="verdict" class="verdict">Below target</p></div>
+<p class="detail" id="caption">At degree 41 the published upper bound is 7.731784.</p>
+<button type="button" class="jump" id="jump">Try degree 42 <span aria-hidden="true">→</span></button>
+</div>
+</div>
+<aside class="why"><strong id="whyTitle">All functions</strong><span id="whyText">All positive levels may carry weight. The constant Fourier coefficient may also be nonzero.</span></aside>
+<p class="footnote">The curve uses floating-point arithmetic. The boundary values in the table below are certified in the paper. A crossing marks the limit of this estimate. It does not give a counterexample.</p>
+</div>
+</section>
+<div class="bodygrid">
+<div class="heading"><span class="rule"></span><h2>What the curve measures</h2></div>
+<div class="prose">
+<p>Take a function with inputs and outputs in {−1, 1}. Square each Fourier coefficient. The resulting weights add to one, so they describe a random set of input coordinates.</p>
+<dl class="defs"><div><dt>Entropy</dt><dd>How many bits of uncertainty are there in the random set?</dd></div>
+<div><dt>Influence</dt><dd>What is the average number of coordinates in it?</dd></div>
+<div><dt>Degree</dt><dd>What is the largest set size with positive weight?</dd></div></dl>
+<p>For nonconstant functions the influence is positive. The paper bounds entropy divided by influence using the allowed set sizes. The target is <strong>2 + 4 / ln 2</strong>. This guide follows the profile bound <em>R</em>, one component of the paper’s final estimate.</p>
+<details><summary>See the formulas</summary><p>Write <em>p</em>(<em>S</em>) = f̂(<em>S</em>)². Then <em>H</em> = Σ <em>p</em>(<em>S</em>) log₂(1 / <em>p</em>(<em>S</em>)) and <em>I</em> = Σ |<em>S</em>| <em>p</em>(<em>S</em>). Zero weights contribute zero. A level groups the sets of one size.</p></details>
+</div></div>
+<section class="experiment secondary" id="two">
+<div class="paneltop"><span class="figureid">02</span><h2>Balance two levels</h2></div>
+<p class="explain">At degree two, a single number <em>t</em> controls both terms. Moving it to the right lowers the first term and raises the second. The larger one sets the bound.</p>
+<div class="balance">
+<div class="tune">
+<label for="parameter">Multiplier <em>t</em> <output id="tShow" for="parameter">0.220000</output></label>
+<input id="parameter" type="range" min="50000" max="900000" step="1" value="220000">
+<button type="button" id="equalise" class="jump">Balance the two terms <span aria-hidden="true">→</span></button>
+</div>
+<div class="bars" aria-live="polite">
+<div class="barlabel"><span>Level 1</span><strong id="l1"></strong></div>
+<svg viewBox="0 0 400 14" aria-hidden="true" preserveAspectRatio="none"><rect width="400" height="14" rx="7"/><rect id="b1" width="0" height="14" rx="7"/></svg>
+<div class="barlabel"><span>Level 2</span><strong id="l2"></strong></div>
+<svg viewBox="0 0 400 14" aria-hidden="true" preserveAspectRatio="none"><rect width="400" height="14" rx="7"/><rect id="b2" width="0" height="14" rx="7"/></svg>
+<p class="winner" id="winner"></p>
+</div>
+</div>
+<details><summary>Work out the minimum by hand</summary><div class="equations"><p>Let <em>c</em> = 2 − 1 / ln 2. The two terms are</p>
+<p class="eq">2 − <em>c</em> + 2(<em>t</em> − 1 − ln <em>t</em>) / ln 2</p>
+<p class="eq">2 − <em>c</em> / 2 + 2<em>t</em> / ln 2.</p>
+<p>At the intersection the linear terms cancel. Solve for <em>t</em> to get exp(−1 − <em>c</em> ln 2 / 4) ≈ 0.334014. The common value is about 2.685107, which rounds upward to 2.6852 in the first table.</p></div></details>
+</section>
+<section class="bodygrid" id="compare">
+<div class="heading"><span class="rule"></span><h2>Why the four cutoffs differ</h2></div>
+<div class="prose">
+<p>Odd functions use only odd levels. Even functions use only even levels. A balanced function has average zero. That removes the constant Fourier coefficient, which improves the bound. An odd function is automatically balanced.</p>
+<div class="tablewrap">
+<table><caption>Certified comparisons from Table 2</caption>
+<thead><tr><th scope="col">Class</th><th scope="col">Last below</th><th scope="col">Next above</th></tr></thead>
+<tbody>
+<tr><th scope="row">All</th><td><b><em>d</em> = 41</b> <span><em>R</em> ≤ 7.731784</span></td><td><b><em>d</em> = 42</b> <span><em>R</em> ≥ 7.783666</span></td></tr>
+<tr><th scope="row">Odd</th><td><b><em>d</em> = 53</b> <span><em>R</em> ≤ 7.714173</span></td><td><b><em>d</em> = 55</b> <span><em>R</em> ≥ 7.802434</span></td></tr>
+<tr><th scope="row">Even</th><td><b><em>d</em> = 50</b> <span><em>R</em> ≤ 7.752504</span></td><td><b><em>d</em> = 52</b> <span><em>R</em> ≥ 7.844396</span></td></tr>
+<tr><th scope="row">Balanced even</th><td><b><em>d</em> = 54</b> <span><em>R</em> ≤ 7.712496</span></td><td><b><em>d</em> = 56</b> <span><em>R</em> ≥ 7.800255</span></td></tr>
+</tbody></table></div>
+<p class="footnote">Bold numbers give the degree. Each inequality describes the profile bound at that degree. The left values are rounded up and the right values down.</p>
+<details><summary>Check your understanding</summary><p>Does the crossing at degree 42 prove the existence of a function with entropy divided by influence above the target?</p>
+<div class="answers"><button type="button" data-answer="yes">Yes</button><button type="button" data-answer="no">No</button></div><p id="feedback" aria-live="polite"></p></details>
+</div></section>
+<section id="source" class="source"><p class="tag">Read alongside the guide</p>
+<h2>Explicit Fourier entropy–influence constants for Boolean functions of bounded degree</h2>
+<p>Yitzchak Shmalo · 23 November 2026 · <a href="https://doi.org/10.5281/zenodo.24453740">Zenodo 24453740</a></p>
+<p class="pages"><a href="https://zenodo.org/records/24453740/files/fei-bounded-degree-constants.pdf#page=3">The bound · p. 3</a> <a href="https://zenodo.org/records/24453740/files/fei-bounded-degree-constants.pdf#page=4">Table 1 · p. 4</a> <a href="https://zenodo.org/records/24453740/files/fei-bounded-degree-constants.pdf#page=5">Table 2 · p. 5</a></p>
+<p class="footnote">OpenAI Codex (GPT-6) wrote this guide and its interactive calculations using the public edition. The numerical illustrations are separate from the paper’s rigorous bounds.</p></section>
+</main>
+<footer><div class="shell top"><a href="https://yspennstate.github.io/math-brain/#guides">More proof guides</a><a href="#content">Back to the top ↑</a></div></footer>
+</body>
+</html>

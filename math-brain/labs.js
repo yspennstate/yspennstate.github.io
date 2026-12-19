@@ -438,7 +438,26 @@ function penaltyPaint(options,thumb=false){
   const detail=weight===0?'With μ = 0 the penalty vanishes for every matrix.':size===0?'With zero residual, S and W coincide.':angle===90?'At a right angle the cross term vanishes. Removing R saves μ times its squared length.':diff<0?'The green point lies inside the shaded half disk. The residual partly cancels the signal. Removing it increases the penalty.':diff===0?'The green point lies on the arc. S and W have equal length.':'The green point lies outside the shaded half disk. Removing R shortens the vector.';
   return [svg(art,label,h),change,`${detail} Blue is S = diag(1, 0). Add the dashed red residual R to reach W in green. The saving is μ(‖R‖² + 2⟨S,R⟩) = ${weight} × (${fmt(size*size,4)} ${cross < -1e-10?'−':'+'} ${fmt(Math.abs(cross),4)}). This measures the penalty alone.`];
 }
+function entropyTerms(t){
+  const c=2-1/Math.LN2;
+  return [2-c+2*(t-1-Math.log(t))/Math.LN2,2-c/2+2*t/Math.LN2];
+}
+function entropy(t,thumb=false){
+  const height=thumb?176:246, top=thumb?15:33, bottom=height-(thumb?28:42);
+  const x=v=>40+340*(v-.15)/.6, y=v=>bottom-(bottom-top)*(v-1.4)/3.3;
+  const [a,b]=entropyTerms(t);
+  const grid=[2,3,4].map(v=>line(40,y(v),380,y(v),'#d5dfeb')+txt(25,y(v)+5,v)).join('');
+  const curves=[teal,purple].map((color,i)=>path(seq(91,j=>{
+    const u=.15+j*.6/90;
+    return (j?'L':'M')+round(x(u))+','+round(y(entropyTerms(u)[i]));
+  }).join(' '),color,3)).join('');
+  const marker=line(x(t),top,x(t),bottom,'#304462',1.5,'4 3')+dot(x(t),y(a),5,teal)+dot(x(t),y(b),5,purple);
+  const ticks=[.15,.35,.55,.75].map(v=>txt(x(v),bottom+19,v)).join('');
+  const labels=thumb?'':txt(44,18,'Level 1','#00675c',14,'start')+txt(376,18,'Level 2','#6535b4',14,'end')+txt(206,height-2,'Multiplier t','#304462',13);
+  return svg(grid+curves+marker+ticks+labels,'At t = '+round(t,4)+', level 1 gives '+round(a,5)+' and level 2 gives '+round(b,5)+'. The larger sets the bound.',height);
+}
 export function figure(k){
+  if(k==='entropy')return entropy(.334,true);
   if(k==='penalty')return penaltyPaint({size:1.45,angle:54,weight:.25},true)[0];
   if(k==='mixture')return mixturePaint({first:85,second:20,noise:30},true)[0];
   if(k==='words')return wordPaint({length:4,gap:7,start:14},true)[0];
@@ -456,6 +475,11 @@ export function figure(k){
   return blocks(96,72,25,true);
 }
 const models={
+  entropy:{title:'Find the best degree-two estimate',controls:[['t','Multiplier t',.15,.75,.0001,.22]],paint:({t})=>{
+    const [a,b]=entropyTerms(t);
+    const suggestion=Math.abs(a-b)<.0004?'You are close to the intersection at t ≈ 0.334014. Its common value is about 2.685107.':a>b?'Level 1 is larger. Increase t to lower it.':'Level 2 is larger. Decrease t to lower it.';
+    return [entropy(t),'Current bound ≈ '+Math.max(a,b).toFixed(5),'Level 1 gives '+a.toFixed(5)+'. Level 2 gives '+b.toFixed(5)+'. '+suggestion];
+  }},
   penalty:{title:'What does the penalty save?',controls:[['size','Length of R',0,2,.05,1],['angle','Angle to S (°)',0,180,1,90],['weight','Penalty weight μ',0,1,.05,.25]],paint:penaltyPaint},
   mixture:{title:'Can you recover the label?',controls:[['first','First chance of A (%)',0,100,1,75],['second','Second chance of A (%)',0,100,1,25],['noise','Label flip rate (%)',0,50,1,0]],paint:mixturePaint},
   words:{title:'Read a sixteen-symbol loop',controls:[['length','Window length',1,6,1,4],['gap','Distance',1,32,1,7],['start','Starting position',0,15,1,14]],paint:wordPaint},
@@ -493,6 +517,7 @@ const models={
   }}
 };
 const sampleSets={
+  entropy:[["Level 1 dominates",[.22]],["Near the crossing",[.334]],["Level 2 dominates",[.6]]],
   penalty:[['Right angle',[1,90,.25]],['Cancellation',[1,150,.25]],['No penalty',[1.5,60,0]]],
   mixture:[["Exact labels",[75,25,0]],["One flip in four",[75,25,25]],["Pure noise",[75,25,50]]],
   words:[["Short windows",[2,1,0]],["Four symbols",[4,7,14]],["Whole lap",[4,16,3]]],

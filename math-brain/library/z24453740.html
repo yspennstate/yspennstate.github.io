@@ -30,11 +30,37 @@
 </div>
 <div class="entry-tools">
 <div class="chips"><a href="/math-brain/#topic/Boolean%20functions" class="chip">Boolean functions</a><a href="/math-brain/#topic/Fourier%20entropy" class="chip">Fourier entropy</a></div>
-<div class="actions"><a href="/math-brain/#paper/z24453740" class="button">Open reader</a><a href="https://zenodo.org/records/24453740/files/fei-bounded-degree-constants.pdf" class="button primary">Read PDF</a></div>
+<div class="actions"><a href="/math-brain/#paper/z24453740" class="button">Interactive proof guide</a><a href="https://zenodo.org/records/24453740/files/fei-bounded-degree-constants.pdf" class="button primary">Read PDF</a></div>
 </div>
 
 <section class="shelf-section shelf-overview"><h2>Author abstract</h2><p class="paper-overview" dir="auto">For a Boolean function f of Fourier degree at most d we prove H[f] ≤ C_d I[f] with C_d ≤ 2 log₂(d / ln d) + 2 + 2/(e ln 2) for every d ≥ 2, together with interval-certified values of the best constant the method gives for each small degree. In particular H[f] &lt; (2 + 4/ln 2) I[f] for every nonconstant Boolean function of degree at most 41, and up to degree 53, 50 and 54 for odd, even and balanced even functions. The proof combines a granularity bound on the spectral entropy with a level-profile estimate for the remaining term.</p><p class="abstract-credit"><span>Abstract by Yitzchak Shmalo</span> · <a href="https://zenodo.org/records/24453740">Zenodo 24453740</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · DataCite metadata. </p></section>
-
+<section class="shelf-section paper-guide">
+<h2>How much uncertainty can a Boolean function have in its Fourier spectrum for each unit of influence?</h2>
+<p>Think of a random set of coordinates. Its probability is the square of the corresponding Fourier coefficient. Its mean size is the influence, and its uncertainty in bits is the Fourier entropy.</p>
+<p><a href="/math-brain/walks/entropy-bound/">Explore four degree cutoffs and balance two levels</a></p>
+<ol><li id="step-1"><h3>Count the bits</h3>
+<p>The Fourier weights sum to one. If all the weight is on a single set, there is no uncertainty. Equal weights on four sets give two bits. The degree tells us the largest size a set of positive weight can have.</p>
+<div class="actions"><a href="https://zenodo.org/records/24453740/files/fei-bounded-degree-constants.pdf#page=1">Fourier weights · PDF p. 1</a> <a href="/math-brain/#paper/z24453740?step=1">Interactive step 1</a>
+</div>
+</li>
+<li id="step-2"><h3>Use the signs</h3>
+<p>Average the function against a product of k signs while holding the other coordinates fixed. The numerator is an even integer. Each nonzero average has magnitude at least 2 raised to 1 − k. This relates an individual weight to the sum of weights on all its supersets.</p>
+<div class="actions"><a href="https://zenodo.org/records/24453740/files/fei-bounded-degree-constants.pdf#page=2">Granularity · PDF p. 2</a> <a href="/math-brain/#paper/z24453740?step=2">Interactive step 2</a>
+</div>
+</li>
+<li id="step-3"><h3>Group by size</h3>
+<p>Add the estimates for sets of equal size. A set of size j contains exactly binom(j, i) subsets of size i. Those counts let us replace many individual coefficients by a bound for each level. The largest level bound controls the ratio. At degree two, move the slider until the two values agree.</p>
+<div class="actions"><a href="https://zenodo.org/records/24453740/files/fei-bounded-degree-constants.pdf#page=3">Level bounds · PDF p. 3</a> <a href="/math-brain/#paper/z24453740?step=3">Interactive step 3</a>
+</div>
+</li>
+<li id="step-4"><h3>Test the cutoff</h3>
+<p>The certified upper estimate at degree 41 is 7.731784. At 42 the profile bound is at least 7.783666. The comparison value 7.77078 lies between them. Oddness, evenness and balance remove some possible weights and produce different cutoffs.</p>
+<div class="actions"><a href="https://zenodo.org/records/24453740/files/fei-bounded-degree-constants.pdf#page=5">Table 2 · PDF p. 5</a> <a href="/math-brain/#paper/z24453740?step=4">Interactive step 4</a>
+</div>
+</li></ol>
+<h3><a href="https://zenodo.org/records/24453740/files/fei-bounded-degree-constants.pdf#page=3">Entropy and influence through degree 41</a></h3><p>For every nonconstant Boolean function of degree at most 41, the Fourier entropy in bits is at most 7.731784 times the total influence.</p><p>The theorem uses a single profile bound for every function up to that degree. A nonconstant function has positive influence, so dividing both sides gives a bound on the ratio.</p>
+<p class="scope">A lower bound on the optimized estimate is not a lower bound on the ratio attained by a Boolean function. The crossing at 42 leaves that question open.</p>
+</section>
 <section class="shelf-section editions">
 <h2>Sources and versions</h2>
 

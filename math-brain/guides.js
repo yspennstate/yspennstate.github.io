@@ -4,6 +4,20 @@ import { ideaHref, stepIdeas } from './ideas.js';
 
 // Page numbers refer to the edition linked by the guide. Archive references pin a record.
 export const guides={
+  'z24453740':{
+    rank:90,record:24453740,walk:'walks/entropy-bound/',walkLabel:'Explore four degree cutoffs and balance two levels',lab:'entropy',title:'How far does the entropy bound go?',kind:'Boolean functions',
+    question:'How much uncertainty can a Boolean function have in its Fourier spectrum for each unit of influence?',
+    insight:'Think of a random set of coordinates. Its probability is the square of the corresponding Fourier coefficient. Its mean size is the influence, and its uncertainty in bits is the Fourier entropy.',
+    steps:[
+      ['Count the bits','The Fourier weights sum to one. If all the weight is on a single set, there is no uncertainty. Equal weights on four sets give two bits. The degree tells us the largest size a set of positive weight can have.',1,'Fourier weights'],
+      ['Use the signs','Average the function against a product of k signs while holding the other coordinates fixed. The numerator is an even integer. Each nonzero average has magnitude at least 2 raised to 1 − k. This relates an individual weight to the sum of weights on all its supersets.',2,'Granularity'],
+      ['Group by size','Add the estimates for sets of equal size. A set of size j contains exactly binom(j, i) subsets of size i. Those counts let us replace many individual coefficients by a bound for each level. The largest level bound controls the ratio. At degree two, move the slider until the two values agree.',3,'Level bounds'],
+      ['Test the cutoff','The certified upper estimate at degree 41 is 7.731784. At 42 the profile bound is at least 7.783666. The comparison value 7.77078 lies between them. Oddness, evenness and balance remove some possible weights and produce different cutoffs.',5,'Table 2']
+    ],
+    theorem:['Entropy and influence through degree 41','For every nonconstant Boolean function of degree at most 41, the Fourier entropy in bits is at most 7.731784 times the total influence.','The theorem uses a single profile bound for every function up to that degree. A nonconstant function has positive influence, so dividing both sides gives a bound on the ratio.',3],
+    limit:'A lower bound on the optimized estimate is not a lower bound on the ratio attained by a Boolean function. The crossing at 42 leaves that question open.',
+    next:['2310.03165','Compare another threshold. What can the edge of a reference spectrum tell us about a data matrix?']
+  },
   "2503.01922":{
     "rank": 97.7,
     "lab": "penalty",
