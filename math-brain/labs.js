@@ -499,7 +499,31 @@ function ringLab(state,thumb=false){
   const calc=j===0?`The first return takes ${m} steps on average. It takes ${r} visits on average to select the target copy.`:`Reaching the group takes ${j} × (${m} − ${j}) = ${j*(m-j)} steps on average. Choosing the right copy adds ${(r-1)*m} more on average.`;
   return [svg(art,label,height),hit+' steps on average',`${calc} The worst mean one-way time is ${worst}. The mean over all pairs, including equal pairs, is ${fmt(average,3)}. Their ratio is ${fmt(ratio,3)}. Relaxation time is ${fmt(relaxation,3)}.`];
 }
+function capLab({offset:t,coefficient:a},thumb=false){
+  const r=thumb?70:84,cx=thumb?116:106,cy=thumb?90:119;
+  const rho=Math.sqrt(1-t*t),h=a*(1-t),jump=a*rho;
+  const x=round(r*rho),y=round(cy-r*t),fmt=v=>String(round(v,3));
+  const rim=`M${cx-x} ${y} A${r} ${r} 0 0 1 ${cx+x} ${y}Z`;
+  let body=dot(cx,cy,r,'#edf3ff')+path(rim,blue,1.4,'#acc9ff')
+    +line(cx,cy,cx,cy-r,'#60718f',1.25,'3 3')+line(cx,cy,cx+x,y,'#5875ab',1.6)
+    +line(cx-x,y,cx+x,y,blue,2.7)+dot(cx,cy,4,'#324b6b')+dot(cx+x,y,4.2,teal);
+  const px=218,w=153;
+  if(!thumb){
+    body+=txt(cx,23,'Sphere cross section','#243f65',14)+txt(cx,226,'t = '+t,'#243f65',15);
+    body+=txt(px,23,'As a fraction of α','#243f65',14,'start');
+  }
+  for(const [i,[text,value,c]] of [['Peak',h,blue],['Jump',jump,'#007267']].entries()){
+    const b=(thumb?58:86)+i*(thumb?68:78);
+    body+=txt(px,b-16,text,c,15,'start')+txt(px+w,b-16,fmt(value),c,15,'end')
+      +line(px,b,px+w,b,'#dde7f5',9)+line(px,b,px+w*value/a,b,c,9);
+  }
+  if(!thumb)body+=txt(px,226,'α = '+a,'#243f65',15,'start');
+  const label='The plane at distance '+t+' cuts a cap of radius '+fmt(rho)+'. Peak '+fmt(h)+', tangential jump '+fmt(jump)+'.';
+  const note=t===0?'A plane through the center gives the largest possible cap in this example. Both quantities equal the coefficient.':t>=.94?'Near the pole the peak falls faster than the jump. The blue patch can be thinner than one pixel.':'Raise the cut toward the top. The peak shrinks in proportion to the cap height, and the jump in proportion to its radius.';
+  return [svg(body,label,thumb?182:250),'Peak '+fmt(h)+' · Jump '+fmt(jump),note+' Peak = α(1 − t). Jump = α√(1 − t²).'];
+}
 export function figure(k){
+  if(k==='capjump')return capLab({offset:.6,coefficient:5},true)[0];
   if(k==='ringwalk')return ringLab({positions:8,copies:3,offset:3},true)[0];
   if(k==='entropy')return entropy(.334,true);
   if(k==='penalty')return penaltyPaint({size:1.45,angle:54,weight:.25},true)[0];
@@ -519,6 +543,7 @@ export function figure(k){
   return blocks(96,72,25,true);
 }
 const models={
+  capjump:{title:'Measure a single crease',controls:[['offset','Distance from the center · t',0,.99,.01,.6],['coefficient','Hinge coefficient · α',1,50,1,5]],paint:capLab},
   ringwalk:{title:'Find one particular copy',controls:[['positions','Positions around the ring',5,16,1,8],['copies','Copies at each position',2,4,1,2],['offset','Target offset · 0 selects a twin',0,8,1,4]],limits:f=>{const far=Math.floor(Number(f.positions.value)/2);f.offset.max=String(far);if(Number(f.offset.value)>far)f.offset.value=String(far);},paint:ringLab},
   entropy:{title:'Find the best degree-two estimate',controls:[['t','Multiplier t',.15,.75,.0001,.22]],paint:({t})=>{
     const [a,b]=entropyTerms(t);
@@ -562,6 +587,7 @@ const models={
   }}
 };
 const sampleSets={
+  capjump:[['Equator',[0,5]],['Small cap',[.96,25]],['Near the pole',[.99,50]]],
   ringwalk:[['Neighbor',[8,2,1]],['Same position',[8,2,0]],['Across the ring',[12,3,6]]],
   entropy:[["Level 1 dominates",[.22]],["Near the crossing",[.334]],["Level 2 dominates",[.6]]],
   penalty:[['Right angle',[1,90,.25]],['Cancellation',[1,150,.25]],['No penalty',[1.5,60,0]]],

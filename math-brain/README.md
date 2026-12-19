@@ -14,6 +14,13 @@ The [citation map](https://yspennstate.github.io/math-brain/#citations) links th
 
 The main map connects papers by editorial topic. The illustrated idea network explains more specific relationships and gives a route to the worked example and source page. A shared topic by itself says nothing about whether one theorem proves the other.
 
+## Follow a full proof
+
+The long guides have numbered figures, cited pages and links to individual sections. They can be read and printed with JavaScript disabled. The interactive controls live in the corresponding paper reader.
+
+- [A cycle in disguise](https://yspennstate.github.io/math-brain/walks/arc-transitive-graphs-that-mimic-the-cycle/) follows a random walk through a ring of copies.
+- [How steep is a narrow cap?](https://yspennstate.github.io/math-brain/walks/law-of-robustness/) traces a fixed-width bound for two-layer neural networks from an individual crease to a uniform probability estimate.
+
 ## Solve an example
 
 The [illustrated examples](https://yspennstate.github.io/math-brain/#examples) open with a question, a figure and a small case to work out. Search within the questions, explanations and paper titles, or narrow the list by research area. The link to an individual question keeps the current filters. Open the answer before copying the link to share the worked solution as well.

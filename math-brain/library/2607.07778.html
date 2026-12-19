@@ -30,11 +30,62 @@
 </div>
 <div class="entry-tools">
 <div class="chips"><a href="/math-brain/#topic/Robustness" class="chip">Robustness</a></div>
-<div class="actions"><a href="/math-brain/#paper/2607.07778" class="button">Open reader</a><a href="https://yspennstate.github.io/papers/2607.07778.pdf" class="button primary">Read PDF</a></div>
+<div class="actions"><a href="/math-brain/#paper/2607.07778" class="button">Interactive proof guide</a><a href="https://yspennstate.github.io/papers/2607.07778.pdf" class="button primary">Read PDF</a></div>
 </div>
 
 <section class="shelf-section shelf-overview"><h2>Overview</h2><p class="paper-overview" dir="auto">We prove a law of robustness for two-layer neural networks with arbitrary weights: a network that interpolates noisy labels on n data points must have a Lipschitz constant that grows with n unless the number of parameters is large. Unlike previous versions, no assumption is placed on the distribution of the weights, so the bound applies to trained networks and not only to random ones.</p></section>
-
+<section class="shelf-section paper-guide">
+<h2>When a network fits random labels, can enormous weights help keep the function smooth?</h2>
+<p>A hidden unit creates a crease. Cross a point that belongs to just this crease and compare the slopes on either side. That local change controls how many different smooth functions a network can produce.</p>
+<p><a href="/math-brain/walks/law-of-robustness/">Follow the full argument, from a single crease to a bound on every fit</a></p>
+<ol><li id="step-1"><h3>State the test</h3>
+<p>Let x be uniform on the unit sphere in dimension d ≥ 3, or Gaussian with covariance I/d. The Lipschitz constant uses ordinary distance on the sphere or on the closed ball of radius 2, respectively. Beating the noise means a training mean squared error below the expected conditional variance of y given x. At fixed width the theorem controls all the fits at once.</p>
+<div class="actions"><a href="https://yspennstate.github.io/papers/2607.07778.pdf#page=3">Theorem 1.2 · PDF p. 3</a> <a href="/math-brain/#paper/2607.07778?step=1">Interactive step 1</a>
+</div>
+</li>
+<li id="step-2"><h3>Count slope changes</h3>
+<p>The graph of a continuous piecewise-linear activation is an affine line plus one hinge at each change in slope. A network with m hidden units and K pieces per activation needs at most (K − 1)m hinges. Normalize each normal vector, merge identical hyperplanes and put any term that is affine on the domain into the affine part.</p>
+<div class="actions"><a href="https://yspennstate.github.io/papers/2607.07778.pdf#page=6">Lemmas 2.1 and 2.2 · PDF p. 6</a> <a href="/math-brain/#paper/2607.07778?step=2">Interactive step 2</a>
+</div>
+</li>
+<li id="step-3"><h3>Cross one crease</h3>
+<p>At a point of one kink plane away from all the others, the two gradients each have length at most L. Their difference has length at most 2L. In the ball that length is |α|. On the sphere only the tangential jump |α|√(1 − t²) is visible. Here t is the plane’s distance from the origin.</p>
+<div class="actions"><a href="https://yspennstate.github.io/papers/2607.07778.pdf#page=6">Lemmas 3.1 and 3.2 · PDF p. 6</a> <a href="/math-brain/#paper/2607.07778?step=3">Interactive step 3</a>
+</div>
+</li>
+<li id="step-4"><h3>Check the dimension</h3>
+<p>In dimension three a cutting plane meets the sphere along a circle. The other planes remove only finitely many points of it. In dimension two the corresponding cut on the circle has just two endpoints. Two other cuts can share one endpoint each, so the argument can fail. Proposition 3.3 gives a four-unit example with arbitrarily large jumps relative to the Lipschitz constant.</p>
+<div class="actions"><a href="https://yspennstate.github.io/papers/2607.07778.pdf#page=7">Proposition 3.3 and Remark 3.4 · PDF p. 7</a> <a href="/math-brain/#paper/2607.07778?step=4">Interactive step 4</a>
+</div>
+</li>
+<li id="step-5"><h3>Cover the narrow caps</h3>
+<p>A large coefficient can sit on a small cap. Put γ = √(1 − t). A unit with Lipschitz jump at most 2L contributes at most 2Lγ in absolute value. Omit caps whose total size fits the error allowance, then group the others by scale and approximate them on finer grids. The paper bounds the number of grid choices without a bound on the original weights.</p>
+<div class="actions"><a href="https://yspennstate.github.io/papers/2607.07778.pdf#page=22">Proposition 4.1, proof on pp. 22–23 · PDF p. 22</a> <a href="/math-brain/#paper/2607.07778?step=5">Interactive step 5</a>
+</div>
+</li>
+<li id="step-6"><h3>Extract the noise</h3>
+<p>Write z = y − E[y | x]. Except on a rare event, a good fit from a finite family has positive sample correlation with z. Center each function by subtracting its mean. Concentration on the sphere or under the Gaussian controls this centered sum. A single estimate for the sample mean of z handles the means of every function.</p>
+<div class="actions"><a href="https://yspennstate.github.io/papers/2607.07778.pdf#page=8">Lemmas 5.3–5.5 and Theorem 5.6 · PDF p. 8</a> <a href="/math-brain/#paper/2607.07778?step=6">Interactive step 6</a>
+</div>
+</li>
+<li id="step-7"><h3>Transfer the fit</h3>
+<p>Use a finite set of Lipschitz functions within ε/32 of the candidates in the uniform norm. Project Gaussian inputs onto the ball and clip outputs to [−1, 1]. With high probability the projection leaves the sample unchanged. Clipping cannot increase squared error against a label in that interval. The approximating function keeps a gain of at least ε/2.</p>
+<div class="actions"><a href="https://yspennstate.github.io/papers/2607.07778.pdf#page=15">Proof of Theorem 1.2, steps 1 and 2 · PDF p. 15</a> <a href="/math-brain/#paper/2607.07778?step=7">Interactive step 7</a>
+</div>
+</li>
+<li id="step-8"><h3>Pay for the whole family</h3>
+<p>The log of the number of functions is bounded by a constant times m̄d log(C₀m̄nd/ε). For small L, concentration supplies a factor proportional to d/L². For larger L, the proposed threshold already forces the family to be small enough. In either case the union bound rules out all sufficiently smooth fits on one high-probability event.</p>
+<div class="actions"><a href="https://yspennstate.github.io/papers/2607.07778.pdf#page=15">Inequality (7) and the two cases on pp. 15–16 · PDF p. 15</a> <a href="/math-brain/#paper/2607.07778?step=8">Interactive step 8</a>
+</div>
+</li>
+<li id="step-9"><h3>Change what is counted</h3>
+<p>A union bound over widths 1 to M strengthens the sample-size requirement. Under the hypotheses of Theorem 1.5 a separate bound counts the actual distinct creases plus one when there are at most n creases. Equal and opposite coefficients on the same plane can cancel. This lowers the count even for a wide network.</p>
+<div class="actions"><a href="https://yspennstate.github.io/papers/2607.07778.pdf#page=4">Theorem 1.5 and Corollary 1.4 on p. 3 · PDF p. 4</a> <a href="/math-brain/#paper/2607.07778?step=9">Interactive step 9</a>
+</div>
+</li></ol>
+<h3><a href="https://yspennstate.github.io/papers/2607.07778.pdf#page=3">Theorem 1.2 · The fixed-width law</a></h3><p>Take n independent identically distributed pairs with |y| ≤ 1, σ² = E Var(y | x) &gt; 0 and one of the two input models in step 1. For a continuous piecewise-linear activation with K pieces put m̄ = (K − 1)m + 1. Let 0 &lt; ε ≤ σ², 0 &lt; δ &lt; 1 and n ≥ C₀ ε⁻² log(8/δ). For Gaussian inputs also require d ≥ 2 log(8n/δ).</p><p>With probability at least 1 − δ, every width-m network with one hidden layer, arbitrary real weights, biases and optional affine term whose training mean squared error is at most σ² − ε has Lip_D(f) ≥ c₀ ε √(n / (m̄ log(C₀m̄nd/ε))). Both constants are absolute. The logarithmic loss remains.</p>
+<p class="scope">The picture shows one hinge α max(⟨u, x⟩ − t, 0) on a sphere, with ‖u‖ = 1. Its maximum and tangential gradient jump are exact before rounding. The theorem concerns whole networks fitted to random data. Its constants cannot be read off this picture.</p>
+</section>
 <section class="shelf-section editions">
 <h2>Sources and versions</h2>
 <div class="actions"><a href="https://yspennstate.github.io/papers/2607.07778.pdf">Academic site PDF</a><a href="https://arxiv.org/abs/2607.07778">arXiv 2607.07778</a></div>

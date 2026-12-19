@@ -4,6 +4,83 @@ import { ideaHref, stepIdeas } from './ideas.js';
 
 // Page numbers refer to the edition linked by the guide. Archive references pin a record.
 export const guides={
+  "2607.07778":{
+    "rank": 101,
+    "kind": "Learning theory",
+    "lab": "capjump",
+    "title": "How steep is a narrow cap?",
+    "question": "When a network fits random labels, can enormous weights help keep the function smooth?",
+    "insight": "A hidden unit creates a crease. Cross a point that belongs to just this crease and compare the slopes on either side. That local change controls how many different smooth functions a network can produce.",
+    "walk": "walks/law-of-robustness/",
+    "walkLabel": "Follow the full argument, from a single crease to a bound on every fit",
+    "steps": [
+      [
+        "State the test",
+        "Let x be uniform on the unit sphere in dimension d ≥ 3, or Gaussian with covariance I/d. The Lipschitz constant uses ordinary distance on the sphere or on the closed ball of radius 2, respectively. Beating the noise means a training mean squared error below the expected conditional variance of y given x. At fixed width the theorem controls all the fits at once.",
+        3,
+        "Theorem 1.2"
+      ],
+      [
+        "Count slope changes",
+        "The graph of a continuous piecewise-linear activation is an affine line plus one hinge at each change in slope. A network with m hidden units and K pieces per activation needs at most (K − 1)m hinges. Normalize each normal vector, merge identical hyperplanes and put any term that is affine on the domain into the affine part.",
+        6,
+        "Lemmas 2.1 and 2.2"
+      ],
+      [
+        "Cross one crease",
+        "At a point of one kink plane away from all the others, the two gradients each have length at most L. Their difference has length at most 2L. In the ball that length is |α|. On the sphere only the tangential jump |α|√(1 − t²) is visible. Here t is the plane’s distance from the origin.",
+        6,
+        "Lemmas 3.1 and 3.2"
+      ],
+      [
+        "Check the dimension",
+        "In dimension three a cutting plane meets the sphere along a circle. The other planes remove only finitely many points of it. In dimension two the corresponding cut on the circle has just two endpoints. Two other cuts can share one endpoint each, so the argument can fail. Proposition 3.3 gives a four-unit example with arbitrarily large jumps relative to the Lipschitz constant.",
+        7,
+        "Proposition 3.3 and Remark 3.4"
+      ],
+      [
+        "Cover the narrow caps",
+        "A large coefficient can sit on a small cap. Put γ = √(1 − t). A unit with Lipschitz jump at most 2L contributes at most 2Lγ in absolute value. Omit caps whose total size fits the error allowance, then group the others by scale and approximate them on finer grids. The paper bounds the number of grid choices without a bound on the original weights.",
+        22,
+        "Proposition 4.1, proof on pp. 22–23"
+      ],
+      [
+        "Extract the noise",
+        "Write z = y − E[y | x]. Except on a rare event, a good fit from a finite family has positive sample correlation with z. Center each function by subtracting its mean. Concentration on the sphere or under the Gaussian controls this centered sum. A single estimate for the sample mean of z handles the means of every function.",
+        8,
+        "Lemmas 5.3–5.5 and Theorem 5.6"
+      ],
+      [
+        "Transfer the fit",
+        "Use a finite set of Lipschitz functions within ε/32 of the candidates in the uniform norm. Project Gaussian inputs onto the ball and clip outputs to [−1, 1]. With high probability the projection leaves the sample unchanged. Clipping cannot increase squared error against a label in that interval. The approximating function keeps a gain of at least ε/2.",
+        15,
+        "Proof of Theorem 1.2, steps 1 and 2"
+      ],
+      [
+        "Pay for the whole family",
+        "The log of the number of functions is bounded by a constant times m̄d log(C₀m̄nd/ε). For small L, concentration supplies a factor proportional to d/L². For larger L, the proposed threshold already forces the family to be small enough. In either case the union bound rules out all sufficiently smooth fits on one high-probability event.",
+        15,
+        "Inequality (7) and the two cases on pp. 15–16"
+      ],
+      [
+        "Change what is counted",
+        "A union bound over widths 1 to M strengthens the sample-size requirement. Under the hypotheses of Theorem 1.5 a separate bound counts the actual distinct creases plus one when there are at most n creases. Equal and opposite coefficients on the same plane can cancel. This lowers the count even for a wide network.",
+        4,
+        "Theorem 1.5 and Corollary 1.4 on p. 3"
+      ]
+    ],
+    "theorem": [
+      "Theorem 1.2 · The fixed-width law",
+      "Take n independent identically distributed pairs with |y| ≤ 1, σ² = E Var(y | x) > 0 and one of the two input models in step 1. For a continuous piecewise-linear activation with K pieces put m̄ = (K − 1)m + 1. Let 0 < ε ≤ σ², 0 < δ < 1 and n ≥ C₀ ε⁻² log(8/δ). For Gaussian inputs also require d ≥ 2 log(8n/δ).",
+      "With probability at least 1 − δ, every width-m network with one hidden layer, arbitrary real weights, biases and optional affine term whose training mean squared error is at most σ² − ε has Lip_D(f) ≥ c₀ ε √(n / (m̄ log(C₀m̄nd/ε))). Both constants are absolute. The logarithmic loss remains.",
+      3
+    ],
+    "limit": "The picture shows one hinge α max(⟨u, x⟩ − t, 0) on a sphere, with ‖u‖ = 1. Its maximum and tangential gradient jump are exact before rounding. The theorem concerns whole networks fitted to random data. Its constants cannot be read off this picture.",
+    "next": [
+      "2503.01922",
+      "Here the geometry bounds the changes a function can make. Follow a second argument about when removing a small singular component can lower a penalized loss."
+    ]
+  },
   "z23329729":{
     "rank": 100.5,
     "kind": "Random walks",
@@ -461,7 +538,7 @@ export const guides={
     next:['1708.07175','Compare two ways a planar picture controls a count. A chord separates two regions here, while labels pick out particular triangles in a subdivision.']
   },
   'z25408391':{
-    rank:97,record:25408391,walk:'walks/equal-periodic/',walkLabel:'Try three illustrated experiments',lab:'jumps',title:'What a round trip can hide',kind:'Dynamical systems',
+    rank:97,record:25408391,walk:'walks/equal-periodic/',walkLabel:'Try three illustrated experiments and compare the page references for both editions',lab:'jumps',title:'What a round trip can hide',kind:'Dynamical systems',
     question:'If all returns agree, can a continuous change of coordinates relate two systems?',
     insight:'Watch a frame move around a loop. Intermediate changes of coordinates cancel, even when the frames themselves jump. Two carefully placed jumps force incompatible choices for a continuous frame.',
     steps:[

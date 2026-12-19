@@ -2,11 +2,20 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
   <title>Math Brain · Updates to the research atlas</title>
   <id>https://yspennstate.github.io/math-brain/feed.xml</id>
-  <updated>2026-12-19T14:24:47.000Z</updated>
+  <updated>2026-12-19T14:36:53.000Z</updated>
   <link rel="self" type="application/atom+xml" href="https://yspennstate.github.io/math-brain/feed.xml"/>
   <link href="https://yspennstate.github.io/math-brain/updates.html"/>
   <icon>https://yspennstate.github.io/math-brain/mark.svg</icon>
   <author><name>Math Brain</name><uri>https://yspennstate.github.io/math-brain/</uri></author>
+  <entry>
+    <id>https://yspennstate.github.io/math-brain/updates.html#a-narrow-cap</id>
+    <title>How steep is a narrow cap?</title>
+    <updated>2026-12-19T14:36:53.000Z</updated>
+    <category term="Learning theory"/>
+    <link href="https://yspennstate.github.io/math-brain/updates.html#a-narrow-cap"/>
+    <summary>A coefficient can grow fivefold while the peak of a neural network unit falls by half. Move the cutting plane to see why. Follow the proof of the fixed-width law through nine figures, including a four-arc example that explains the dimension condition. The guide to equal periodic data also has a new set of page links for its six-page edition.</summary>
+    <content type="html">&lt;p&gt;A coefficient can grow fivefold while the peak of a neural network unit falls by half. Move the cutting plane to see why. Follow the proof of the fixed-width law through nine figures, including a four-arc example that explains the dimension condition. The guide to equal periodic data also has a new set of page links for its six-page edition.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://yspennstate.github.io/math-brain/walks/law-of-robustness/&quot;&gt;Read the full guide&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://yspennstate.github.io/math-brain/#paper/2607.07778?step=3&amp;amp;example=0.96,25&quot;&gt;Try a small cap&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://yspennstate.github.io/math-brain/walks/equal-periodic/#edition-two&quot;&gt;Compare both editions&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
   <entry>
     <id>https://yspennstate.github.io/math-brain/updates.html#picture-gallery</id>
     <title>Start with a question</title>
