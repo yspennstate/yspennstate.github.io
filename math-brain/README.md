@@ -1,6 +1,6 @@
 # Math Brain
 
-[Open the research atlas](https://yspennstate.github.io/math-brain/) · [Browse by subject](https://yspennstate.github.io/math-brain/library/) · [Explore an idea](https://yspennstate.github.io/math-brain/#ideas)
+[Open the research atlas](https://yspennstate.github.io/math-brain/) · [What’s new](https://yspennstate.github.io/math-brain/updates.html) · [Browse by subject](https://yspennstate.github.io/math-brain/library/) · [Explore an idea](https://yspennstate.github.io/math-brain/#ideas)
 
 This directory is the public research companion to [Yitzchak Shmalo’s academic site](https://yspennstate.github.io/). It uses ordinary web pages, ES modules, native MathML and SVG. The site needs no account. Notes and bookmarks stay in the reader’s browser until exported.
 
@@ -28,6 +28,14 @@ Use the [paper index](https://yspennstate.github.io/math-brain/#papers) to searc
 - `ideas.js` stores the illustrated concepts and the explanation of each comparison.
 - `notation.js` matches delimited formulas to `equations.js`, a local dictionary of MathML built with [KaTeX](https://katex.org/). Readers do not load an external math service.
 - `build-library.mjs` exports `buildPages(catalog)`, a pure page generator for the paper library and sitemap. Call it once in a fresh module context. Its result maps relative paths to complete HTML or XML strings. Readers can open the generated pages without JavaScript.
+
+## Following the work
+
+The [illustrated change history](https://yspennstate.github.io/math-brain/updates.html) includes direct links to each example, guide or map. Subscribe with the [Atom feed](https://yspennstate.github.io/math-brain/feed.xml). Release times use UTC. The original papers keep their own dates and versions.
+
+## Visit counts
+
+The public atlas reuses the academic homepage’s public Cloudflare Web Analytics site identifier. The path filter for this page is `/math-brain/` with `/math-brain/index.html` as an alternate path. The script skips local previews and opt-out signals. It disables [single-page navigation measurement](https://developers.cloudflare.com/web-analytics/get-started/web-analytics-spa/). The measurement omits many visits, including script blockers. Counts describe eligible page openings. They cannot identify individual readers or recover earlier visits.
 
 ## Preview
 

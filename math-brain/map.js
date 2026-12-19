@@ -132,6 +132,7 @@ export function atlasPage(section) {
   return `<section class="atlas-stage">
     <div class="wrap atlas-grid">
       <div class="intro">
+        <a class="atlas-updates" href="updates.html"><span aria-hidden="true"></span>What’s new in the atlas <span aria-hidden="true">→</span></a>
         <h1>Research atlas</h1>
         <p>Explore <b>${db.papers.length} papers</b> by <a href="../">Yitzchak Shmalo</a> and the ideas that connect them.</p>
         <div class="ahead">${searchBox('','search','Search papers or topics')}

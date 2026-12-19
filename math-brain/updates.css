@@ -1,0 +1,46 @@
+/* An archive of releases. Each record is independently linkable and printable. */
+.editions{--measure:1040px;max-width:calc(var(--measure) + var(--edge)*2);margin:auto;padding:0 var(--edge)}
+.editions a,.editions-foot a{color:var(--blue2)}
+.editions a:hover,.editions-foot a:hover{text-decoration:underline;text-underline-offset:4px}
+.editions .trail,.editions .step-to,.issue header,.issue-links,.editions-foot{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.editions .trail{color:var(--muted);font-size:.93rem;padding:32px 0 54px}
+.editions .trail .trail-feed{margin-left:auto;display:inline-flex;align-items:center;gap:7px}
+.editions h1{font-size:clamp(50px,6.4vw,90px);line-height:1.01;letter-spacing:-.045em}
+.editions .lede{font-family:var(--s);font-size:clamp(21px,2.4vw,30px);line-height:1.32;margin:14px 0 0;max-width:690px;color:var(--text)}
+.editions .step-to{font-size:15px;margin-top:32px;gap:10px 25px}
+.editions .date-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px 21px;border-top:2px solid var(--ink);padding-top:22px;margin-top:55px}
+.editions .date-head h2{font-size:clamp(30px,3.3vw,45px);line-height:1.22;margin:0}
+.editions .date-head span,.issue header,.editions .fine{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
+.editions .issues{display:grid;grid-template-columns:175px 1fr;column-gap:clamp(35px,6vw,85px);padding-top:22px}
+.editions .rail{padding-top:16px;align-self:start;position:sticky;top:100px;display:grid;gap:11px;font-size:15px}
+.editions .rail a{line-height:1.4}
+.issue{display:grid;grid-template-columns:minmax(0,1fr) 144px;align-items:center;gap:28px;padding:32px 0 35px;border-bottom:1px solid var(--line);scroll-margin-top:105px}
+.issue:first-child{padding-top:12px}
+.issue:last-child{border-bottom:0}
+.issue:target h3{color:var(--blue2)}
+.issue:target .tag{background:var(--pale)}
+.issue header{gap:8px 14px}
+.issue header time{font-variant-numeric:tabular-nums}
+.issue .tag{color:#305078;font-weight:620}
+.issue header .stamp{color:#57667e;font-size:13px;margin-left:auto;white-space:nowrap}
+.issue h3{font-family:var(--s);font-size:clamp(26px,2.75vw,38px);line-height:1.07;font-weight:540;letter-spacing:-.02em;margin:16px 0 9px}
+.issue h3 a{color:inherit}
+.issue p{line-height:1.68;color:var(--text);margin:0;max-width:38em}
+.issue-links{gap:11px 20px;margin-top:18px;line-height:1.42;font-size:15px;font-weight:580}
+.issue .illustration{width:100%;border-radius:18px}
+.editions .fine{border-top:1px solid var(--line);line-height:1.6;padding:21px 0 36px;max-width:none}
+.editions-foot{max-width:var(--measure);padding-top:8px;justify-content:space-between;gap:14px 28px}
+@media(max-width:930px){.editions .issues{display:block}.editions .rail{display:none}.issue:first-child{padding-top:0}}
+@media(max-width:620px){
+ .editions .trail{padding-top:19px;padding-bottom:32px}
+ .editions .date-head{margin-top:36px;padding-top:20px;gap:2px 14px}
+ .issue{grid-template-columns:1fr;gap:16px;position:relative;padding:26px 0}
+ .issue header{padding-right:74px;gap:4px 14px;min-height:56px;justify-content:flex-start}
+ .issue header .stamp{margin-left:0}
+ .issue .illustration{position:absolute;right:0;top:26px;width:60px;border-radius:10px}.issue:first-child .illustration{top:0}
+ .issue h3{margin-top:14px}
+ .issue p{font-size:16px}
+ .editions .step-to,.issue-links{gap:12px 20px}
+}
+@media(max-width:405px){.editions .trail{gap:8px}.editions .trail .trail-feed{margin-left:3px}.issue header .stamp{font-size:12px}}
+@media print{.editions .rail,.editions .trail,.editions .step-to,.editions-foot{display:none}.editions .issues{display:block}.issue{break-inside:avoid}.issue h3,.editions .date-head{break-after:avoid}}

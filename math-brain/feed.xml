@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+  <title>Math Brain · Updates to the research atlas</title>
+  <id>https://yspennstate.github.io/math-brain/feed.xml</id>
+  <updated>2026-12-19T13:31:39.000Z</updated>
+  <link rel="self" type="application/atom+xml" href="https://yspennstate.github.io/math-brain/feed.xml"/>
+  <link href="https://yspennstate.github.io/math-brain/updates.html"/>
+  <icon>https://yspennstate.github.io/math-brain/mark.svg</icon>
+  <author><name>Math Brain</name><uri>https://yspennstate.github.io/math-brain/</uri></author>
+  <entry>
+    <id>https://yspennstate.github.io/math-brain/updates.html#reader-news</id>
+    <title>Follow the library as it grows</title>
+    <updated>2026-12-19T13:31:39.000Z</updated>
+    <category term="Updates"/>
+    <link href="https://yspennstate.github.io/math-brain/updates.html#reader-news"/>
+    <summary>Each entry on this page links to something you can read or try. Subscribe to the Atom feed to receive new links in your feed reader. The atlas also explains how the academic site counts visits.</summary>
+    <content type="html">&lt;p&gt;Each entry on this page links to something you can read or try. Subscribe to the Atom feed to receive new links in your feed reader. The atlas also explains how the academic site counts visits.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://yspennstate.github.io/math-brain/feed.xml&quot;&gt;Get the feed&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://yspennstate.github.io/math-brain/#about&quot;&gt;Read about visits and privacy&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
+  <entry>
+    <id>https://yspennstate.github.io/math-brain/updates.html#references</id>
+    <title>Follow a citation to its exact page</title>
+    <updated>2026-12-19T13:24:49.000Z</updated>
+    <category term="References"/>
+    <link href="https://yspennstate.github.io/math-brain/updates.html#references"/>
+    <summary>Start with the dissertation or a paper. Follow an arrow to the work it cites, then open the numbered reference in the original bibliography. This first map covers 18 references.</summary>
+    <content type="html">&lt;p&gt;Start with the dissertation or a paper. Follow an arrow to the work it cites, then open the numbered reference in the original bibliography. This first map covers 18 references.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://yspennstate.github.io/math-brain/#citations&quot;&gt;See the citation map&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://yspennstate.github.io/math-brain/#citations/dissertation&quot;&gt;Read the dissertation’s references&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://yspennstate.github.io/math-brain/#paper/2503.01922?step=6&amp;amp;example=1,150,0.25&quot;&gt;Try the pruning penalty&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
+  <entry>
+    <id>https://yspennstate.github.io/math-brain/updates.html#five-guides</id>
+    <title>Test what a definition allows</title>
+    <updated>2026-12-19T12:58:28.000Z</updated>
+    <category term="Proof guides"/>
+    <link href="https://yspennstate.github.io/math-brain/updates.html#five-guides"/>
+    <summary>Which pairs of positions on a finite cycle give matching windows? Count them, then follow the reasoning in the paper. Four more guides cover Cantor families, invariant chaos, tracking costs and random digit series.</summary>
+    <content type="html">&lt;p&gt;Which pairs of positions on a finite cycle give matching windows? Count them, then follow the reasoning in the paper. Four more guides cover Cantor families, invariant chaos, tracking costs and random digit series.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://yspennstate.github.io/math-brain/#paper/distinct-windows-prescribed-distances?step=2&amp;amp;example=4,16,3&quot;&gt;Test a 16-position cycle&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://yspennstate.github.io/math-brain/walks/least-imbalance-random-digit-series/&quot;&gt;Read about the digit series&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
+  <entry>
+    <id>https://yspennstate.github.io/math-brain/updates.html#ideas</id>
+    <title>Compare two mathematical ideas</title>
+    <updated>2026-12-19T12:39:15.000Z</updated>
+    <category term="Connections"/>
+    <link href="https://yspennstate.github.io/math-brain/updates.html#ideas"/>
+    <summary>Explore 28 illustrated definitions and 38 comparisons. Each comparison explains the shared idea and the point where the analogy ends. A proof step and a worked example give it context.</summary>
+    <content type="html">&lt;p&gt;Explore 28 illustrated definitions and 38 comparisons. Each comparison explains the shared idea and the point where the analogy ends. A proof step and a worked example give it context.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://yspennstate.github.io/math-brain/#ideas&quot;&gt;Browse illustrated ideas&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://yspennstate.github.io/math-brain/#paper/2210.08415?step=3&amp;amp;example=0,0,80&quot;&gt;Explore the training example&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
+  <entry>
+    <id>https://yspennstate.github.io/math-brain/updates.html#orbits</id>
+    <title>From a returning orbit to a planar diagram</title>
+    <updated>2026-12-19T12:21:13.000Z</updated>
+    <category term="Proof guides"/>
+    <link href="https://yspennstate.github.io/math-brain/updates.html#orbits"/>
+    <summary>Open a proof at the step that interests you. See how a return is detected, or multiply diagrams in a planar algebra and count the closed loops.</summary>
+    <content type="html">&lt;p&gt;Open a proof at the step that interests you. See how a return is detected, or multiply diagrams in a planar algebra and count the closed loops.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://yspennstate.github.io/math-brain/#paper/1706.08960?step=6&quot;&gt;Follow a return&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://yspennstate.github.io/math-brain/#paper/2109.03306?step=5&quot;&gt;Multiply diagrams&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
+  <entry>
+    <id>https://yspennstate.github.io/math-brain/updates.html#search</id>
+    <title>Search in mathematical language</title>
+    <updated>2026-12-19T12:13:36.000Z</updated>
+    <category term="Discovery"/>
+    <link href="https://yspennstate.github.io/math-brain/updates.html#search"/>
+    <summary>Use an abbreviation, a symbol or a quoted phrase to find work across the library. Limit a search to titles or abstracts, or look just for papers with an attached guide.</summary>
+    <content type="html">&lt;p&gt;Use an abbreviation, a symbol or a quoted phrase to find work across the library. Limit a search to titles or abstracts, or look just for papers with an attached guide.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://yspennstate.github.io/math-brain/#papers?q=RMT&quot;&gt;Search for RMT&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://yspennstate.github.io/math-brain/#papers?q=%CE%BB&quot;&gt;Look for λ&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
+  <entry>
+    <id>https://yspennstate.github.io/math-brain/updates.html#print</id>
+    <title>A durable reading link for every title</title>
+    <updated>2026-12-19T11:51:58.000Z</updated>
+    <category term="Library"/>
+    <link href="https://yspennstate.github.io/math-brain/updates.html#print"/>
+    <summary>Each paper has its own printable page. Browse by subject, check the available editions and follow related titles without loading the interactive atlas.</summary>
+    <content type="html">&lt;p&gt;Each paper has its own printable page. Browse by subject, check the available editions and follow related titles without loading the interactive atlas.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://yspennstate.github.io/math-brain/library/&quot;&gt;Open the paper library&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://yspennstate.github.io/math-brain/#papers&quot;&gt;Browse the paper index&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
+  <entry>
+    <id>https://yspennstate.github.io/math-brain/updates.html#compare</id>
+    <title>Read a guide beside the source</title>
+    <updated>2026-12-19T11:16:56.000Z</updated>
+    <category term="Reading"/>
+    <link href="https://yspennstate.github.io/math-brain/updates.html#compare"/>
+    <summary>Move through the main steps, jump to the page that supports each one and keep a personal note where you want to return.</summary>
+    <content type="html">&lt;p&gt;Move through the main steps, jump to the page that supports each one and keep a personal note where you want to return.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://yspennstate.github.io/math-brain/#paper/1708.07175?step=3&quot;&gt;Open a proof at step three&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://yspennstate.github.io/math-brain/#notebook&quot;&gt;Visit the notebook&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
+  <entry>
+    <id>https://yspennstate.github.io/math-brain/updates.html#experiments</id>
+    <title>Change an example and see what moves</title>
+    <updated>2026-12-19T11:07:31.000Z</updated>
+    <category term="Examples"/>
+    <link href="https://yspennstate.github.io/math-brain/updates.html#experiments"/>
+    <summary>Try a small case before tackling the general argument. Each example separates the observation from the result it helps explain.</summary>
+    <content type="html">&lt;p&gt;Try a small case before tackling the general argument. Each example separates the observation from the result it helps explain.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://yspennstate.github.io/math-brain/walks/equal-periodic/&quot;&gt;Try the periodic example&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://yspennstate.github.io/math-brain/#guides&quot;&gt;Find a guided paper&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
+  <entry>
+    <id>https://yspennstate.github.io/math-brain/updates.html#opening</id>
+    <title>Explore the paper network</title>
+    <updated>2026-12-19T10:52:04.000Z</updated>
+    <category term="Atlas"/>
+    <link href="https://yspennstate.github.io/math-brain/updates.html#opening"/>
+    <summary>Choose a research area or a paper on the map. Trace a path through shared topics and export the graph for closer inspection.</summary>
+    <content type="html">&lt;p&gt;Choose a research area or a paper on the map. Trace a path through shared topics and export the graph for closer inspection.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://yspennstate.github.io/math-brain/#atlas&quot;&gt;Open the atlas&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://yspennstate.github.io/math-brain/#connect&quot;&gt;Connect two papers&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://yspennstate.github.io/math-brain/#about&quot;&gt;How the map works&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
+</feed>

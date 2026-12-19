@@ -692,3 +692,10 @@ dialog::backdrop{background:#10244450;backdrop-filter:blur(3px)}
   .cite-page .cite-group{break-inside:avoid}
   .shelf .reference-list .evidence{white-space:normal}
 }
+
+.atlas-updates{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;line-height:1.4;letter-spacing:.003em;margin:0 0 17px;padding:3px 0;color:#2946a7}
+.atlas-updates span:first-child{width:7px;height:7px;border-radius:50%;background:#268273;box-shadow:0 0 0 4px #deefe9;margin:0 3px 0 4px}
+.atlas-updates span:last-child{font-size:1.2em;line-height:1}
+.atlas-updates:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:720px){.atlas-updates{margin-bottom:12px}}
+@media print{.atlas-updates{display:none}}

@@ -456,6 +456,11 @@ function about() {
     <p>The <a href="#ideas">network of ideas</a> has a separate set of illustrated definitions, worked examples and side-by-side comparisons. Every card links to a proof guide and its source page. Its export includes both ends of each link and the reason for the comparison.</p>
     <p>The downloadable graph contains these public paper, area and topic cards and their links. The interactive atlas is built from public research. Personal notes are kept separately on this device.</p>
     <div class="actions"><button class="button primary" data-act="export-map">${icon('download')}Export graph as JSON</button><a class="button" href="#connect">Find a path</a></div>
+    <h2>Follow the library</h2>
+    <p><a href="updates.html">What’s new</a> lists recent papers, examples and diagrams with links to the changes on GitHub. Add the <a href="feed.xml">Atom feed</a> to a feed reader to follow new entries.</p>
+    <h2>Visits and privacy</h2>
+    <p>The interactive atlas uses the academic site’s <a href="https://www.cloudflare.com/web-analytics/">Cloudflare Web Analytics</a> to count eligible page openings and measure loading time. Automatic tracking of in-page navigation is off. Moving between proof steps does not count as a new page opening.</p>
+    <p>The atlas skips measurement when the browser signals Global Privacy Control or Do Not Track, when you open a search with a query, or when you arrive directly at the notebook or collaboration form. The site does not send the contents of notes, forms or searches as analytics events. The printable library and illustrated companions contain no measurement script.</p>
     <h2>Read and contribute</h2><p>Use the slash key to search from the atlas or the index. Save a title to your notebook, write down a step you want to revisit and export your notes as Markdown. Clearing browser data can remove saved notes.</p>
     <p>For a correction, include the exact edition, page and proposed change in a <a href="#collaborate">research request</a>. You can also explore the <a href="https://github.com/yspennstate">author’s GitHub repositories</a>.</p></div>`,'about'));
 }
