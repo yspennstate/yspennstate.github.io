@@ -2,11 +2,20 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
   <title>Math Brain · Updates to the research atlas</title>
   <id>https://yspennstate.github.io/math-brain/feed.xml</id>
-  <updated>2026-12-19T18:00:44.000Z</updated>
+  <updated>2026-12-19T18:24:09.000Z</updated>
   <link rel="self" type="application/atom+xml" href="https://yspennstate.github.io/math-brain/feed.xml"/>
   <link href="https://yspennstate.github.io/math-brain/updates.html"/>
   <icon>https://yspennstate.github.io/math-brain/mark.svg</icon>
   <author><name>Math Brain</name><uri>https://yspennstate.github.io/math-brain/</uri></author>
+  <entry>
+    <id>https://yspennstate.github.io/math-brain/updates.html#matrix-examples</id>
+    <title>Work through 32 questions about matrices</title>
+    <updated>2026-12-19T18:24:09.000Z</updated>
+    <category term="Illustrated examples"/>
+    <link href="https://yspennstate.github.io/math-brain/updates.html#matrix-examples"/>
+    <summary>Try to find a direction a sensor misses, match two lists of singular values, or choose signs that cancel four matrices. Each question has a diagram, a small case to solve, a worked answer and a link to the paper or its abstract.</summary>
+    <content type="html">&lt;p&gt;Try to find a direction a sensor misses, match two lists of singular values, or choose signs that cancel four matrices. Each question has a diagram, a small case to solve, a worked answer and a link to the paper or its abstract.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://yspennstate.github.io/math-brain/#examples?area=matrices&quot;&gt;Explore the matrix questions&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://yspennstate.github.io/math-brain/#examples/2607.06249&quot;&gt;A weak direction&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://yspennstate.github.io/math-brain/#examples/meso-spikes&quot;&gt;Match the outliers&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://yspennstate.github.io/math-brain/#examples/matrix-spencer&quot;&gt;Choose the signs&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
   <entry>
     <id>https://yspennstate.github.io/math-brain/updates.html#long-papers</id>
     <title>Read a proof and try the next step</title>

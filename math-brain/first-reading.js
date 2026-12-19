@@ -5,6 +5,14 @@ import { illustration } from './diagrams.js';
 export const firstRead=id=>Object.hasOwn(lessons,id)?lessons[id]:null;
 // PDF page numbers refer to the edition linked from the reader.
 const pages={
+  "toeplitz-moments": 1,
+  "matrix-spencer": 1,
+  "toeplitz-avg": 1,
+  "lsv-redundancy": 1,
+  "2607.06249": 1,
+  "2608.07410": 1,
+  "2608.19594": 1,
+  "meso-spikes": 1,
   "hunt-model-comparison": 1,
   "2609.00389": 1,
   "2607.11010": 1,
