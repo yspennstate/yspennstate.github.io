@@ -493,3 +493,46 @@ dialog::backdrop{background:#10244450;backdrop-filter:blur(3px)}
   .guide-detail{display:block}
   body{color:#101010}
 }
+
+/* Put an unchanged source page next to its corresponding proof step or note. */
+.reader{scroll-margin-top:8px}
+.reader-tabs{overflow-x:auto;scrollbar-width:thin;white-space:nowrap;padding-bottom:1px}
+.reader-tabs a,.reader-tabs button{flex-shrink:0}
+.reader.split{display:grid;gap:0 clamp(24px,3vw,50px);grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);align-items:start}
+.reader.split .reader-tabs{grid-column:1/-1}
+.reader.split [data-block=paper]{grid-column:1;grid-row:2;position:sticky;top:12px}
+.reader.split [data-block=guide],.reader.split [data-block=notes]{grid-column:2;grid-row:2}
+.reader.split .guide-detail{grid-template-columns:1fr;gap:28px}
+.reader.split .guide{padding-top:26px}
+.reader.split .guide h2{font-size:29px}
+.reader.split .step-map{grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 22px}
+.reader.split .step-map button{min-height:55px;font-size:14px;padding:10px}
+.reader.split .step-map button:nth-child(2n):after{display:none}
+.reader.split .step-map button:not(:last-child):after{width:11px}
+.page-label{display:flex;gap:7px;align-items:center;line-height:1.4;margin-bottom:10px;font-size:14px;color:var(--muted)}
+.page-label a{font-size:14px;margin-left:auto}
+.reader.split .pdf-box iframe{min-height:390px;height:calc(100dvh - 96px)}
+.reader.split .notes-editor textarea{min-height:48vh}
+#explain .quiet{margin-left:3px;font-size:14px}
+#explain h3:focus{outline:none}
+@media(max-width:920px) {
+  .reader.split{grid-template-columns:1fr}
+  .reader.split [data-block=paper]{position:static;grid-column:1;grid-row:2}
+  .reader.split [data-block=guide],.reader.split [data-block=notes]{grid-column:1;grid-row:3}
+  .reader.split .pdf-box iframe{min-height:240px;height:42dvh}
+  .reader.split .notes-editor textarea{min-height:26vh}
+  .reader.split .guide h2{font-size:26px}
+  .reader-tabs{gap:17px}
+}
+@media(max-width:540px) {
+  .reader-tabs{gap:16px}
+  .reader-tabs a.pdf-new{display:none}
+  .reader-tabs button{font-size:14px}
+  .reader.split .step-map button{padding:8px 6px;font-size:13px}
+}
+@media print{
+  .reader.split{display:block}
+  .reader.split [data-block=paper]{display:none}
+}
+.feature.jumps .feature-img{background-color:#f4f2ff;background-image:radial-gradient(#958bd13d .7px,transparent 1px);background-size:16px 16px}
+.walk-link{margin:16px 0 22px}.walk-link a{gap:9px;font-weight:650}

@@ -1,8 +1,22 @@
 import { $, $$, db, esc, slug, icon, paperHref, areaLink, pdfLink, ext, plural } from './core.js';
 import { figure, experiment } from './labs.js';
 
-// Each numbered page below refers to the local PDF linked on the academic site.
+// Page numbers refer to the edition linked by the guide. Archive references pin a record.
 export const guides={
+  'z25408391':{
+    rank:97,record:25408391,walk:'walks/equal-periodic/',walkLabel:'Try three illustrated experiments',lab:'jumps',title:'What a round trip can hide',kind:'Dynamical systems',
+    question:'If all returns agree, can a continuous change of coordinates relate two systems?',
+    insight:'Watch a frame move around a loop. Intermediate changes of coordinates cancel, even when the frames themselves jump. Two carefully placed jumps force incompatible choices for a continuous frame.',
+    steps:[
+      ['Compare returns','Start at a periodic point x. Compose the matrices in time order, with the first matrix on the right. The question asks whether identical return matrices at every such x force a continuous invertible change of coordinates C.',1,'The question'],
+      ['Hide a shear','The construction chooses two nonperiodic orbits on a torus. A bounded shear s alternates between 0 and 1 on open regions approaching each of two special points. Its discontinuities survive at the level of the frames. In the actual matrix maps adjacent terms cancel, leaving smooth enough tails for each fixed finite r.',2,'A bounded shear'],
+      ['Close the loop','The frame at one step cancels its inverse in the next. At a return the two remaining parameter-dependent diagonal factors commute with the diagonal product and cancel too. The return is consequently independent of the parameter.',3,'Periodic data'],
+      ['Compare two jumps','After changing to the constructed frames, ergodicity and boundedness force a putative continuous transfer to reduce almost everywhere to a constant invertible diagonal matrix with entries c and d. Each oscillation then demands one value of d/c. The two demands disagree for distinct parameters.',3,'Why no continuous transfer exists']
+    ],
+    theorem:['Theorem · Equal periodic data','For every finite integer r ≥ 1 the authors construct a family of upper triangular Cʳ maps into SL(2, ℝ) over a mixing Anosov automorphism of the two-torus. The maps have identical periodic data, yet distinct parameters admit no continuous GL(2, ℝ) transfer.','For δ = t − u, continuity at the first point requires d/c = 1. Continuity at the second requires d/c = exp(δ). The constants are nonzero. Equality would force δ = 0, contrary to the choice of distinct parameters.',1],
+    limit:'The example isolates the final incompatibility. The construction depends on r and does not settle the infinitely differentiable case.',
+    next:['1811.08454','Compare the role of continuity in a positive fixed point result, where one instead constructs a point by approximation.']
+  },
   '1708.07175':{
     rank:100,lab:'polygon',title:'Counting fully labeled simplices',kind:'Combinatorial topology',
     question:'How many small simplices must carry a full set of labels?',
@@ -77,16 +91,25 @@ export function featureSection(full=false){
     }).join('')}</div>
     ${full?`<section class="companions"><h2>More illustrated reading</h2>
       <div class="connections">
+        ${collection.filter(([,g])=>g.walk).map(([,g])=>`<article><p class="meta">${esc(g.kind)}</p><h3><a href="${esc(g.walk)}">${esc(g.title)}</a></h3><p>${esc(g.walkLabel)}</p></article>`).join('')}
         <article><p class="meta">Quadratic stochastic operators</p><h3><a href="../four-type-iteration/">When a fixed point hides in a two-cycle</a></h3></article>
         <article><p class="meta">Ergodic theory</p><h3><a href="../prime-factor-averages/">One average, two kinds of convergence</a></h3></article>
       </div></section>`:''}
   </section>`;
 }
-const ref=(p,page,label)=>ext(pdfLink(p)+'#page='+page,icon('file',15)+' '+esc(label)+' · PDF p. '+page,'ref');
+export function guideEdition(p){
+  const pin=guides[p.id]?.record;
+  if(!pin)return p;
+  const r=p.records?.find(r=>String(r.id)===String(pin));
+  if(!r)throw Error('Missing guide edition '+pin);
+  return {...p,pdf:null,records:[r]};
+}
+const ref=(p,page,label)=>ext(pdfLink(guideEdition(p))+'#page='+page,icon('file',15)+' '+esc(label)+' · PDF p. '+page,'ref');
 export function guideView(g,p){
   const [name,statement,explain,n]=g.theorem;
   return `<div class="guide">
     <h2>${esc(g.question)}</h2><p class="insight">${esc(g.insight)}</p>
+    ${g.walk?`<p class="walk-link"><a class="text-btn" href="${esc(g.walk)}">${icon('sliders',19)} ${esc(g.walkLabel)}</a></p>`:''}
     <div class="step-map" role="group" aria-label="Steps of the argument" style="--steps:${g.steps.length}">
       ${g.steps.map(([title],i)=>`<button data-step="${i}" aria-pressed="${i===0}"><span>${i+1}</span>${esc(title)}</button>`).join('')}
     </div>
@@ -107,23 +130,34 @@ export function guideView(g,p){
     </div>
   </div>`;
 }
-export function bindGuide(p,g){
-  const select=i=>{
+export function bindGuide(p,g,{step=0,result=false,changed=()=>{}}={}){
+  const proof=$('.theorem');
+  let pos=step;
+  function select(i,show=false,fromButton=false){
+    pos=i;
     const [label,description,n,source]=g.steps[i];
     $$('.step-map button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.step===i)));
-    $('#explain').innerHTML=`<p class="meta">Step ${i+1} of ${g.steps.length}</p><h3>${esc(label)}</h3>
+    $('#explain').innerHTML=`<p class="meta">Step ${i+1} of ${g.steps.length}</p><h3 tabindex="-1">${esc(label)}</h3>
       <p>${esc(description)}</p>${ref(p,n,source)}
       <div class="actions">
         <button class="button compact" data-prev ${i===0?'disabled':''}>Previous</button>
         <button class="button compact primary" data-next>${i===g.steps.length-1?'View result':'Next step'}</button>
+        <button class="quiet" data-act="copy">${icon('link',16)}Copy step</button>
       </div>`;
-    $('[data-prev]').onclick=()=>{if(i>0)select(i-1);};
+    proof.open=show;
+    changed(pos,show);
+    if(fromButton){
+      $('#explain h3').focus({preventScroll:true});
+      $('#explain').scrollIntoView({block:'nearest'});
+    }
+    $('[data-prev]').onclick=()=>{if(i>0)select(i-1,false,true);};
     $('[data-next]').onclick=()=>{
-      if(i<g.steps.length-1)select(i+1);
-      else { const el=$('.theorem');el.open=true;el.scrollIntoView({block:'nearest'}); }
+      if(i<g.steps.length-1)select(i+1,false,true);
+      else { proof.open=true;changed(pos,true);$('summary',proof).focus({preventScroll:true});proof.scrollIntoView({block:'nearest'}); }
     };
-  };
+  }
+  proof.ontoggle=()=>{if(proof.isConnected)changed(pos,proof.open);};
   $$('.step-map button').forEach(b=>b.onclick=()=>select(+b.dataset.step));
-  select(0);
+  select(step,result);
   experiment(g.lab,$('.lab'));
 }

@@ -97,13 +97,39 @@ function blocks(m,n,r,thumb=false){
   }
   return svg(matrix(65,m,n,'W',blue)+matrix(215,m,r,'A',purple)+matrix(337,r,n,'B',teal)+txt(139,mid+7,'≈','#455875',22)+txt(272,mid+7,'×','#455875',20),`Matrix of shape ${m} by ${n} compared with two factors of inner dimension ${r}.`,thumb?174:225);
 }
+function jumps(delta,q,thumb=false){
+  const color=[purple,teal], required=[1,Math.exp(delta)];
+  const axis=r=>44+(r+1)*69, y=thumb?[56,123]:[70,168];
+  let art='';
+  for(let i=0;i<2;i++){
+    const target=axis(required[i]), test=axis(q), height=y[i];
+    art+=line(axis(-1),height,axis(3.5),height,'#adbad0',1.6);
+    art+=line(target,height,test,height,color[i],4.8);
+    art+=`<circle cx="${target}" cy="${height}" r="10" fill="white" stroke="${color[i]}" stroke-width="3.8"/>`;
+    art+=dot(test,height,6.7,'#1e2e50');
+    art+=txt(20,height+5,'z'+(i?'₁':'₀'),color[i],16);
+    art+=txt(target,height-21,i?'exp(δ) ≈ '+round(required[i],3):'1',color[i],14);
+    if(!thumb)art+=txt(200,height+28,i?'Required at the second point':'Required at the first point','#495f7f',13);
+  }
+  if(!thumb){
+    art=line(axis(q),y[0]+10,axis(q),y[1]-10,'#acbcd4',1.5,'4 4')+art;
+    art+=txt(200,232,'Chosen ratio d / c = '+q,'#1e2e50',16);
+  }
+  return svg(art,'A common ratio must meet both targets, 1 and exp of delta. The dark dots move together.',thumb?170:250);
+}
 export function figure(k){
+  if(k==='jumps')return jumps(.9,1.5,true);
   if(k==='polygon')return polygon(11,3,true);
   if(k==='spectra')return spectrum(.25,1,true);
   if(k==='fixed')return fixed(.65,.32,true);
   return blocks(96,72,25,true);
 }
 const models={
+  jumps:{title:'Try one ratio at two points',controls:[['delta','Difference δ',-1,1,.05,.7],['q','Ratio d / c',-1,3.5,.05,1]],paint:({delta,q})=>{
+    const r=Math.exp(delta);
+    return [jumps(delta,q),`Required ratios · 1 and ${round(r,4)}`,
+      q===0?'A zero ratio would make the transfer singular. Choose a nonzero value.':delta===0?(q===1?'Both targets agree. This is the case of equal parameters.':'The two targets agree at 1 when the parameters are equal.'):'The hollow circles mark the required values. The two dark dots share a single horizontal position. No choice of ratio reaches both targets. Set δ to zero to see the exceptional case.'];
+  }},
   polygon:{title:'A fan of triangles',controls:[['n','Polygon sides',3,12,1,7],['k','Center label',1,7,1,3]],paint:({n,k})=>[
     polygon(n,k),`${n-2} of ${n} triangles complete`,
     `The two gray triangles share vertex ${k} with the center’s label. Changing the label moves the pair. The remaining ${n} − 2 = ${n-2} triangles have three distinct labels.`]},

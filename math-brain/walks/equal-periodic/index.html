@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>What can a round trip hide? · Equal periodic data without continuous cohomology</title>
+<meta name="description" content="Try three experiments with linear cocycles. Return matrices can agree around every periodic orbit even when there is no continuous change of coordinates.">
+<link rel="canonical" href="https://yspennstate.github.io/math-brain/walks/equal-periodic/">
+<link rel="icon" href="../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="walk.css">
+<script defer src="walk.js"></script>
+</head>
+<body>
+<header><div><a class="mark" href="../../#paper/z25408391"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="#006e61" stroke-width="2"><circle cx="11" cy="16" r="9"/><circle cx="21" cy="16" r="9"/></g><circle cx="16" cy="16" r="2.5" fill="#99421e"/></svg>Math Brain · Dynamics</a><a href="https://doi.org/10.5281/zenodo.25408391">Read the paper</a></div></header>
+<main>
+<div class="intro">
+<p class="tag">A guide to a theorem</p>
+<h1>What can a round trip hide?</h1>
+<p class="lead">Imagine two rules for stretching and tilting an arrow as it travels. Every time a route closes, the rules leave the arrow in exactly the same state as each other. Can you translate between the rules at every point without a sudden jump?</p>
+<p class="credit">Joshua Paik and Yitzchak Shmalo give a counterexample in <a href="#sources"><i>Equal periodic data without continuous cohomology</i></a>.</p>
+</div>
+<nav aria-label="Proof in three steps">
+<a href="#returns"><svg viewBox="0 0 58 48" aria-hidden="true"><path d="M10 38L29 6 48 38Z" fill="none" stroke="#006e61" stroke-width="2"/><g fill="#006e61"><circle cx="10" cy="38" r="4"/><circle cx="29" cy="6" r="4"/><circle cx="48" cy="38" r="4"/></g></svg><span><b>1 · Close the route</b><small>The middle changes cancel.</small></span></a>
+<a href="#approach"><svg viewBox="0 0 58 48" aria-hidden="true"><g fill="none" stroke="#99421e"><circle cx="29" cy="24" r="18" stroke-width="5"/><circle cx="29" cy="24" r="9" stroke-width="3"/><circle cx="29" cy="24" r="3"/></g></svg><span><b>2 · Move closer</b><small>A jump survives every zoom.</small></span></a>
+<a href="#gap"><svg viewBox="0 0 58 48" aria-hidden="true"><path d="M5 36 29 12 53 36" fill="none" stroke="#006e61" stroke-width="2"/><path d="M5 12 29 36 53 12" fill="none" stroke="#99421e" stroke-width="2"/><circle cx="29" cy="24" r="3" fill="#162f31"/></svg><span><b>3 · Try both centers</b><small>One choice has to work twice.</small></span></a>
+</nav>
+<noscript>The text and proof are available here. The sliders and live calculations need JavaScript.</noscript>
+<section id="returns" class="split"><div>
+<span class="num">01 / Equal returns</span>
+<h2>Follow the arrow.</h2>
+<p>At each stop, choose a way to measure the arrow. Each leg converts from the local coordinates, stretches the arrow, then converts to the coordinates of the next stop. At any middle stop the two conversions undo each other.</p>
+<p>Changing the scale at B changes the first two legs. Their combined effect stays fixed. Once the route closes, even the setting at the starting point drops out of the product in this construction.</p>
+<div class="controls"><div class="flex"><label for="dial">Frame scale at B</label><output id="dialText" for="dial"></output></div>
+<input id="dial" type="range" min="0" max="16" value="12" step="1">
+<div class="flex small"><span>½×</span><button id="neutral" type="button">Use 1×</button><span>2×</span></div></div>
+<p class="credit"><a href="https://zenodo.org/records/25408391/files/equal-periodic-data-without-continuous-cohomology.pdf#page=2">The two frames and the stretches · p. 2</a> (first edition)</p>
+<details><summary>How does a frame cancel?</summary>
+<p>Write <i>P</i> for a frame and <i>L</i> for a diagonal stretch. The first map is <span class="math">P<sub>B</sub> L<sub>A</sub> P<sub>A</sub><sup>−1</sup></span>. The next starts by undoing <span class="math">P<sub>B</sub></span>. Multiply the last step on the left.</p>
+<p>In the theorem the frame is a shear followed in the written product by a diagonal factor. That factor commutes with every stretch. On a loop the two copies at the start cancel, leaving only the shear at that point and the stretches, shared by both rules.</p>
+<p>The display uses shear amounts 1, ½, 0 and horizontal stretch factors 4, ¼, 4 at A, B, C. Only B has a variable diagonal factor. Start with the arrow (2, 1). The diagram illustrates the algebra of a closed word. It makes no claim that this particular word occurs on the torus.</p>
+</details></div>
+<div class="interact"><h3>One closed route</h3><figure>
+<svg viewBox="0 0 424 227" role="img" aria-label="Three legs from A to B to C and back to A. Horizontal scale factors appear beside each leg.">
+<defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 6 3 0 6Z" fill="#006e61"/></marker></defs>
+<g stroke="#006e61" stroke-width="2.6" fill="none" marker-end="url(#tip)"><path d="M65 164L191 51"/><path d="M232 50L358 164"/><path d="M350 181H74"/></g>
+<g text-anchor="middle" font-size="15"><g fill="#fbfaf5" stroke="#006e61" stroke-width="2"><circle cx="49" cy="181" r="20"/><circle cx="212" cy="34" r="20"/><circle cx="375" cy="181" r="20"/></g>
+<g font-weight="700"><text x="49" y="187">A</text><text x="212" y="40">B</text><text x="375" y="187">C</text></g>
+<text id="leg0" x="91" y="77"></text><text id="leg1" x="332" y="77"></text><text id="leg2" x="212" y="206"></text>
+<text x="212" y="131" font-size="31" font-family="Georgia,serif" id="net"></text><text x="212" y="154" font-size="13">horizontal scale</text></g>
+</svg>
+<figcaption>Each label gives the horizontal scale of the leg. The table also includes the tilt.</figcaption></figure>
+<table><caption>Arrow coordinates after each leg</caption><thead><tr><th scope="col">At</th><th scope="col">Fixed rule</th><th scope="col">Your rule</th></tr></thead><tbody id="coords"></tbody></table>
+<p id="same" class="feedback" role="status"></p></div></section>
+<section class="split" id="approach">
+<div><span class="num">02 / Two paths inward</span>
+<h2>Get as close as you like.</h2>
+<p>At each of two special points the local frame tilts on a sequence of thin rings. On the band marked A the amount of tilt is one. In the gap marked B it is zero. Both samples can get as close to the center as you wish. The difference stays exactly one.</p>
+<div class="controls">
+<div class="flex"><label for="depth">Ring number <i>n</i></label><output id="nText" for="depth"></output></div>
+<input type="range" id="depth" min="1" max="9" step="1" value="2">
+<div class="flex"><button id="back" type="button">Step out</button><button id="toward" type="button">Zoom in 5.83×</button></div>
+</div>
+<p>Seeing one frame jump leaves a possibility. Could a completely different change of coordinates vary continuously? A second center rules out that escape.</p>
+<p class="credit"><a href="https://zenodo.org/records/25408391/files/equal-periodic-data-without-continuous-cohomology.pdf#page=2">Smooth bumps and cancellation · p. 2</a> (first edition)</p>
+<details><summary>How can the rules stay differentiable?</summary>
+<p>A frame records the coordinates at a single stop. The rule for a leg uses frames at two consecutive stops. Carefully chosen copies of each bump cancel in that pair. Only the two ends of each chain remain.</p>
+<p>At depth <i>n</i>, differentiating <i>k</i> times costs at most a constant times <span class="math">D<sup>2kn</sup></span>. Each surviving end comes with a factor <span class="math">λ<sup>−n</sup></span>. Choose <span class="math">λ &gt; D<sup>2k</sup></span> and the bounds form a convergent geometric series. Here <i>k</i> is the prescribed finite differentiability order.</p></details>
+<details><summary>Where do the distances come from?</summary>
+<p><span class="math">D = 3 + 2√2</span> is the expansion factor of the torus map. Divide all lengths by a small fixed radius <i>ε</i>. The <i>n</i>th bump can act only at scaled distances between <span class="math">D<sup>−n</sup>/4</span> and <span class="math">3D<sup>−n</sup>/4</span>. It equals one around the midpoint. Since <span class="math">D &gt; 4</span>, the sample at <span class="math">D<sup>−n</sup></span> falls in a gap even if there is a larger, neighboring ring.</p></details></div>
+<div class="interact" id="rings">
+<h3>Same two readings, smaller distances</h3>
+<figure><svg viewBox="0 0 422 256" role="img" aria-labelledby="ringTitle ringDesc">
+<title id="ringTitle">A tilted band and a flat gap</title>
+<desc id="ringDesc">The left disk shows the original scale. The right disk magnifies the selected ring. A is halfway to B along a radius.</desc>
+<defs><radialGradient id="taper"><stop offset="0.26" stop-color="#99421e" stop-opacity="0"/><stop offset=".44" stop-color="#99421e"/><stop offset=".56" stop-color="#99421e"/><stop offset=".74" stop-color="#99421e" stop-opacity="0"/></radialGradient></defs>
+<g font-size="14" text-anchor="middle"><text x="86" y="23">Fixed scale</text><text id="zoom" x="309" y="23"></text></g>
+<g fill="#fffaf4" stroke="#9e735e"><circle cx="86" cy="132" r="72"/><circle cx="309" cy="132" r="99"/></g>
+<g fill="url(#taper)"><circle cx="86" cy="132" r="72"/><circle cx="86" cy="132" r="12.353"/><circle cx="86" cy="132" r="2.119"/><circle cx="309" cy="132" r="99"/><circle cx="309" cy="132" r="16.986"/><circle cx="309" cy="132" r="2.914"/></g>
+<g fill="none" stroke="#006e61" stroke-width="2"><circle id="scope" cx="86" cy="132" r="12"/><path id="cone" d="M100 132"/></g>
+<path d="M309 132H408" stroke="#162f31" stroke-width="1.6"/>
+<g fill="#162f31"><circle cx="86" cy="132" r="2"/><circle cx="309" cy="132" r="2.5"/></g>
+<circle cx="358.5" cy="132" r="5" fill="#fffaf4" stroke="#162f31" stroke-width="2"/><path d="M408 126l6 6-6 6-6-6Z" fill="#006e61"/>
+<g font-size="15" font-weight="700" text-anchor="middle"><text x="358.5" y="106" fill="white" class="white-label">A</text><text x="406" y="108">B</text></g>
+<g font-size="13" text-anchor="middle"><text x="86" y="229">First ring</text><text x="309" y="251">Selected ring</text></g></svg>
+<figcaption id="magnify"></figcaption></figure>
+<table><caption>Distance from the center in units of ε</caption>
+<thead><tr><th scope="col">Sample</th><th scope="col">Distance</th><th scope="col">Tilt <i>s</i></th></tr></thead>
+<tbody><tr><th scope="row">A · band</th><td id="radiusA"></td><td>1</td></tr><tr><th scope="row">B · gap</th><td id="radiusB"></td><td>0</td></tr></tbody></table>
+<p class="feedback" role="status" id="ringStatus"></p>
+<p class="small">The shading sketches the smooth transitions. The two sampled values and their distances follow the construction exactly.</p>
+</div></section>
+<section class="split" id="gap">
+<div><span class="num">03 / The obstruction</span>
+<h2>Try to fix both jumps.</h2>
+<p>The proof reduces every possible continuous change of coordinates to two nonzero constants. Only their ratio <span class="math">ρ</span> matters here. The first center asks for <span class="math">ρ = 1</span>. The second asks for <span class="math">ρ = R²</span>, where <span class="math">R</span> measures the difference between the rules.</p>
+<p>Try fitting the first center. The other keeps a jump. Then try the smallest possible worst jump. Can you get it to zero while the rules differ?</p>
+<div class="controls">
+<div class="flex"><label for="ratio">Rule parameter <i>R</i></label><output id="rText" for="ratio"></output></div>
+<input id="ratio" type="range" min="50" max="200" step="5" value="150">
+<div class="flex small"><span>½</span><span>2</span></div>
+<div class="flex"><label for="choice">Constant ratio <i>ρ</i></label><output id="rhoText" for="choice"></output></div>
+<input id="choice" type="range" min="100" max="1600" step="1" value="400">
+<div class="flex small"><span>¼</span><span>4</span></div>
+<div class="shelf">
+<button type="button" id="zero">Fit center 0</button>
+<button type="button" id="one">Fit center 1</button>
+<button type="button" id="balance">Balance both</button>
+<button type="button" id="equal">Match the rules</button>
+</div></div>
+<p class="credit"><a href="https://zenodo.org/records/25408391/files/equal-periodic-data-without-continuous-cohomology.pdf#page=3">Why no continuous transfer exists · p. 3</a> (first edition)</p>
+<details><summary>Where do the two constants come from?</summary>
+<p>Write <i>C</i> for any continuous change of coordinates. Undo the two chosen frames. In these coordinates the diagonal entries of the new matrix are unchanged along an orbit. Ergodicity makes each of them constant outside a set of area zero. Call them <i>c</i> and <i>d</i>.</p>
+<p>The other entries would grow without bound in forward or backward time if they were nonzero on a set of positive area. This uses the positive average logarithmic stretch. The frames and their inverses are bounded, so these entries must vanish almost everywhere. Invertibility gives <span class="math">cd ≠ 0</span>.</p>
+<p>Put <span class="math">ρ = d/c</span> and <span class="math">R = exp((t − u)/2)</span> for the two parameters in the paper. This <i>R</i> is a number on this page. The paper uses the same letter for a matrix. Number the centers <i>i</i> = 0, 1. Set <i>s</i> = 1 on a band and <i>s</i> = 0 in a gap. The upper right entry of the original change then satisfies</p>
+<p class="equation">C₁₂ / c = s (ρ / R<sup>i</sup> − R<sup>i</sup>).</p>
+<p>Every open patch has positive area. Continuity therefore makes the almost-everywhere formula hold throughout each open band and each open gap. Their limits must agree.</p>
+</details>
+<details><summary>Why is balancing optimal?</summary>
+<p>The jumps after division by <i>c</i> are <span class="math">J₀ = ρ − 1</span> and <span class="math">J₁ = ρ/R − R</span>. If both have size at most <i>M</i>, then</p>
+<p class="equation">|R² − 1| = |J₀ − R J₁| ≤ (1 + R) M.</p>
+<p>So <span class="math">M ≥ |R − 1|</span>. Choosing <span class="math">ρ = R</span> achieves equality. This calculation covers all real choices of <i>ρ</i>. A negative choice already fails the first condition. The controls show the range containing both exact fits and the best compromise.</p></details></div>
+<div class="interact"><h3>Jump from gap to band</h3>
+<figure>
+<svg viewBox="0 0 440 244" role="img" aria-labelledby="jumpTitle jumpDesc">
+<title id="jumpTitle">The two signed jumps</title>
+<desc id="jumpDesc">The gap is always at zero. Each bar extends from zero to the value on the adjacent ring. The numerical values are also given below.</desc>
+<g stroke="#90aba3" stroke-width="1"><path d="M16 68H424M16 148H424M16 199H424"/><path stroke-dasharray="4 4" d="M16 51V204M118 51V204M322 51V204M424 51V204"/></g>
+<g font-size="15"><text x="16" y="34">Center 0</text><text x="16" y="114">Center 1</text><g text-anchor="end" font-weight="700"><text id="j0Text" x="424" y="34"></text><text id="j1Text" x="424" y="114"></text></g></g>
+<rect id="bar0" y="56" height="24" fill="#006e61"/><rect id="bar1" y="136" height="24" fill="#99421e"/>
+<path d="M220 46V205" stroke="#162f31" stroke-width="1.4"/>
+<circle id="dot0" cy="68" r="5.5" fill="white" stroke="#006e61" stroke-width="3"/>
+<circle id="dot1" cy="148" r="5.5" fill="white" stroke="#99421e" stroke-width="3"/>
+<g text-anchor="middle" font-size="13"><text id="axisL" x="16" y="225"></text><text x="220" y="225">0</text><text id="axisR" x="424" y="225"></text></g></svg>
+<figcaption>Right means a positive jump. Left means a negative jump. The axis adjusts to the larger jump. All sizes are measured after dividing by <i>c</i>.</figcaption>
+</figure>
+<table><caption>Can the same choice work at both points?</caption>
+<thead><tr><th scope="col">Center</th><th scope="col">Required <i>ρ</i></th><th scope="col">Jump size</th></tr></thead>
+<tbody><tr><th scope="row">0</th><td>1</td><td id="abs0"></td></tr>
+<tr><th scope="row">1</th><td id="need"></td><td id="abs1"></td></tr></tbody></table>
+<div class="note"><div class="flex"><span>Larger jump</span><strong id="largest"></strong></div>
+<div class="flex"><span>Best possible</span><strong id="best"></strong></div></div>
+<p class="feedback" role="status" id="verdict"></p>
+</div></section>
+<section id="sources"><span class="num">04 / Read the argument</span>
+<h2>What the example settles</h2>
+<p class="lead">Even perfect agreement on every closed route can leave an unavoidable jump. The construction works at any prescribed finite order of differentiability. Whether one infinitely differentiable pair can do this remains open in the paper.</p>
+<dl>
+<div><dt>Torus</dt><dd>A square with opposite edges identified. Stretch and wrap it by the same rule at every step.</dd></div>
+<div><dt>Periodic data</dt><dd>The matrix product over each closed orbit, read from its specified starting point.</dd></div>
+<div><dt>Cocycle</dt><dd>A matrix at each point tells an arrow how to change on the next step. Multiply those matrices in order for longer trips.</dd></div>
+<div><dt>Continuous cohomology</dt><dd>One change of coordinates at each point makes the two rules agree, and those changes vary continuously from point to point.</dd></div>
+</dl>
+<div class="note"><p><b>Proof map.</b> Start with <a href="https://zenodo.org/records/25408391/files/equal-periodic-data-without-continuous-cohomology.pdf#page=1">the theorem and the two centers · p. 1</a>. Then follow <a href="https://zenodo.org/records/25408391/files/equal-periodic-data-without-continuous-cohomology.pdf#page=2">the construction · p. 2</a> to <a href="https://zenodo.org/records/25408391/files/equal-periodic-data-without-continuous-cohomology.pdf#page=3">the contradiction · p. 3</a>. Keep <a href="https://zenodo.org/records/25408391/files/equal-periodic-data-without-continuous-cohomology.pdf#page=4">the notation table · p. 4</a> handy. These page references follow the first edition. The first display above uses a three-step example. The rings illustrate the exact samples. The balancing inequality is an extra way to see the last contradiction. This reading aid does not supply the proof of regularity.</p></div>
+<p class="credit">Joshua Paik and Yitzchak Shmalo, <i>Equal periodic data without continuous cohomology</i> (2026). <a href="https://doi.org/10.5281/zenodo.25408391">First edition and citation</a> · <a href="https://github.com/yspennstate/equal-periodic-data-without-continuous-cohomology/blob/ba2f962df6ad12cb118783a70ce90ef44e1769c3/verify.py">Reproduce the algebra</a>.</p>
+</section></main>
+<footer><div><span class="small"><a href="../../#paper/z25408391">Back to the proof guide</a> · <a href="../../#guides">More guides</a></span><a href="#returns">Start again</a></div></footer>
+</body></html>

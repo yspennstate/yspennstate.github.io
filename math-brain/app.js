@@ -1,6 +1,6 @@
 import { $, $$, db, home, loadData, esc, slug, fold, plural, icon, iconBtn, subjectDot, ext, paperHref, topicHref, areaHref, zenURL, pdfURL, pdfLink, repoLink, recordURL, hits, related, areaLink, chip, paperLine, choose, searchBox, notify, modal, copy, download, entry, inBook, updateEntry, saveButton } from './core.js';
 import { atlasPage, bindAtlas, graphDownload, mapGuide } from './map.js';
-import { guides, featureSection, guideView, bindGuide } from './guides.js';
+import { guides, guideEdition, featureSection, guideView, bindGuide } from './guides.js';
 const main=$('#main');
 let page;
 const title=t=>document.title=t+' · Math Brain';
@@ -132,11 +132,14 @@ function bindNotes(p) {
 }
 function reader(p) {
   const guide=guides[p.id];
-  const tabs=guide?[['guide','Guide','network'],['paper','Read paper','file'],['notes','Notes','note']]:[['paper','Read paper','file'],['notes','Notes','note']];
+  const tabs=[
+    ...(guide?[['guide','Guide','network'],['study','With source','book']]:[]),
+    ['paper','Paper','file'],['notes','Notes','note']
+  ];
   const active=guide?'guide':'paper';
   return `<section class="reader ${guide?'with-guide':''}">
     <nav class="reader-tabs" aria-label="Reader tools">${tabs.map(([k,label,name])=>`<button data-pane="${k}" aria-pressed="${k===active}">${icon(name,17)}${label}</button>`).join('')}
-      ${ext(pdfLink(p),'Open PDF','pdf-new')}</nav>
+      ${ext(pdfLink(guideEdition(p)),'Open PDF','pdf-new')}</nav>
     ${guide?`<div data-block="guide">${guideView(guide,p)}</div>`:''}
     <div data-block="paper" ${guide?'hidden':''}>
       <div class="pdf-box" id="pdf"></div>
@@ -144,39 +147,74 @@ function reader(p) {
     <div data-block="notes" hidden>${noteView(p)}</div>
   </section>`;
 }
-function bindReader(p){
-  let loaded=false;
-  function show(id) {
-    $$('.reader-tabs button').forEach(b=>b.setAttribute('aria-pressed',String(id===b.dataset.pane)));
-    $$('[data-block]').forEach(el=>el.hidden=id!==el.dataset.block);
-    if((id==='paper'||id==='notes')&&!loaded){
-      const url=pdfLink(p);
-      // Load third-party content only after the visitor chooses to open it.
-      if(p.pdf){
-        $('#pdf').innerHTML=`<iframe title="${esc(p.title)}" src="${esc(url)}#view=FitH" referrerpolicy="no-referrer"></iframe>`;
-      }else {
-        const rec=p.records?.[0],f=rec?.files.find(f=>!/supplement/i.test(f.name))||rec?.files[0];
-        $('#pdf').innerHTML=`<div class="pdf-prompt">
-          <div class="sheet">${icon('file',40)}</div>
-          <h3>${esc(p.title)}</h3>
-          <p>${f?plural(f.pages,'page')+' · Zenodo '+rec.id:'Preprint on GitHub'}</p>
-          <div class="actions">${ext(url,'Open PDF','button primary')}${ext(recordURL(p),'Source record','button')}<button class="button" id="embed">Read here</button></div>
-          <p class="meta">Reading here loads a file from ${rec?'Zenodo':'GitHub'}. If your browser blocks the preview, open the PDF above.</p>
-        </div>`;
-        $('#embed').onclick=()=>{
-          $('#pdf').innerHTML=`<iframe title="${esc(p.title)}" src="${esc(url)}" referrerpolicy="no-referrer"></iframe>`;
-        };
-      }
-      loaded=true;
-    }
-    if(id==='notes')$('#note').focus({preventScroll:true});
+function bindReader(p,opts) {
+  const g=guides[p.id], host=$('.reader'), tabs=$$('.reader-tabs button');
+  const edition=guideEdition(p),url=pdfLink(edition), pdf=$('#pdf'), def=g?'guide':'paper';
+  let pane=tabs.some(b=>b.dataset.pane===opts.get('pane'))?opts.get('pane'):def;
+  let step=g?Math.max(0,Math.min(g.steps.length-1,(parseInt(opts.get('step'),10)||1)-1)):0;
+  let result=!!g&&opts.get('result')==='1',external=false,last='',activeHash=location.hash;
+  const atPage=()=>g?(result?g.theorem[3]:g.steps[step][2]):1;
+  function href() {
+    const params=new URLSearchParams();
+    if(pane!==def)params.set('pane',pane);
+    if(g&&(step||opts.has('step')))params.set('step',step+1);
+    if(result)params.set('result',1);
+    return paperHref(p)+(params.size?'?'+params:'');
   }
-  $$('.reader-tabs button').forEach(b=>b.onclick=()=>show(b.dataset.pane));
-  if(!guides[p.id])show('paper');
-  else bindGuide(p,guides[p.id]);
+  function sync(){
+    // A delayed details toggle can arrive after navigation but before hashchange.
+    if(!host.isConnected||location.hash!==activeHash)return;
+    const next=href();
+    if(next!==location.hash){
+      history.replaceState(history.state,'',next);
+      activeHash=location.hash;
+    }
+    $('.reader-tabs .pdf-new').href=url+(g?'#page='+atPage():'');
+  }
+  function open(){
+    if(!host.isConnected||location.hash!==activeHash||!['paper','study','notes'].includes(pane))return;
+    if(edition.pdf||external){
+      const src=url+(g?'#page='+atPage()+'&view=FitH':'#view=FitH');
+      if(last===src)return;
+      last=src;
+      pdf.innerHTML=`${g?`<div class="page-label">${icon('file',16)} PDF page ${atPage()} ${ext(url+'#page='+atPage(),'Open separately','text-btn')}</div>`:''}<iframe title="${esc(p.title)}" src="${esc(src)}" referrerpolicy="no-referrer"></iframe>`;
+    }else if(last!=='prompt-'+atPage()){
+      const rec=edition.records?.[0],f=rec?.files.find(f=>!/supplement/i.test(f.name))||rec?.files[0];
+      pdf.innerHTML=`<div class="pdf-prompt">
+        <div class="sheet">${icon('file',40)}</div>
+        <h3>${esc(p.title)}</h3>
+        <p>${f?plural(f.pages,'page')+' · Zenodo '+rec.id:'Preprint on GitHub'}</p>
+        <div class="actions">${ext(url+(g?'#page='+atPage():''),'Open PDF','button primary')}${ext(recordURL(edition),'Source record','button')}<button class="button" id="embed">Read here</button></div>
+        <p class="meta">Reading here loads a file from ${rec?'Zenodo':'GitHub'}. If your browser blocks the preview, open the PDF above.</p>
+      </div>`;
+      last='prompt-'+atPage();
+      $('#embed').onclick=()=>{external=true;open();};
+    }
+  }
+  function show(id,focus=true){
+    pane=id;
+    tabs.forEach(b=>b.setAttribute('aria-pressed',String(pane===b.dataset.pane)));
+    const split=pane==='study'||pane==='notes';
+    host.classList.toggle('split',split);
+    host.classList.toggle('study',pane==='study');
+    $$('[data-block]').forEach(el=>{
+      const part=el.dataset.block;
+      el.hidden=!(part===pane||(split&&part==='paper')||(pane==='study'&&part==='guide'));
+    });
+    sync();open();
+    if(pane==='notes'&&focus)$('#note').focus({preventScroll:true});
+  }
+  tabs.forEach(b=>b.onclick=()=>show(b.dataset.pane));
   bindNotes(p);
+  if(g)bindGuide(p,g,{step,result,changed:(i,shown)=>{
+    step=i;result=shown;sync();open();
+  }});
+  show(pane,false);
+  if(opts.has('step')||opts.has('pane')||result){
+    requestAnimationFrame(()=>{if(host.isConnected)host.scrollIntoView({block:'start'});});
+  }
 }
-function paperPage(p) {
+function paperPage(p,opts) {
   if(!p)return notFound();
   const guide=guides[p.id];
   setPage(p.title,box(`${crumbs([['#atlas','Atlas'],['#papers','Papers'],[areaHref(p.area),db.area[p.area].name]])}
@@ -189,7 +227,7 @@ function paperPage(p) {
     ${p.reading?`<p class="reading-link">${icon('book')} <a href="../${esc(p.reading)}">Read the illustrated companion on the academic site</a></p>`:''}
     ${p.abstract?`<details class="abstract" ${guide?'':'open'}><summary>Overview</summary><p>${esc(p.abstract)}</p></details>`:''}
     ${reader(p)}${linked(p)}${sourceLinks(p)}`,'paper-page'));
-  bindReader(p);
+  bindReader(p,opts);
   $('#cite').onclick=()=>{
     const info=[p.authors,p.title,p.venue||p.year,p.doi?'https://doi.org/'+p.doi:p.arxiv?'https://arxiv.org/abs/'+p.arxiv:p.records?.[0]?.doi?'https://doi.org/'+p.records[0].doi:new URL(recordURL(p),home).href].filter(Boolean).join('. ');
     const d=modal('Citation',`<p class="citation">${esc(info)}</p><div class="actions"><button class="button primary" id="copy-cite">${icon('copy')}Copy citation</button>${ext(recordURL(p),'Check source','button')}</div><p class="meta">Review the author list, date and version in the original record before citing.</p>`);
@@ -356,7 +394,7 @@ function route(){
   if(view==='atlas'||view==='main'){ setPage('Research atlas',atlasPage(featureSection()));bindAtlas(page.signal); }
   else if(view==='papers')papersPage(query(qs));
   else if(view==='topic')papersPage(query(qs),id);
-  else if(view==='paper')paperPage(db.byId.get(id));
+  else if(view==='paper')paperPage(db.byId.get(id),query(qs));
   else if(view==='guides')setPage('Proof guides',featureSection(true));
   else if(view==='notebook')notebook();
   else if(view==='collaborate')collaborate();
