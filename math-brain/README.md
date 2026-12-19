@@ -8,9 +8,11 @@ This directory is the public research companion to [Yitzchak Shmalo’s academic
 
 The library combines the academic bibliography with public editions on Zenodo. Each catalogue entry has a stable ID. When a normalized title has multiple records, the entry lists the public files separately. Open a source to check the authors, year, version and any corrections. Original papers remain at their existing URLs.
 
-An **Overview** comes from the academic bibliography. An **Author abstract** comes from a named public edition, with metadata matched by DOI, title and authors. The import uses the [DataCite public catalogue](https://support.datacite.org/docs/rest-api). The page links to the record and credits its authors. Typesetting can differ from the source, including restored accents, spacing and mathematical symbols. Source publications retain their own licenses.
+An **Overview** is an introduction from the academic bibliography or an editorial description of a public edition. An **Author abstract** comes from a named public edition, with metadata matched by DOI, title and authors. The import uses the [DataCite public catalogue](https://support.datacite.org/docs/rest-api). The page links to the record and credits its authors. Typesetting can differ from the source, including restored accents, spacing and mathematical symbols. Source publications retain their own licenses.
 
-The map connects papers by editorial topic. The illustrated idea network explains more specific relationships and gives a route to the worked example and source page. A shared topic by itself says nothing about whether one theorem proves the other.
+The [citation map](https://yspennstate.github.io/math-brain/#citations) links the citing paper to a work in its bibliography. Open a bracketed reference to see the PDF page. The graph export stores these links as `cites` edges with a reference label, PDF page and evidence URL. It covers a selection of the references inside the library.
+
+The main map connects papers by editorial topic. The illustrated idea network explains more specific relationships and gives a route to the worked example and source page. A shared topic by itself says nothing about whether one theorem proves the other.
 
 ## Find a passage
 
@@ -21,6 +23,7 @@ Use the [paper index](https://yspennstate.github.io/math-brain/#papers) to searc
 - `catalog.json` holds the public metadata and edition links.
 - `search.js` normalizes mathematical notation, ranks matching fields and selects the passages shown with search results.
 - `map.js` lays out the atlas and exports the paper and topic network.
+- `citations.js` pairs bibliography labels with pages and draws the citation diagrams.
 - `guides.js` links each proof step to the PDF page used by the reader.
 - `ideas.js` stores the illustrated concepts and the explanation of each comparison.
 - `notation.js` matches delimited formulas to `equations.js`, a local dictionary of MathML built with [KaTeX](https://katex.org/). Readers do not load an external math service.

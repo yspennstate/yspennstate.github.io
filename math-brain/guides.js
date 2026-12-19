@@ -4,6 +4,69 @@ import { ideaHref, stepIdeas } from './ideas.js';
 
 // Page numbers refer to the edition linked by the guide. Archive references pin a record.
 export const guides={
+  "2503.01922":{
+    "rank": 97.7,
+    "lab": "penalty",
+    "title": "What changes when you remove a layer’s noise?",
+    "kind": "Machine learning",
+    "question": "If you take a matrix apart, how much can the loss fall when you discard one piece?",
+    "insight": "There are two costs to track. A classifier pays for poor predictions and for the size of its weights. A pruning argument needs to control what happens to both.",
+    "steps": [
+      [
+        "Locate the noise scale",
+        "For a tall matrix of independent, identically distributed entries of mean zero and variance σ², take squared singular values divided by the row count. As the aspect ratio approaches c, the limiting bulk has upper edge σ²(1 + √c)². A finite spike above the edge raises a question about that direction’s role.",
+        6,
+        "Theorem 2.2"
+      ],
+      [
+        "Set the width condition",
+        "The middle layer is square with width N. Equation (16) compares the size of the output weights times the size of the first-layer signal to a power of N. For each training input the ratio must tend to zero. This keeps the outer layers from magnifying the middle layer’s noise too much.",
+        12,
+        "Assumption 1 and equation (16)"
+      ],
+      [
+        "Separate two terms",
+        "At a fixed training time write the middle layer as W₂ = S₂ + R₂. The model puts centered Gaussian noise in R₂ and imposes rank and separation conditions on S₂. Keep the rest of the network fixed. Loss (22) includes cross-entropy and a squared-norm penalty with weight μ.",
+        13,
+        "Assumptions 2–3 and equation (22)"
+      ],
+      [
+        "Hold the training time fixed",
+        "Replace W₂ by S₂ at a fixed time. Theorem 4.2 compares the losses as width grows. The preceding Theorem 4.1 takes the training limit first and assumes that training converges to a local minimum.",
+        14,
+        "Theorem 4.2 and equation (26)"
+      ],
+      [
+        "Check what the network predicts",
+        "A small change in each output controls the change in the part of the loss that depends on the predictions. Lemma 4.4 bounds the change for an input s with high probability. Read the factors in the bound to see why width alone cannot justify the argument.",
+        16,
+        "Equation (30) of Lemma 4.4"
+      ],
+      [
+        "Account for the penalty",
+        "The proof turns to the contribution of the small singular directions. Orthogonal directions contribute separate squares to the Frobenius norm. For an arbitrary split, however, the difference of squares also contains twice the inner product of the two components. Try the cancellation example below.",
+        47,
+        "Appendix D.3, proof of Theorem 4.2"
+      ],
+      [
+        "Return to an experiment",
+        "Read the first pair of columns for DeiT-S. Top-1 accuracy moves from 79.80% to 78.91%, a difference of 0.89 percentage points. The reported saving of 23.72% concerns floating-point operations. The theorem does not predict either number.",
+        12,
+        "Table 1"
+      ]
+    ],
+    "theorem": [
+      "Theorem 4.2 · A bound at fixed training time",
+      "Assume conditions 1–3 of the paper and use μ > 0 as in (22). Write L(W₂) and L(S₂) for the losses with the original and replaced layers. For fixed training time and every ε > 0, the probability that L(S₂) < (1 + ε)(L(W₂) − μ‖R₂‖²_F) tends to one as width N grows.",
+      "The factor 1 + ε multiplies the entire parenthesis. This is a high-probability comparison in a limit. It gives no exact drop on a single finite network.",
+      14
+    ],
+    "limit": "The picture uses two diagonal entries as coordinates. It measures μ‖W‖²_F before and after replacing W by S. It does not fit a noise distribution, train a model or compute cross-entropy. The μ = 0 preset sits outside the hypothesis of equation (22).",
+    "next": [
+      "2303.08986",
+      "Count how many parameters remain if you store the retained directions in two smaller factors."
+    ]
+  },
   "cantor-families-variation":{
     "rank": 96,
     "kind": "Probability measures",
@@ -214,7 +277,7 @@ export const guides={
       "At b = 3, the claimed minimum is 1/45 for the average, compared with 1/9 for the reflected pair and remaining row. The proposition extends equation (5) on page 2 down to base 8/3.",
       10
     ],
-    "limit": "This AI-assisted preprint is pending human review. The examples compare three fair rows within the stated range. They do not establish optimality or address other digit biases."
+    "limit": "The preprint describes the role of AI in the arguments and writing on page 20. The examples compare three fair rows within the stated range. They do not establish optimality or address other digit biases."
   },
   "tracking-costs-distributional-chaos":{
     "rank": 93,

@@ -30,11 +30,52 @@
 </div>
 <div class="entry-tools">
 <div class="chips"><a href="/math-brain/#topic/Neural%20pruning" class="chip">Neural pruning</a><a href="/math-brain/#topic/Singular%20values" class="chip">Singular values</a><a href="/math-brain/#topic/Spectral%20pruning" class="chip">Spectral pruning</a></div>
-<div class="actions"><a href="/math-brain/#paper/2503.01922" class="button">Open reader</a><a href="https://yspennstate.github.io/papers/2503.01922.pdf" class="button primary">Read PDF</a></div>
+<div class="actions"><a href="/math-brain/#paper/2503.01922" class="button">Interactive proof guide</a><a href="https://yspennstate.github.io/papers/2503.01922.pdf" class="button primary">Read PDF</a></div>
 </div>
 
 <section class="shelf-section shelf-overview"><h2>Overview</h2><p class="paper-overview" dir="auto">Deep neural networks (DNNs) have brought significant advancements in various applications in recent years, such as image recognition, speech recognition, and natural language processing. In particular, Vision Transformers (ViTs) have emerged as a powerful class of models in the field of deep learning for image classification. In this work, we propose a novel Random Matrix Theory (RMT)-based method for pruning pre-trained DNNs, based on the sparsification of weights and singular vectors, and apply it to ViTs. RMT provides a robust framework to analyze the statistical properties of large matrices, which has been shown to be crucial for understanding and optimizing the performance of DNNs. We demonstrate that our RMT-based pruning can be used to reduce the number of parameters of ViT models (trained on ImageNet) by 30-50% with less than 1% loss in accuracy. To our knowledge, this represents the state-of-the-art in pruning for these ViT models. Furthermore, we provide a rigorous mathematical underpinning of the above numerical studies, namely we proved a theorem for fully connected DNNs, and other more general DNN structures, describing how the randomness in the weight matrices of a DNN decreases as the weights approach a local or global minimum (during training). We verify this theorem through numerical experiments on fully connected DNNs, providing empirical support for our theoretical findings. Moreover, we prove a theorem that describes how DNN loss decreases as we remove randomness in the weight layers, and show a monotone dependence of the decrease in loss with the amount of randomness that we remove. Our results also provide significant RMT-based insights into the role of regularization during training and pruning.</p></section>
+<section class="shelf-section paper-guide">
+<h2>If you take a matrix apart, how much can the loss fall when you discard one piece?</h2>
+<p>There are two costs to track. A classifier pays for poor predictions and for the size of its weights. A pruning argument needs to control what happens to both.</p>
 
+<ol><li id="step-1"><h3>Locate the noise scale</h3>
+<p>For a tall matrix of independent, identically distributed entries of mean zero and variance σ², take squared singular values divided by the row count. As the aspect ratio approaches c, the limiting bulk has upper edge σ²(1 + √c)². A finite spike above the edge raises a question about that direction’s role.</p>
+<div class="actions"><a href="https://yspennstate.github.io/papers/2503.01922.pdf#page=6">Theorem 2.2 · PDF p. 6</a> <a href="/math-brain/#paper/2503.01922?step=1">Interactive step 1</a>
+</div>
+</li>
+<li id="step-2"><h3>Set the width condition</h3>
+<p>The middle layer is square with width N. Equation (16) compares the size of the output weights times the size of the first-layer signal to a power of N. For each training input the ratio must tend to zero. This keeps the outer layers from magnifying the middle layer’s noise too much.</p>
+<div class="actions"><a href="https://yspennstate.github.io/papers/2503.01922.pdf#page=12">Assumption 1 and equation (16) · PDF p. 12</a> <a href="/math-brain/#paper/2503.01922?step=2">Interactive step 2</a>
+</div>
+</li>
+<li id="step-3"><h3>Separate two terms</h3>
+<p>At a fixed training time write the middle layer as W₂ = S₂ + R₂. The model puts centered Gaussian noise in R₂ and imposes rank and separation conditions on S₂. Keep the rest of the network fixed. Loss (22) includes cross-entropy and a squared-norm penalty with weight μ.</p>
+<div class="actions"><a href="https://yspennstate.github.io/papers/2503.01922.pdf#page=13">Assumptions 2–3 and equation (22) · PDF p. 13</a> <a href="/math-brain/#paper/2503.01922?step=3">Interactive step 3</a>
+</div>
+</li>
+<li id="step-4"><h3>Hold the training time fixed</h3>
+<p>Replace W₂ by S₂ at a fixed time. Theorem 4.2 compares the losses as width grows. The preceding Theorem 4.1 takes the training limit first and assumes that training converges to a local minimum.</p>
+<div class="actions"><a href="https://yspennstate.github.io/papers/2503.01922.pdf#page=14">Theorem 4.2 and equation (26) · PDF p. 14</a> <a href="/math-brain/#paper/2503.01922?step=4">Interactive step 4</a>
+</div>
+</li>
+<li id="step-5"><h3>Check what the network predicts</h3>
+<p>A small change in each output controls the change in the part of the loss that depends on the predictions. Lemma 4.4 bounds the change for an input s with high probability. Read the factors in the bound to see why width alone cannot justify the argument.</p>
+<div class="actions"><a href="https://yspennstate.github.io/papers/2503.01922.pdf#page=16">Equation (30) of Lemma 4.4 · PDF p. 16</a> <a href="/math-brain/#paper/2503.01922?step=5">Interactive step 5</a>
+</div>
+</li>
+<li id="step-6"><h3>Account for the penalty</h3>
+<p>The proof turns to the contribution of the small singular directions. Orthogonal directions contribute separate squares to the Frobenius norm. For an arbitrary split, however, the difference of squares also contains twice the inner product of the two components. Try the cancellation example below.</p>
+<div class="actions"><a href="https://yspennstate.github.io/papers/2503.01922.pdf#page=47">Appendix D.3, proof of Theorem 4.2 · PDF p. 47</a> <a href="/math-brain/#paper/2503.01922?step=6">Interactive step 6</a>
+</div>
+</li>
+<li id="step-7"><h3>Return to an experiment</h3>
+<p>Read the first pair of columns for DeiT-S. Top-1 accuracy moves from 79.80% to 78.91%, a difference of 0.89 percentage points. The reported saving of 23.72% concerns floating-point operations. The theorem does not predict either number.</p>
+<div class="actions"><a href="https://yspennstate.github.io/papers/2503.01922.pdf#page=12">Table 1 · PDF p. 12</a> <a href="/math-brain/#paper/2503.01922?step=7">Interactive step 7</a>
+</div>
+</li></ol>
+<h3><a href="https://yspennstate.github.io/papers/2503.01922.pdf#page=14">Theorem 4.2 · A bound at fixed training time</a></h3><p>Assume conditions 1–3 of the paper and use μ &gt; 0 as in (22). Write L(W₂) and L(S₂) for the losses with the original and replaced layers. For fixed training time and every ε &gt; 0, the probability that L(S₂) &lt; (1 + ε)(L(W₂) − μ‖R₂‖²_F) tends to one as width N grows.</p><p>The factor 1 + ε multiplies the entire parenthesis. This is a high-probability comparison in a limit. It gives no exact drop on a single finite network.</p>
+<p class="scope">The picture uses two diagonal entries as coordinates. It measures μ‖W‖²_F before and after replacing W by S. It does not fit a noise distribution, train a model or compute cross-entropy. The μ = 0 preset sits outside the hypothesis of equation (22).</p>
+</section>
 <section class="shelf-section editions">
 <h2>Sources and versions</h2>
 <div class="actions"><a href="https://yspennstate.github.io/papers/2503.01922.pdf">Academic site PDF</a><a href="https://arxiv.org/abs/2503.01922">arXiv 2503.01922</a></div>
@@ -44,6 +85,10 @@
 
 <ul><li><a href="https://zenodo.org/records/23329881/files/site-2503.01922.pdf">site-2503.01922.pdf</a> <span>54 pages</span> <a href="https://github.com/yspennstate/yspennstate.github.io/blob/697f0d45e1d4d93a8ecc949ea1aa2730b6e29098/papers/2503.01922.pdf">GitHub copy</a></li></ul></section>
 </section>
+<section class="shelf-section reference-list">
+  <div class="heading-row"><h2>Direct citations</h2><a class="text-btn" href="/math-brain/#citations/2503.01922">View on the citation map</a></div>
+  <p class="meta">Selected references within this library. Each number opens the citing paper at its bibliography.</p>
+  <div><h3>Cites</h3><ul><li><a href="/math-brain/library/2310.03165.html">Enhancing accuracy in deep learning using random matrix theory</a> <a class="evidence" href="https://yspennstate.github.io/papers/2503.01922.pdf#page=20" target="_blank" rel="noopener noreferrer" aria-label="Open reference [10] on PDF page 20 of Pruning deep neural networks via a combination of the Marchenko-Pastur distribution and regularization">[10] · p. 20 ↗</a></li><li><a href="/math-brain/library/2303.08986.html">Deep learning weight pruning with RMT-SVD: increasing accuracy and reducing overfitting</a> <a class="evidence" href="https://yspennstate.github.io/papers/2503.01922.pdf#page=23" target="_blank" rel="noopener noreferrer" aria-label="Open reference [46] on PDF page 23 of Pruning deep neural networks via a combination of the Marchenko-Pastur distribution and regularization">[46] · p. 23 ↗</a></li></ul></div><div><h3>Cited by</h3><ul><li><a href="/math-brain/library/dissertation.html">Applications of random matrix theory to deep learning</a> <a class="evidence" href="https://yspennstate.github.io/papers/shmalo_dissertation_2025.pdf#page=66" target="_blank" rel="noopener noreferrer" aria-label="Open reference [10] on PDF page 66 of Applications of random matrix theory to deep learning">[10] · p. 66 ↗</a></li></ul></div></section>
 <section class="shelf-section"><div class="heading-row"><h2>Connected papers</h2><a href="/math-brain/#connect?from=2503.01922" class="button compact">Find a path</a></div>
 <ul class="shelf-list related-list">
 <li><div><a href="/math-brain/library/2303.08986.html">Deep learning weight pruning with RMT-SVD: increasing accuracy and reducing overfitting</a><p>Shared topic · Neural pruning · Singular values · Spectral pruning</p></div></li>

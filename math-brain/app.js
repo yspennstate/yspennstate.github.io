@@ -1,3 +1,4 @@
+import { bibliography, referencePage, labels as citationLabels } from './citations.js';
 import { normalizeSearch, passage, searchTerms } from './search.js';
 import { mathParts, projectLinks, typeset } from './notation.js';
 import { $, $$, db, home, loadData, esc, slug, fold, plural, icon, iconBtn, subjectDot, ext, paperHref, topicHref, areaHref, zenURL, pdfURL, pdfLink, repoLink, recordURL, hits, related, areaLink, chip, paperLine, choose, searchBox, notify, modal, copy, download, entry, inBook, updateEntry, saveButton, editionText, abstractCredit } from './core.js';
@@ -303,7 +304,7 @@ function paperPage(p,opts) {
       <a class="button" href="library/${slug(p.id)}.html">Print view</a><button class="button" id="cite">Cite</button>${ext(pdfLink(p),'Open PDF','button primary')}</div></div>
     ${p.reading?`<p class="reading-link">${icon('book')} <a href="../${esc(p.reading)}">Read the illustrated companion on the academic site</a></p>`:''}
     ${p.abstract?`<details class="abstract" ${guide?'':'open'}><summary>${p.abstractSource?'Author abstract':'Overview'}</summary><p class="paper-overview" dir="auto">${esc(p.abstract)}</p>${abstractCredit(p)}</details>`:''}
-    ${reader(p)}${linked(p)}${sourceLinks(p)}`,'paper-page'));
+    ${reader(p)}${bibliography(p)}${linked(p)}${sourceLinks(p)}`,'paper-page'));
   formatPaper(p);
   bindReader(p,opts);
   $('#cite').onclick=()=>{
@@ -398,7 +399,7 @@ function connect(params) {
   }
   setPage('Find a path',box(`${crumbs([['#atlas','Atlas'],[null,'Find a path']])}
     <div class="heading-row"><h1>Find a path</h1><button class="button" data-act="copy">${icon('link')}Copy link</button></div>
-    <p class="lead">Choose any two papers to trace a route through shared topics. Each step is a suggested reading connection.</p>
+    <p class="lead">Choose any two papers to trace a route through shared topics. Each step is a suggested reading connection. For references in the papers themselves, see the <a href="#citations">citation map</a>.</p>
     <div class="path-form">${field('from','Start with')}${field('to','Connect to')}</div>
     <div id="path" aria-live="polite"></div>`,'library path-page'));
   function show(){
@@ -451,7 +452,7 @@ function about() {
     <p>Entries include preprints and a dissertation. Their presence here does not imply peer review or independent verification. Read the linked edition for exact hypotheses, proofs and corrections. The guides distinguish a paper’s claims from examples written to explain them.</p>
     <p>Where available, author abstracts come from the linked public edition. The <a href="https://support.datacite.org/docs/rest-api">DataCite public index</a> supplies DOI metadata. Each imported abstract identifies its source. An “Overview” is a short introduction from the academic bibliography or an editorial summary of a public preprint.</p>
     <h2>Following a connection</h2>
-    <p>Each title has a primary research area and one or more editorial topics. A path through the atlas follows these topics. It does not establish a citation, implication or proof dependency. A guide describes stronger relationships individually and gives the relevant source pages.</p>
+    <p>Each title has a primary research area and one or more editorial topics. A <a href="#connect">topic path</a> follows shared subjects. The <a href="#citations">citation map</a> lists references checked against the bibliographies. Neither kind of link alone establishes a proof dependency. A guide describes stronger relationships individually and gives the relevant source pages.</p>
     <p>The <a href="#ideas">network of ideas</a> has a separate set of illustrated definitions, worked examples and side-by-side comparisons. Every card links to a proof guide and its source page. Its export includes both ends of each link and the reason for the comparison.</p>
     <p>The downloadable graph contains these public paper, area and topic cards and their links. The interactive atlas is built from public research. Personal notes are kept separately on this device.</p>
     <div class="actions"><button class="button primary" data-act="export-map">${icon('download')}Export graph as JSON</button><a class="button" href="#connect">Find a path</a></div>
@@ -465,7 +466,7 @@ function route(){
   const [view,...pieces]=hash.split('/');
   let id;
   try{id=decodeURIComponent(pieces.join('/'));}catch{id='';}
-  const active=({paper:'papers',topic:'papers',connect:'atlas',idea:'ideas',link:'ideas'})[view]||view;
+  const active=({paper:'papers',topic:'papers',connect:'atlas',citations:'atlas',idea:'ideas',link:'ideas'})[view]||view;
   $$('.bar a[href^="#"]').forEach(a=>{
     const chosen=a.getAttribute('href')==='#'+active;
     a.classList.toggle('active',chosen);
@@ -492,6 +493,10 @@ function route(){
   else if(view==='notebook')notebook();
   else if(view==='collaborate')collaborate();
   else if(view==='about')about();
+  else if(view==='citations'){
+    if(id&&!citationLabels.has(id))notFound();
+    else setPage(id?'Citations · '+citationLabels.get(id):'Citation map',referencePage(id));
+  }
   else if(view==='connect')connect(query(qs));
   else notFound();
   window.scrollTo(0,0);

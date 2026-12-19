@@ -1,3 +1,4 @@
+import { citationEdges, referencesFor, citationHref, citations } from './citations.js';
 import { normalizeSearch } from './search.js';
 import { $, $$, db, esc, slug, icon, iconBtn, subjectDot, hits, related, plural, paperLine, searchBox, paperHref, areaHref, topicHref, chip, modal, download, home } from './core.js';
 
@@ -161,7 +162,12 @@ export function atlasPage(section) {
         <aside class="map-preview" aria-label="Map selection" aria-live="polite" hidden></aside>
       </section>
     </div>
-  </section>${section}`;
+  </section>
+  <nav class="wrap map-extras" aria-label="More ways to explore">
+    <a href="#citations">${icon('network',20)}Citation map <span>${citations.length} checked references</span></a>
+    <a href="#ideas">${icon('link',18)}Ideas and comparisons</a>
+    <a href="library/">${icon('book',18)}Printable library</a>
+  </nav>${section}`;
 }
 export function graphDoc(){
   const subjects=db.areas.map(({id,name})=>({id:'area:'+id,label:name,type:'area'}));
@@ -169,7 +175,8 @@ export function graphDoc(){
   const papers=db.papers.map(p=>({id:'paper:'+p.id,type:'paper',label:p.title,year:p.year,url:home+paperHref(p),zenodo:(p.records||[]).map(r=>r.id)}));
   const links=db.papers.flatMap(p=>[{source:'paper:'+p.id,target:'area:'+p.area,relation:'filed in'},...p.topics.map(t=>({source:'paper:'+p.id,target:'topic:'+t,relation:'has topic'}))]);
   for(const t of topics) links.push({source:t.id,target:'area:'+t.area,relation:'filed in'});
-  return {schema:1,source:home,relationNote:'Editorial topics and primary areas. No citation or proof dependencies are inferred.',nodes:[...subjects,...topics,...papers],links};
+  links.push(...citationEdges());
+  return {schema:2,source:home,relationNote:'Editorial topics and primary areas. A cites edge points from a citing paper to a work listed in its bibliography. References are selected and page numbers use the linked PDF edition. No proof dependencies are inferred.',nodes:[...subjects,...topics,...papers],links};
 }
 export function graphDownload(){
   download('math-brain-atlas.json',JSON.stringify(graphDoc(),null,2));
@@ -181,7 +188,7 @@ export function mapGuide(){
     <p>The map shows a selection of these links to keep it legible. Distance and paper dot size serve the layout. They carry no citation or importance score. Larger topic dots have more papers.</p>
     <h3>Explore the network</h3>
     <p>Drag the map, use the zoom controls, or press +, − and 0 while the map has focus. Select a research area to isolate its papers. For keyboard navigation, use the searchable paper index.</p>
-    <div class="actions"><a class="button primary" href="#papers">Paper index</a><a class="button" href="#connect">Find a path</a><button class="button" data-act="export-map">${icon('download')}Export graph</button></div>`);
+    <div class="actions"><a class="button primary" href="#papers">Paper index</a><a class="button" href="#connect">Find a path</a><a class="button" href="#citations">Citations</a><button class="button" data-act="export-map">${icon('download')}Export graph</button></div>`);
 }
 
 export function bindAtlas(signal) {
@@ -281,7 +288,7 @@ export function bindAtlas(signal) {
         <h3><a href="${paperHref(p)}">${esc(p.title)}</a></h3>
         <div class="chips">${p.topics.slice(0,3).map(chip).join('')}</div>
         <div class="actions"><a class="button primary compact" href="${paperHref(p)}">Open paper</a>
-        <a class="text-btn" href="#connect?from=${slug(p.id)}">Find a path</a></div>`);
+        ${referencesFor(p.id).length?`<a class="text-btn" href="${citationHref(p.id)}">Citations</a>`:''}<a class="text-btn" href="#connect?from=${slug(p.id)}">Find a path</a></div>`);
     }else {
       peek(`<p class="meta">${subjectDot(n.color)} ${plural(n.count)}</p>
         <h3><a href="${topicHref(n.label)}">${esc(n.label)}</a></h3>

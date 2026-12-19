@@ -408,7 +408,38 @@ function trackPaint({order,exponent},thumb=false){
     `${p===60?'The curves coincide. At equality the harmonic sum diverges.':p<60?'Each term after the first exceeds the corresponding harmonic term. The sum diverges.':'A power greater than one gives a convergent series by the integral test. The red curve is a visual reference.'} The tracking criterion uses the whole infinite series. With ${order} copies the critical exponent α is 1/${order}.`];
 }
 
+// Two diagonal coordinates form a Euclidean plane for the Frobenius norm.
+export function penaltyExample({size,angle,weight}){
+  const theta=angle*Math.PI/180,x=size*Math.cos(theta),y=size*Math.sin(theta);
+  const signal=weight,full=weight*((1+x)**2+y*y);
+  return {x,y,signal,full,difference:full-signal,cross:2*x};
+}
+function penaltyPaint(options,thumb=false){
+  const {size,angle,weight}=options,{x,y,signal,full,difference,cross}=penaltyExample(options);
+  const h=thumb?164:244,scale=thumb?61:75,cy=thumb?125:157,cx=200;
+  const X=v=>round(cx+v*scale,3),Y=v=>round(cy-v*scale,3),x0=X(-1);
+  let art='';
+  for(let i=0;i<=4;i++)art+=line(X(-2),Y(i*.5),X(2),Y(i*.5),'#d2dceb',.8);
+  for(let i=-4;i<=4;i++)art+=line(X(i*.5),Y(0),X(i*.5),Y(2),'#d2dceb',.8);
+  art+=path(`M ${X(-2)} ${cy} A ${scale} ${scale} 0 0 1 ${cx} ${cy}`,'#7c98ab',1.4,'#d8e8f0');
+  // |W| < |S| on the inside of the semicircle. Keep S legible for collinear vectors.
+  const offset=y<.08?6:0,wx=X(x),wy=Y(y);
+  art+=line(x0,cy,cx,cy,blue,4)+line(x0,cy-offset,wx,wy-offset,teal,3);
+  art+=line(cx,cy+offset,wx,wy+offset,rose,3,'5 3')+dot(x0,cy,4.4,'#48556c')+dot(cx,cy,5.3,blue)+dot(wx,wy,6,teal);
+  art+=txt(x0,cy+20,'Origin','#415371',13)+txt(cx,cy+20,'S',blue,14)+txt(X(1.53),cy+20,'S + R = W',teal,14);
+  if(!thumb){
+    const bar=(top,title,val,c)=>txt(10,top+4,title,c,14,'start')+line(104,top,321,top,'#dbe4f0',8)+
+        line(104,top,104+217*val/Math.max(1,full,signal),top,c,8)+txt(391,top+4,fmt(val,3),c,14,'end');
+    art+=bar(202,'Before',full,'#007568')+bar(228,'After',signal,blue);
+  }
+  const diff=Math.abs(difference)<1e-10?0:difference;
+  const label=`The signal ends at (1, 0). The residual points to (${fmt(1+x,3)}, ${fmt(y,3)}). The penalty changes from ${fmt(full,3)} to ${fmt(signal,3)}.`;
+  const change=diff===0?'Penalty unchanged':`Penalty ${diff>0?'falls':'rises'} by ${fmt(Math.abs(diff),4)}`;
+  const detail=weight===0?'With μ = 0 the penalty vanishes for every matrix.':size===0?'With zero residual, S and W coincide.':angle===90?'At a right angle the cross term vanishes. Removing R saves μ times its squared length.':diff<0?'The green point lies inside the shaded half disk. The residual partly cancels the signal. Removing it increases the penalty.':diff===0?'The green point lies on the arc. S and W have equal length.':'The green point lies outside the shaded half disk. Removing R shortens the vector.';
+  return [svg(art,label,h),change,`${detail} Blue is S = diag(1, 0). Add the dashed red residual R to reach W in green. The saving is μ(‖R‖² + 2⟨S,R⟩) = ${weight} × (${fmt(size*size,4)} ${cross < -1e-10?'−':'+'} ${fmt(Math.abs(cross),4)}). This measures the penalty alone.`];
+}
 export function figure(k){
+  if(k==='penalty')return penaltyPaint({size:1.45,angle:54,weight:.25},true)[0];
   if(k==='mixture')return mixturePaint({first:85,second:20,noise:30},true)[0];
   if(k==='words')return wordPaint({length:4,gap:7,start:14},true)[0];
   if(k==='tuple')return tuplePaint({outer:96,middle:46,cut:35},true)[0];
@@ -425,6 +456,7 @@ export function figure(k){
   return blocks(96,72,25,true);
 }
 const models={
+  penalty:{title:'What does the penalty save?',controls:[['size','Length of R',0,2,.05,1],['angle','Angle to S (°)',0,180,1,90],['weight','Penalty weight μ',0,1,.05,.25]],paint:penaltyPaint},
   mixture:{title:'Can you recover the label?',controls:[['first','First chance of A (%)',0,100,1,75],['second','Second chance of A (%)',0,100,1,25],['noise','Label flip rate (%)',0,50,1,0]],paint:mixturePaint},
   words:{title:'Read a sixteen-symbol loop',controls:[['length','Window length',1,6,1,4],['gap','Distance',1,32,1,7],['start','Starting position',0,15,1,14]],paint:wordPaint},
   tuple:{title:'Check all three distances',controls:[['outer','Span AC (%)',5,100,1,90],['middle','B along AC (%)',5,95,1,10],['cut','Comparison scale (%)',1,100,1,25]],paint:tuplePaint},
@@ -461,6 +493,7 @@ const models={
   }}
 };
 const sampleSets={
+  penalty:[['Right angle',[1,90,.25]],['Cancellation',[1,150,.25]],['No penalty',[1.5,60,0]]],
   mixture:[["Exact labels",[75,25,0]],["One flip in four",[75,25,25]],["Pure noise",[75,25,50]]],
   words:[["Short windows",[2,1,0]],["Four symbols",[4,7,14]],["Whole lap",[4,16,3]]],
   tuple:[["All close",[18,50,25]],["One close pair",[90,10,25]],["Separated",[90,50,25]]],

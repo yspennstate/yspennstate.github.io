@@ -1,3 +1,4 @@
+import { bibliography } from './citations.js';
 import {typeset} from './notation.js';
 import {equations} from './equations.js';
 // A plain HTML edition of the catalogue. Reading it needs no scripts or outside services.
@@ -142,6 +143,7 @@ ${p.abstract?`<section class="shelf-section shelf-overview"><h2>${p.abstractSour
     content:opening+`
 ${guideText(p)}
 ${sourceList(p)}
+${bibliography(p,true)}
 <section class="shelf-section"><div class="heading-row"><h2>Connected papers</h2>${link('/math-brain/#connect?from='+slug(p.id),'Find a path','button compact')}</div>
 ${near.length?`<ul class="shelf-list related-list">
 ${near.map(({paper,via})=>`<li><div>${link('/math-brain/'+titlePath(paper),paper.title)}<p>Shared topic · ${via.map(esc).join(' · ')}</p></div></li>`).join('\n')}</ul>`:`<p>${link('/math-brain/'+areaPath(a.id),'Browse other work in '+a.name)}</p>`}
