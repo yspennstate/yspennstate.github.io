@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inferring the Direction of Introgression from Allelic Rarefaction Statistics with Deep Learning · Math Brain</title>
+<meta name="description" content="Introgression—the transfer of genetic material between diverged populations—is a major force shaping diversity and adaptation, yet inferring its direction remains hard. Classical statistics…">
+<link rel="canonical" href="https://yspennstate.github.io/math-brain/library/z23329784.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Inferring the Direction of Introgression from Allelic Rarefaction Statistics with Deep Learning">
+<meta property="og:description" content="Introgression—the transfer of genetic material between diverged populations—is a major force shaping diversity and adaptation, yet inferring its direction remains hard. Classical statistics…">
+<meta property="og:url" content="https://yspennstate.github.io/math-brain/library/z23329784.html">
+<link rel="icon" href="/math-brain/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/math-brain/atlas.css">
+<link rel="stylesheet" href="/math-brain/library.css">
+</head>
+<body class="shelf">
+<a class="skip" href="#work">Skip to content</a>
+<header class="bar"><div class="wrap">
+<a class="brand" href="/math-brain/"><img alt="" src="/math-brain/mark.svg" width="46" height="46">Math Brain</a>
+<nav aria-label="Primary"><a href="/math-brain/library/" aria-current="page" class="active">Library</a><a href="/math-brain/">Atlas</a><a href="/math-brain/#ideas">Ideas</a><a href="/math-brain/#guides">Proof guides</a></nav>
+<div class="links"><a class="button compact" href="/math-brain/#collaborate">Collaborate</a></div>
+</div></header>
+<main id="work" class="wrap section" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumbs"><a href="/math-brain/library/">Library</a><span class="sep">/</span><a href="/math-brain/library/subjects/learning.html">Machine learning</a></nav>
+<article>
+<div class="entry-head">
+<p class="meta">Archive record · 2026</p>
+<h1>Inferring the Direction of Introgression from Allelic Rarefaction Statistics with Deep Learning</h1><p class="authors">Andres del Castillo, Yitzchak Shmalo</p>
+</div>
+<div class="entry-tools">
+<div class="chips"><a href="/math-brain/#topic/Scientific%20applications" class="chip">Scientific applications</a></div>
+<div class="actions"><a href="/math-brain/#paper/z23329784" class="button">Open reader</a><a href="https://zenodo.org/records/23329784/files/DNNaic.pdf" class="button primary">Read PDF</a></div>
+</div>
+
+<section class="shelf-section shelf-overview"><h2>Author abstract</h2><p class="paper-overview" dir="auto">Introgression—the transfer of genetic material between diverged populations—is a major force shaping diversity and adaptation, yet inferring its direction remains hard. Classical statistics such as Patterson&#39;s D and the f-statistics need an outgroup, lose power for ancient or subtle gene flow, and cannot by construction say which population donated to which. We introduce DNNaic, a two-stage fully connected neural network built on nine allelic rarefaction statistics—allelic richness, private allelic richness, and pairwise-private allelic richness across three populations, each summarized across loci by its mean, variance, and standard error—computed with PADZE, the open-source rarefaction tool we release with this work. The first stage detects appreciable gene flow and the second orients it, from the same outgroup-free feature vector. Because rarefaction yields 198 correlated feature rows per simulated replicate, we evaluate only under a replicate-aware protocol in which no replicate is shared between training and test, a split we prove is the mathematically correct one.
+On coalescent simulations of a hierarchical demography, three-way direction accuracy rises from the 33% chance level at the smallest migration rates to 96.6% at the largest simulated rate (2.5 × 10−4) and 99.7% across the appreciable band above it, with a rate-averaged accuracy of 75.6%. A detect-then-orient gate separates appreciable migration from the no-migration control at ROC-AUC 0.99 (all-rate 0.80) with a well-calibrated score (expected calibration error 0.03), so a direction is asserted only where it is reliable. The discriminative signal lies in the features rather than the architecture—a logistic model on the same statistics matches the network, as our theory predicts—while a precomputed Patterson&#39;s D, which by construction cannot orient gene flow, labels direction below the majority-class rate. The result is stable across seeds, reproduces on independently simulated replicate batches the model never saw, and transfers to held-out demographies; applied to the Heliconius butterfly complex, where the direction of adaptive introgression is documented, it recovers the known donor-to-recipient flow (melpomene → timareta) that a symmetric Patterson&#39;s D detects but cannot orient. Migration-rate magnitude, by contrast, is recoverable in rank but not in scale below a rate threshold that we characterize with a Fisher-information bound, so the validated deliverable is the direction of appreciable gene flow. A supporting theory establishes that the rarefaction statistics are linear functionals of the joint site-frequency spectrum, that they orient gene flow where symmetric outgroup-free summaries provably cannot, and that a linear classifier on them is first-order optimal—recasting the pipeline as a principled, interpretable method that complements both classical summary statistics and heavier genotype-matrix networks.</p><p class="abstract-credit"><span>Abstract by Andres del Castillo, Yitzchak Shmalo</span> · <a href="https://zenodo.org/records/23329784">Zenodo 23329784</a> · DataCite metadata. Typesetting adjusted for this page.</p></section>
+
+<section class="shelf-section editions">
+<h2>Sources and versions</h2>
+
+
+<section class="record"><h3><a href="https://zenodo.org/records/23329784">Zenodo 23329784</a></h3>
+<a href="https://doi.org/10.5281/zenodo.23329784">10.5281/zenodo.23329784</a>
+
+<ul><li><a href="https://zenodo.org/records/23329784/files/DNNaic.pdf">DNNaic.pdf</a> <span>33 pages</span> <a href="https://github.com/yspennstate/DNNaic/blob/6900b69c7bb88b2cf3c1215dd7f878a379d52fcd/paper/manuscript.pdf">GitHub copy</a></li></ul></section>
+</section>
+<section class="shelf-section"><div class="heading-row"><h2>Connected papers</h2><a href="/math-brain/#connect?from=z23329784" class="button compact">Find a path</a></div>
+<ul class="shelf-list related-list">
+<li><div><a href="/math-brain/library/z24148031.html">Learned representations and kernel corrections for radiative-transfer emulation</a><p>Shared topic · Scientific applications</p></div></li>
+<li><div><a href="/math-brain/library/z23329636.html">Fitting and choosing radiative-transfer emulators for the retrieval</a><p>Shared topic · Scientific applications</p></div></li></ul>
+</section>
+<p class="shelf-note">Connections follow shared topics. Open the source record to check the exact version before citing it.</p>
+</article>
+</main>
+<footer class="wrap"><a class="brand" href="/math-brain/"><img alt="" src="/math-brain/mark.svg" width="30" height="30">Math Brain</a>
+<a href="/math-brain/library/">Paper library</a><a href="/">Yitzchak Shmalo</a><a href="/research.html">Academic bibliography</a>
+<a href="https://github.com/yspennstate">GitHub</a><a href="/math-brain/#about">About the atlas</a></footer>
+</body>
+</html>

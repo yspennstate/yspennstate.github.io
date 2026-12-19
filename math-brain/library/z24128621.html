@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heavy-ball momentum and batch size in streaming least squares: matching bounds on the tuned speedup over SGD · Math Brain</title>
+<meta name="description" content="We consider realizable streaming least squares with Gaussian covariates $x\sim N(0,H)$ and mini-batches of size $B$, and compare stochastic heavy-ball momentum with plain stochastic gradient…">
+<link rel="canonical" href="https://yspennstate.github.io/math-brain/library/z24128621.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Heavy-ball momentum and batch size in streaming least squares: matching bounds on the tuned speedup over SGD">
+<meta property="og:description" content="We consider realizable streaming least squares with Gaussian covariates $x\sim N(0,H)$ and mini-batches of size $B$, and compare stochastic heavy-ball momentum with plain stochastic gradient…">
+<meta property="og:url" content="https://yspennstate.github.io/math-brain/library/z24128621.html">
+<link rel="icon" href="/math-brain/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/math-brain/atlas.css">
+<link rel="stylesheet" href="/math-brain/library.css">
+</head>
+<body class="shelf">
+<a class="skip" href="#work">Skip to content</a>
+<header class="bar"><div class="wrap">
+<a class="brand" href="/math-brain/"><img alt="" src="/math-brain/mark.svg" width="46" height="46">Math Brain</a>
+<nav aria-label="Primary"><a href="/math-brain/library/" aria-current="page" class="active">Library</a><a href="/math-brain/">Atlas</a><a href="/math-brain/#ideas">Ideas</a><a href="/math-brain/#guides">Proof guides</a></nav>
+<div class="links"><a class="button compact" href="/math-brain/#collaborate">Collaborate</a></div>
+</div></header>
+<main id="work" class="wrap section" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumbs"><a href="/math-brain/library/">Library</a><span class="sep">/</span><a href="/math-brain/library/subjects/learning.html">Machine learning</a></nav>
+<article>
+<div class="entry-head">
+<p class="meta">Archive record · 2026</p>
+<h1>Heavy-ball momentum and batch size in streaming least squares: matching bounds on the tuned speedup over SGD</h1><p class="authors">Yitzchak Shmalo</p>
+</div>
+<div class="entry-tools">
+<div class="chips"><a href="/math-brain/#topic/Training%20dynamics" class="chip">Training dynamics</a></div>
+<div class="actions"><a href="/math-brain/#paper/z24128621" class="button">Open reader</a><a href="https://zenodo.org/records/24128621/files/heavy-ball-batch-speedup.pdf" class="button primary">Read PDF</a></div>
+</div>
+
+<section class="shelf-section shelf-overview"><h2>Author abstract</h2><p class="paper-overview" dir="auto">We consider realizable streaming least squares with Gaussian covariates <span class="formula" title="x\sim N(0,H)"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∼</mo><mi>N</mi><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mi>H</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">x\sim N(0,H)</annotation></semantics></math></span> and mini-batches of size <span class="formula" title="B"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi></mrow><annotation encoding="application/x-tex">B</annotation></semantics></math></span>, and compare stochastic heavy-ball momentum with plain stochastic gradient descent, each with its step size and momentum chosen to minimise the spectral radius <span class="formula" title="\rho"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi></mrow><annotation encoding="application/x-tex">\rho</annotation></semantics></math></span> of the exact second-moment recursion. Writing <span class="formula" title="\kappa=h_{\max}/h_{\min}"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi><mo>=</mo><msub><mi>h</mi><mi>max</mi><mo>⁡</mo></msub><mi mathvariant="normal">/</mi><msub><mi>h</mi><mi>min</mi><mo>⁡</mo></msub></mrow><annotation encoding="application/x-tex">\kappa=h_{\max}/h_{\min}</annotation></semantics></math></span> for the condition number of <span class="formula" title="H"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi></mrow><annotation encoding="application/x-tex">H</annotation></semantics></math></span>, we prove that the ratio of the optimal spectral gaps satisfies <span class="formula display-math" title="\max\Bigl(1,\tfrac1{16}\,m\Bigr)\;\le\;\frac{1-\rho_{\mathrm{HB}}^*}{1-\rho_{\mathrm{SGD}}^*}\;\le\;\frac{128}{3}\,m, \qquad m=\min\Bigl(\max\Bigl(1,\frac{Bh_{\max}}{\operatorname{tr} H}\Bigr),\sqrt\kappa\Bigr)."><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>max</mi><mo>⁡</mo><mo fence="true" stretchy="true" minsize="1.8em" maxsize="1.8em">(</mo><mn>1</mn><mo separator="true">,</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>1</mn><mn>16</mn></mfrac></mstyle><mtext> </mtext><mi>m</mi><mo fence="true" stretchy="true" minsize="1.8em" maxsize="1.8em">)</mo><mtext>  </mtext><mo>≤</mo><mtext>  </mtext><mfrac><mrow><mn>1</mn><mo>−</mo><msubsup><mi>ρ</mi><mrow><mi mathvariant="normal">H</mi><mi mathvariant="normal">B</mi></mrow><mo>∗</mo></msubsup></mrow><mrow><mn>1</mn><mo>−</mo><msubsup><mi>ρ</mi><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">G</mi><mi mathvariant="normal">D</mi></mrow><mo>∗</mo></msubsup></mrow></mfrac><mtext>  </mtext><mo>≤</mo><mtext>  </mtext><mfrac><mn>128</mn><mn>3</mn></mfrac><mtext> </mtext><mi>m</mi><mo separator="true">,</mo><mspace width="2em"/><mi>m</mi><mo>=</mo><mi>min</mi><mo>⁡</mo><mo fence="true" stretchy="true" minsize="1.8em" maxsize="1.8em">(</mo><mi>max</mi><mo>⁡</mo><mo fence="true" stretchy="true" minsize="1.8em" maxsize="1.8em">(</mo><mn>1</mn><mo separator="true">,</mo><mfrac><mrow><mi>B</mi><msub><mi>h</mi><mi>max</mi><mo>⁡</mo></msub></mrow><mrow><mi mathvariant="normal">tr</mi><mo>⁡</mo><mi>H</mi></mrow></mfrac><mo fence="true" stretchy="true" minsize="1.8em" maxsize="1.8em">)</mo><mo separator="true">,</mo><msqrt><mi>κ</mi></msqrt><mo fence="true" stretchy="true" minsize="1.8em" maxsize="1.8em">)</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\max\Bigl(1,\tfrac1{16}\,m\Bigr)\;\le\;\frac{1-\rho_{\mathrm{HB}}^*}{1-\rho_{\mathrm{SGD}}^*}\;\le\;\frac{128}{3}\,m, \qquad m=\min\Bigl(\max\Bigl(1,\frac{Bh_{\max}}{\operatorname{tr} H}\Bigr),\sqrt\kappa\Bigr).</annotation></semantics></math></span> Momentum therefore gains at most a constant factor while <span class="formula" title="B\lesssim\operatorname{tr} H/h_{\max}"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>≲</mo><mi mathvariant="normal">tr</mi><mo>⁡</mo><mi>H</mi><mi mathvariant="normal">/</mi><msub><mi>h</mi><mi>max</mi><mo>⁡</mo></msub></mrow><annotation encoding="application/x-tex">B\lesssim\operatorname{tr} H/h_{\max}</annotation></semantics></math></span>, gains a factor proportional to <span class="formula" title="B"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi></mrow><annotation encoding="application/x-tex">B</annotation></semantics></math></span> in the intermediate range, and gains the full factor <span class="formula" title="\sqrt\kappa"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mi>κ</mi></msqrt></mrow><annotation encoding="application/x-tex">\sqrt\kappa</annotation></semantics></math></span> once <span class="formula" title="B\gtrsim\sqrt\kappa\,\operatorname{tr} H/h_{\max}"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>≳</mo><msqrt><mi>κ</mi></msqrt><mtext> </mtext><mi mathvariant="normal">tr</mi><mo>⁡</mo><mi>H</mi><mi mathvariant="normal">/</mi><msub><mi>h</mi><mi>max</mi><mo>⁡</mo></msub></mrow><annotation encoding="application/x-tex">B\gtrsim\sqrt\kappa\,\operatorname{tr} H/h_{\max}</annotation></semantics></math></span>. The upper bound <span class="formula" title="1-\rho_{\mathrm{HB}}^*\le8\min(Bh_{\min}/\operatorname{tr} H,1/\sqrt\kappa)"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><msubsup><mi>ρ</mi><mrow><mi mathvariant="normal">H</mi><mi mathvariant="normal">B</mi></mrow><mo>∗</mo></msubsup><mo>≤</mo><mn>8</mn><mi>min</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>B</mi><msub><mi>h</mi><mi>min</mi><mo>⁡</mo></msub><mi mathvariant="normal">/</mi><mi mathvariant="normal">tr</mi><mo>⁡</mo><mi>H</mi><mo separator="true">,</mo><mn>1</mn><mi mathvariant="normal">/</mi><msqrt><mi>κ</mi></msqrt><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">1-\rho_{\mathrm{HB}}^*\le8\min(Bh_{\min}/\operatorname{tr} H,1/\sqrt\kappa)</annotation></semantics></math></span> is due to Morwani, Meterez, Nair and Kakade; the new ingredient is an explicit choice of parameters, critical damping at the smallest eigenvalue, that attains it up to a constant. Both directions rest on an exact renewal equation for the diagonal second moments, which also gives a closed-form necessary and sufficient condition for mean-square stability.</p><p class="abstract-credit"><span>Abstract by Yitzchak Shmalo</span> · <a href="https://zenodo.org/records/24128621">Zenodo 24128621</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · DataCite metadata. Typesetting adjusted for this page.</p></section>
+
+<section class="shelf-section editions">
+<h2>Sources and versions</h2>
+
+
+<section class="record"><h3><a href="https://zenodo.org/records/24128621">Zenodo 24128621</a></h3>
+<a href="https://doi.org/10.5281/zenodo.24128621">10.5281/zenodo.24128621</a>
+
+<ul><li><a href="https://zenodo.org/records/24128621/files/heavy-ball-batch-speedup.pdf">heavy-ball-batch-speedup.pdf</a> <span>9 pages</span> <a href="https://github.com/yspennstate/heavy-ball-batch-speedup/blob/d3cda0d40ed2d9b9c9a7531227e031180b5c82c7/paper/momentum_batch.pdf">GitHub copy</a></li></ul></section>
+</section>
+<section class="shelf-section"><div class="heading-row"><h2>Connected papers</h2><a href="/math-brain/#connect?from=z24128621" class="button compact">Find a path</a></div>
+<ul class="shelf-list related-list">
+<li><div><a href="/math-brain/library/z25159512.html">Positive-loss empirical local minima for planar ReLU networks with a linear skip</a><p>Shared topic · Training dynamics</p></div></li>
+<li><div><a href="/math-brain/library/z25159377.html">Almost-sure recovery in depth-three matrix factorization of size two</a><p>Shared topic · Training dynamics</p></div></li>
+<li><div><a href="/math-brain/library/z25159112.html">Fixed-step AdaGrad selects the larger weight in a cubic diagonal model</a><p>Shared topic · Training dynamics</p></div></li>
+<li><div><a href="/math-brain/library/z25158899.html">Fixed-step gradient descent reaches the flow limit in an untied cubic diagonal network</a><p>Shared topic · Training dynamics</p></div></li>
+<li><div><a href="/math-brain/library/z24272919.html">Avoiding degenerate saddles of the homogeneous cost of deep linear networks</a><p>Shared topic · Training dynamics</p></div></li>
+<li><div><a href="/math-brain/library/z24270764.html">Gradient flow for deep factored scalar linear attention learns multi-step gradient descent</a><p>Shared topic · Training dynamics</p></div></li></ul>
+</section>
+<p class="shelf-note">Connections follow shared topics. Open the source record to check the exact version before citing it.</p>
+</article>
+</main>
+<footer class="wrap"><a class="brand" href="/math-brain/"><img alt="" src="/math-brain/mark.svg" width="30" height="30">Math Brain</a>
+<a href="/math-brain/library/">Paper library</a><a href="/">Yitzchak Shmalo</a><a href="/research.html">Academic bibliography</a>
+<a href="https://github.com/yspennstate">GitHub</a><a href="/math-brain/#about">About the atlas</a></footer>
+</body>
+</html>

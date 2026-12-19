@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A proof of Atanassov&#39;s conjecture and other generalizations of Sperner&#39;s lemma · Math Brain</title>
+<meta name="description" content="We prove a conjecture of Atanassov generalizing Sperner&#39;s lemma to labelings with more labels than the dimension, and derive several further generalizations of Sperner&#39;s lemma by the same method.">
+<link rel="canonical" href="https://yspennstate.github.io/math-brain/library/1708.07175.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A proof of Atanassov&#39;s conjecture and other generalizations of Sperner&#39;s lemma">
+<meta property="og:description" content="We prove a conjecture of Atanassov generalizing Sperner&#39;s lemma to labelings with more labels than the dimension, and derive several further generalizations of Sperner&#39;s lemma by the same method.">
+<meta property="og:url" content="https://yspennstate.github.io/math-brain/library/1708.07175.html">
+<link rel="icon" href="/math-brain/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/math-brain/atlas.css">
+<link rel="stylesheet" href="/math-brain/library.css">
+</head>
+<body class="shelf">
+<a class="skip" href="#work">Skip to content</a>
+<header class="bar"><div class="wrap">
+<a class="brand" href="/math-brain/"><img alt="" src="/math-brain/mark.svg" width="46" height="46">Math Brain</a>
+<nav aria-label="Primary"><a href="/math-brain/library/" aria-current="page" class="active">Library</a><a href="/math-brain/">Atlas</a><a href="/math-brain/#ideas">Ideas</a><a href="/math-brain/#guides">Proof guides</a></nav>
+<div class="links"><a class="button compact" href="/math-brain/#collaborate">Collaborate</a></div>
+</div></header>
+<main id="work" class="wrap section" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumbs"><a href="/math-brain/library/">Library</a><span class="sep">/</span><a href="/math-brain/library/subjects/geometry.html">Geometry &amp; topology</a></nav>
+<article>
+<div class="entry-head">
+<p class="meta">Research · 2017</p>
+<h1>A proof of Atanassov&#39;s conjecture and other generalizations of Sperner&#39;s lemma</h1><p class="authors">Yitzchak Shmalo</p>
+</div>
+<div class="entry-tools">
+<div class="chips"><a href="/math-brain/#topic/Polytopes%20and%20triangulations" class="chip">Polytopes and triangulations</a><a href="/math-brain/#topic/Topological%20methods" class="chip">Topological methods</a><a href="/math-brain/#topic/Sperner%E2%80%99s%20lemma" class="chip">Sperner’s lemma</a></div>
+<div class="actions"><a href="/math-brain/#paper/1708.07175" class="button">Interactive proof guide</a><a href="https://yspennstate.github.io/papers/1708.07175.pdf" class="button primary">Read PDF</a></div>
+</div>
+
+<section class="shelf-section shelf-overview"><h2>Overview</h2><p class="paper-overview" dir="auto">We prove a conjecture of Atanassov generalizing Sperner&#39;s lemma to labelings with more labels than the dimension, and derive several further generalizations of Sperner&#39;s lemma by the same method.</p></section>
+<section class="shelf-section paper-guide">
+<h2>How many small simplices must carry a full set of labels?</h2>
+<p>A label can be read as a destination. Sending each vertex to its destination turns a counting problem into a covering problem.</p>
+
+<ol><li id="step-1"><h3>Label the vertices</h3>
+<p>Begin with a convex d-dimensional polytope with n vertices and a finite, face-to-face triangulation. Give the original vertices distinct labels. A new vertex on a face may take only a label from that face. A complete small simplex has d + 1 distinct labels.</p>
+<div class="actions"><a href="https://yspennstate.github.io/papers/1708.07175.pdf#page=4">Theorem 3.1 · PDF p. 4</a> <a href="/math-brain/#paper/1708.07175?step=1">Interactive step 1</a>
+<a href="/math-brain/#idea/face-label" class="chip">Face labeling</a></div>
+</li>
+<li id="step-2"><h3>Build a map</h3>
+<p>Move every triangulation vertex to the original vertex with its label. Interpolate affinely on each small simplex. Pieces agree on shared faces. The image of every boundary face stays in that face.</p>
+<div class="actions"><a href="https://yspennstate.github.io/papers/1708.07175.pdf#page=4">Realization in the proof · PDF p. 4</a> <a href="/math-brain/#paper/1708.07175?step=2">Interactive step 2</a>
+<a href="/math-brain/#idea/affine-map" class="chip">Affine realization</a></div>
+</li>
+<li id="step-3"><h3>Cover the polytope</h3>
+<p>The straight-line deformation from this map to the identity keeps each boundary face in itself. The map has degree one, so it covers the polytope. A missing interior point would contradict that degree.</p>
+<div class="actions"><a href="https://yspennstate.github.io/papers/1708.07175.pdf#page=3">Degree and realization · PDF p. 3</a> <a href="/math-brain/#paper/1708.07175?step=3">Interactive step 3</a>
+<a href="/math-brain/#idea/degree" class="chip">Degree one</a></div>
+</li>
+<li id="step-4"><h3>Count the pieces</h3>
+<p>With a repeated label, an image is the convex hull of at most d points and has dimension at most d − 1. Finitely many such images cannot fill a gap in the closed union of the other images. The covering bound therefore forces at least n − d complete simplices.</p>
+<div class="actions"><a href="https://yspennstate.github.io/papers/1708.07175.pdf#page=4">Theorems 2.3 and 3.1 · PDF p. 4</a> <a href="/math-brain/#paper/1708.07175?step=4">Interactive step 4</a>
+<a href="/math-brain/#idea/cover-number" class="chip">Covering number</a></div>
+</li></ol>
+<h3><a href="https://yspennstate.github.io/papers/1708.07175.pdf#page=4">Theorem 3.1 · Atanassov’s conjecture</a></h3><p>Under the face and labeling conditions above, a triangulated convex d-polytope with n original vertices has at least n − d completely labeled d-simplices.</p><p>When the polytope is itself a simplex, n = d + 1 and the bound becomes one. That recovers the existence part of Sperner’s lemma. The polygon experiment realizes equality, while another triangulation can have more complete pieces.</p>
+<p class="scope">The example is two-dimensional. The general lower bound uses the covering-number theorem cited on page 4. Distinct labels by themselves need not give an affinely independent image in higher dimensions.</p>
+</section>
+<section class="shelf-section editions">
+<h2>Sources and versions</h2>
+<div class="actions"><a href="https://yspennstate.github.io/papers/1708.07175.pdf">Academic site PDF</a><a href="https://arxiv.org/abs/1708.07175">arXiv 1708.07175</a></div>
+
+<section class="record"><h3><a href="https://zenodo.org/records/23329930">Zenodo 23329930</a> · 1708.07175v3</h3>
+<a href="https://doi.org/10.48550/arXiv.1708.07175">10.48550/arXiv.1708.07175</a>
+
+<ul><li><a href="https://zenodo.org/records/23329930/files/site-1708.07175.pdf">site-1708.07175.pdf</a> <span>6 pages</span> <a href="https://github.com/yspennstate/yspennstate.github.io/blob/697f0d45e1d4d93a8ecc949ea1aa2730b6e29098/papers/1708.07175.pdf">GitHub copy</a></li></ul></section>
+</section>
+<section class="shelf-section"><div class="heading-row"><h2>Connected papers</h2><a href="/math-brain/#connect?from=1708.07175" class="button compact">Find a path</a></div>
+<ul class="shelf-list related-list">
+<li><div><a href="/math-brain/library/z24708074.html">Sperner&#39;s Lemma and Fixed Points of Multivalued Maps on Cubes</a><p>Shared topic · Topological methods · Sperner’s lemma</p></div></li>
+<li><div><a href="/math-brain/library/1811.08454.html">Combinatorial proof of Kakutani&#39;s fixed point theorem</a><p>Shared topic · Topological methods · Sperner’s lemma</p></div></li>
+<li><div><a href="/math-brain/library/z25175311.html">Pebble numbers and simplicial covers of polytopes dual to products of simplices</a><p>Shared topic · Polytopes and triangulations</p></div></li>
+<li><div><a href="/math-brain/library/z25158596.html">Indecomposable polytopes whose decomposable faces are exactly the three-faces</a><p>Shared topic · Polytopes and triangulations</p></div></li>
+<li><div><a href="/math-brain/library/z24810199.html">Pebble sets in convex polygons: triangulations, extra points and multiple covers</a><p>Shared topic · Polytopes and triangulations</p></div></li>
+<li><div><a href="/math-brain/library/z24805435.html">An upper bound theorem for dissections of convex polytopes</a><p>Shared topic · Polytopes and triangulations</p></div></li></ul>
+</section>
+<p class="shelf-note">Connections follow shared topics. Open the source record to check the exact version before citing it.</p>
+</article>
+</main>
+<footer class="wrap"><a class="brand" href="/math-brain/"><img alt="" src="/math-brain/mark.svg" width="30" height="30">Math Brain</a>
+<a href="/math-brain/library/">Paper library</a><a href="/">Yitzchak Shmalo</a><a href="/research.html">Academic bibliography</a>
+<a href="https://github.com/yspennstate">GitHub</a><a href="/math-brain/#about">About the atlas</a></footer>
+</body>
+</html>

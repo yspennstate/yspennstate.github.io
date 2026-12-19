@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The logarithmic factor in the tuned constant-step rate of random reshuffling · Math Brain</title>
+<meta name="description" content="For strongly convex finite sums, the known last-iterate upper bounds for random reshuffling with a constant step size chosen from the number of epochs carry a logarithmic factor, while the…">
+<link rel="canonical" href="https://yspennstate.github.io/math-brain/library/z24143483.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The logarithmic factor in the tuned constant-step rate of random reshuffling">
+<meta property="og:description" content="For strongly convex finite sums, the known last-iterate upper bounds for random reshuffling with a constant step size chosen from the number of epochs carry a logarithmic factor, while the…">
+<meta property="og:url" content="https://yspennstate.github.io/math-brain/library/z24143483.html">
+<link rel="icon" href="/math-brain/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/math-brain/atlas.css">
+<link rel="stylesheet" href="/math-brain/library.css">
+</head>
+<body class="shelf">
+<a class="skip" href="#work">Skip to content</a>
+<header class="bar"><div class="wrap">
+<a class="brand" href="/math-brain/"><img alt="" src="/math-brain/mark.svg" width="46" height="46">Math Brain</a>
+<nav aria-label="Primary"><a href="/math-brain/library/" aria-current="page" class="active">Library</a><a href="/math-brain/">Atlas</a><a href="/math-brain/#ideas">Ideas</a><a href="/math-brain/#guides">Proof guides</a></nav>
+<div class="links"><a class="button compact" href="/math-brain/#collaborate">Collaborate</a></div>
+</div></header>
+<main id="work" class="wrap section" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumbs"><a href="/math-brain/library/">Library</a><span class="sep">/</span><a href="/math-brain/library/subjects/learning.html">Machine learning</a></nav>
+<article>
+<div class="entry-head">
+<p class="meta">Archive record · 2026</p>
+<h1>The logarithmic factor in the tuned constant-step rate of random reshuffling</h1><p class="authors">Yitzchak Shmalo</p>
+</div>
+<div class="entry-tools">
+<div class="chips"><a href="/math-brain/#topic/Training%20dynamics" class="chip">Training dynamics</a></div>
+<div class="actions"><a href="/math-brain/#paper/z24143483" class="button">Open reader</a><a href="https://zenodo.org/records/24143483/files/rr-constant-step-log-factor.pdf" class="button primary">Read PDF</a></div>
+</div>
+
+<section class="shelf-section shelf-overview"><h2>Author abstract</h2><p class="paper-overview" dir="auto">For strongly convex finite sums, the known last-iterate upper bounds for random reshuffling with a constant step size chosen from the number of epochs carry a logarithmic factor, while the known lower bounds carry none. We show that for constant steps the factor cannot be removed. On a one-dimensional sum of <span class="formula" title="n_1"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">n_1</annotation></semantics></math></span> quadratic and <span class="formula" title="n-n_1"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><msub><mi>n</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">n-n_1</annotation></semantics></math></span> linear components, with average curvature <span class="formula" title="\mu"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi></mrow><annotation encoding="application/x-tex">\mu</annotation></semantics></math></span>, gradient bound <span class="formula" title="G"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi></mrow><annotation encoding="application/x-tex">G</annotation></semantics></math></span> at the minimiser and initial distance <span class="formula" title="D"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi></mrow><annotation encoding="application/x-tex">D</annotation></semantics></math></span>, every constant step <span class="formula" title="\gamma\le 1/L"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo>≤</mo><mn>1</mn><mi mathvariant="normal">/</mi><mi>L</mi></mrow><annotation encoding="application/x-tex">\gamma\le 1/L</annotation></semantics></math></span> leaves <span class="formula" title="\mathbb{E} F(x_K)-F^*\ge G^2(\Lambda-\ln\Lambda)^2/(512\,\mu T^2)"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="double-struck">E</mi><mi>F</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mi>K</mi></msub><mo stretchy="false">)</mo><mo>−</mo><msup><mi>F</mi><mo>∗</mo></msup><mo>≥</mo><msup><mi>G</mi><mn>2</mn></msup><mo stretchy="false">(</mo><mi mathvariant="normal">Λ</mi><mo>−</mo><mi>ln</mi><mo>⁡</mo><mi mathvariant="normal">Λ</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>512</mn><mtext> </mtext><mi>μ</mi><msup><mi>T</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathbb{E} F(x_K)-F^*\ge G^2(\Lambda-\ln\Lambda)^2/(512\,\mu T^2)</annotation></semantics></math></span> after <span class="formula" title="K"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi></mrow><annotation encoding="application/x-tex">K</annotation></semantics></math></span> epochs, where <span class="formula" title="T=nK"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mi>n</mi><mi>K</mi></mrow><annotation encoding="application/x-tex">T=nK</annotation></semantics></math></span> and <span class="formula" title="\Lambda=\ln(\mu TD/G)"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Λ</mi><mo>=</mo><mi>ln</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>μ</mi><mi>T</mi><mi>D</mi><mi mathvariant="normal">/</mi><mi>G</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Lambda=\ln(\mu TD/G)</annotation></semantics></math></span>, while the step <span class="formula" title="\gamma=\Lambda/(\mu T)"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo>=</mo><mi mathvariant="normal">Λ</mi><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mi>μ</mi><mi>T</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\gamma=\Lambda/(\mu T)</annotation></semantics></math></span> gives at most <span class="formula" title="G^2\Lambda^2(1+o(1))/(8\mu T^2)"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>G</mi><mn>2</mn></msup><msup><mi mathvariant="normal">Λ</mi><mn>2</mn></msup><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>o</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>8</mn><mi>μ</mi><msup><mi>T</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">G^2\Lambda^2(1+o(1))/(8\mu T^2)</annotation></semantics></math></span> once <span class="formula" title="K"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi></mrow><annotation encoding="application/x-tex">K</annotation></semantics></math></span> is large compared with <span class="formula" title="n_1\Lambda"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mn>1</mn></msub><mi mathvariant="normal">Λ</mi></mrow><annotation encoding="application/x-tex">n_1\Lambda</annotation></semantics></math></span>. The proof computes one epoch exactly: the stationary mean of the epoch-end iterate is <span class="formula" title="\gamma G\varphi/2"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mi>G</mi><mi>φ</mi><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\gamma G\varphi/2</annotation></semantics></math></span>, where <span class="formula" title="\varphi"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>φ</mi></mrow><annotation encoding="application/x-tex">\varphi</annotation></semantics></math></span> is a weighted mean lying between <span class="formula" title="(1-\gamma L)^{n_1-1}"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>γ</mi><mi>L</mi><msup><mo stretchy="false">)</mo><mrow><msub><mi>n</mi><mn>1</mn></msub><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">(1-\gamma L)^{n_1-1}</annotation></semantics></math></span> and <span class="formula" title="1"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn></mrow><annotation encoding="application/x-tex">1</annotation></semantics></math></span>, and the epoch variance reduces to the variance of a Mann–Whitney statistic. The bound concerns the worst starting point: from the other side of the minimiser a tuned step can cancel the transient against the bias, while a start of random sign keeps the bound for every step.</p><p class="abstract-credit"><span>Abstract by Yitzchak Shmalo</span> · <a href="https://zenodo.org/records/24143483">Zenodo 24143483</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · DataCite metadata. Typesetting adjusted for this page.</p></section>
+
+<section class="shelf-section editions">
+<h2>Sources and versions</h2>
+
+
+<section class="record"><h3><a href="https://zenodo.org/records/24143483">Zenodo 24143483</a></h3>
+<a href="https://doi.org/10.5281/zenodo.24143483">10.5281/zenodo.24143483</a>
+
+<ul><li><a href="https://zenodo.org/records/24143483/files/rr-constant-step-log-factor.pdf">rr-constant-step-log-factor.pdf</a> <span>6 pages</span></li></ul></section>
+</section>
+<section class="shelf-section"><div class="heading-row"><h2>Connected papers</h2><a href="/math-brain/#connect?from=z24143483" class="button compact">Find a path</a></div>
+<ul class="shelf-list related-list">
+<li><div><a href="/math-brain/library/z25159512.html">Positive-loss empirical local minima for planar ReLU networks with a linear skip</a><p>Shared topic · Training dynamics</p></div></li>
+<li><div><a href="/math-brain/library/z25159377.html">Almost-sure recovery in depth-three matrix factorization of size two</a><p>Shared topic · Training dynamics</p></div></li>
+<li><div><a href="/math-brain/library/z25159112.html">Fixed-step AdaGrad selects the larger weight in a cubic diagonal model</a><p>Shared topic · Training dynamics</p></div></li>
+<li><div><a href="/math-brain/library/z25158899.html">Fixed-step gradient descent reaches the flow limit in an untied cubic diagonal network</a><p>Shared topic · Training dynamics</p></div></li>
+<li><div><a href="/math-brain/library/z24272919.html">Avoiding degenerate saddles of the homogeneous cost of deep linear networks</a><p>Shared topic · Training dynamics</p></div></li>
+<li><div><a href="/math-brain/library/z24270764.html">Gradient flow for deep factored scalar linear attention learns multi-step gradient descent</a><p>Shared topic · Training dynamics</p></div></li></ul>
+</section>
+<p class="shelf-note">Connections follow shared topics. Open the source record to check the exact version before citing it.</p>
+</article>
+</main>
+<footer class="wrap"><a class="brand" href="/math-brain/"><img alt="" src="/math-brain/mark.svg" width="30" height="30">Math Brain</a>
+<a href="/math-brain/library/">Paper library</a><a href="/">Yitzchak Shmalo</a><a href="/research.html">Academic bibliography</a>
+<a href="https://github.com/yspennstate">GitHub</a><a href="/math-brain/#about">About the atlas</a></footer>
+</body>
+</html>

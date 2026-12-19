@@ -151,3 +151,20 @@ export function updateEntry(p,changes){
   catch { notify('Storage unavailable. Export your notes before leaving.'); return false; }
 }
 export const saveButton = p => `<button class="button save" data-save="${esc(p.id)}" aria-pressed="${Boolean(entry(p).bookmark)}">${icon('save',17)}${entry(p).bookmark?'Saved':'Save'}</button>`;
+
+export function editionText(r){
+  const v=String(r.version||'').trim();
+  if(!v)return '';
+  return /^(\d+\.){0,3}\d+$/.test(v)?'v'+v:v;
+}
+
+export function abstractCredit(p){
+  const info=p.abstractSource;
+  if(!info)return '';
+  const record=p.records?.find(r=>String(r.id)===String(info.record));
+  if(!record)return '';
+  const license=info.license==='cc-by-4.0'?'<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>':'';
+  const identity=record.authors||p.authors;
+  const id=record.id;
+  return `<p class="abstract-credit"><span>Abstract by ${esc(identity)}</span> · <a href="${esc(zenURL(record))}">Zenodo ${esc(id)}</a>${license?' · '+license:''} · ${info.via==='datacite'?'DataCite metadata':'Public record'}. ${info.reformatted?'Typesetting adjusted for this page.':''}</p>`;
+}

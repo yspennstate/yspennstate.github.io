@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Truncating Singular Values Below the Noise Level · Math Brain</title>
+<meta name="description" content="Let W = S+R, where S is an N × M matrix of fixed rank and R has independent N(0,1/N) entries, with M/N → c ∈ (0,∞), so that ‖R‖ → 1+√c. Let W_T keep the singular values of W above a cutoff…">
+<link rel="canonical" href="https://yspennstate.github.io/math-brain/library/z24371056.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Truncating Singular Values Below the Noise Level">
+<meta property="og:description" content="Let W = S+R, where S is an N × M matrix of fixed rank and R has independent N(0,1/N) entries, with M/N → c ∈ (0,∞), so that ‖R‖ → 1+√c. Let W_T keep the singular values of W above a cutoff…">
+<meta property="og:url" content="https://yspennstate.github.io/math-brain/library/z24371056.html">
+<link rel="icon" href="/math-brain/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/math-brain/atlas.css">
+<link rel="stylesheet" href="/math-brain/library.css">
+</head>
+<body class="shelf">
+<a class="skip" href="#work">Skip to content</a>
+<header class="bar"><div class="wrap">
+<a class="brand" href="/math-brain/"><img alt="" src="/math-brain/mark.svg" width="46" height="46">Math Brain</a>
+<nav aria-label="Primary"><a href="/math-brain/library/" aria-current="page" class="active">Library</a><a href="/math-brain/">Atlas</a><a href="/math-brain/#ideas">Ideas</a><a href="/math-brain/#guides">Proof guides</a></nav>
+<div class="links"><a class="button compact" href="/math-brain/#collaborate">Collaborate</a></div>
+</div></header>
+<main id="work" class="wrap section" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumbs"><a href="/math-brain/library/">Library</a><span class="sep">/</span><a href="/math-brain/library/subjects/matrices.html">Matrix theory</a></nav>
+<article>
+<div class="entry-head">
+<p class="meta">Archive record · 2026</p>
+<h1>Truncating Singular Values Below the Noise Level</h1><p class="authors">Yitzchak Shmalo</p>
+</div>
+<div class="entry-tools">
+<div class="chips"><a href="/math-brain/#topic/Singular%20values" class="chip">Singular values</a><a href="/math-brain/#topic/Spectral%20pruning" class="chip">Spectral pruning</a></div>
+<div class="actions"><a href="/math-brain/#paper/z24371056" class="button">Open reader</a><a href="https://zenodo.org/records/24371056/files/truncated-svd-below-noise-level.pdf" class="button primary">Read PDF</a></div>
+</div>
+
+<section class="shelf-section shelf-overview"><h2>Author abstract</h2><p class="paper-overview" dir="auto">Let W = S+R, where S is an N × M matrix of fixed rank and R has independent N(0,1/N) entries, with M/N → c ∈ (0,∞), so that ‖R‖ → 1+√c. Let W_T keep the singular values of W above a cutoff T&gt;1+√c and set the others to zero. Each singular value θ&gt;c^(1/4) of S produces a singular value of W near y(θ) = √((θ²+1)(θ²+c))/θ. When the singular values of S are distinct and no θ&gt;c^(1/4) satisfies y(θ) = T, the almost sure limit of ‖W_T-S‖, which the argument of Gavish and Donoho gives from results of Benaych-Georges and Nadakuditi, is the largest of several numbers, one for each singular value of S. We show that the number belonging to a θ&gt;c^(1/4) with y(θ)&gt;T is less than 1+√c, whatever its size. Hence the limit, and the limits of ‖(W_T-S)v‖ and ‖u^T(W_T-S)‖ for the singular vectors u, v of S, are below 1+√c if and only if every singular value θ ≥ 1+√c of S has y(θ)&gt;T. For every cutoff in (1+√c, y(1+√c)) the limit of ‖W_T-S‖ is below 1+√c for every such S, with a bound that does not depend on S; for every cutoff above y(1+√c) some S of rank one gives a limit above 1+√c. The interval, (2,5/2) for square matrices, contains the cutoff that Gavish and Donoho found optimal for the mean squared error. For Gaussian noise this answers a question of Berlyand, Sandier, Shmalo and Zhang on truncating random weight matrices.</p><p class="abstract-credit"><span>Abstract by Yitzchak Shmalo</span> · <a href="https://zenodo.org/records/24371056">Zenodo 24371056</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · DataCite metadata. </p></section>
+
+<section class="shelf-section editions">
+<h2>Sources and versions</h2>
+
+
+<section class="record"><h3><a href="https://zenodo.org/records/24371056">Zenodo 24371056</a></h3>
+<a href="https://doi.org/10.5281/zenodo.24371056">10.5281/zenodo.24371056</a>
+
+<ul><li><a href="https://zenodo.org/records/24371056/files/truncated-svd-below-noise-level.pdf">truncated-svd-below-noise-level.pdf</a> <span>11 pages</span> <a href="https://github.com/yspennstate/truncated-svd-below-noise-level/blob/ab5e3d8215f0ee4dcea44839735167e03cfb84a0/main.pdf">GitHub copy</a></li></ul></section>
+</section>
+<section class="shelf-section"><div class="heading-row"><h2>Connected papers</h2><a href="/math-brain/#connect?from=z24371056" class="button compact">Find a path</a></div>
+<ul class="shelf-list related-list">
+<li><div><a href="/math-brain/library/2303.08986.html">Deep learning weight pruning with RMT-SVD: increasing accuracy and reducing overfitting</a><p>Shared topic · Singular values · Spectral pruning</p></div></li>
+<li><div><a href="/math-brain/library/2310.03165.html">Enhancing accuracy in deep learning using random matrix theory</a><p>Shared topic · Singular values · Spectral pruning</p></div></li>
+<li><div><a href="/math-brain/library/2503.01922.html">Pruning deep neural networks via a combination of the Marchenko-Pastur distribution and regularization</a><p>Shared topic · Singular values · Spectral pruning</p></div></li>
+<li><div><a href="/math-brain/library/2606.02608.html">Pruning deep neural networks via the Marchenko-Pastur distribution</a><p>Shared topic · Singular values · Spectral pruning</p></div></li>
+<li><div><a href="/math-brain/library/dissertation.html">Applications of random matrix theory to deep learning</a><p>Shared topic · Spectral pruning</p></div></li>
+<li><div><a href="/math-brain/library/z24364114.html">The least singular value of polynomials in Ginibre matrices at the constant term</a><p>Shared topic · Singular values</p></div></li></ul>
+</section>
+<p class="shelf-note">Connections follow shared topics. Open the source record to check the exact version before citing it.</p>
+</article>
+</main>
+<footer class="wrap"><a class="brand" href="/math-brain/"><img alt="" src="/math-brain/mark.svg" width="30" height="30">Math Brain</a>
+<a href="/math-brain/library/">Paper library</a><a href="/">Yitzchak Shmalo</a><a href="/research.html">Academic bibliography</a>
+<a href="https://github.com/yspennstate">GitHub</a><a href="/math-brain/#about">About the atlas</a></footer>
+</body>
+</html>

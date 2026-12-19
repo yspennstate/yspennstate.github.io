@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Combinatorial proof of Kakutani&#39;s fixed point theorem · Math Brain</title>
+<meta name="description" content="We give a combinatorial proof of Kakutani&#39;s fixed point theorem for upper semicontinuous set-valued maps with nonempty compact convex values, based on a generalization of Sperner&#39;s lemma,…">
+<link rel="canonical" href="https://yspennstate.github.io/math-brain/library/1811.08454.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Combinatorial proof of Kakutani&#39;s fixed point theorem">
+<meta property="og:description" content="We give a combinatorial proof of Kakutani&#39;s fixed point theorem for upper semicontinuous set-valued maps with nonempty compact convex values, based on a generalization of Sperner&#39;s lemma,…">
+<meta property="og:url" content="https://yspennstate.github.io/math-brain/library/1811.08454.html">
+<link rel="icon" href="/math-brain/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/math-brain/atlas.css">
+<link rel="stylesheet" href="/math-brain/library.css">
+</head>
+<body class="shelf">
+<a class="skip" href="#work">Skip to content</a>
+<header class="bar"><div class="wrap">
+<a class="brand" href="/math-brain/"><img alt="" src="/math-brain/mark.svg" width="46" height="46">Math Brain</a>
+<nav aria-label="Primary"><a href="/math-brain/library/" aria-current="page" class="active">Library</a><a href="/math-brain/">Atlas</a><a href="/math-brain/#ideas">Ideas</a><a href="/math-brain/#guides">Proof guides</a></nav>
+<div class="links"><a class="button compact" href="/math-brain/#collaborate">Collaborate</a></div>
+</div></header>
+<main id="work" class="wrap section" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumbs"><a href="/math-brain/library/">Library</a><span class="sep">/</span><a href="/math-brain/library/subjects/geometry.html">Geometry &amp; topology</a></nav>
+<article>
+<div class="entry-head">
+<p class="meta">Research · 2018</p>
+<h1>Combinatorial proof of Kakutani&#39;s fixed point theorem</h1><p class="authors">Yitzchak Shmalo</p>
+</div>
+<div class="entry-tools">
+<div class="chips"><a href="/math-brain/#topic/Fixed%20points" class="chip">Fixed points</a><a href="/math-brain/#topic/Topological%20methods" class="chip">Topological methods</a><a href="/math-brain/#topic/Sperner%E2%80%99s%20lemma" class="chip">Sperner’s lemma</a></div>
+<div class="actions"><a href="/math-brain/#paper/1811.08454" class="button">Interactive proof guide</a><a href="https://yspennstate.github.io/papers/1811.08454.pdf" class="button primary">Read PDF</a></div>
+</div>
+
+<section class="shelf-section shelf-overview"><h2>Overview</h2><p class="paper-overview" dir="auto">We give a combinatorial proof of Kakutani&#39;s fixed point theorem for upper semicontinuous set-valued maps with nonempty compact convex values, based on a generalization of Sperner&#39;s lemma, avoiding the usual passage through Brouwer&#39;s theorem and approximation by single-valued maps.</p></section>
+<section class="shelf-section paper-guide">
+<h2>What replaces the crossing of a function and the diagonal?</h2>
+<p>For a set-valued map the target is membership. A fixed point is any x for which the vertical slice F(x) includes the height x.</p>
+
+<ol><li id="step-1"><h3>Replace equality</h3>
+<p>A function has a single output. Kakutani allows a nonempty, compact, convex set of outputs. On an interval these sets are closed intervals, so a fixed point can lie anywhere the shaded graph meets the diagonal.</p>
+<div class="actions"><a href="https://yspennstate.github.io/papers/1811.08454.pdf#page=4">Theorem 2.5 · PDF p. 4</a> <a href="/math-brain/#paper/1811.08454?step=1">Interactive step 1</a>
+<a href="/math-brain/#idea/correspondence" class="chip">Set-valued map</a></div>
+</li>
+<li id="step-2"><h3>Label directions</h3>
+<p>On a cube the paper uses signs of displacement vectors between a point and a possible image. Direction labels encode which way a putative fixed point could lie. A vertex that already belongs to its image ends the search.</p>
+<div class="actions"><a href="https://yspennstate.github.io/papers/1811.08454.pdf#page=11">Section 4 · PDF p. 11</a> <a href="/math-brain/#paper/1811.08454?step=2">Interactive step 2</a>
+<a href="/math-brain/#idea/direction-label" class="chip">Direction labels</a></div>
+</li>
+<li id="step-3"><h3>Refine the cells</h3>
+<p>Apply the hyperplane labeling argument on finer subdivisions. The proof handles the labels on faces before extracting cells whose directions cannot all be separated to one side.</p>
+<div class="actions"><a href="https://yspennstate.github.io/papers/1811.08454.pdf#page=8">Theorem 3.4 · PDF p. 8</a> <a href="/math-brain/#paper/1811.08454?step=3">Interactive step 3</a>
+</div>
+</li>
+<li id="step-4"><h3>Pass to a limit</h3>
+<p>Subcells shrink while the cube stays compact. If a limit point were outside its compact convex image, a separating hyperplane would distinguish the point from that entire image. Upper semicontinuity keeps this separation near the point and contradicts the labeling conclusion.</p>
+<div class="actions"><a href="https://yspennstate.github.io/papers/1811.08454.pdf#page=12">End of the proof of Theorem 4.1 · PDF p. 12</a> <a href="/math-brain/#paper/1811.08454?step=4">Interactive step 4</a>
+<a href="/math-brain/#idea/separation" class="chip">Strict separation</a> <a href="/math-brain/#idea/upper-semicontinuity" class="chip">Upper semicontinuity</a></div>
+</li></ol>
+<h3><a href="https://yspennstate.github.io/papers/1811.08454.pdf#page=11">Theorem 4.1 · Kakutani on a cube</a></h3><p>An upper semicontinuous map from a closed finite-dimensional cube to its nonempty compact convex subsets has a point x with x ∈ F(x).</p><p>Convexity fills the gaps between possible outputs. Upper semicontinuity prevents nearby output sets from suddenly escaping a neighborhood of the limiting image. Together these features let the separation argument survive refinement.</p>
+<p class="scope">The interval model is a continuous family of closed bands. It illustrates membership and the role of convexity. The proof covers higher dimensions and upper semicontinuous maps.</p>
+</section>
+<section class="shelf-section editions">
+<h2>Sources and versions</h2>
+<div class="actions"><a href="https://yspennstate.github.io/papers/1811.08454.pdf">Academic site PDF</a><a href="https://arxiv.org/abs/1811.08454">arXiv 1811.08454</a></div>
+
+<section class="record"><h3><a href="https://zenodo.org/records/23329919">Zenodo 23329919</a> · 1811.08454v1</h3>
+<a href="https://doi.org/10.48550/arXiv.1811.08454">10.48550/arXiv.1811.08454</a>
+
+<ul><li><a href="https://zenodo.org/records/23329919/files/site-1811.08454.pdf">site-1811.08454.pdf</a> <span>16 pages</span> <a href="https://github.com/yspennstate/yspennstate.github.io/blob/697f0d45e1d4d93a8ecc949ea1aa2730b6e29098/papers/1811.08454.pdf">GitHub copy</a></li></ul></section>
+</section>
+<section class="shelf-section"><div class="heading-row"><h2>Connected papers</h2><a href="/math-brain/#connect?from=1811.08454" class="button compact">Find a path</a></div>
+<ul class="shelf-list related-list">
+<li><div><a href="/math-brain/library/z24708074.html">Sperner&#39;s Lemma and Fixed Points of Multivalued Maps on Cubes</a><p>Shared topic · Fixed points · Topological methods · Sperner’s lemma</p></div></li>
+<li><div><a href="/math-brain/library/1708.07175.html">A proof of Atanassov&#39;s conjecture and other generalizations of Sperner&#39;s lemma</a><p>Shared topic · Topological methods · Sperner’s lemma</p></div></li>
+<li><div><a href="/math-brain/library/z24661211.html">Browder&#39;s theorem over noncompact parameter spaces</a><p>Shared topic · Fixed points · Topological methods</p></div></li>
+<li><div><a href="/math-brain/library/z24708054.html">The Sharp Selection Residual for Set-Valued Maps on the Three-Cube</a><p>Shared topic · Fixed points · Topological methods</p></div></li>
+<li><div><a href="/math-brain/library/z25181554.html">Coarse zeros and the boundary of a ball</a><p>Shared topic · Topological methods</p></div></li>
+<li><div><a href="/math-brain/library/z24646020.html">Colorful neighborhood KKMS theorems on products of simplices</a><p>Shared topic · Topological methods</p></div></li></ul>
+</section>
+<p class="shelf-note">Connections follow shared topics. Open the source record to check the exact version before citing it.</p>
+</article>
+</main>
+<footer class="wrap"><a class="brand" href="/math-brain/"><img alt="" src="/math-brain/mark.svg" width="30" height="30">Math Brain</a>
+<a href="/math-brain/library/">Paper library</a><a href="/">Yitzchak Shmalo</a><a href="/research.html">Academic bibliography</a>
+<a href="https://github.com/yspennstate">GitHub</a><a href="/math-brain/#about">About the atlas</a></footer>
+</body>
+</html>

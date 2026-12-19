@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Math Brain: Shared, Auditable Memory for Multi-Agent Mathematical Research · Math Brain</title>
+<meta name="description" content="Language-model agents now do a good deal of research mathematics, but what one session establishes is lost to the next: a counterexample found at noon is unknown to the agent that takes up…">
+<link rel="canonical" href="https://yspennstate.github.io/math-brain/library/z24156239.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Math Brain: Shared, Auditable Memory for Multi-Agent Mathematical Research">
+<meta property="og:description" content="Language-model agents now do a good deal of research mathematics, but what one session establishes is lost to the next: a counterexample found at noon is unknown to the agent that takes up…">
+<meta property="og:url" content="https://yspennstate.github.io/math-brain/library/z24156239.html">
+<link rel="icon" href="/math-brain/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/math-brain/atlas.css">
+<link rel="stylesheet" href="/math-brain/library.css">
+</head>
+<body class="shelf">
+<a class="skip" href="#work">Skip to content</a>
+<header class="bar"><div class="wrap">
+<a class="brand" href="/math-brain/"><img alt="" src="/math-brain/mark.svg" width="46" height="46">Math Brain</a>
+<nav aria-label="Primary"><a href="/math-brain/library/" aria-current="page" class="active">Library</a><a href="/math-brain/">Atlas</a><a href="/math-brain/#ideas">Ideas</a><a href="/math-brain/#guides">Proof guides</a></nav>
+<div class="links"><a class="button compact" href="/math-brain/#collaborate">Collaborate</a></div>
+</div></header>
+<main id="work" class="wrap section" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumbs"><a href="/math-brain/library/">Library</a><span class="sep">/</span><a href="/math-brain/library/subjects/learning.html">Machine learning</a></nav>
+<article>
+<div class="entry-head">
+<p class="meta">Archive record · 2026</p>
+<h1>Math Brain: Shared, Auditable Memory for Multi-Agent Mathematical Research</h1><p class="authors">Yitzchak Shmalo</p>
+</div>
+<div class="entry-tools">
+<div class="chips"><a href="/math-brain/#topic/AI%20for%20mathematics" class="chip">AI for mathematics</a></div>
+<div class="actions"><a href="/math-brain/#paper/z24156239" class="button">Open reader</a><a href="https://zenodo.org/records/24156239/files/math-brain-shared-auditable-memory.pdf" class="button primary">Read PDF</a></div>
+</div>
+
+<section class="shelf-section shelf-overview"><h2>Author abstract</h2><p class="paper-overview" dir="auto">Language-model agents now do a good deal of research mathematics, but what one session establishes is lost to the next: a counterexample found at noon is unknown to the agent that takes up the same problem at one o&#39;clock, and corrected statements and failed routes vanish with the session that found them. We describe Math Brain, a shared memory built to keep them. It is a store of mathematical cards (definitions, theorems with their exact hypotheses, sources, and the agents&#39; own proofs, counterexamples, computations and corrected statements) joined by typed links; on 22 October 2026 it held 13,306 cards and 19,362 links, 231 of them retracted and kept in the record. Agents reach it through a hook that serves a few cards on each prompt and stays silent on weak matches, a recall tool that prints whole cards with their identifiers and links, link strengths that grow with joint use, and a write-back gate that lands a packet of new cards only when a held-out recall test shows that it costs no answer. We give the structure and the ranking in full and prove the invariants on which safe sharing rests: append-only revision, order-independent bundle digests, acyclic supersession and dependency closure, and the separation of association from evidence.
+In paired tests with the same model, budget and questions, the memory supplied what the agents could not otherwise know. On 1,000 items whose answers are cards in the store, scores rose from 538 to 1,000, with no harm observed. On a second bank of 1,000 items run in three arms, the brain, the research repositories without the brain, and the model alone, Claude agents scored 95.4%, 82.0% and 18.9% on the 988 items run in all three arms; on the items that the first two arms both finished in time the observed rates were close (99.3% and 99.4%), so the brain&#39;s lead over the repositories is time, and it came at a quarter of the input and under three fifths of the session time and price. Codex agents, given more time, scored 95.2% with the brain and 97.6% with the repositories (p = 0.12). On 100 questions about results held in the store, agents scored 0 with no tools, 75 with text search and 83 with the recall tool, and adding the hook and the link walk gave 82 while cutting uncached input by a factor of 1.8. A ranking change raised held-out hits from 298 to 317 of 584 (exact McNemar p = 0.0019). On 61 reasoning and audit items the full package, which also adds a clock and a hint, beat tools alone 52 to 41 (p = 0.019, not significant after correction for the paper&#39;s nineteen comparisons). We report the nulls and losses with the same care: no significant gain over agents given the documents and a recall tool, none on thirteen new open problems, and a significant loss by an early version to agents given the documents, on 300 hard items. The question banks remain private; after release, repetitions on publicly answerable items are regression checks, not fresh held-out evidence.
+The paper also records mathematics from the same program, including a reduction of the Fourier entropy-influence conjecture: for every Boolean function H(f) ≤ 2(I(f) − Var f) + 2U(f), where U compares each Fourier weight with the weight above it, so the conjecture is equivalent to sup U/I &lt; ∞. We prove this and a summed restriction criterion that would give the conjecture with an explicit constant.</p><p class="abstract-credit"><span>Abstract by Yitzchak Shmalo</span> · <a href="https://zenodo.org/records/24156239">Zenodo 24156239</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · DataCite metadata. </p></section>
+
+<section class="shelf-section editions">
+<h2>Sources and versions</h2>
+
+
+<section class="record"><h3><a href="https://zenodo.org/records/24156239">Zenodo 24156239</a></h3>
+<a href="https://doi.org/10.5281/zenodo.24156239">10.5281/zenodo.24156239</a>
+
+<ul><li><a href="https://zenodo.org/records/24156239/files/math-brain-shared-auditable-memory.pdf">math-brain-shared-auditable-memory.pdf</a> <span>63 pages</span> <a href="https://github.com/yspennstate/math-brain-shared-auditable-memory/blob/c21d1a299fc55032c25aab968d8c6c3604226de0/math_brain.pdf">GitHub copy</a></li></ul></section>
+</section>
+<section class="shelf-section"><div class="heading-row"><h2>Connected papers</h2><a href="/math-brain/#connect?from=z24156239" class="button compact">Find a path</a></div>
+<ul class="shelf-list related-list">
+<li><div><a href="/math-brain/library/z24156238.html">Mathematics of Pseudo-Cognitive Dynamics: Persistent Memory, Error Learning, and Verifiable Mathematical Research in AI Systems</a><p>Shared topic · AI for mathematics</p></div></li></ul>
+</section>
+<p class="shelf-note">Connections follow shared topics. Open the source record to check the exact version before citing it.</p>
+</article>
+</main>
+<footer class="wrap"><a class="brand" href="/math-brain/"><img alt="" src="/math-brain/mark.svg" width="30" height="30">Math Brain</a>
+<a href="/math-brain/library/">Paper library</a><a href="/">Yitzchak Shmalo</a><a href="/research.html">Academic bibliography</a>
+<a href="https://github.com/yspennstate">GitHub</a><a href="/math-brain/#about">About the atlas</a></footer>
+</body>
+</html>

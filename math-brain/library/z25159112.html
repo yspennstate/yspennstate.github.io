@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixed-step AdaGrad selects the larger weight in a cubic diagonal model · Math Brain</title>
+<meta name="description" content="Bartolomaeus and Rauhut describe the limits of gradient descent on deep diagonal linear networks and propose extending the analysis to adaptive methods such as AdaGrad. We treat the smallest…">
+<link rel="canonical" href="https://yspennstate.github.io/math-brain/library/z25159112.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Fixed-step AdaGrad selects the larger weight in a cubic diagonal model">
+<meta property="og:description" content="Bartolomaeus and Rauhut describe the limits of gradient descent on deep diagonal linear networks and propose extending the analysis to adaptive methods such as AdaGrad. We treat the smallest…">
+<meta property="og:url" content="https://yspennstate.github.io/math-brain/library/z25159112.html">
+<link rel="icon" href="/math-brain/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/math-brain/atlas.css">
+<link rel="stylesheet" href="/math-brain/library.css">
+</head>
+<body class="shelf">
+<a class="skip" href="#work">Skip to content</a>
+<header class="bar"><div class="wrap">
+<a class="brand" href="/math-brain/"><img alt="" src="/math-brain/mark.svg" width="46" height="46">Math Brain</a>
+<nav aria-label="Primary"><a href="/math-brain/library/" aria-current="page" class="active">Library</a><a href="/math-brain/">Atlas</a><a href="/math-brain/#ideas">Ideas</a><a href="/math-brain/#guides">Proof guides</a></nav>
+<div class="links"><a class="button compact" href="/math-brain/#collaborate">Collaborate</a></div>
+</div></header>
+<main id="work" class="wrap section" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumbs"><a href="/math-brain/library/">Library</a><span class="sep">/</span><a href="/math-brain/library/subjects/learning.html">Machine learning</a></nav>
+<article>
+<div class="entry-head">
+<p class="meta">Archive record · 2026</p>
+<h1>Fixed-step AdaGrad selects the larger weight in a cubic diagonal model</h1><p class="authors">Yitzchak Shmalo</p>
+</div>
+<div class="entry-tools">
+<div class="chips"><a href="/math-brain/#topic/Training%20dynamics" class="chip">Training dynamics</a></div>
+<div class="actions"><a href="/math-brain/#paper/z25159112" class="button">Open reader</a><a href="https://zenodo.org/records/25159112/files/fixed-step-adagrad-selects-the-larger-weight-in-a-cubic-diagonal-model.pdf" class="button primary">Read PDF</a></div>
+</div>
+
+<section class="shelf-section shelf-overview"><h2>Author abstract</h2><p class="paper-overview" dir="auto">Bartolomaeus and Rauhut describe the limits of gradient descent on deep diagonal linear networks and propose extending the analysis to adaptive methods such as AdaGrad. We treat the smallest case of this question: a depth-three diagonal model with one observation and two features of weights 1 and r&gt;1, trained by diagonal AdaGrad with a fixed regularizer ε&gt;0 and a fixed step, from the initialization (s,s). We prove that for every step below an explicit bound the iterates converge to an interpolating point, and that as s → 0 the second feature carries the whole prediction while the first parameter is asymptotic to rs/(r-1). This is the selection made by gradient flow. The proof compares the reciprocals of the two coordinates, whose decrements differ from those of gradient flow by terms that sum to O(log (1/s)).</p><p class="abstract-credit"><span>Abstract by Yitzchak Shmalo</span> · <a href="https://zenodo.org/records/25159112">Zenodo 25159112</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · DataCite metadata. </p></section>
+
+<section class="shelf-section editions">
+<h2>Sources and versions</h2>
+
+
+<section class="record"><h3><a href="https://zenodo.org/records/25159112">Zenodo 25159112</a> · v2</h3>
+<a href="https://doi.org/10.5281/zenodo.25159112">10.5281/zenodo.25159112</a>
+
+<ul><li><a href="https://zenodo.org/records/25159112/files/fixed-step-adagrad-selects-the-larger-weight-in-a-cubic-diagonal-model.pdf">fixed-step-adagrad-selects-the-larger-weight-in-a-cubic-diagonal-model.pdf</a> <span>6 pages</span> <a href="https://github.com/yspennstate/fixed-step-adagrad-selects-the-larger-weight-in-a-cubic-diagonal-model/blob/dc0a24a3785ca0e0ffdacc0e091843dacafbf8b9/fixed-step-adagrad-selects-the-larger-weight-in-a-cubic-diagonal-model.pdf">GitHub copy</a></li></ul></section>
+</section>
+<section class="shelf-section"><div class="heading-row"><h2>Connected papers</h2><a href="/math-brain/#connect?from=z25159112" class="button compact">Find a path</a></div>
+<ul class="shelf-list related-list">
+<li><div><a href="/math-brain/library/z25159512.html">Positive-loss empirical local minima for planar ReLU networks with a linear skip</a><p>Shared topic · Training dynamics</p></div></li>
+<li><div><a href="/math-brain/library/z25159377.html">Almost-sure recovery in depth-three matrix factorization of size two</a><p>Shared topic · Training dynamics</p></div></li>
+<li><div><a href="/math-brain/library/z25158899.html">Fixed-step gradient descent reaches the flow limit in an untied cubic diagonal network</a><p>Shared topic · Training dynamics</p></div></li>
+<li><div><a href="/math-brain/library/z24272919.html">Avoiding degenerate saddles of the homogeneous cost of deep linear networks</a><p>Shared topic · Training dynamics</p></div></li>
+<li><div><a href="/math-brain/library/z24270764.html">Gradient flow for deep factored scalar linear attention learns multi-step gradient descent</a><p>Shared topic · Training dynamics</p></div></li>
+<li><div><a href="/math-brain/library/z24215419.html">The conjectured dominating pair for DP-SGD with shuffled batches is not dominating</a><p>Shared topic · Training dynamics</p></div></li></ul>
+</section>
+<p class="shelf-note">Connections follow shared topics. Open the source record to check the exact version before citing it.</p>
+</article>
+</main>
+<footer class="wrap"><a class="brand" href="/math-brain/"><img alt="" src="/math-brain/mark.svg" width="30" height="30">Math Brain</a>
+<a href="/math-brain/library/">Paper library</a><a href="/">Yitzchak Shmalo</a><a href="/research.html">Academic bibliography</a>
+<a href="https://github.com/yspennstate">GitHub</a><a href="/math-brain/#about">About the atlas</a></footer>
+</body>
+</html>

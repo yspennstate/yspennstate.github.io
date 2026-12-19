@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pruning deep neural networks via a combination of the Marchenko-Pastur distribution and regularization · Math Brain</title>
+<meta name="description" content="Deep neural networks (DNNs) have brought significant advancements in various applications in recent years, such as image recognition, speech recognition, and natural language processing. In…">
+<link rel="canonical" href="https://yspennstate.github.io/math-brain/library/2503.01922.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Pruning deep neural networks via a combination of the Marchenko-Pastur distribution and regularization">
+<meta property="og:description" content="Deep neural networks (DNNs) have brought significant advancements in various applications in recent years, such as image recognition, speech recognition, and natural language processing. In…">
+<meta property="og:url" content="https://yspennstate.github.io/math-brain/library/2503.01922.html">
+<link rel="icon" href="/math-brain/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/math-brain/atlas.css">
+<link rel="stylesheet" href="/math-brain/library.css">
+</head>
+<body class="shelf">
+<a class="skip" href="#work">Skip to content</a>
+<header class="bar"><div class="wrap">
+<a class="brand" href="/math-brain/"><img alt="" src="/math-brain/mark.svg" width="46" height="46">Math Brain</a>
+<nav aria-label="Primary"><a href="/math-brain/library/" aria-current="page" class="active">Library</a><a href="/math-brain/">Atlas</a><a href="/math-brain/#ideas">Ideas</a><a href="/math-brain/#guides">Proof guides</a></nav>
+<div class="links"><a class="button compact" href="/math-brain/#collaborate">Collaborate</a></div>
+</div></header>
+<main id="work" class="wrap section" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumbs"><a href="/math-brain/library/">Library</a><span class="sep">/</span><a href="/math-brain/library/subjects/learning.html">Machine learning</a></nav>
+<article>
+<div class="entry-head">
+<p class="meta">Research · 2025</p>
+<h1>Pruning deep neural networks via a combination of the Marchenko-Pastur distribution and regularization</h1><p class="authors">Leonid Berlyand, Theo Bourdais, Houman Owhadi, Yitzchak Shmalo</p>
+</div>
+<div class="entry-tools">
+<div class="chips"><a href="/math-brain/#topic/Neural%20pruning" class="chip">Neural pruning</a><a href="/math-brain/#topic/Singular%20values" class="chip">Singular values</a><a href="/math-brain/#topic/Spectral%20pruning" class="chip">Spectral pruning</a></div>
+<div class="actions"><a href="/math-brain/#paper/2503.01922" class="button">Open reader</a><a href="https://yspennstate.github.io/papers/2503.01922.pdf" class="button primary">Read PDF</a></div>
+</div>
+
+<section class="shelf-section shelf-overview"><h2>Overview</h2><p class="paper-overview" dir="auto">Deep neural networks (DNNs) have brought significant advancements in various applications in recent years, such as image recognition, speech recognition, and natural language processing. In particular, Vision Transformers (ViTs) have emerged as a powerful class of models in the field of deep learning for image classification. In this work, we propose a novel Random Matrix Theory (RMT)-based method for pruning pre-trained DNNs, based on the sparsification of weights and singular vectors, and apply it to ViTs. RMT provides a robust framework to analyze the statistical properties of large matrices, which has been shown to be crucial for understanding and optimizing the performance of DNNs. We demonstrate that our RMT-based pruning can be used to reduce the number of parameters of ViT models (trained on ImageNet) by 30-50% with less than 1% loss in accuracy. To our knowledge, this represents the state-of-the-art in pruning for these ViT models. Furthermore, we provide a rigorous mathematical underpinning of the above numerical studies, namely we proved a theorem for fully connected DNNs, and other more general DNN structures, describing how the randomness in the weight matrices of a DNN decreases as the weights approach a local or global minimum (during training). We verify this theorem through numerical experiments on fully connected DNNs, providing empirical support for our theoretical findings. Moreover, we prove a theorem that describes how DNN loss decreases as we remove randomness in the weight layers, and show a monotone dependence of the decrease in loss with the amount of randomness that we remove. Our results also provide significant RMT-based insights into the role of regularization during training and pruning.</p></section>
+
+<section class="shelf-section editions">
+<h2>Sources and versions</h2>
+<div class="actions"><a href="https://yspennstate.github.io/papers/2503.01922.pdf">Academic site PDF</a><a href="https://arxiv.org/abs/2503.01922">arXiv 2503.01922</a></div>
+
+<section class="record"><h3><a href="https://zenodo.org/records/23329881">Zenodo 23329881</a> · 2503.01922v2</h3>
+<a href="https://doi.org/10.48550/arXiv.2503.01922">10.48550/arXiv.2503.01922</a>
+
+<ul><li><a href="https://zenodo.org/records/23329881/files/site-2503.01922.pdf">site-2503.01922.pdf</a> <span>54 pages</span> <a href="https://github.com/yspennstate/yspennstate.github.io/blob/697f0d45e1d4d93a8ecc949ea1aa2730b6e29098/papers/2503.01922.pdf">GitHub copy</a></li></ul></section>
+</section>
+<section class="shelf-section"><div class="heading-row"><h2>Connected papers</h2><a href="/math-brain/#connect?from=2503.01922" class="button compact">Find a path</a></div>
+<ul class="shelf-list related-list">
+<li><div><a href="/math-brain/library/2303.08986.html">Deep learning weight pruning with RMT-SVD: increasing accuracy and reducing overfitting</a><p>Shared topic · Neural pruning · Singular values · Spectral pruning</p></div></li>
+<li><div><a href="/math-brain/library/2310.03165.html">Enhancing accuracy in deep learning using random matrix theory</a><p>Shared topic · Neural pruning · Singular values · Spectral pruning</p></div></li>
+<li><div><a href="/math-brain/library/2606.02608.html">Pruning deep neural networks via the Marchenko-Pastur distribution</a><p>Shared topic · Neural pruning · Singular values · Spectral pruning</p></div></li>
+<li><div><a href="/math-brain/library/dissertation.html">Applications of random matrix theory to deep learning</a><p>Shared topic · Neural pruning · Spectral pruning</p></div></li>
+<li><div><a href="/math-brain/library/z24371056.html">Truncating Singular Values Below the Noise Level</a><p>Shared topic · Singular values · Spectral pruning</p></div></li>
+<li><div><a href="/math-brain/library/z24364114.html">The least singular value of polynomials in Ginibre matrices at the constant term</a><p>Shared topic · Singular values</p></div></li></ul>
+</section>
+<p class="shelf-note">Connections follow shared topics. Open the source record to check the exact version before citing it.</p>
+</article>
+</main>
+<footer class="wrap"><a class="brand" href="/math-brain/"><img alt="" src="/math-brain/mark.svg" width="30" height="30">Math Brain</a>
+<a href="/math-brain/library/">Paper library</a><a href="/">Yitzchak Shmalo</a><a href="/research.html">Academic bibliography</a>
+<a href="https://github.com/yspennstate">GitHub</a><a href="/math-brain/#about">About the atlas</a></footer>
+</body>
+</html>

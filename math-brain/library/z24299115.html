@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The heavy-traffic diffusion limit of symmetric queues · Math Brain</title>
+<meta name="description" content="Consider an M/G/1 queue operating under a symmetric service discipline in the sense of Kelly: at queue length $n$ the job in position $i$ receives the fraction $\gamma(n,i)$ of the server,…">
+<link rel="canonical" href="https://yspennstate.github.io/math-brain/library/z24299115.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The heavy-traffic diffusion limit of symmetric queues">
+<meta property="og:description" content="Consider an M/G/1 queue operating under a symmetric service discipline in the sense of Kelly: at queue length $n$ the job in position $i$ receives the fraction $\gamma(n,i)$ of the server,…">
+<meta property="og:url" content="https://yspennstate.github.io/math-brain/library/z24299115.html">
+<link rel="icon" href="/math-brain/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/math-brain/atlas.css">
+<link rel="stylesheet" href="/math-brain/library.css">
+</head>
+<body class="shelf">
+<a class="skip" href="#work">Skip to content</a>
+<header class="bar"><div class="wrap">
+<a class="brand" href="/math-brain/"><img alt="" src="/math-brain/mark.svg" width="46" height="46">Math Brain</a>
+<nav aria-label="Primary"><a href="/math-brain/library/" aria-current="page" class="active">Library</a><a href="/math-brain/">Atlas</a><a href="/math-brain/#ideas">Ideas</a><a href="/math-brain/#guides">Proof guides</a></nav>
+<div class="links"><a class="button compact" href="/math-brain/#collaborate">Collaborate</a></div>
+</div></header>
+<main id="work" class="wrap section" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumbs"><a href="/math-brain/library/">Library</a><span class="sep">/</span><a href="/math-brain/library/subjects/probability.html">Probability</a></nav>
+<article>
+<div class="entry-head">
+<p class="meta">Archive record · 2026</p>
+<h1>The heavy-traffic diffusion limit of symmetric queues</h1><p class="authors">Yitzchak Shmalo</p>
+</div>
+<div class="entry-tools">
+<div class="chips"><a href="/math-brain/#topic/Queueing" class="chip">Queueing</a></div>
+<div class="actions"><a href="/math-brain/#paper/z24299115" class="button">Open reader</a><a href="https://zenodo.org/records/24299115/files/symmetric-queue-heavy-traffic.pdf" class="button primary">Read PDF</a></div>
+</div>
+
+<section class="shelf-section shelf-overview"><h2>Author abstract</h2><p class="paper-overview" dir="auto">Consider an M/G/1 queue operating under a symmetric service discipline in the sense of Kelly: at queue length <span class="formula" title="n"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span> the job in position <span class="formula" title="i"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span> receives the fraction <span class="formula" title="\gamma(n,i)"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo stretchy="false">(</mo><mi>n</mi><mo separator="true">,</mo><mi>i</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\gamma(n,i)</annotation></semantics></math></span> of the server, and an arriving job joins position <span class="formula" title="i"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span> with probability <span class="formula" title="\gamma(n+1,i)"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo stretchy="false">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo separator="true">,</mo><mi>i</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\gamma(n+1,i)</annotation></semantics></math></span>. Zwart conjectured that, for every such discipline and every service law with finite second moment, the queue length started empty and scaled diffusively in heavy traffic converges to the same reflected Brownian motion, the workload limit divided by <span class="formula" title="h=\mathbb E B^2/(2\mathbb E B)"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mi mathvariant="double-struck">E</mi><msup><mi>B</mi><mn>2</mn></msup><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>2</mn><mi mathvariant="double-struck">E</mi><mi>B</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">h=\mathbb E B^2/(2\mathbb E B)</annotation></semantics></math></span>. This was known for processor sharing and for last-come-first-served. We prove the conjecture for every symmetric discipline and every service law with <span class="formula" title="\mathbb E B^2&lt;\infty"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="double-struck">E</mi><msup><mi>B</mi><mn>2</mn></msup><mo>&lt;</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">\mathbb E B^2&lt;\infty</annotation></semantics></math></span>. The proof is a state-space collapse <span class="formula" title="\sup_{s\le r^2T}|W_r(s)-hQ_r(s)|=o_{\mathbb P}(r)"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>s</mi><mo>≤</mo><msup><mi>r</mi><mn>2</mn></msup><mi>T</mi></mrow></msub><mi mathvariant="normal">∣</mi><msub><mi>W</mi><mi>r</mi></msub><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>−</mo><mi>h</mi><msub><mi>Q</mi><mi>r</mi></msub><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mi mathvariant="normal">∣</mi><mo>=</mo><msub><mi>o</mi><mi mathvariant="double-struck">P</mi></msub><mo stretchy="false">(</mo><mi>r</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\sup_{s\le r^2T}|W_r(s)-hQ_r(s)|=o_{\mathbb P}(r)</annotation></semantics></math></span>. It uses only the product-form stationary law of the queue with the original service requirements kept as marks, the regenerative structure at empty times, and a Bernstein bound for jobs grouped into dyadic classes of original requirement, which can be summed over the classes because the number of busy cycles up to time <span class="formula" title="r^2T"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>r</mi><mn>2</mn></msup><mi>T</mi></mrow><annotation encoding="application/x-tex">r^2T</annotation></semantics></math></span> is of order <span class="formula" title="r"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math></span>.</p><p class="abstract-credit"><span>Abstract by Yitzchak Shmalo</span> · <a href="https://zenodo.org/records/24299115">Zenodo 24299115</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · DataCite metadata. Typesetting adjusted for this page.</p></section>
+
+<section class="shelf-section editions">
+<h2>Sources and versions</h2>
+
+
+<section class="record"><h3><a href="https://zenodo.org/records/24299115">Zenodo 24299115</a> · v4</h3>
+<a href="https://doi.org/10.5281/zenodo.24299115">10.5281/zenodo.24299115</a>
+
+<ul><li><a href="https://zenodo.org/records/24299115/files/symmetric-queue-heavy-traffic.pdf">symmetric-queue-heavy-traffic.pdf</a> <span>10 pages</span></li></ul></section>
+</section>
+<section class="shelf-section"><div class="heading-row"><h2>Connected papers</h2><a href="/math-brain/#connect?from=z24299115" class="button compact">Find a path</a></div>
+<ul class="shelf-list related-list">
+<li><div><a href="/math-brain/library/z25090975.html">The approximation ratio of M-SERPT exceeds two</a><p>Shared topic · Queueing</p></div></li>
+<li><div><a href="/math-brain/library/z25086484.html">Asymptotic independence of stationary workloads in limited fork–join queues: the cube-root threshold</a><p>Shared topic · Queueing</p></div></li>
+<li><div><a href="/math-brain/library/z24419378.html">Sharp ratios of SERPT and M-SERPT to the Gittins policy for two-point job sizes</a><p>Shared topic · Queueing</p></div></li>
+<li><div><a href="/math-brain/library/z23329698.html">Finite-state counterexamples to Ross&#39;s second queueing conjecture</a><p>Shared topic · Queueing</p></div></li></ul>
+</section>
+<p class="shelf-note">Connections follow shared topics. Open the source record to check the exact version before citing it.</p>
+</article>
+</main>
+<footer class="wrap"><a class="brand" href="/math-brain/"><img alt="" src="/math-brain/mark.svg" width="30" height="30">Math Brain</a>
+<a href="/math-brain/library/">Paper library</a><a href="/">Yitzchak Shmalo</a><a href="/research.html">Academic bibliography</a>
+<a href="https://github.com/yspennstate">GitHub</a><a href="/math-brain/#about">About the atlas</a></footer>
+</body>
+</html>

@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://yspennstate.github.io/math-brain/sitemap.xml

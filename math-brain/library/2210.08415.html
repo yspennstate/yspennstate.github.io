@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stability of accuracy for the training of DNNs via the uniform doubling condition · Math Brain</title>
+<meta name="description" content="We study the stability of accuracy during the training of deep neural networks (DNNs). In this context, the training of a DNN is performed via the minimization of a cross-entropy loss…">
+<link rel="canonical" href="https://yspennstate.github.io/math-brain/library/2210.08415.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Stability of accuracy for the training of DNNs via the uniform doubling condition">
+<meta property="og:description" content="We study the stability of accuracy during the training of deep neural networks (DNNs). In this context, the training of a DNN is performed via the minimization of a cross-entropy loss…">
+<meta property="og:url" content="https://yspennstate.github.io/math-brain/library/2210.08415.html">
+<link rel="icon" href="/math-brain/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/math-brain/atlas.css">
+<link rel="stylesheet" href="/math-brain/library.css">
+</head>
+<body class="shelf">
+<a class="skip" href="#work">Skip to content</a>
+<header class="bar"><div class="wrap">
+<a class="brand" href="/math-brain/"><img alt="" src="/math-brain/mark.svg" width="46" height="46">Math Brain</a>
+<nav aria-label="Primary"><a href="/math-brain/library/" aria-current="page" class="active">Library</a><a href="/math-brain/">Atlas</a><a href="/math-brain/#ideas">Ideas</a><a href="/math-brain/#guides">Proof guides</a></nav>
+<div class="links"><a class="button compact" href="/math-brain/#collaborate">Collaborate</a></div>
+</div></header>
+<main id="work" class="wrap section" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumbs"><a href="/math-brain/library/">Library</a><span class="sep">/</span><a href="/math-brain/library/subjects/learning.html">Machine learning</a></nav>
+<article>
+<div class="entry-head">
+<p class="meta">Annals of Mathematics and Artificial Intelligence 92 (2024), 439-483</p>
+<h1>Stability of accuracy for the training of DNNs via the uniform doubling condition</h1><p class="authors">Yitzchak Shmalo</p>
+</div>
+<div class="entry-tools">
+<div class="chips"><a href="/math-brain/#topic/Neural%20networks" class="chip">Neural networks</a></div>
+<div class="actions"><a href="/math-brain/#paper/2210.08415" class="button">Open reader</a><a href="https://yspennstate.github.io/papers/2210.08415.pdf" class="button primary">Read PDF</a></div>
+</div>
+
+<section class="shelf-section shelf-overview"><h2>Overview</h2><p class="paper-overview" dir="auto">We study the stability of accuracy during the training of deep neural networks (DNNs). In this context, the training of a DNN is performed via the minimization of a cross-entropy loss function, and the performance metric is accuracy (the proportion of objects that are classified correctly). While training results in a decrease of loss, the accuracy does not necessarily increase during the process and may sometimes even decrease. The goal of achieving stability of accuracy is to ensure that if accuracy is high at some initial time, it remains high throughout training. A recent result by Berlyand, Jabin, and Safsten introduces a doubling condition on the training data, which ensures the stability of accuracy during training for DNNs using the absolute value activation function. For training data in R^n, this doubling condition is formulated using slabs in R^n and depends on the choice of the slabs. The goal of this paper is twofold. First, to make the doubling condition uniform, that is, independent of the choice of slabs. This leads to sufficient conditions for stability in terms of training data only. In other words, for a training set T that satisfies the uniform doubling condition, there exists a family of DNNs such that a DNN from this family with high accuracy on the training set at some training time t_0 will have high accuracy for all time t &gt; t_0. Moreover, establishing uniformity is necessary for the numerical implementation of the doubling condition. We demonstrate how to numerically implement a simplified version of this uniform doubling condition on a dataset and apply it to achieve stability of accuracy using a few model examples. The second goal is to extend the original stability results from the absolute value activation function to a broader class of piecewise linear activation functions with finitely many critical points, such as the popular Leaky ReLU.</p></section>
+
+<section class="shelf-section editions">
+<h2>Sources and versions</h2>
+<div class="actions"><a href="https://yspennstate.github.io/papers/2210.08415.pdf">Academic site PDF</a><a href="https://arxiv.org/abs/2210.08415">arXiv 2210.08415</a><a href="https://doi.org/10.1007/s10472-023-09919-1">DOI 10.1007/s10472-023-09919-1</a></div>
+
+<section class="record"><h3><a href="https://zenodo.org/records/23329899">Zenodo 23329899</a> · 2210.08415v3</h3>
+<a href="https://doi.org/10.48550/arXiv.2210.08415">10.48550/arXiv.2210.08415</a>
+
+<ul><li><a href="https://zenodo.org/records/23329899/files/site-2210.08415.pdf">site-2210.08415.pdf</a> <span>51 pages</span> <a href="https://github.com/yspennstate/yspennstate.github.io/blob/697f0d45e1d4d93a8ecc949ea1aa2730b6e29098/papers/2210.08415.pdf">GitHub copy</a></li></ul></section>
+</section>
+<section class="shelf-section"><div class="heading-row"><h2>Connected papers</h2><a href="/math-brain/#connect?from=2210.08415" class="button compact">Find a path</a></div>
+<ul class="shelf-list related-list">
+<li><div><a href="/math-brain/library/z25159512.html">Positive-loss empirical local minima for planar ReLU networks with a linear skip</a><p>Shared topic · Neural networks</p></div></li>
+<li><div><a href="/math-brain/library/z24901373.html">Finite-time explosion of the covariance SDE of the shaped transformer</a><p>Shared topic · Neural networks</p></div></li>
+<li><div><a href="/math-brain/library/z24444096.html">The fat-shattering dimension of norm-bounded two-layer ReLU networks in fixed dimension</a><p>Shared topic · Neural networks</p></div></li>
+<li><div><a href="/math-brain/library/z24326594.html">Token uniformity in residual self-attention at random initialization comes from the mean token</a><p>Shared topic · Neural networks</p></div></li>
+<li><div><a href="/math-brain/library/z24286396.html">Tracy–Widom fluctuations for the row-centered conjugate kernel of a random network with polynomial activation</a><p>Shared topic · Neural networks</p></div></li>
+<li><div><a href="/math-brain/library/z24269293.html">The risk tail of minimum-norm ReLU interpolation on the sphere</a><p>Shared topic · Neural networks</p></div></li></ul>
+</section>
+<p class="shelf-note">Connections follow shared topics. Open the source record to check the exact version before citing it.</p>
+</article>
+</main>
+<footer class="wrap"><a class="brand" href="/math-brain/"><img alt="" src="/math-brain/mark.svg" width="30" height="30">Math Brain</a>
+<a href="/math-brain/library/">Paper library</a><a href="/">Yitzchak Shmalo</a><a href="/research.html">Academic bibliography</a>
+<a href="https://github.com/yspennstate">GitHub</a><a href="/math-brain/#about">About the atlas</a></footer>
+</body>
+</html>

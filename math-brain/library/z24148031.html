@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learned representations and kernel corrections for radiative-transfer emulation · Math Brain</title>
+<meta name="description" content="We compare neural networks, exact Matérn kernel regression and their combinations as emulators of a six-dimensional radiative-transfer table on the 285-band EMIT grid, and we study how their…">
+<link rel="canonical" href="https://yspennstate.github.io/math-brain/library/z24148031.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Learned representations and kernel corrections for radiative-transfer emulation">
+<meta property="og:description" content="We compare neural networks, exact Matérn kernel regression and their combinations as emulators of a six-dimensional radiative-transfer table on the 285-band EMIT grid, and we study how their…">
+<meta property="og:url" content="https://yspennstate.github.io/math-brain/library/z24148031.html">
+<link rel="icon" href="/math-brain/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/math-brain/atlas.css">
+<link rel="stylesheet" href="/math-brain/library.css">
+</head>
+<body class="shelf">
+<a class="skip" href="#work">Skip to content</a>
+<header class="bar"><div class="wrap">
+<a class="brand" href="/math-brain/"><img alt="" src="/math-brain/mark.svg" width="46" height="46">Math Brain</a>
+<nav aria-label="Primary"><a href="/math-brain/library/" aria-current="page" class="active">Library</a><a href="/math-brain/">Atlas</a><a href="/math-brain/#ideas">Ideas</a><a href="/math-brain/#guides">Proof guides</a></nav>
+<div class="links"><a class="button compact" href="/math-brain/#collaborate">Collaborate</a></div>
+</div></header>
+<main id="work" class="wrap section" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumbs"><a href="/math-brain/library/">Library</a><span class="sep">/</span><a href="/math-brain/library/subjects/learning.html">Machine learning</a></nav>
+<article>
+<div class="entry-head">
+<p class="meta">Archive record · 2026</p>
+<h1>Learned representations and kernel corrections for radiative-transfer emulation</h1><p class="authors">Yitzchak Shmalo</p>
+</div>
+<div class="entry-tools">
+<div class="chips"><a href="/math-brain/#topic/Kernel%20methods" class="chip">Kernel methods</a><a href="/math-brain/#topic/Scientific%20applications" class="chip">Scientific applications</a></div>
+<div class="actions"><a href="/math-brain/#paper/z24148031" class="button">Open reader</a><a href="https://zenodo.org/records/24148031/files/emit-oco2-kernel-emulators.pdf" class="button primary">Read PDF</a></div>
+</div>
+
+<section class="shelf-section shelf-overview"><h2>Author abstract</h2><p class="paper-overview" dir="auto">We compare neural networks, exact Matérn kernel regression and their combinations as emulators of a six-dimensional radiative-transfer table on the 285-band EMIT grid, and we study how their forward accuracy carries over to reflectance retrieval. Over ten partitions of 23{,}313 states, a kernel with one length scale per input reaches <span class="formula" title="0.095\%"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.095</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">0.095\%</annotation></semantics></math></span> mean relative radiance error and a network <span class="formula" title="0.387\%"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.387</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">0.387\%</annotation></semantics></math></span>; a kernel on the concatenated hidden features of five networks reaches <span class="formula" title="0.076\%"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.076</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">0.076\%</annotation></semantics></math></span>. Forward and inverse rankings disagree. A convex stack improves on a wide feature kernel by only <span class="formula" title="0.0006"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.0006</mn></mrow><annotation encoding="application/x-tex">0.0006</annotation></semantics></math></span> radiance percentage points, yet its 95th-percentile reflectance error is larger at every partition, three times larger on average. We prove that on the physical domain the constrained retrieval error is at most the retrieval-weighted component error divided by the transmission, with constant one, that the rate this implies is sharp, and that errors proportional to the transmission lose no rate. The reversal persists on the physical domain of the retrieval and when every family is retrained on physically admissible targets only; on a second radiative-transfer code, whose transmissions stay away from zero outside one opaque band, it is much weaker.</p><p class="abstract-credit"><span>Abstract by Yitzchak Shmalo</span> · <a href="https://zenodo.org/records/24148031">Zenodo 24148031</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · DataCite metadata. Typesetting adjusted for this page.</p></section>
+
+<section class="shelf-section editions">
+<h2>Sources and versions</h2>
+
+
+<section class="record"><h3><a href="https://zenodo.org/records/24148031">Zenodo 24148031</a></h3>
+<a href="https://doi.org/10.5281/zenodo.24148031">10.5281/zenodo.24148031</a>
+
+<ul><li><a href="https://zenodo.org/records/24148031/files/emit-oco2-kernel-emulators.pdf">emit-oco2-kernel-emulators.pdf</a> <span>44 pages</span></li>
+<li><a href="https://zenodo.org/records/24148031/files/emit-oco2-kernel-emulators-supplement.pdf">emit-oco2-kernel-emulators-supplement.pdf</a> <span>27 pages</span></li></ul></section>
+</section>
+<section class="shelf-section"><div class="heading-row"><h2>Connected papers</h2><a href="/math-brain/#connect?from=z24148031" class="button compact">Find a path</a></div>
+<ul class="shelf-list related-list">
+<li><div><a href="/math-brain/library/z23329784.html">Inferring the Direction of Introgression from Allelic Rarefaction Statistics with Deep Learning</a><p>Shared topic · Scientific applications</p></div></li>
+<li><div><a href="/math-brain/library/z23329636.html">Fitting and choosing radiative-transfer emulators for the retrieval</a><p>Shared topic · Scientific applications</p></div></li>
+<li><div><a href="/math-brain/library/z24156251.html">Three problems in kernel methods: proofs and finite-size measurements</a><p>Shared topic · Kernel methods</p></div></li>
+<li><div><a href="/math-brain/library/2609.00389.html">Neural means and kernel corrections for operator learning</a><p>Shared topic · Kernel methods</p></div></li>
+<li><div><a href="/math-brain/library/z24128751.html">The smallest eigenvalue of the neural tangent kernel of a deep tanh network in the ordered phase</a><p>Shared topic · Kernel methods</p></div></li></ul>
+</section>
+<p class="shelf-note">Connections follow shared topics. Open the source record to check the exact version before citing it.</p>
+</article>
+</main>
+<footer class="wrap"><a class="brand" href="/math-brain/"><img alt="" src="/math-brain/mark.svg" width="30" height="30">Math Brain</a>
+<a href="/math-brain/library/">Paper library</a><a href="/">Yitzchak Shmalo</a><a href="/research.html">Academic bibliography</a>
+<a href="https://github.com/yspennstate">GitHub</a><a href="/math-brain/#about">About the atlas</a></footer>
+</body>
+</html>

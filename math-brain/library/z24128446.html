@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Randomized smoothing at high confidence: the Gaussian is optimal for every noise law · Math Brain</title>
+<meta name="description" content="Randomized smoothing certifies a classifier by averaging a base classifier over a noise law $q$ on $\mathbb{R}^d$. We consider certificates that hold for every base classifier and require…">
+<link rel="canonical" href="https://yspennstate.github.io/math-brain/library/z24128446.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Randomized smoothing at high confidence: the Gaussian is optimal for every noise law">
+<meta property="og:description" content="Randomized smoothing certifies a classifier by averaging a base classifier over a noise law $q$ on $\mathbb{R}^d$. We consider certificates that hold for every base classifier and require…">
+<meta property="og:url" content="https://yspennstate.github.io/math-brain/library/z24128446.html">
+<link rel="icon" href="/math-brain/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/math-brain/atlas.css">
+<link rel="stylesheet" href="/math-brain/library.css">
+</head>
+<body class="shelf">
+<a class="skip" href="#work">Skip to content</a>
+<header class="bar"><div class="wrap">
+<a class="brand" href="/math-brain/"><img alt="" src="/math-brain/mark.svg" width="46" height="46">Math Brain</a>
+<nav aria-label="Primary"><a href="/math-brain/library/" aria-current="page" class="active">Library</a><a href="/math-brain/">Atlas</a><a href="/math-brain/#ideas">Ideas</a><a href="/math-brain/#guides">Proof guides</a></nav>
+<div class="links"><a class="button compact" href="/math-brain/#collaborate">Collaborate</a></div>
+</div></header>
+<main id="work" class="wrap section" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumbs"><a href="/math-brain/library/">Library</a><span class="sep">/</span><a href="/math-brain/library/subjects/learning.html">Machine learning</a></nav>
+<article>
+<div class="entry-head">
+<p class="meta">Archive record · 2026</p>
+<h1>Randomized smoothing at high confidence: the Gaussian is optimal for every noise law</h1><p class="authors">Yitzchak Shmalo</p>
+</div>
+<div class="entry-tools">
+<div class="chips"><a href="/math-brain/#topic/Robustness" class="chip">Robustness</a></div>
+<div class="actions"><a href="/math-brain/#paper/z24128446" class="button">Open reader</a><a href="https://zenodo.org/records/24128446/files/smoothing-high-confidence.pdf" class="button primary">Read PDF</a></div>
+</div>
+
+<section class="shelf-section shelf-overview"><h2>Author abstract</h2><p class="paper-overview" dir="auto">Randomized smoothing certifies a classifier by averaging a base classifier over a noise law <span class="formula" title="q"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi></mrow><annotation encoding="application/x-tex">q</annotation></semantics></math></span> on <span class="formula" title="\mathbb{R}^d"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi mathvariant="double-struck">R</mi><mi>d</mi></msup></mrow><annotation encoding="application/x-tex">\mathbb{R}^d</annotation></semantics></math></span>. We consider certificates that hold for every base classifier and require only that the top class has probability at least <span class="formula" title="1-\alpha"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">1-\alpha</annotation></semantics></math></span> under the noise. We prove that if <span class="formula" title="\mathbb{E}\|\eta\|_2^2\le d\sigma^2"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="double-struck">E</mi><mi mathvariant="normal">∥</mi><mi>η</mi><msubsup><mi mathvariant="normal">∥</mi><mn>2</mn><mn>2</mn></msubsup><mo>≤</mo><mi>d</mi><msup><mi>σ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\mathbb{E}\|\eta\|_2^2\le d\sigma^2</annotation></semantics></math></span> for <span class="formula" title="\eta\sim q"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>∼</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">\eta\sim q</annotation></semantics></math></span>, then for <span class="formula" title="0&lt;\alpha&lt;1/4"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>α</mi><mo>&lt;</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">0&lt;\alpha&lt;1/4</annotation></semantics></math></span> and <span class="formula" title="d\ge 1012\,\alpha^{-2}\log(16/\alpha)"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>≥</mo><mn>1012</mn><mtext> </mtext><msup><mi>α</mi><mrow><mo>−</mo><mn>2</mn></mrow></msup><mi>log</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>16</mn><mi mathvariant="normal">/</mi><mi>α</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">d\ge 1012\,\alpha^{-2}\log(16/\alpha)</annotation></semantics></math></span> no such certificate exceeds <span class="formula" title="8\sigma\sqrt{\log(16/\alpha)}\,d^{1/p-1/2}"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mi>σ</mi><msqrt><mrow><mi>log</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>16</mn><mi mathvariant="normal">/</mi><mi>α</mi><mo stretchy="false">)</mo></mrow></msqrt><mtext> </mtext><msup><mi>d</mi><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mi>p</mi><mo>−</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">8\sigma\sqrt{\log(16/\alpha)}\,d^{1/p-1/2}</annotation></semantics></math></span> in the <span class="formula" title="\ell_p"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">ℓ</mi><mi>p</mi></msub></mrow><annotation encoding="application/x-tex">\ell_p</annotation></semantics></math></span> norm, <span class="formula" title="2\le p\le\infty"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>≤</mo><mi>p</mi><mo>≤</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">2\le p\le\infty</annotation></semantics></math></span>. The Gaussian <span class="formula" title="N(0,\sigma^2 I)"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><msup><mi>σ</mi><mn>2</mn></msup><mi>I</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">N(0,\sigma^2 I)</annotation></semantics></math></span> certifies <span class="formula" title="\sigma\Phi^{-1}(1-\alpha)\,d^{1/p-1/2}"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><msup><mi mathvariant="normal">Φ</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo stretchy="false">)</mo><mtext> </mtext><msup><mi>d</mi><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mi>p</mi><mo>−</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\sigma\Phi^{-1}(1-\alpha)\,d^{1/p-1/2}</annotation></semantics></math></span>, so it is optimal up to an absolute constant factor at every confidence level. Earlier bounds for general noise laws allow the certified radius at fixed noise level to grow like <span class="formula" title="\alpha^{-1/2}"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>α</mi><mrow><mo>−</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\alpha^{-1/2}</annotation></semantics></math></span> as <span class="formula" title="\alpha\to0"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>→</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\alpha\to0</annotation></semantics></math></span>; the correct rate is <span class="formula" title="(\log 1/\alpha)^{1/2}"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>log</mi><mo>⁡</mo><mn>1</mn><mi mathvariant="normal">/</mi><mi>α</mi><msup><mo stretchy="false">)</mo><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">(\log 1/\alpha)^{1/2}</annotation></semantics></math></span>. The proof uses only the second moment of <span class="formula" title="q"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi></mrow><annotation encoding="application/x-tex">q</annotation></semantics></math></span>: no product structure, symmetry, density or log-concavity.</p><p class="abstract-credit"><span>Abstract by Yitzchak Shmalo</span> · <a href="https://zenodo.org/records/24128446">Zenodo 24128446</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · DataCite metadata. Typesetting adjusted for this page.</p></section>
+
+<section class="shelf-section editions">
+<h2>Sources and versions</h2>
+
+
+<section class="record"><h3><a href="https://zenodo.org/records/24128446">Zenodo 24128446</a></h3>
+<a href="https://doi.org/10.5281/zenodo.24128446">10.5281/zenodo.24128446</a>
+
+<ul><li><a href="https://zenodo.org/records/24128446/files/smoothing-high-confidence.pdf">smoothing-high-confidence.pdf</a> <span>5 pages</span></li></ul></section>
+</section>
+<section class="shelf-section"><div class="heading-row"><h2>Connected papers</h2><a href="/math-brain/#connect?from=z24128446" class="button compact">Find a path</a></div>
+<ul class="shelf-list related-list">
+<li><div><a href="/math-brain/library/adv-balance.html">Balance, threshold calibration, and adversarial neighbors on the sphere, with applications to random deep networks</a><p>Shared topic · Robustness</p></div></li>
+<li><div><a href="/math-brain/library/adv-fragility.html">Constructive adversarial fragility of deep neural networks, ResNets, and Vision Transformers</a><p>Shared topic · Robustness</p></div></li>
+<li><div><a href="/math-brain/library/2607.07778.html">A law of robustness for two-layer neural networks with arbitrary weights</a><p>Shared topic · Robustness</p></div></li></ul>
+</section>
+<p class="shelf-note">Connections follow shared topics. Open the source record to check the exact version before citing it.</p>
+</article>
+</main>
+<footer class="wrap"><a class="brand" href="/math-brain/"><img alt="" src="/math-brain/mark.svg" width="30" height="30">Math Brain</a>
+<a href="/math-brain/library/">Paper library</a><a href="/">Yitzchak Shmalo</a><a href="/research.html">Academic bibliography</a>
+<a href="https://github.com/yspennstate">GitHub</a><a href="/math-brain/#about">About the atlas</a></footer>
+</body>
+</html>

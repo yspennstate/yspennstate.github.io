@@ -1,4 +1,5 @@
-import { $, $$, db, home, loadData, esc, slug, fold, plural, icon, iconBtn, subjectDot, ext, paperHref, topicHref, areaHref, zenURL, pdfURL, pdfLink, repoLink, recordURL, hits, related, areaLink, chip, paperLine, choose, searchBox, notify, modal, copy, download, entry, inBook, updateEntry, saveButton } from './core.js';
+import { typeset } from './notation.js';
+import { $, $$, db, home, loadData, esc, slug, fold, plural, icon, iconBtn, subjectDot, ext, paperHref, topicHref, areaHref, zenURL, pdfURL, pdfLink, repoLink, recordURL, hits, related, areaLink, chip, paperLine, choose, searchBox, notify, modal, copy, download, entry, inBook, updateEntry, saveButton, editionText, abstractCredit } from './core.js';
 import { atlasPage, bindAtlas, graphDownload, mapGuide } from './map.js';
 import { guides, guideEdition, featureSection, guideView, bindGuide } from './guides.js';
 import { ideasHome, bindIdeas, ideaPage, connectionPage } from './idea-view.js';
@@ -46,7 +47,7 @@ function papersPage(params,topic) {
   const header=topic?crumbs([['#atlas','Atlas'],['#papers?view=topics','Topics'],[null,topic]])+
     `<h1>${esc(topic)}</h1><p class="lead">${plural(deck.length)} filed under this topic. ${areaLink(db.topics[topic])}</p>`:
     `<div class="heading-row"><h1>Paper index</h1><a class="button compact" href="#connect">${icon('path')}Find a path</a></div>
-      <p class="lead">Browse ${db.papers.length} titles across ${db.areas.length} research areas. Search by author, title, topic or identifier.</p>
+      <p class="lead">Browse ${db.papers.length} titles across ${db.areas.length} research areas. Search by author, title, topic or identifier, or <a href="library/">browse by subject and year</a>.</p>
       <nav class="tabs" aria-label="Index views"><a href="#papers" ${mode==='papers'?'aria-current="page"':''}>Papers <span>${db.papers.length}</span></a><a href="#papers?view=topics" ${mode==='topics'?'aria-current="page"':''}>Topics <span>${db.members.size}</span></a></nav>`;
   setPage(topic||'Paper index',box(`${header}
     <div class="filters">
@@ -105,7 +106,8 @@ function sourceLinks(p){
     ${sources.length?`<div class="actions">${sources.join('')}</div>`:''}
     ${(p.records||[]).length>1?'<p>These records share a title. Each file has its own source and may differ in content.</p>':''}
     ${(p.records||[]).map(r=>`<div class="record">
-      <p>${ext(zenURL(r),'Zenodo '+r.id)} ${r.version?'· v'+esc(r.version):''} ${r.doi?`· ${ext('https://doi.org/'+r.doi,esc(r.doi))}`:''}</p>
+      <p>${ext(zenURL(r),'Zenodo '+r.id)} ${r.version?'· '+esc(editionText(r)):''} ${r.doi?`· ${ext('https://doi.org/'+r.doi,esc(r.doi))}`:''}</p>
+      ${r.doiCheck?'<p class="meta">The DOI did not resolve on '+esc(r.doiCheck)+'. Use the archive record when citing this edition.</p>':''}
       ${r.authors?`<p class="meta">Record credits · ${esc(r.authors)}</p>`:''}
       ${r.files.map(f=>`<div class="src-file">${icon('file',17)}${ext(pdfURL(r,f),esc(f.name))}<span>${f.pages?plural(f.pages,'page'):''}</span>${f.github?ext(repoLink(...f.github),'GitHub copy'):''}</div>`).join('')}
     </div>`).join('')}</section>`;
@@ -216,6 +218,19 @@ function bindReader(p,opts) {
     requestAnimationFrame(()=>{if(host.isConnected)host.scrollIntoView({block:'start'});});
   }
 }
+function formatPaper(p) {
+  const heading=$('.entry-head h1'), abstract=$('.paper-overview');
+  if(!/[$\\]/.test(p.title+' '+(p.abstract||''))){
+    if(abstract&&p.abstract.includes('https://github.com/'))abstract.innerHTML=typeset(p.abstract);
+    return;
+  }
+  import('./equations.js').then(({equations})=>{
+    if(!heading?.isConnected)return;
+    heading.innerHTML=typeset(p.title,equations);
+    if(abstract?.isConnected)abstract.innerHTML=typeset(p.abstract,equations);
+  }).catch(()=>{}); // The original source text stays visible offline.
+}
+
 function paperPage(p,opts) {
   if(!p)return notFound();
   const guide=guides[p.id];
@@ -225,10 +240,11 @@ function paperPage(p,opts) {
     <p class="authors">${esc(p.authors)}</p></div>
     <div class="entry-tools"><div class="chips">${p.topics.map(chip).join('')}</div><div class="actions">
       ${saveButton(p)}<button data-act="copy" class="button">${icon('link')}Copy link</button>
-      <button class="button" id="cite">Cite</button>${ext(pdfLink(p),'Open PDF','button primary')}</div></div>
+      <a class="button" href="library/${slug(p.id)}.html">Print view</a><button class="button" id="cite">Cite</button>${ext(pdfLink(p),'Open PDF','button primary')}</div></div>
     ${p.reading?`<p class="reading-link">${icon('book')} <a href="../${esc(p.reading)}">Read the illustrated companion on the academic site</a></p>`:''}
-    ${p.abstract?`<details class="abstract" ${guide?'':'open'}><summary>Overview</summary><p>${esc(p.abstract)}</p></details>`:''}
+    ${p.abstract?`<details class="abstract" ${guide?'':'open'}><summary>${p.abstractSource?'Author abstract':'Overview'}</summary><p class="paper-overview" dir="auto">${esc(p.abstract)}</p>${abstractCredit(p)}</details>`:''}
     ${reader(p)}${linked(p)}${sourceLinks(p)}`,'paper-page'));
+  formatPaper(p);
   bindReader(p,opts);
   $('#cite').onclick=()=>{
     const info=[p.authors,p.title,p.venue||p.year,p.doi?'https://doi.org/'+p.doi:p.arxiv?'https://arxiv.org/abs/'+p.arxiv:p.records?.[0]?.doi?'https://doi.org/'+p.records[0].doi:new URL(recordURL(p),home).href].filter(Boolean).join('. ');
@@ -373,6 +389,7 @@ function about() {
     <div class="prose"><h2>What’s here</h2>
     <p>This edition brings together the <a href="../research.html">academic bibliography</a> and ${db.n} open Zenodo records. Identical normalized titles appear together with their separate source links. A title can have several versions and supplementary files. The archive year describes the record and may differ from the year a paper first appeared.</p>
     <p>Entries include preprints and a dissertation. Their presence here does not imply peer review or independent verification. Read the linked edition for exact hypotheses, proofs and corrections. The guides distinguish a paper’s claims from examples written to explain them.</p>
+    <p>Where available, author abstracts come from the linked public edition. The <a href="https://support.datacite.org/docs/rest-api">DataCite public index</a> supplies DOI metadata. Each imported abstract identifies its source. Text labeled “Overview” comes from the academic bibliography.</p>
     <h2>Following a connection</h2>
     <p>Each title has a primary research area and one or more editorial topics. A path through the atlas follows these topics. It does not establish a citation, implication or proof dependency. A guide describes stronger relationships individually and gives the relevant source pages.</p>
     <p>The <a href="#ideas">network of ideas</a> has a separate set of illustrated definitions, worked examples and side-by-side comparisons. Every card links to a proof guide and its source page. Its export includes both ends of each link and the reason for the comparison.</p>
@@ -460,5 +477,5 @@ async function start(){
 }
 start().catch(error=>{
   console.error(error);
-  setPage('Could not load the atlas',box('<h1>Could not load the atlas</h1><p class="lead">Refresh this page or open the <a href="../research.html">academic bibliography</a>.</p>'));
+  setPage('Could not load the atlas',box('<h1>Could not load the atlas</h1><p class="lead">Refresh this page or open the <a href="library/">paper library</a> to read without scripts.</p>'));
 });

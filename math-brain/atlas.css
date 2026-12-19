@@ -536,3 +536,19 @@ dialog::backdrop{background:#10244450;backdrop-filter:blur(3px)}
 }
 .feature.jumps .feature-img{background-color:#f4f2ff;background-image:radial-gradient(#958bd13d .7px,transparent 1px);background-size:16px 16px}
 .walk-link{margin:16px 0 22px}.walk-link a{gap:9px;font-weight:650}
+.abstract .abstract-credit,.shelf-overview .abstract-credit{margin-top:14px;color:var(--muted);font-size:14px;line-height:1.55}
+.abstract summary{font-weight:550}
+.abstract[open] summary{margin-bottom:14px}
+
+.paper-overview{white-space:pre-line;overflow-wrap:anywhere}
+.formula{display:inline-block;max-width:100%;vertical-align:baseline;overflow-wrap:normal}
+.formula math{font-family:math;max-width:100%;font-size:1.04em;letter-spacing:normal}
+.formula:has(mfrac,mroot,msqrt,munderover,mtable) math{padding-block:2px}
+.formula.display-math{display:block;overflow-x:auto;text-align:center;padding-block:8px}
+.formula.display-math math{padding-inline:4px;font-size:1.07em}
+.paper-overview,.entry-head h1{overflow-x:auto}
+.paper-overview{padding-bottom:4px}
+.entry-head h1{padding-bottom:.08em}
+@media print{
+  .paper-overview,.entry-head h1,.formula.display-math{overflow:visible}
+}

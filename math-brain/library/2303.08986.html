@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deep learning weight pruning with RMT-SVD: increasing accuracy and reducing overfitting · Math Brain</title>
+<meta name="description" content="In this work, we present some applications of random matrix theory for the training of deep neural networks. Recently, random matrix theory (RMT) has been applied to the overfitting problem…">
+<link rel="canonical" href="https://yspennstate.github.io/math-brain/library/2303.08986.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Deep learning weight pruning with RMT-SVD: increasing accuracy and reducing overfitting">
+<meta property="og:description" content="In this work, we present some applications of random matrix theory for the training of deep neural networks. Recently, random matrix theory (RMT) has been applied to the overfitting problem…">
+<meta property="og:url" content="https://yspennstate.github.io/math-brain/library/2303.08986.html">
+<link rel="icon" href="/math-brain/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/math-brain/atlas.css">
+<link rel="stylesheet" href="/math-brain/library.css">
+</head>
+<body class="shelf">
+<a class="skip" href="#work">Skip to content</a>
+<header class="bar"><div class="wrap">
+<a class="brand" href="/math-brain/"><img alt="" src="/math-brain/mark.svg" width="46" height="46">Math Brain</a>
+<nav aria-label="Primary"><a href="/math-brain/library/" aria-current="page" class="active">Library</a><a href="/math-brain/">Atlas</a><a href="/math-brain/#ideas">Ideas</a><a href="/math-brain/#guides">Proof guides</a></nav>
+<div class="links"><a class="button compact" href="/math-brain/#collaborate">Collaborate</a></div>
+</div></header>
+<main id="work" class="wrap section" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumbs"><a href="/math-brain/library/">Library</a><span class="sep">/</span><a href="/math-brain/library/subjects/learning.html">Machine learning</a></nav>
+<article>
+<div class="entry-head">
+<p class="meta">Research · 2023</p>
+<h1>Deep learning weight pruning with RMT-SVD: increasing accuracy and reducing overfitting</h1><p class="authors">Yitzchak Shmalo, Jonathan Jenkins, Oleksii Krupchytskyi</p>
+</div>
+<div class="entry-tools">
+<div class="chips"><a href="/math-brain/#topic/Neural%20pruning" class="chip">Neural pruning</a><a href="/math-brain/#topic/Singular%20values" class="chip">Singular values</a><a href="/math-brain/#topic/Spectral%20pruning" class="chip">Spectral pruning</a></div>
+<div class="actions"><a href="/math-brain/#paper/2303.08986" class="button">Interactive proof guide</a><a href="https://yspennstate.github.io/papers/2303.08986.pdf" class="button primary">Read PDF</a></div>
+</div>
+
+<section class="shelf-section shelf-overview"><h2>Overview</h2><p class="paper-overview" dir="auto">In this work, we present some applications of random matrix theory for the training of deep neural networks. Recently, random matrix theory (RMT) has been applied to the overfitting problem in deep learning. Specifically, it has been shown that the spectrum of the weight layers of a deep neural network (DNN) can be studied and understood using techniques from RMT. In this work, these RMT techniques will be used to determine which and how many singular values should be removed from the weight layers of a DNN during training, via singular value decomposition (SVD), so as to reduce overfitting and increase accuracy. We show the results on a simple DNN model trained on MNIST. In general, these techniques may be applied to any fully connected layer of a pretrained DNN to reduce the number of parameters in the layer while preserving and sometimes increasing the accuracy of the DNN.</p></section>
+<section class="shelf-section paper-guide">
+<h2>Can reducing the rank of a layer increase the number of stored parameters?</h2>
+<p>A thin factorization has two matrices to store. Its inner dimension must be small enough to pay for both.</p>
+
+<ol><li id="step-1"><h3>Factor the weights</h3>
+<p>Write the m × n weight matrix as UΣVᵀ. The diagonal entries of Σ are singular values. Keeping all nonzero directions gives back the same linear map.</p>
+<div class="actions"><a href="https://yspennstate.github.io/papers/2303.08986.pdf#page=11">Section 4.1 · PDF p. 11</a> <a href="/math-brain/#paper/2303.08986?step=1">Interactive step 1</a>
+<a href="/math-brain/#idea/singular-value" class="chip">Singular values</a></div>
+</li>
+<li id="step-2"><h3>Choose directions</h3>
+<p>The paper compares the empirical spectrum with a spiked random-matrix model. It uses a fit criterion to decide when to try removing directions. The calculator lets you choose a rank yourself.</p>
+<div class="actions"><a href="https://yspennstate.github.io/papers/2303.08986.pdf#page=13">Section 4.3 · PDF p. 13</a> <a href="/math-brain/#paper/2303.08986?step=2">Interactive step 2</a>
+</div>
+</li>
+<li id="step-3"><h3>Split the matrix</h3>
+<p>For rank r, move the square roots of the retained singular values into each factor. Write A = Uᵣ√Σᵣ and B = √ΣᵣVᵣᵀ. Applying B and then A realizes the rank-r approximation, with no nonlinearity inserted between them.</p>
+<div class="actions"><a href="https://yspennstate.github.io/papers/2303.08986.pdf#page=11">Section 4.2 · PDF p. 11</a> <a href="/math-brain/#paper/2303.08986?step=3">Interactive step 3</a>
+<a href="/math-brain/#idea/rank-split" class="chip">Rank factorization</a></div>
+</li>
+<li id="step-4"><h3>Compare storage</h3>
+<p>The old layer stores mn entries. The two factors store mr + rn. A strict saving needs r &lt; mn/(m+n). The training procedure has separate decisions about the fit and subsequent optimization.</p>
+<div class="actions"><a href="https://yspennstate.github.io/papers/2303.08986.pdf#page=14">Section 4.4 · PDF p. 14</a> <a href="/math-brain/#paper/2303.08986?step=4">Interactive step 4</a>
+<a href="/math-brain/#idea/parameter-count" class="chip">Storage threshold</a></div>
+</li></ol>
+<h3><a href="https://yspennstate.github.io/papers/2303.08986.pdf#page=11">Worked consequence · Counting entries</a></h3><p>Two dense factors of shapes m × r and r × n store fewer entries than the original m × n matrix exactly when r(m + n) &lt; mn.</p><p>For a 100 × 100 matrix, rank 50 ties the original size. Rank 49 saves 200 entries. Rank 51 needs 200 more. This is a dimensional calculation from the factorization, independent of the training data.</p>
+<p class="scope">This count excludes biases, metadata and the optimizer state. It tells you nothing about classification accuracy, runtime overhead or the cost of computing the factorization.</p>
+</section>
+<section class="shelf-section editions">
+<h2>Sources and versions</h2>
+<div class="actions"><a href="https://yspennstate.github.io/papers/2303.08986.pdf">Academic site PDF</a><a href="https://arxiv.org/abs/2303.08986">arXiv 2303.08986</a></div>
+
+<section class="record"><h3><a href="https://zenodo.org/records/23329910">Zenodo 23329910</a> · 2303.08986v1</h3>
+<a href="https://doi.org/10.48550/arXiv.2303.08986">10.48550/arXiv.2303.08986</a>
+
+<ul><li><a href="https://zenodo.org/records/23329910/files/site-2303.08986.pdf">site-2303.08986.pdf</a> <span>22 pages</span> <a href="https://github.com/yspennstate/yspennstate.github.io/blob/697f0d45e1d4d93a8ecc949ea1aa2730b6e29098/papers/2303.08986.pdf">GitHub copy</a></li></ul></section>
+</section>
+<section class="shelf-section"><div class="heading-row"><h2>Connected papers</h2><a href="/math-brain/#connect?from=2303.08986" class="button compact">Find a path</a></div>
+<ul class="shelf-list related-list">
+<li><div><a href="/math-brain/library/2310.03165.html">Enhancing accuracy in deep learning using random matrix theory</a><p>Shared topic · Neural pruning · Singular values · Spectral pruning</p></div></li>
+<li><div><a href="/math-brain/library/2503.01922.html">Pruning deep neural networks via a combination of the Marchenko-Pastur distribution and regularization</a><p>Shared topic · Neural pruning · Singular values · Spectral pruning</p></div></li>
+<li><div><a href="/math-brain/library/2606.02608.html">Pruning deep neural networks via the Marchenko-Pastur distribution</a><p>Shared topic · Neural pruning · Singular values · Spectral pruning</p></div></li>
+<li><div><a href="/math-brain/library/dissertation.html">Applications of random matrix theory to deep learning</a><p>Shared topic · Neural pruning · Spectral pruning</p></div></li>
+<li><div><a href="/math-brain/library/z24371056.html">Truncating Singular Values Below the Noise Level</a><p>Shared topic · Singular values · Spectral pruning</p></div></li>
+<li><div><a href="/math-brain/library/z24364114.html">The least singular value of polynomials in Ginibre matrices at the constant term</a><p>Shared topic · Singular values</p></div></li></ul>
+</section>
+<p class="shelf-note">Connections follow shared topics. Open the source record to check the exact version before citing it.</p>
+</article>
+</main>
+<footer class="wrap"><a class="brand" href="/math-brain/"><img alt="" src="/math-brain/mark.svg" width="30" height="30">Math Brain</a>
+<a href="/math-brain/library/">Paper library</a><a href="/">Yitzchak Shmalo</a><a href="/research.html">Academic bibliography</a>
+<a href="https://github.com/yspennstate">GitHub</a><a href="/math-brain/#about">About the atlas</a></footer>
+</body>
+</html>

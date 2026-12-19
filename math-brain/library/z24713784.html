@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Online bucketed cuckoo insertion below the placement threshold · Math Brain</title>
+<meta name="description" content="We study online insertion into a bucketed cuckoo hash table with n buckets of fixed capacity b, where each key chooses two independent uniform candidate buckets and deletions are absent. Let…">
+<link rel="canonical" href="https://yspennstate.github.io/math-brain/library/z24713784.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Online bucketed cuckoo insertion below the placement threshold">
+<meta property="og:description" content="We study online insertion into a bucketed cuckoo hash table with n buckets of fixed capacity b, where each key chooses two independent uniform candidate buckets and deletions are absent. Let…">
+<meta property="og:url" content="https://yspennstate.github.io/math-brain/library/z24713784.html">
+<link rel="icon" href="/math-brain/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/math-brain/atlas.css">
+<link rel="stylesheet" href="/math-brain/library.css">
+</head>
+<body class="shelf">
+<a class="skip" href="#work">Skip to content</a>
+<header class="bar"><div class="wrap">
+<a class="brand" href="/math-brain/"><img alt="" src="/math-brain/mark.svg" width="46" height="46">Math Brain</a>
+<nav aria-label="Primary"><a href="/math-brain/library/" aria-current="page" class="active">Library</a><a href="/math-brain/">Atlas</a><a href="/math-brain/#ideas">Ideas</a><a href="/math-brain/#guides">Proof guides</a></nav>
+<div class="links"><a class="button compact" href="/math-brain/#collaborate">Collaborate</a></div>
+</div></header>
+<main id="work" class="wrap section" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumbs"><a href="/math-brain/library/">Library</a><span class="sep">/</span><a href="/math-brain/library/subjects/graphs.html">Graphs &amp; combinatorics</a></nav>
+<article>
+<div class="entry-head">
+<p class="meta">Archive record · 2026</p>
+<h1>Online bucketed cuckoo insertion below the placement threshold</h1><p class="authors">Yitzchak Shmalo</p>
+</div>
+<div class="entry-tools">
+<div class="chips"><a href="/math-brain/#topic/Storage%20and%20allocation" class="chip">Storage and allocation</a></div>
+<div class="actions"><a href="/math-brain/#paper/z24713784" class="button">Open reader</a><a href="https://zenodo.org/records/24713784/files/online-bucketed-cuckoo-insertion-density-slack.pdf" class="button primary">Read PDF</a></div>
+</div>
+
+<section class="shelf-section shelf-overview"><h2>Author abstract</h2><p class="paper-overview" dir="auto">We study online insertion into a bucketed cuckoo hash table with n buckets of fixed capacity b, where each key chooses two independent uniform candidate buckets and deletions are absent. Let c_b be the limiting placement threshold. For every fixed capacity b ≥ 2 and every fixed additive gap ε ∈ (0, c_b), we prove that a stopped slot-labelled local-search algorithm using one auxiliary integer per slot inserts all <span class="formula" title="m = \lfloor (c_b - \varepsilon) b n \rfloor"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mo stretchy="false">⌊</mo><mo stretchy="false">(</mo><msub><mi>c</mi><mi>b</mi></msub><mo>−</mo><mi>ε</mi><mo stretchy="false">)</mo><mi>b</mi><mi>n</mi><mo stretchy="false">⌋</mo></mrow><annotation encoding="application/x-tex">m = \lfloor (c_b - \varepsilon) b n \rfloor</annotation></semantics></math></span> keys with probability 1 - o(1) in deterministic worst-case amortized time O(b/ε) per insertion (including on unsuccessful runs). The proof uses only the defining threshold property of c_b: a first-moment bound rules out dense small subsets, adding extra independent keys converts feasibility into strict density slack, and the slot-label potential then decays geometrically across levels. For capacity b = 1, breadth-first augmenting insertion achieves expected time O(ε^(-1)) per insertion up to load 1/2 - ε.</p><p class="abstract-credit"><span>Abstract by Yitzchak Shmalo</span> · <a href="https://zenodo.org/records/24713784">Zenodo 24713784</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · DataCite metadata. Typesetting adjusted for this page.</p></section>
+
+<section class="shelf-section editions">
+<h2>Sources and versions</h2>
+
+
+<section class="record"><h3><a href="https://zenodo.org/records/24713784">Zenodo 24713784</a></h3>
+<a href="https://doi.org/10.5281/zenodo.24713784">10.5281/zenodo.24713784</a>
+
+<ul><li><a href="https://zenodo.org/records/24713784/files/online-bucketed-cuckoo-insertion-density-slack.pdf">online-bucketed-cuckoo-insertion-density-slack.pdf</a> <span>12 pages</span></li></ul></section>
+</section>
+<section class="shelf-section"><div class="heading-row"><h2>Connected papers</h2><a href="/math-brain/#connect?from=z24713784" class="button compact">Find a path</a></div>
+<ul class="shelf-list related-list">
+<li><div><a href="/math-brain/library/z25261907.html">The minimum storage support at half replication</a><p>Shared topic · Storage and allocation</p></div></li>
+<li><div><a href="/math-brain/library/z24856751.html">Walzer&#39;s local search allocation for cuckoo hashing with windows runs in linear time</a><p>Shared topic · Storage and allocation</p></div></li>
+<li><div><a href="/math-brain/library/z24778934.html">Fewest storage subsets for capacity-achieving private information retrieval from storage-constrained servers</a><p>Shared topic · Storage and allocation</p></div></li></ul>
+</section>
+<p class="shelf-note">Connections follow shared topics. Open the source record to check the exact version before citing it.</p>
+</article>
+</main>
+<footer class="wrap"><a class="brand" href="/math-brain/"><img alt="" src="/math-brain/mark.svg" width="30" height="30">Math Brain</a>
+<a href="/math-brain/library/">Paper library</a><a href="/">Yitzchak Shmalo</a><a href="/research.html">Academic bibliography</a>
+<a href="https://github.com/yspennstate">GitHub</a><a href="/math-brain/#about">About the atlas</a></footer>
+</body>
+</html>
