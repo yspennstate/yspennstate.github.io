@@ -139,7 +139,7 @@ export function atlasPage(section) {
           <div class="results" hidden></div>
         </div>
         <a class="button primary long-entry" href="articles/">${icon('book',18)}<strong>Long papers with explanations</strong></a>
-        <a class="start-example" href="#paper/z23329729">${icon('sliders',18)}Try a random walk on a ring →</a>
+        <a class="start-example" href="results/">${icon('list',18)}Search results and proof steps →</a>
 
       </div>
       <div class="legend">
@@ -168,6 +168,7 @@ export function atlasPage(section) {
     </div>
   </section>
   <nav class="wrap map-extras" aria-label="More ways to explore">
+    <a href="#paper/z23329729">${icon('sliders',18)}Try a random walk on a ring</a>
     <a href="#citations">${icon('network',20)}Citation map <span>${citations.length} checked references</span></a>
     <a href="#ideas">${icon('link',18)}Ideas and comparisons</a>
     <a href="#examples">${icon('file',18)}Illustrated examples</a>

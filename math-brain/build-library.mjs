@@ -73,6 +73,7 @@ function index(){
 ${db.areas.map(a=>`<a href="/math-brain/${areaPath(a.id)}" style="--accent:${a.color}"><span>${plural(db.area[a.id].papers.length,'title')}</span><h2>${esc(a.name)}</h2><p>${esc(labels[a.id])}</p></a>`).join('\n')}
 </section>
 <section class="shelf-section"><h2>With a proof guide</h2>
+<p><a href="/math-brain/results/">Search results and proof steps across papers →</a></p>
 <ul class="shelf-list">${db.papers.filter(p=>guides[p.id]).sort(order).map(row).join('\n')}</ul></section>
 <p class="shelf-note">A title can have multiple public records. Dates for archive-only entries refer to the record. Inclusion in the library does not imply peer review.</p>`});
 }
@@ -141,7 +142,7 @@ function paperPage(p){
 ${resultHead(p,g,true)}
 <div class="entry-tools">
 <div class="chips">${p.topics.map(t=>link('/math-brain/'+topicHref(t),t,'chip')).join('')}</div>
-<div class="actions">${longRead(p.id)?'<a class="button primary" href="'+longRead(p.id)+'"><strong>Long paper with explanations</strong></a>':''}${link('/math-brain/'+paperHref(p),g?'Interactive proof guide':'Paper overview','button')}${link(url(pdfLink(p)),'Read PDF','button')}${link('/math-brain/read/'+paperHref(p),longRead(p.id)?'Read page by page':'Read interactively',longRead(p.id)?'button':'button primary')}</div>
+<div class="actions">${longRead(p.id)?'<a class="button primary" href="'+longRead(p.id)+'"><strong>Long paper with explanations</strong></a>':''}${link('/math-brain/'+paperHref(p),g?'Interactive proof guide':'Paper overview','button')}${link(url(pdfLink(p)),'Read PDF','button')}${link('/math-brain/read/'+paperHref(p),longRead(p.id)?'Read page by page':'Read interactively',longRead(p.id)?'button':'button primary')}${g||longRead(p.id)?link('/math-brain/results/#find?paper='+p.id,'Results and proof steps','button'):''}</div>
 </div>
 ${p.reading?`<p class="reading-link">${link(url('../'+p.reading),'Read the illustrated companion')}</p>`:''}
 ${firstReading(p,true)}${p.abstract?`<section class="shelf-section shelf-overview"><h2>${p.abstractSource?'Author abstract':'Overview'}</h2><p class="paper-overview" dir="auto">${typeset(p.abstract,equations)}</p>${abstractCredit(p)}</section>`:''}`;
@@ -169,7 +170,7 @@ export function buildPages(catalog){
   add(prefix+'index.html',index());
   for(const a of db.areas)add(areaPath(a.id),areaPage(a));
   for(const p of db.papers)add(titlePath(p),paperPage(p));
-  const urls=['','updates.html','read/','workbench/','walks/work-with-the-brain/','articles/',...readPaths,...[...pages.keys()].map(k=>k.replace(/index\.html$/,'')),...Object.values(guides).map(g=>g.walk).filter(Boolean)];
+  const urls=['','updates.html','read/','workbench/','walks/work-with-the-brain/','articles/','results/',...readPaths,...[...pages.keys()].map(k=>k.replace(/index\.html$/,'')),...Object.values(guides).map(g=>g.walk).filter(Boolean)];
   const xml=`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(k=>`  <url><loc>${esc(url(k))}</loc></url>`).join('\n')}

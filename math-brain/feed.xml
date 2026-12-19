@@ -2,11 +2,20 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
   <title>Math Brain · Updates to the research atlas</title>
   <id>https://yspennstate.github.io/math-brain/feed.xml</id>
-  <updated>2026-12-19T19:06:58.000Z</updated>
+  <updated>2026-12-19T19:24:47.000Z</updated>
   <link rel="self" type="application/atom+xml" href="https://yspennstate.github.io/math-brain/feed.xml"/>
   <link href="https://yspennstate.github.io/math-brain/updates.html"/>
   <icon>https://yspennstate.github.io/math-brain/mark.svg</icon>
   <author><name>Math Brain</name><uri>https://yspennstate.github.io/math-brain/</uri></author>
+  <entry>
+    <id>https://yspennstate.github.io/math-brain/updates.html#find-results</id>
+    <title>Compare two steps in an argument</title>
+    <updated>2026-12-19T19:24:47.000Z</updated>
+    <category term="Reading index"/>
+    <link href="https://yspennstate.github.io/math-brain/updates.html#find-results"/>
+    <summary>Search 166 passages from 18 papers by author, notation, subject or result. Open a step to see its source, choose two passages to read together or change the numbers in a worked example. Each comparison has its own link.</summary>
+    <content type="html">&lt;p&gt;Search 166 passages from 18 papers by author, notation, subject or result. Open a step to see its source, choose two passages to read together or change the numbers in a worked example. Each comparison has its own link.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://yspennstate.github.io/math-brain/results/&quot;&gt;Browse the index&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://yspennstate.github.io/math-brain/results/#compare/example-rank/example-buffer&quot;&gt;Compare two pruning bounds&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://yspennstate.github.io/math-brain/results/#find?kind=step&amp;amp;paper=2607.07778&quot;&gt;Trace a proof&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://yspennstate.github.io/math-brain/results/#find?paper=least-imbalance-random-digit-series&quot;&gt;Explore random digits&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
   <entry>
     <id>https://yspennstate.github.io/math-brain/updates.html#examples-beside-theorem</id>
     <title>Change the numbers beside a theorem</title>

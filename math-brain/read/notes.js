@@ -1,5 +1,6 @@
 import {esc,slug,db,related,paperHref,topicHref} from '../core.js';
 import {guides} from '../guides.js';
+import {longRead} from '../long-reads.js';
 import {lessons} from '../readings.js';
 import {illustration} from '../diagrams.js';
 import {nearby,normal} from './landmarks.js';
@@ -67,6 +68,7 @@ export function study(s){
     ${g?`<p>${esc(g.insight)}</p>`:''}
     ${!ed.primary?`<p class="small">The study links use ${esc(mainEd.title)}. Pagination can differ between files.</p>`:''}
     ${bridge(s)}
+    ${g||longRead(p.id)?links([href('../results/#find?paper='+slug(p.id),'Compare passages from this paper')]):''}
     ${noteList(s)}
     ${g?`<h3>Follow the argument</h3>
       ${g.steps.map(([label,explain,n,ref],i)=>`<a class="list-link" data-jump href="${esc(anchor(p,mainEd,n,'',s.scroll))}">

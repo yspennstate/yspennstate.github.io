@@ -332,6 +332,7 @@ function paperPage(p,opts) {
         ${saveButton(p)}<button data-act="copy" class="button">${icon('link')}Copy link</button>
         <button class="button" id="cite">Cite</button>
         <a class="button" href="library/${slug(p.id)}.html">Print view</a>
+        ${guide||longRead(p.id)?`<a class="button" id="result-list" href="results/#find?paper=${slug(p.id)}">Results and proof steps</a>`:''}
         <a class="button" id="desk-paper" href="workbench/${paperHref(p)}">Research desk</a>
       </div>
     </div>
@@ -488,7 +489,7 @@ function about() {
     <p>Entries include preprints and a dissertation. Their presence here does not imply peer review or independent verification. Read the linked edition for exact hypotheses, proofs and corrections. The guides distinguish a paper’s claims from examples written to explain them.</p>
     <p>Where available, author abstracts come from the linked public edition. The <a href="https://support.datacite.org/docs/rest-api">DataCite public index</a> supplies DOI metadata. Each imported abstract identifies its source. An “Overview” is a short introduction from the academic bibliography or an editorial summary of a public preprint.</p>
     <p>The <a href="articles/">long papers</a> include the full text of each selected edition. Open an explanation beside a result or change the numbers in an example. Follow a symbol back to its definition in the text.</p>
-    <p>An <a href="#examples">illustrated reading</a> gives you a starting question, a diagram and a short exercise. Its scope note states which assumptions matter. The longer <a href="#guides">proof guides</a> also cite the pages that support each step.</p>
+    <p>An <a href="#examples">illustrated reading</a> gives you a starting question, a diagram and a short exercise. Its scope note states which assumptions matter. The longer <a href="#guides">proof guides</a> also cite the pages that support each step. You can <a href="results/">search the steps</a> across papers and compare two of them.</p>
     <h2>Following a connection</h2>
     <p>Each title has a primary research area and one or more editorial topics. A <a href="#connect">topic path</a> follows shared subjects. The <a href="#citations">citation map</a> lists references checked against the bibliographies. Neither kind of link alone establishes a proof dependency. A guide describes stronger relationships individually and gives the relevant source pages.</p>
     <p>The <a href="#ideas">network of ideas</a> has a separate set of illustrated definitions, worked examples and side-by-side comparisons. Every card links to a proof guide and its source page. Its export includes both ends of each link and the reason for the comparison.</p>
@@ -540,7 +541,7 @@ function route(){
     if(!e)notFound();
     else setPage(byIdea.get(e.from).title+' and '+byIdea.get(e.to).title,connectionPage(e));
   }
-  else if(view==='guides')setPage('Proof guides',featureSection(true));
+  else if(view==='guides')setPage('Proof guides',featureSection(true)+'<p class="wrap"><a class="button" href="results/">Search results and proof steps →</a></p>');
   else if(view==='notebook')notebook();
   else if(view==='collaborate')collaborate();
   else if(view==='about')about();
