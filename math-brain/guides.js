@@ -4,6 +4,72 @@ import { ideaHref, stepIdeas } from './ideas.js';
 
 // Page numbers refer to the edition linked by the guide. Archive references pin a record.
 export const guides={
+  "z23329729":{
+    "rank": 100.5,
+    "kind": "Random walks",
+    "lab": "ringwalk",
+    "title": "A cycle in disguise",
+    "question": "If every directed edge looks the same, can a random walk still be slow?",
+    "insight": "Choose one vertex as your destination. Getting to its position on the ring takes time. Choosing the correct copy at that position adds a second wait. You can calculate the two parts separately.",
+    "record": 23329729,
+    "walk": "walks/arc-transitive-graphs-that-mimic-the-cycle/",
+    "walkLabel": "Follow the complete proof, from the first move to the limiting ratio",
+    "steps": [
+      [
+        "Build the graph",
+        "Put r copies at each of m positions around a cycle. Join all pairs at neighboring positions, with no edges inside a position. A rotation or reflection lines up any two directed edges of the original cycle. Permute the copies in each group to match the two endpoints exactly.",
+        4,
+        "Theorem 1.2(iii) and §3"
+      ],
+      [
+        "Forget the copy",
+        "One step chooses between two neighboring positions with equal probabilities. It also chooses a uniform copy at the new position. These choices are independent because every one of the 2r possible destinations is equally likely.",
+        3,
+        "Lemma 2.1"
+      ],
+      [
+        "Hit the position",
+        "Cut the ring at the target position and label both ends of the resulting segment 0 and m. The mean h(j) from position j equals one step plus the average of the two neighboring means. The quadratic h(j) = j(m − j) satisfies this recurrence and vanishes at both ends.",
+        4,
+        "Theorem 1.1, first-step equation"
+      ],
+      [
+        "Find the copy",
+        "Each visit to the right position succeeds with probability 1/r. There are r − 1 failed visits on average, each costing another m steps in expectation. If the starting vertex is a different copy at the target position, wait for the first return as well.",
+        3,
+        "Theorem 1.2(i)"
+      ],
+      [
+        "Compare two clocks",
+        "The longest mean round trip occurs across the ring. A random pair can be identical, so include zero in the average. The mean over all ordered pairs is (m² − 1)/6 + (r − 1)m. At fixed r the maximum one-way time grows like m²/4 and the mean like m²/6.",
+        4,
+        "Theorems 1.2(ii) and 1.1"
+      ],
+      [
+        "Keep the slow mode",
+        "An average over neighboring copies sends a function with zero sum in every group to zero. Functions constant in each group evolve exactly as on the cycle. The second eigenvalue is cos(2π/m), so the reciprocal spectral gap grows like m²/(2π²).",
+        4,
+        "Transition matrix and cycle spectrum"
+      ],
+      [
+        "Read the limit",
+        "With r fixed, n = rm. Both the longest mean round trip and the relaxation time have order n², and the ratio of the longest to the average mean round trip tends to 3/2. The paper asks what survives after identifying vertices with identical neighborhoods.",
+        4,
+        "End of Theorem 1.1 and Question 1.4 on p. 3"
+      ]
+    ],
+    "theorem": [
+      "Theorem 1.1 · Three quantities on a ring of copies",
+      "For m ≥ 4 and r ≥ 2 this graph is arc-transitive and has n = rm vertices of degree 2r. For distinct vertices the mean hitting time is j(m − j) + (r − 1)m at nonzero offset j, and rm at offset zero. The maximal mean commute is 2⌊m²/4⌋ + 2(r − 1)m, the mean hitting time is (m² − 1)/6 + (r − 1)m and the relaxation time is 1/(1 − cos(2π/m)).",
+      "As m grows with r fixed, the first and third quantities grow like n²/(2r²) and n²/(2π²r²). The maximal mean commute divided by twice the mean hitting time tends to 3/2.",
+      2
+    ],
+    "limit": "The sliders show exact mean times from the formulas with rounded decimals. A single walk may finish much earlier or later. Offset zero selects another vertex in the same group. The theorem also covers m = 4, when the graph is complete bipartite.",
+    "next": [
+      "distinct-windows-prescribed-distances",
+      "Here several vertices have the same neighbors. Now see how to keep two starting points on a loop distinguishable by reading a short block of symbols."
+    ]
+  },
   'z24453740':{
     rank:90,record:24453740,walk:'walks/entropy-bound/',walkLabel:'Explore four degree cutoffs and balance two levels',lab:'entropy',title:'How far does the entropy bound go?',kind:'Boolean functions',
     question:'How much uncertainty can a Boolean function have in its Fourier spectrum for each unit of influence?',

@@ -30,11 +30,52 @@
 </div>
 <div class="entry-tools">
 <div class="chips"><a href="/math-brain/#topic/Graph%20geometry" class="chip">Graph geometry</a></div>
-<div class="actions"><a href="/math-brain/#paper/z23329729" class="button">Open reader</a><a href="https://zenodo.org/records/23329729/files/arc-transitive-graphs-that-mimic-the-cycle.pdf" class="button primary">Read PDF</a></div>
+<div class="actions"><a href="/math-brain/#paper/z23329729" class="button">Interactive proof guide</a><a href="https://zenodo.org/records/23329729/files/arc-transitive-graphs-that-mimic-the-cycle.pdf" class="button primary">Read PDF</a></div>
 </div>
 
 <section class="shelf-section shelf-overview"><h2>Overview</h2><p class="paper-overview" dir="auto">Replace every position on a cycle by a group of interchangeable vertices and join each group completely to its two neighbors. These graphs look the same from every directed edge. Yet a walk around the ring is still slow. For a fixed group size both the worst round trip and the relaxation time grow quadratically in the number of vertices.</p></section>
-
+<section class="shelf-section paper-guide">
+<h2>If every directed edge looks the same, can a random walk still be slow?</h2>
+<p>Choose one vertex as your destination. Getting to its position on the ring takes time. Choosing the correct copy at that position adds a second wait. You can calculate the two parts separately.</p>
+<p><a href="/math-brain/walks/arc-transitive-graphs-that-mimic-the-cycle/">Follow the complete proof, from the first move to the limiting ratio</a></p>
+<ol><li id="step-1"><h3>Build the graph</h3>
+<p>Put r copies at each of m positions around a cycle. Join all pairs at neighboring positions, with no edges inside a position. A rotation or reflection lines up any two directed edges of the original cycle. Permute the copies in each group to match the two endpoints exactly.</p>
+<div class="actions"><a href="https://zenodo.org/records/23329729/files/arc-transitive-graphs-that-mimic-the-cycle.pdf#page=4">Theorem 1.2(iii) and §3 · PDF p. 4</a> <a href="/math-brain/#paper/z23329729?step=1">Interactive step 1</a>
+</div>
+</li>
+<li id="step-2"><h3>Forget the copy</h3>
+<p>One step chooses between two neighboring positions with equal probabilities. It also chooses a uniform copy at the new position. These choices are independent because every one of the 2r possible destinations is equally likely.</p>
+<div class="actions"><a href="https://zenodo.org/records/23329729/files/arc-transitive-graphs-that-mimic-the-cycle.pdf#page=3">Lemma 2.1 · PDF p. 3</a> <a href="/math-brain/#paper/z23329729?step=2">Interactive step 2</a>
+</div>
+</li>
+<li id="step-3"><h3>Hit the position</h3>
+<p>Cut the ring at the target position and label both ends of the resulting segment 0 and m. The mean h(j) from position j equals one step plus the average of the two neighboring means. The quadratic h(j) = j(m − j) satisfies this recurrence and vanishes at both ends.</p>
+<div class="actions"><a href="https://zenodo.org/records/23329729/files/arc-transitive-graphs-that-mimic-the-cycle.pdf#page=4">Theorem 1.1, first-step equation · PDF p. 4</a> <a href="/math-brain/#paper/z23329729?step=3">Interactive step 3</a>
+</div>
+</li>
+<li id="step-4"><h3>Find the copy</h3>
+<p>Each visit to the right position succeeds with probability 1/r. There are r − 1 failed visits on average, each costing another m steps in expectation. If the starting vertex is a different copy at the target position, wait for the first return as well.</p>
+<div class="actions"><a href="https://zenodo.org/records/23329729/files/arc-transitive-graphs-that-mimic-the-cycle.pdf#page=3">Theorem 1.2(i) · PDF p. 3</a> <a href="/math-brain/#paper/z23329729?step=4">Interactive step 4</a>
+</div>
+</li>
+<li id="step-5"><h3>Compare two clocks</h3>
+<p>The longest mean round trip occurs across the ring. A random pair can be identical, so include zero in the average. The mean over all ordered pairs is (m² − 1)/6 + (r − 1)m. At fixed r the maximum one-way time grows like m²/4 and the mean like m²/6.</p>
+<div class="actions"><a href="https://zenodo.org/records/23329729/files/arc-transitive-graphs-that-mimic-the-cycle.pdf#page=4">Theorems 1.2(ii) and 1.1 · PDF p. 4</a> <a href="/math-brain/#paper/z23329729?step=5">Interactive step 5</a>
+</div>
+</li>
+<li id="step-6"><h3>Keep the slow mode</h3>
+<p>An average over neighboring copies sends a function with zero sum in every group to zero. Functions constant in each group evolve exactly as on the cycle. The second eigenvalue is cos(2π/m), so the reciprocal spectral gap grows like m²/(2π²).</p>
+<div class="actions"><a href="https://zenodo.org/records/23329729/files/arc-transitive-graphs-that-mimic-the-cycle.pdf#page=4">Transition matrix and cycle spectrum · PDF p. 4</a> <a href="/math-brain/#paper/z23329729?step=6">Interactive step 6</a>
+</div>
+</li>
+<li id="step-7"><h3>Read the limit</h3>
+<p>With r fixed, n = rm. Both the longest mean round trip and the relaxation time have order n², and the ratio of the longest to the average mean round trip tends to 3/2. The paper asks what survives after identifying vertices with identical neighborhoods.</p>
+<div class="actions"><a href="https://zenodo.org/records/23329729/files/arc-transitive-graphs-that-mimic-the-cycle.pdf#page=4">End of Theorem 1.1 and Question 1.4 on p. 3 · PDF p. 4</a> <a href="/math-brain/#paper/z23329729?step=7">Interactive step 7</a>
+</div>
+</li></ol>
+<h3><a href="https://zenodo.org/records/23329729/files/arc-transitive-graphs-that-mimic-the-cycle.pdf#page=2">Theorem 1.1 · Three quantities on a ring of copies</a></h3><p>For m ≥ 4 and r ≥ 2 this graph is arc-transitive and has n = rm vertices of degree 2r. For distinct vertices the mean hitting time is j(m − j) + (r − 1)m at nonzero offset j, and rm at offset zero. The maximal mean commute is 2⌊m²/4⌋ + 2(r − 1)m, the mean hitting time is (m² − 1)/6 + (r − 1)m and the relaxation time is 1/(1 − cos(2π/m)).</p><p>As m grows with r fixed, the first and third quantities grow like n²/(2r²) and n²/(2π²r²). The maximal mean commute divided by twice the mean hitting time tends to 3/2.</p>
+<p class="scope">The sliders show exact mean times from the formulas with rounded decimals. A single walk may finish much earlier or later. Offset zero selects another vertex in the same group. The theorem also covers m = 4, when the graph is complete bipartite.</p>
+</section>
 <section class="shelf-section editions">
 <h2>Sources and versions</h2>
 

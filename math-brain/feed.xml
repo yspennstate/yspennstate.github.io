@@ -2,11 +2,29 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
   <title>Math Brain · Updates to the research atlas</title>
   <id>https://yspennstate.github.io/math-brain/feed.xml</id>
-  <updated>2026-12-19T13:47:08.000Z</updated>
+  <updated>2026-12-19T14:11:37.000Z</updated>
   <link rel="self" type="application/atom+xml" href="https://yspennstate.github.io/math-brain/feed.xml"/>
   <link href="https://yspennstate.github.io/math-brain/updates.html"/>
   <icon>https://yspennstate.github.io/math-brain/mark.svg</icon>
   <author><name>Math Brain</name><uri>https://yspennstate.github.io/math-brain/</uri></author>
+  <entry>
+    <id>https://yspennstate.github.io/math-brain/updates.html#cycle-in-disguise</id>
+    <title>A cycle in disguise</title>
+    <updated>2026-12-19T14:11:37.000Z</updated>
+    <category term="Random walks"/>
+    <link href="https://yspennstate.github.io/math-brain/updates.html#cycle-in-disguise"/>
+    <summary>An eight-position ring has two vertices at each stop. It takes four steps to get across by the shortest route, yet the mean time to find one particular vertex is twenty-four. Follow the proof through eight figures, then see how the answer changes when every group grows.</summary>
+    <content type="html">&lt;p&gt;An eight-position ring has two vertices at each stop. It takes four steps to get across by the shortest route, yet the mean time to find one particular vertex is twenty-four. Follow the proof through eight figures, then see how the answer changes when every group grows.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://yspennstate.github.io/math-brain/walks/arc-transitive-graphs-that-mimic-the-cycle/&quot;&gt;Follow the complete proof&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://yspennstate.github.io/math-brain/#paper/z23329729?step=4&amp;amp;example=8,2,0&quot;&gt;Try the twin&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://yspennstate.github.io/math-brain/#paper/z23329729?step=7&quot;&gt;Check the limiting ratio&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
+  <entry>
+    <id>https://yspennstate.github.io/math-brain/updates.html#fourier-entropy</id>
+    <title>What happens at degree 42?</title>
+    <updated>2026-12-19T13:52:35.000Z</updated>
+    <category term="Boolean functions"/>
+    <link href="https://yspennstate.github.io/math-brain/updates.html#fourier-entropy"/>
+    <summary>Change the degree or the parity of a Boolean function. The profile bound crosses a target. Does that also tell us that some function crosses it? Test the distinction, then balance two levels by hand.</summary>
+    <content type="html">&lt;p&gt;Change the degree or the parity of a Boolean function. The profile bound crosses a target. Does that also tell us that some function crosses it? Test the distinction, then balance two levels by hand.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://yspennstate.github.io/math-brain/walks/entropy-bound/&quot;&gt;Compare the four cutoffs&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://yspennstate.github.io/math-brain/#paper/z24453740?step=1&quot;&gt;Read the four proof steps&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
   <entry>
     <id>https://yspennstate.github.io/math-brain/updates.html#illustrated-openings</id>
     <title>Try a small case before the proof</title>

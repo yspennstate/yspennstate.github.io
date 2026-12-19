@@ -456,7 +456,51 @@ function entropy(t,thumb=false){
   const labels=thumb?'':txt(44,18,'Level 1','#00675c',14,'start')+txt(376,18,'Level 2','#6535b4',14,'end')+txt(206,height-2,'Multiplier t','#304462',13);
   return svg(grid+curves+marker+ticks+labels,'At t = '+round(t,4)+', level 1 gives '+round(a,5)+' and level 2 gives '+round(b,5)+'. The larger sets the bound.',height);
 }
+// A position is a class of r distinct copies. Offset zero selects another copy.
+export function ringMeans({positions:m,copies:r,offset:j}){
+  if(![m,r,j].every(Number.isInteger)||m<5||r<2||j<0||j>Math.floor(m/2))throw RangeError('Choose an existing group and a distinct target');
+  const hit=j===0?m*r:j*(m-j)+(r-1)*m;
+  const average=(m*m-1)/6+(r-1)*m;
+  const worst=Math.floor(m*m/4)+(r-1)*m;
+  return {hit,average,worst,ratio:worst/average,relaxation:1/(1-Math.cos(2*Math.PI/m))};
+}
+function ringLab(state,thumb=false){
+  const {positions:m,copies:r,offset:j}=state;
+  const {hit,average,worst,ratio,relaxation}=ringMeans(state);
+  const height=thumb?176:282,cy=thumb?88:124,R=thumb?62:90,space=thumb?10:14;
+  const group=seq(m,i=>seq(r,k=>{
+    const rad=R+(k-(r-1)/2)*space,ang=i*Math.PI*2/m;
+    return [round(200+rad*Math.sin(ang)),round(cy-rad*Math.cos(ang))];
+  }));
+  let art='';
+  const start=group[0][r-1],target=group[j][0];
+  for(const [i,a] of group.entries()){
+    for(const u of a)for(const v of group[(i+1)%m]){
+      const route=u===start||v===start;
+      art+=line(...u,...v,route?'#597ada':'#c1cce5',route?1.9:1.18);
+    }
+  }
+  const marker=(x,y,b)=>`<rect x="${x-b}" y="${y-b}" width="${b*2}" height="${b*2}" fill="#ab3919" stroke="#fff" stroke-width="1.7" rx="1.6"/>`;
+  const size=thumb?4.5:6.3;
+  for(const pt of group.flat()){
+    if(pt===start||pt===target)continue;
+    art+=dot(...pt,size*.72,'#4c6485');
+  }
+  art+=dot(...start,size,blue)+marker(...target,size*.91);
+  art+=txt(200,cy+(thumb?5:-2),m+' × '+r,'#1a335c',thumb?16:19);
+  if(!thumb){
+    art+=txt(200,cy+17,'vertices','#4c6485',14);
+    art+=dot(57,258,7,blue)+txt(71,263,'Start',blue,15,'start');
+    art+=marker(145,258,6)+txt(158,263,'Target','#ab3919',15,'start');
+    art+=txt(302,263,'Offset '+j,'#4c6485',15);
+  }
+  const where=j===0?'a different copy at the starting position':j+' position'+(j===1?'':'s')+' away';
+  const label=`A cycle of ${m} groups, each with ${r} vertices and all possible edges to the two neighboring groups. The target is ${where}.`;
+  const calc=j===0?`The first return takes ${m} steps on average. It takes ${r} visits on average to select the target copy.`:`Reaching the group takes ${j} × (${m} − ${j}) = ${j*(m-j)} steps on average. Choosing the right copy adds ${(r-1)*m} more on average.`;
+  return [svg(art,label,height),hit+' steps on average',`${calc} The worst mean one-way time is ${worst}. The mean over all pairs, including equal pairs, is ${fmt(average,3)}. Their ratio is ${fmt(ratio,3)}. Relaxation time is ${fmt(relaxation,3)}.`];
+}
 export function figure(k){
+  if(k==='ringwalk')return ringLab({positions:8,copies:3,offset:3},true)[0];
   if(k==='entropy')return entropy(.334,true);
   if(k==='penalty')return penaltyPaint({size:1.45,angle:54,weight:.25},true)[0];
   if(k==='mixture')return mixturePaint({first:85,second:20,noise:30},true)[0];
@@ -475,6 +519,7 @@ export function figure(k){
   return blocks(96,72,25,true);
 }
 const models={
+  ringwalk:{title:'Find one particular copy',controls:[['positions','Positions around the ring',5,16,1,8],['copies','Copies at each position',2,4,1,2],['offset','Target offset · 0 selects a twin',0,8,1,4]],limits:f=>{const far=Math.floor(Number(f.positions.value)/2);f.offset.max=String(far);if(Number(f.offset.value)>far)f.offset.value=String(far);},paint:ringLab},
   entropy:{title:'Find the best degree-two estimate',controls:[['t','Multiplier t',.15,.75,.0001,.22]],paint:({t})=>{
     const [a,b]=entropyTerms(t);
     const suggestion=Math.abs(a-b)<.0004?'You are close to the intersection at t ≈ 0.334014. Its common value is about 2.685107.':a>b?'Level 1 is larger. Increase t to lower it.':'Level 2 is larger. Decrease t to lower it.';
@@ -517,6 +562,7 @@ const models={
   }}
 };
 const sampleSets={
+  ringwalk:[['Neighbor',[8,2,1]],['Same position',[8,2,0]],['Across the ring',[12,3,6]]],
   entropy:[["Level 1 dominates",[.22]],["Near the crossing",[.334]],["Level 2 dominates",[.6]]],
   penalty:[['Right angle',[1,90,.25]],['Cancellation',[1,150,.25]],['No penalty',[1.5,60,0]]],
   mixture:[["Exact labels",[75,25,0]],["One flip in four",[75,25,25]],["Pure noise",[75,25,50]]],
