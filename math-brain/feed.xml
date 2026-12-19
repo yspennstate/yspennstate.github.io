@@ -2,11 +2,20 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
   <title>Math Brain · Updates to the research atlas</title>
   <id>https://yspennstate.github.io/math-brain/feed.xml</id>
-  <updated>2026-12-19T16:42:32.000Z</updated>
+  <updated>2026-12-19T17:08:24.000Z</updated>
   <link rel="self" type="application/atom+xml" href="https://yspennstate.github.io/math-brain/feed.xml"/>
   <link href="https://yspennstate.github.io/math-brain/updates.html"/>
   <icon>https://yspennstate.github.io/math-brain/mark.svg</icon>
   <author><name>Math Brain</name><uri>https://yspennstate.github.io/math-brain/</uri></author>
+  <entry>
+    <id>https://yspennstate.github.io/math-brain/updates.html#current-articles</id>
+    <title>See what changes when the clock stops</title>
+    <updated>2026-12-19T17:08:24.000Z</updated>
+    <category term="Reading papers"/>
+    <link href="https://yspennstate.github.io/math-brain/updates.html#current-articles"/>
+    <summary>How many steps can an agent complete before its first mistake? Compare the same runs under two stopping rules in the new benchmark example. The library now opens the second editions of the benchmark, least imbalance, distinct windows and the cost of tracking. Verified public copies let more papers open inside the reader.</summary>
+    <content type="html">&lt;p&gt;How many steps can an agent complete before its first mistake? Compare the same runs under two stopping rules in the new benchmark example. The library now opens the second editions of the benchmark, least imbalance, distinct windows and the cost of tracking. Verified public copies let more papers open inside the reader.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://yspennstate.github.io/math-brain/#examples/hunt-model-comparison&quot;&gt;Compare the stopping rules&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://yspennstate.github.io/math-brain/read/#paper/least-imbalance-random-digit-series&quot;&gt;Least imbalance&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://yspennstate.github.io/math-brain/read/#paper/distinct-windows-prescribed-distances&quot;&gt;Distinct windows&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://yspennstate.github.io/math-brain/read/#paper/tracking-costs-distributional-chaos&quot;&gt;Tracking errors&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
   <entry>
     <id>https://yspennstate.github.io/math-brain/updates.html#results-first</id>
     <title>Start with the result</title>

@@ -5,6 +5,7 @@ import { illustration } from './diagrams.js';
 export const firstRead=id=>Object.hasOwn(lessons,id)?lessons[id]:null;
 // PDF page numbers refer to the edition linked from the reader.
 const pages={
+  "hunt-model-comparison": 1,
   "2609.00389": 1,
   "2607.11010": 1,
   "adv-balance": 1,

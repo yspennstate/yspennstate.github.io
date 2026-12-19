@@ -6,9 +6,9 @@
   ]
  },
  "distinct-windows-prescribed-distances": {
-  "github": [
-   "74eea46a55461ebff67f1fec97431d7fb8d195752e577a112062470bb9b5087f",
-   461146
+  "github-2": [
+   "2b9a8488bc4d9f0fc79c5dc3e230d50637292da749566bc2fdc8476b08ef30c3",
+   643179
   ]
  },
  "invariant-chaos-finite-orders": {
@@ -18,15 +18,15 @@
   ]
  },
  "least-imbalance-random-digit-series": {
-  "github": [
-   "6602c3e237ab25ec7b4bb29481e09436cc448420057f10f562fed7ce2f5762f9",
-   420520
+  "github-2": [
+   "71afb5b3a0c2a89821c2f55c2431b4b0cda68d5adf150c32982f82066323c837",
+   590272
   ]
  },
  "tracking-costs-distributional-chaos": {
-  "github": [
-   "9ab30e2f50d46bc8970e31086ad63469010c0fa65839a08a44624ed902e697cd",
-   477339
+  "github-2": [
+   "179bac3a069519158052388f7d683430cc04b699e535218d596ff4f2b8374f59",
+   690979
   ]
  },
  "z25394496": {
@@ -3759,6 +3759,12 @@
   "site": [
    "f57842056cde8c9a2cb70a11042aad0c93f752ac54196f655383808c4d4d1c07",
    394791
+  ]
+ },
+ "hunt-model-comparison": {
+  "github-2": [
+   "88599c72476bddfb9c70ebf1f7a1b0882d387f7d463771829aaae589f1131877",
+   147404
   ]
  }
 }

@@ -20,7 +20,9 @@ export function editions(p,checks) {
   if(p.preprint){
     const link=pdfLink(p);
     if(!link.startsWith(git)||!safePath.test(link.slice(git.length))||link.includes('/../'))throw Error('Unknown preprint');
-    out.push({id:'github',title:'GitHub preprint',url:link,source:p.preprint,host:'GitHub'});
+    const revised=p.preprintEdition===2;
+    out.push({id:revised?'github-2':'github',title:revised?'Second edition · GitHub':'GitHub preprint',
+      url:link,source:p.preprint,host:'GitHub',versioned:revised});
   }
   for(const r of p.records||[]){
     if(!/^\d+$/.test(String(r.id)))throw Error('Unknown record');
@@ -55,9 +57,15 @@ export function selection(hash){
     item:/^[a-z0-9.-]{1,100}$/.test(item)?item:'',
     ed:/^[a-z0-9-]{1,35}$/.test(ed)?ed:''};
 }
+// Retain the original route as an alias for a revised preprint.
+export function choiceForLink(p,choices,hash){
+  const {ed}=selection(hash);
+  if(!ed||ed==='github'&&p.preprintEdition===2)return choices[0];
+  return choices.find(d=>d.id===ed);
+}
 export function anchor(p,edition,page=1,item=''){
   const args=new URLSearchParams({page:String(page)});
-  if(!edition.primary)args.set('edition',edition.id);
+  if(!edition.primary||edition.versioned)args.set('edition',edition.id);
   if(item)args.set('item',item);
   return '#paper/'+slug(p.id)+'?'+args;
 }

@@ -1,5 +1,5 @@
 import { $, $$, db, esc, home, loadData, hits, paperHref, slug } from '../core.js';
-import { editions, selection, anchor, verifyFile, fetchEdition } from './editions.js';
+import { editions, selection, choiceForLink, anchor, verifyFile, fetchEdition } from './editions.js';
 import { sortPages, matches, describePage, linesOnPage, labelBox } from './landmarks.js';
 import { markLink, notes, study, near } from './notes.js';
 
@@ -339,12 +339,12 @@ export async function start(engine){
     }
   }
   function route(){
-    const {id,page,item,ed}=selection(location.hash);
+    const {id,page,item}=selection(location.hash);
     const p=db.byId.get(id);
     if(!p)return picker(id?'That paper is not in this catalogue. Choose a title below.':'');
     let choices;
     try{choices=editions(p,checks);}catch{return picker('The catalogue and edition list disagree. Reload or use the paper library.');}
-    const edition=ed?choices.find(d=>d.id===ed):choices[0];
+    const edition=choiceForLink(p,choices,location.hash);
     if(!edition)return picker('That edition is unavailable. Choose the paper again to see current files.');
     const prev=state;
     if(prev?.p===p&&prev.ed.id===edition.id){
@@ -433,7 +433,7 @@ export async function start(engine){
     if(d.line!==undefined){go(s,Number(d.page),'','match',Number(d.line));return;}
     if(b.hasAttribute('data-jump')&&s.pdf&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey){
       const t=selection(b.hash);
-      if((t.ed||s.choices[0].id)===s.ed.id&&t.id===s.p.id){
+      if(t.id===s.p.id&&choiceForLink(s.p,s.choices,b.hash)?.id===s.ed.id){
         e.preventDefault();go(s,t.page,t.item);
       }
     }

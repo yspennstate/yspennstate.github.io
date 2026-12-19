@@ -97,7 +97,7 @@ export function resultHead(p,g,print=false){
   const [category,line,description]=entry;
   const [name,statement,context,n]=g.theorem;
   const base=print?'/math-brain/':'';
-  const page=base+'read/'+paperHref(p)+'?page='+n;
+  const page=base+'read/'+paperHref(p)+'?page='+n+(p.preprintEdition===2?'&edition=github-2':'');
   const main=base+paperHref(p);
   const source=new URL(pdfLink(guideEdition(p)),home).href+'#page='+n;
   const label=name.split(' · ')[0];

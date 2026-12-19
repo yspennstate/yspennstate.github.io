@@ -134,7 +134,7 @@ export function atlasPage(section) {
       <div class="intro">
         <a class="atlas-updates" href="updates.html"><span aria-hidden="true"></span>What’s new in the atlas <span aria-hidden="true">→</span></a>
         <h1>Research atlas</h1>
-        <p>Explore <b>${db.papers.length} papers</b> by <a href="../">Yitzchak Shmalo</a> and collaborators. Pick a dot to open a paper or search by title, topic or formula.</p>
+        <p>Which ideas connect these <b>${db.papers.length} papers</b>? Choose a dot to read a paper, or search by title, topic or formula.</p>
         <div class="ahead">${searchBox('','search','Search papers or topics')}
           <div class="results" hidden></div>
         </div>

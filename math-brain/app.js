@@ -162,7 +162,7 @@ function papersPage(params,topic) {
 function sourceLinks(p){
   const sources=[];
   if(p.pdf)sources.push(ext(p.pdf,'Academic site PDF','text-btn'));
-  if(p.preprint)sources.push(ext(p.preprint,'Preprint on GitHub','text-btn'));
+  if(p.preprint)sources.push(ext(p.preprint,p.preprintEdition===2?'Second edition on GitHub':'Preprint on GitHub','text-btn'));
   if(p.arxiv)sources.push(ext('https://arxiv.org/abs/'+slug(p.arxiv),'arXiv '+esc(p.arxiv),'text-btn'));
   if(p.doi)sources.push(ext('https://doi.org/'+p.doi,'DOI '+esc(p.doi),'text-btn'));
   if(p.code)sources.push(ext('https://github.com/yspennstate/'+slug(p.code)+'/tree/main/code','Code on GitHub','text-btn'));
@@ -257,7 +257,7 @@ function bindReader(p,opts) {
         <div class="sheet">${icon('file',40)}</div>
         <h3>${esc(p.title)}</h3>
         <p>${f?plural(f.pages,'page')+' · Zenodo '+rec.id:'Preprint on GitHub'}</p>
-        <div class="actions">${ext(url+(g?'#page='+atPage():''),'Open PDF','button')}<a href="read/${paperHref(p)}${g?'?page='+atPage():''}" class="button primary">Interactive reader</a>${ext(recordURL(edition),'Source record','button')}<button class="button" id="embed">Embed PDF</button></div>
+        <div class="actions">${ext(url+(g?'#page='+atPage():''),'Open PDF','button')}<a href="read/${paperHref(p)}${g?'?page='+atPage()+(p.preprintEdition===2?'&amp;edition=github-2':''):''}" class="button primary">Interactive reader</a>${ext(recordURL(edition),'Source record','button')}<button class="button" id="embed">Embed PDF</button></div>
         <p class="meta">Embedding loads a file from ${f?.github?'GitHub':rec?'Zenodo':'GitHub'}. If your browser blocks the preview, open the PDF above.</p>
       </div>`;
       last='prompt-'+atPage();
@@ -367,7 +367,7 @@ function collaborate(){
   const email='Yitzchak.Shmalo@mail.huji.ac.il';
   setPage('Collaborate',box(`${crumbs([['#atlas','Atlas'],[null,'Collaborate']])}
     <h1>Research with Math Brain</h1>
-    <p class="lead">Have a question, a proof to explore or a connection to add? Send a short research proposal to Yitzchak Shmalo.</p>
+    <p class="lead">What would you like to understand or prove? Start with one question and link the closest result you can find.</p>
     <div class="two-col">
       <form id="request">
         <label>Your name<input name="name" required maxlength="90" autocomplete="name"></label>
@@ -477,7 +477,7 @@ function connect(params) {
 }
 function about() {
   setPage('About',box(`<h1>About the atlas</h1>
-    <p class="lead">An interactive companion to the mathematical research of <a href="../">Yitzchak Shmalo</a> and his coauthors.</p>
+    <p class="lead">Find a mathematical question, read the paper that addresses it and trace a shared idea into another subject.</p>
     <div class="prose"><h2>What’s here</h2>
     <p>This edition brings together the <a href="../research.html">academic bibliography</a>, selected public preprints and ${db.n} open Zenodo records. Identical normalized titles appear together with their separate source links. A title can have several versions and supplementary files. The archive year describes the record and may differ from the year a paper first appeared.</p>
     <p>Entries include preprints and a dissertation. Their presence here does not imply peer review or independent verification. Read the linked edition for exact hypotheses, proofs and corrections. The guides distinguish a paper’s claims from examples written to explain them.</p>

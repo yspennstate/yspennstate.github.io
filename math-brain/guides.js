@@ -436,7 +436,7 @@ export const guides={
       "At b = 3, the claimed minimum is 1/45 for the average, compared with 1/9 for the reflected pair and remaining row. The proposition extends equation (5) on page 2 down to base 8/3.",
       10
     ],
-    "limit": "The preprint describes the role of AI in the arguments and writing on page 20. The examples compare three fair rows within the stated range. They do not establish optimality or address other digit biases."
+    "limit": "The examples compare three fair rows within the stated range. They show what these couplings achieve. The proof that no other coupling can do better needs a matching lower bound. See the paper for the role of AI in the arguments and writing."
   },
   "tracking-costs-distributional-chaos":{
     "rank": 93,
@@ -642,7 +642,7 @@ export function guideEdition(p){
   return {...p,pdf:null,records:[r]};
 }
 const ref=(p,page,label)=>ext(pdfLink(guideEdition(p))+'#page='+page,icon('file',15)+' '+esc(label)+' · PDF p. '+page,'ref')+
-  `<p><a class="text-btn" href="read/${paperHref(p)}?page=${page}">${icon('book',15)}Read page ${page} with notes</a></p>`;
+  `<p><a class="text-btn" href="read/${paperHref(p)}?page=${page}${p.preprintEdition===2?'&amp;edition=github-2':''}">${icon('book',15)}Read page ${page} with notes</a></p>`;
 export function guideView(g,p){
   const [name,statement,explain,n]=g.theorem;
   return `<div class="guide">

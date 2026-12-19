@@ -53,7 +53,7 @@ export function reference(id,n=0) {
   const edition=n===0?paper:guideEdition(paper);
   const rec=edition.records?.[0];
   const name=edition.pdf?(paper.arxiv?'arXiv '+paper.arxiv+' · site PDF':'Academic site PDF')
-    :rec?['Zenodo '+rec.id,editionText(rec)].filter(Boolean).join(' · '):'GitHub preprint';
+    :rec?['Zenodo '+rec.id,editionText(rec)].filter(Boolean).join(' · '):paper.preprintEdition===2?'Second edition · GitHub':'GitHub preprint';
   const read=home+paperHref(paper)+(result?'?result=1':step?'?step='+n:'');
   const source=new URL(recordURL(edition),home).href;
   const page=result?g.theorem[3]:step?step[2]:null;

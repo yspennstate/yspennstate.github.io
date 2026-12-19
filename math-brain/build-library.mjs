@@ -1,3 +1,4 @@
+import { checkIntroductions } from './publication-checks.mjs';
 import { resultHead } from './results.js';
 import { firstReading } from './first-reading.js';
 import { bibliography } from './citations.js';
@@ -63,9 +64,9 @@ const row=p=>`<li><div><a href="/math-brain/${titlePath(p)}">${esc(p.title)}</a>
 <p>${esc(p.authors)}${guides[p.id]?' · '+link('/math-brain/'+paperHref(p),'Proof guide'):''}</p></div><span>${esc(p.year)}</span></li>`;
 const order=(p,q)=>q.year-p.year||p.title.localeCompare(q.title,'en');
 function index(){
-  return shell({name:'Paper library',pathname:prefix,description:'Browse the mathematics of Yitzchak Shmalo and coauthors by area. Each title links to public editions, related papers and a research reader.',
+  return shell({name:'Paper library',pathname:prefix,description:'Choose a subject to find related mathematical papers, compare editions and explore the arguments step by step.',
     content:`<h1>Paper library</h1>
-<p class="lead">Read ${plural(db.papers.length,'title')} by Yitzchak Shmalo and coauthors, organized by subject. Browse the lists here or use the ${link('/math-brain/#papers','interactive search')}.</p>
+<p class="lead">Find a question by subject or use the ${link('/math-brain/#papers','interactive search')} across ${plural(db.papers.length,'title')}. Each entry links to the original paper and related work.</p>
 <section class="area-list" aria-label="Subjects">
 ${db.areas.map(a=>`<a href="/math-brain/${areaPath(a.id)}" style="--accent:${a.color}"><span>${plural(db.area[a.id].papers.length,'title')}</span><h2>${esc(a.name)}</h2><p>${esc(labels[a.id])}</p></a>`).join('\n')}
 </section>
@@ -89,7 +90,7 @@ ${papers.filter(p=>p.year===y).map(row).join('\n')}
 function sourceList(p){
   const extra=[];
   if(p.pdf) extra.push(link(url(p.pdf),'Academic site PDF'));
-  if(p.preprint) extra.push(link(p.preprint,'GitHub preprint'));
+  if(p.preprint) extra.push(link(p.preprint,p.preprintEdition===2?'Second edition on GitHub':'GitHub preprint'));
   if(p.arxiv) extra.push(link('https://arxiv.org/abs/'+slug(p.arxiv),'arXiv '+p.arxiv));
   if(p.doi) extra.push(link('https://doi.org/'+p.doi,'DOI '+p.doi));
   if(p.code) extra.push(link('https://github.com/yspennstate/'+slug(p.code)+'/tree/main/code','Code on GitHub'));
@@ -156,6 +157,7 @@ ${near.map(({paper,via})=>`<li><div>${link('/math-brain/'+titlePath(paper),paper
 }
 export function buildPages(catalog){
   if(db.papers.length)throw Error('Build with a fresh catalogue');
+  checkIntroductions(catalog.papers);
   loadData(catalog);
   const pages=new Map();
   function add(path,html) {
