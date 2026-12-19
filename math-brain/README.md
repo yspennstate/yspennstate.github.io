@@ -23,7 +23,7 @@ The long guides have numbered figures, cited pages and links to individual secti
 
 ## Solve an example
 
-The [illustrated examples](https://yspennstate.github.io/math-brain/#examples) open with a question, a figure and a small case to work out. Search within the questions, explanations and paper titles, or narrow the list by research area. The link to an individual question keeps the current filters. Open the answer before copying the link to share the worked solution as well.
+The [illustrated examples](https://yspennstate.github.io/math-brain/#examples) open with a question, a figure and a small case to work out. Search within the questions, explanations and paper titles, or narrow the list by research area. The link to an individual question keeps the current filters. Open the answer before copying the link to share the worked solution as well. Every [machine learning paper](https://yspennstate.github.io/math-brain/#examples?area=learning) has a question. Its source link opens the relevant PDF page or the record used for the author abstract. The research desk link adds the underlying paper to a new brief.
 
 ## Find a passage
 

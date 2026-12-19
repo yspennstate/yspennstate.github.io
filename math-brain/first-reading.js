@@ -1,14 +1,43 @@
-import { esc, paperHref, recordURL, home } from './core.js';
+import { esc, paperHref, recordURL, home, zenURL, pdfLink } from './core.js';
 import { lessons } from './readings.js';
 import { illustration } from './diagrams.js';
 
 export const firstRead=id=>Object.hasOwn(lessons,id)?lessons[id]:null;
+// PDF page numbers refer to the edition linked from the reader.
+const pages={
+  "2609.00389": 1,
+  "2607.11010": 1,
+  "adv-balance": 1,
+  "adv-fragility": 1,
+  "2606.02608": 1,
+  "2608.14638": 1,
+  "relu-stability": 1,
+  "dissertation": 3,
+  "z23329636": 1,
+  "2303.08986": 11,
+  "2210.08415": 5,
+  "2310.03165": 6,
+  "2503.01922": 47,
+  "2607.07778": 6
+};
+export function readingEvidence(p){
+  const page=Object.hasOwn(pages,p.id)?pages[p.id]:null;
+  if(page){
+    const source=new URL(pdfLink(p),home);
+    source.hash='page='+page;
+    return {href:source.href,credit:'Based on the linked paper',label:'Read the source · PDF p. '+page+' ↗'};
+  }
+  if(p.abstractSource?.record){
+    return {href:zenURL({id:p.abstractSource.record}),credit:'Based on the author abstract',label:'Read the abstract ↗'};
+  }
+  return {href:new URL(recordURL(p),home).href,credit:'Based on the linked paper',label:'Check the original source ↗'};
+}
+
 export function firstReading(p,print=false,shown=false){
   const unit=firstRead(p.id);
   if(!unit)return '';
   const [question,setting,reason,image,challenge,solution,caution]=unit;
-  const source=p.abstractSource?'Based on the author abstract':'Based on the linked paper';
-  const link=new URL(recordURL(p),home).href;
+  const {href:link,credit:source,label}=readingEvidence(p);
   const other=print?'/math-brain/'+paperHref(p)+'?worked=1':'#examples';
   const example=`<div class="work-through"><p>${esc(solution)}</p></div>`;
   return `<section class="first-reading" aria-label="Illustrated reading">
@@ -23,6 +52,6 @@ export function firstReading(p,print=false,shown=false){
       ${print?example:`<details class="worked"${shown?' open':''}><summary><span>Show the answer</span><span>Hide the answer</span></summary>${example}</details>`}
     </div>
     <p class="qualification"><strong>Scope</strong> ${esc(caution)}</p>
-    <p class="lesson-credit">${source}. The example was written for the atlas. <a href="${esc(link)}">Check the original source ↗</a></p>
+    <p class="lesson-credit">${source}. The example was written for the atlas. <a href="${esc(link)}">${esc(label)}</a></p>
   </section>`;
 }

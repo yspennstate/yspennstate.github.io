@@ -1,4 +1,5 @@
-import { $, db, esc, slug, plural, icon, paperHref, searchBox, choose, subjectDot, saveButton, recordURL, home } from './core.js';
+import { $, db, esc, slug, plural, icon, paperHref, searchBox, choose, subjectDot, saveButton } from './core.js';
+import { readingEvidence } from './first-reading.js';
 import { normalizeSearch } from './search.js';
 import { illustration } from './diagrams.js';
 import { lessons } from './readings.js';
@@ -111,7 +112,7 @@ export function exercise(id,params){
  const destination=k=>exampleLink(rows[k].id,queryString(term,area,1+Math.floor(k/size)));
  const neighbor=(k,label)=>k>=0&&k<rows.length?`<a href="${destination(k)}" class="exercise-more">
     <span>${label}</span>${esc(lessons[rows[k].id][0])}</a>`:'<span></span>';
- const original=new URL(recordURL(p),home).href;
+ const original=readingEvidence(p);
  const label=term||area?' in this selection':'';
  const answer=params.get('answer')==='1';
  return {title:prompt,html:`<div class="wrap section exercise">
@@ -138,8 +139,8 @@ export function exercise(id,params){
      <div>
        <h3><a href="${paperHref(p)}">${esc(p.title)}</a></h3>
        <p>${esc(p.authors)} · ${esc(p.year)}</p>
-       <div class="actions"><a class="button primary" href="${paperHref(p)}">Explore paper</a>${saveButton(p)}</div>
-       <p class="example-credit">An example written for Math Brain. <a href="${esc(original)}">Check the source ↗</a></p>
+       <div class="actions"><a class="button primary" href="${paperHref(p)}">Explore paper</a>${saveButton(p)}<a class="text-btn" href="workbench/${paperHref(p)}">Start a research brief →</a></div>
+       <p class="example-credit">An example written for Math Brain. <a href="${esc(original.href)}">${esc(original.label)}</a></p>
      </div>
    </section>
    <nav class="exercise-end" aria-label="Adjacent examples">${neighbor(i-1,'← Previous question')}${neighbor(i+1,'Next question →')}</nav>
