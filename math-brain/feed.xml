@@ -2,11 +2,20 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
   <title>Math Brain · Updates to the research atlas</title>
   <id>https://yspennstate.github.io/math-brain/feed.xml</id>
-  <updated>2026-12-19T17:08:24.000Z</updated>
+  <updated>2026-12-19T18:00:44.000Z</updated>
   <link rel="self" type="application/atom+xml" href="https://yspennstate.github.io/math-brain/feed.xml"/>
   <link href="https://yspennstate.github.io/math-brain/updates.html"/>
   <icon>https://yspennstate.github.io/math-brain/mark.svg</icon>
   <author><name>Math Brain</name><uri>https://yspennstate.github.io/math-brain/</uri></author>
+  <entry>
+    <id>https://yspennstate.github.io/math-brain/updates.html#long-papers</id>
+    <title>Read a proof and try the next step</title>
+    <updated>2026-12-19T18:00:44.000Z</updated>
+    <category term="Long papers"/>
+    <link href="https://yspennstate.github.io/math-brain/updates.html#long-papers"/>
+    <summary>Open four papers as continuous text. Expand a theorem to work through an example, follow a symbol to its definition, or change a parameter to see how the result responds. Each reading includes the figures and points back to the relevant pages of the second edition.</summary>
+    <content type="html">&lt;p&gt;Open four papers as continuous text. Expand a theorem to work through an example, follow a symbol to its definition, or change a parameter to see how the result responds. Each reading includes the figures and points back to the relevant pages of the second edition.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://yspennstate.github.io/math-brain/articles/&quot;&gt;Browse the long papers&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://yspennstate.github.io/math-brain/articles/least-imbalance-random-digit-series/#theorem-4-1&quot;&gt;Coupled digits&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://yspennstate.github.io/math-brain/articles/distinct-windows-prescribed-distances/#theorem-2-1&quot;&gt;Distinct windows&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://yspennstate.github.io/math-brain/articles/tracking-costs-distributional-chaos/#theorem-3-1&quot;&gt;Tracking errors&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://yspennstate.github.io/math-brain/articles/hunt-model-comparison/#try&quot;&gt;Compare the clocks&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
   <entry>
     <id>https://yspennstate.github.io/math-brain/updates.html#current-articles</id>
     <title>See what changes when the clock stops</title>

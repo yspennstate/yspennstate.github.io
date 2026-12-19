@@ -212,3 +212,7 @@ dialog input{margin-top:12px}
 .panel .entry strong,.panel .entry h3,.panel .selected h2{font-weight:720}
 .panel .entry .link-row{row-gap:8px}
 .panel .entry .link-row+.link-row{margin-top:8px}
+.long-link{display:inline-flex;align-items:center;margin-top:13px;max-width:100%;padding:11px 16px;line-height:1.35;background:#224bb9;color:white;border-radius:8px;font-size:16px;text-decoration:none}
+.long-link:hover{background:#153992;color:#fff;text-decoration:underline}
+@media(max-width:560px){.long-link{font-size:15px}}
+@media print{.long-link{display:none}}

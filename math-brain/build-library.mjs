@@ -1,4 +1,5 @@
 import { checkIntroductions } from './publication-checks.mjs';
+import { longRead, readPaths } from './long-reads.js';
 import { resultHead } from './results.js';
 import { firstReading } from './first-reading.js';
 import { bibliography } from './citations.js';
@@ -61,12 +62,13 @@ ${content}
 `;
 }
 const row=p=>`<li><div><a href="/math-brain/${titlePath(p)}">${esc(p.title)}</a>
-<p>${esc(p.authors)}${guides[p.id]?' · '+link('/math-brain/'+paperHref(p),'Proof guide'):''}</p></div><span>${esc(p.year)}</span></li>`;
+<p>${esc(p.authors)}${longRead(p.id)?' · <strong>'+link(longRead(p.id),'Long paper with explanations')+'</strong>':''}${guides[p.id]?' · '+link('/math-brain/'+paperHref(p),'Proof guide'):''}</p></div><span>${esc(p.year)}</span></li>`;
 const order=(p,q)=>q.year-p.year||p.title.localeCompare(q.title,'en');
 function index(){
   return shell({name:'Paper library',pathname:prefix,description:'Choose a subject to find related mathematical papers, compare editions and explore the arguments step by step.',
     content:`<h1>Paper library</h1>
 <p class="lead">Find a question by subject or use the ${link('/math-brain/#papers','interactive search')} across ${plural(db.papers.length,'title')}. Each entry links to the original paper and related work.</p>
+<div class="actions">${link('/math-brain/articles/','Long papers with explanations','button primary')}</div>
 <section class="area-list" aria-label="Subjects">
 ${db.areas.map(a=>`<a href="/math-brain/${areaPath(a.id)}" style="--accent:${a.color}"><span>${plural(db.area[a.id].papers.length,'title')}</span><h2>${esc(a.name)}</h2><p>${esc(labels[a.id])}</p></a>`).join('\n')}
 </section>
@@ -139,7 +141,7 @@ function paperPage(p){
 ${resultHead(p,g,true)}
 <div class="entry-tools">
 <div class="chips">${p.topics.map(t=>link('/math-brain/'+topicHref(t),t,'chip')).join('')}</div>
-<div class="actions">${link('/math-brain/'+paperHref(p),g?'Interactive proof guide':'Paper overview','button')}${link(url(pdfLink(p)),'Read PDF','button')}${link('/math-brain/read/'+paperHref(p),'Read interactively','button primary')}</div>
+<div class="actions">${longRead(p.id)?'<a class="button primary" href="'+longRead(p.id)+'"><strong>Long paper with explanations</strong></a>':''}${link('/math-brain/'+paperHref(p),g?'Interactive proof guide':'Paper overview','button')}${link(url(pdfLink(p)),'Read PDF','button')}${link('/math-brain/read/'+paperHref(p),longRead(p.id)?'Read page by page':'Read interactively',longRead(p.id)?'button':'button primary')}</div>
 </div>
 ${p.reading?`<p class="reading-link">${link(url('../'+p.reading),'Read the illustrated companion')}</p>`:''}
 ${firstReading(p,true)}${p.abstract?`<section class="shelf-section shelf-overview"><h2>${p.abstractSource?'Author abstract':'Overview'}</h2><p class="paper-overview" dir="auto">${typeset(p.abstract,equations)}</p>${abstractCredit(p)}</section>`:''}`;
@@ -167,7 +169,7 @@ export function buildPages(catalog){
   add(prefix+'index.html',index());
   for(const a of db.areas)add(areaPath(a.id),areaPage(a));
   for(const p of db.papers)add(titlePath(p),paperPage(p));
-  const urls=['','updates.html','read/','workbench/','walks/work-with-the-brain/',...[...pages.keys()].map(k=>k.replace(/index\.html$/,'')),...Object.values(guides).map(g=>g.walk).filter(Boolean)];
+  const urls=['','updates.html','read/','workbench/','walks/work-with-the-brain/','articles/',...readPaths,...[...pages.keys()].map(k=>k.replace(/index\.html$/,'')),...Object.values(guides).map(g=>g.walk).filter(Boolean)];
   const xml=`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(k=>`  <url><loc>${esc(url(k))}</loc></url>`).join('\n')}

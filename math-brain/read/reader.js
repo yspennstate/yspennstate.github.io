@@ -1,3 +1,4 @@
+import { longRead } from '../long-reads.js';
 import { $, $$, db, esc, home, loadData, hits, paperHref, slug } from '../core.js';
 import { editions, selection, choiceForLink, anchor, verifyFile, fetchEdition } from './editions.js';
 import { sortPages, matches, describePage, linesOnPage, labelBox } from './landmarks.js';
@@ -145,6 +146,10 @@ export async function start(engine){
     set('fit',s.zoom===1?'Fit width':Math.round(s.zoom*100)+'% · Fit');
     $('#smaller').disabled=!last||s.zoom<=.65;
     $('#bigger').disabled=!last||s.zoom>=3;
+    const article=longRead(s.p.id,s.page);
+    $('#long').hidden=!article;
+    if(article)$('#long').href=article;
+    else $('#long').removeAttribute('href');
     $('#original').href=(s.ed.original||s.ed.url)+'#page='+s.page;
     $('#copy').disabled=false;
   }

@@ -827,3 +827,8 @@ dialog::backdrop{background:#10244450;backdrop-filter:blur(3px)}
  .finding-formal .result-text{font-size:13pt}
  .finding-copy .in-words,.finding-formal p{font-size:11pt;max-width:none}
 }
+.intro .long-entry{margin-top:17px;font-size:15px;padding:12px 14px;line-height:1.4;max-width:100%;white-space:normal;text-align:left}
+.intro .long-entry svg,#read-long svg{flex:none}
+#read-long{max-width:100%;font-size:16px;padding:12px 16px;line-height:1.4;white-space:normal}
+@media(max-width:520px){#read-long{width:100%;font-size:15px}}
+@media print{.intro .long-entry{display:none}}

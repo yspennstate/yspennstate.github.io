@@ -138,8 +138,9 @@ export function atlasPage(section) {
         <div class="ahead">${searchBox('','search','Search papers or topics')}
           <div class="results" hidden></div>
         </div>
+        <a class="button primary long-entry" href="articles/">${icon('book',18)}<strong>Long papers with explanations</strong></a>
         <a class="start-example" href="#paper/z23329729">${icon('sliders',18)}Try a random walk on a ring →</a>
-        <p>See the result, change the graph, then follow the proof.</p>
+
       </div>
       <div class="legend">
         <div class="legend-head"><h2>Research areas</h2><button class="reset-filter text-btn" hidden>Show all</button></div>

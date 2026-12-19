@@ -1,3 +1,4 @@
+import { longRead } from './long-reads.js';
 import { resultHead } from './results.js';
 import { gallery, bindGallery, exercise, bindExercise } from './examples.js';
 import { firstReading, firstRead } from './first-reading.js';
@@ -30,8 +31,9 @@ function empty(what,action){
 }
 const scopeOptions=[['all','All fields'],['title','Title'],['authors','Authors'],['topics','Topics and areas'],['abstracts','Abstracts and overviews'],['identifiers','Year, venue or ID']];
 const searchLimit=350;
-const materialOptions=[['','Any material'],['guided','Guided reading'],['illustrated','Illustrated example'],['overview','Abstract or overview'],['project','Linked project'],['code','Linked code'],['git','PDF on GitHub'],['saved','In notebook']];
+const materialOptions=[['','Any material'],['long','Long paper with explanations'],['guided','Guided reading'],['illustrated','Illustrated example'],['overview','Abstract or overview'],['project','Linked project'],['code','Linked code'],['git','PDF on GitHub'],['saved','In notebook']];
 const hasMaterial=(p,type)=>{
+  if(type==='long')return Boolean(longRead(p.id));
   if(type==='guided')return Boolean(guides[p.id]);
   if(type==='illustrated')return Boolean(firstRead(p.id));
   if(type==='overview')return Boolean(p.abstract);
@@ -71,6 +73,7 @@ function row(p,text='',scope='all'){
   return `<article class="catalog-row">
     <div class="row-info">
       <div class="meta">${areaLink(p.area)}<span>·</span><span>${p.year}${p.yearType?' record':''}</span>
+      ${longRead(p.id)?`<a class="guide-badge" href="${longRead(p.id)}">${icon('book',15)} <strong>Long paper with explanations</strong></a>`:'' }
       ${guides[p.id]?`<a class="guide-badge" href="${paperHref(p)}">${icon('book',15)} Guided reading</a>`:''}
       ${firstRead(p.id)?`<a class="guide-badge sketch-badge" href="#examples/${slug(p.id)}">${icon('network',15)} Illustrated example</a>`:''}</div>
       <h3><a href="${paperHref(p)}">${esc(p.title)}</a></h3>
@@ -317,7 +320,9 @@ function paperPage(p,opts) {
     <h1>${esc(p.title)}</h1>
     <div class="paper-mast">
       <div class="byline"><p class="authors">${esc(p.authors)}</p></div>
-      <div class="mast-actions"><a class="button primary" id="read-interactive" href="read/${paperHref(p)}">${icon('book',18)}Read full paper</a>
+      <div class="mast-actions">
+        ${longRead(p.id)?`<a class="button primary" id="read-long" href="${longRead(p.id)}">${icon('book',18)}<strong>Long paper with explanations</strong></a>`:''}
+        <a class="button${longRead(p.id)?'':' primary'}" id="read-interactive" href="read/${paperHref(p)}">${icon('book',18)}${longRead(p.id)?'Read page by page':'Read full paper'}</a>
         ${ext(pdfLink(p),'Open PDF ↗','button')}</div>
     </div></div>
     ${resultHead(p,guide)}
@@ -482,6 +487,7 @@ function about() {
     <p>This edition brings together the <a href="../research.html">academic bibliography</a>, selected public preprints and ${db.n} open Zenodo records. Identical normalized titles appear together with their separate source links. A title can have several versions and supplementary files. The archive year describes the record and may differ from the year a paper first appeared.</p>
     <p>Entries include preprints and a dissertation. Their presence here does not imply peer review or independent verification. Read the linked edition for exact hypotheses, proofs and corrections. The guides distinguish a paper’s claims from examples written to explain them.</p>
     <p>Where available, author abstracts come from the linked public edition. The <a href="https://support.datacite.org/docs/rest-api">DataCite public index</a> supplies DOI metadata. Each imported abstract identifies its source. An “Overview” is a short introduction from the academic bibliography or an editorial summary of a public preprint.</p>
+    <p>The <a href="articles/">long papers</a> include the full text of each selected edition. Open an explanation beside a result or change the numbers in an example. Follow a symbol back to its definition in the text.</p>
     <p>An <a href="#examples">illustrated reading</a> gives you a starting question, a diagram and a short exercise. Its scope note states which assumptions matter. The longer <a href="#guides">proof guides</a> also cite the pages that support each step.</p>
     <h2>Following a connection</h2>
     <p>Each title has a primary research area and one or more editorial topics. A <a href="#connect">topic path</a> follows shared subjects. The <a href="#citations">citation map</a> lists references checked against the bibliographies. Neither kind of link alone establishes a proof dependency. A guide describes stronger relationships individually and gives the relevant source pages.</p>
