@@ -12,9 +12,14 @@ An **Overview** comes from the academic bibliography. An **Author abstract** com
 
 The map connects papers by editorial topic. The illustrated idea network explains more specific relationships and gives a route to the worked example and source page. A shared topic by itself says nothing about whether one theorem proves the other.
 
+## Find a passage
+
+Use the [paper index](https://yspennstate.github.io/math-brain/#papers) to search within a title, author, topic, abstract or publication record. Quotation marks keep the words together. For instance, [“random walk”](https://yspennstate.github.io/math-brain/#papers?q=%22random%20walk%22) is a phrase search. You can paste a DOI link, enter a symbol such as λ, use TeX notation or type its name. The search box shows when it has expanded an abbreviation. Search covers the catalogue and the available abstracts and overviews. Open the PDF to search the complete article.
+
 ## Read the source
 
 - `catalog.json` holds the public metadata and edition links.
+- `search.js` normalizes mathematical notation, ranks matching fields and selects the passages shown with search results.
 - `map.js` lays out the atlas and exports the paper and topic network.
 - `guides.js` links each proof step to the PDF page used by the reader.
 - `ideas.js` stores the illustrated concepts and the explanation of each comparison.

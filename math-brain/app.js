@@ -1,4 +1,5 @@
-import { typeset } from './notation.js';
+import { normalizeSearch, passage, searchTerms } from './search.js';
+import { mathParts, projectLinks, typeset } from './notation.js';
 import { $, $$, db, home, loadData, esc, slug, fold, plural, icon, iconBtn, subjectDot, ext, paperHref, topicHref, areaHref, zenURL, pdfURL, pdfLink, repoLink, recordURL, hits, related, areaLink, chip, paperLine, choose, searchBox, notify, modal, copy, download, entry, inBook, updateEntry, saveButton, editionText, abstractCredit } from './core.js';
 import { atlasPage, bindAtlas, graphDownload, mapGuide } from './map.js';
 import { guides, guideEdition, featureSection, guideView, bindGuide } from './guides.js';
@@ -23,45 +24,98 @@ function notFound(){
 function empty(what,action){
   return `<section class="empty"><h3>${esc(what)}</h3>${action}</section>`;
 }
-function row(p){
+const scopeOptions=[['all','All fields'],['title','Title'],['authors','Authors'],['topics','Topics and areas'],['abstracts','Abstracts and overviews'],['identifiers','Year, venue or ID']];
+const searchLimit=350;
+const materialOptions=[['','Any material'],['guided','Guided reading'],['overview','Abstract or overview'],['project','Linked project'],['code','Linked code'],['git','PDF on GitHub'],['saved','In notebook']];
+const hasMaterial=(p,type)=>{
+  if(type==='guided')return Boolean(guides[p.id]);
+  if(type==='overview')return Boolean(p.abstract);
+  if(type==='project')return Boolean(p.code||projectLinks(p.abstract).length);
+  if(type==='code')return Boolean(p.code);
+  if(type==='git')return Boolean(p.records?.some(r=>r.files.some(f=>f.github)));
+  if(type==='saved')return inBook(p);
+  return true;
+};
+
+function excerpt(p,text,scope){
+  if(!text||!['all','abstracts'].includes(scope))return '';
+  const raw=passage(text,p,mathParts);
+  if(!raw.length)return '';
+  return `<p class="match">${p.abstractSource?'<span>Abstract</span>':'<span>Overview</span>'}
+    ${raw.map(token=>{
+      const part=token.math?`<span data-match-math>${esc(token.raw)}</span>`:esc(token.raw);
+      return token.hit?`<mark>${part}</mark>`:part;
+    }).join('')}</p>`;
+}
+
+function formatResults(){
+  const math=$$('[data-match-math]');
+  if(!math.length)return;
+  import('./equations.js').then(({equations})=>{
+    for(const token of math)if(token.isConnected)token.innerHTML=typeset(token.textContent,equations);
+  }).catch(()=>{});
+}
+
+function searchHelp(){
+  return `<details class="query-help"><summary>${icon('info',17)} Search tips</summary>
+  <p>Use quotes for an exact phrase, such as <a href="#papers?q=%22random%20walk%22">“random walk”</a>. For symbols, <a href="#papers?q=%CE%BB">λ</a>, <a href="#papers?q=lambda">lambda</a> and <a href="#papers?q=%5Clambda">\\lambda</a> give the same results. Try an abbreviation like <a href="#papers?q=RMT">RMT</a> or paste a DOI, arXiv or Zenodo link.</p>
+  <p>The index searches titles, authors, research areas, topics, abstracts, overviews and publication details. A year refers to the listed edition. You can also <a href="library/">browse the static library</a>.</p>
+  </details>`;
+}
+function row(p,text='',scope='all'){
   return `<article class="catalog-row">
     <div class="row-info">
       <div class="meta">${areaLink(p.area)}<span>·</span><span>${p.year}${p.yearType?' record':''}</span>
       ${guides[p.id]?`<a class="guide-badge" href="${paperHref(p)}">${icon('book',15)} Guided reading</a>`:''}</div>
       <h3><a href="${paperHref(p)}">${esc(p.title)}</a></h3>
       <p class="authors">${esc(p.authors)}</p>
+      ${excerpt(p,text,scope)}
       <div class="chips">${p.topics.map(chip).join('')}</div>
     </div>
     <div class="row-end">${saveButton(p)}${ext(pdfLink(p),'PDF','text-btn')}</div>
   </article>`;
 }
 function topicsIndex(q=''){
-  const entries=Object.keys(db.topics).filter(t=>fold(t).includes(fold(q))).sort((a,b)=>a.localeCompare(b));
+  const entries=Object.keys(db.topics).filter(t=>normalizeSearch(t).includes(normalizeSearch(q))).sort((a,b)=>a.localeCompare(b));
   return `<div class="topic-index">${entries.map(t=>`<a href="${topicHref(t)}">${subjectDot(db.area[db.topics[t]].color)}<span>${esc(t)}</span><small>${db.members.get(t).length}</small></a>`).join('')}</div>`;
 }
 function papersPage(params,topic) {
   if(topic&&!db.members.has(topic))return notFound();
   const mode=params.get('view')==='topics'&&!topic?'topics':'papers';
-  const a=params.get('area')||'', q=params.get('q')||'',sort=params.get('sort')||'relevance';
+  const a=params.get('area')||'', q=(params.get('q')||'').slice(0,searchLimit),sort=params.get('sort')||'relevance';
   const deck=topic?db.members.get(topic):db.papers;
   const header=topic?crumbs([['#atlas','Atlas'],['#papers?view=topics','Topics'],[null,topic]])+
     `<h1>${esc(topic)}</h1><p class="lead">${plural(deck.length)} filed under this topic. ${areaLink(db.topics[topic])}</p>`:
     `<div class="heading-row"><h1>Paper index</h1><a class="button compact" href="#connect">${icon('path')}Find a path</a></div>
-      <p class="lead">Browse ${db.papers.length} titles across ${db.areas.length} research areas. Search by author, title, topic or identifier, or <a href="library/">browse by subject and year</a>.</p>
+      <p class="lead">Browse ${db.papers.length} titles across ${db.areas.length} research areas. Search the collection or <a href="library/">browse by subject and year</a>.</p>
       <nav class="tabs" aria-label="Index views"><a href="#papers" ${mode==='papers'?'aria-current="page"':''}>Papers <span>${db.papers.length}</span></a><a href="#papers?view=topics" ${mode==='topics'?'aria-current="page"':''}>Topics <span>${db.members.size}</span></a></nav>`;
   setPage(topic||'Paper index',box(`${header}
-    <div class="filters">
-      ${searchBox(q,'search',mode==='topics'?'Search topics':'Search papers, authors or topics')}
-      ${mode==='papers'?choose('area','Filter by research area',[['','All research areas'],...db.areas.map(x=>[x.id,x.name])],a)+
-      choose('sort','Order papers',[['relevance','Recommended order'],['recent','Newest records'],['old','Oldest records'],['az','Title A–Z'],['guides','Guides first']],sort):''}
+    <div class="filters research-filters">
+      <div class="scope-row">
+        ${searchBox(q,'search',mode==='topics'?'Search topics':'Find a phrase, symbol, author or DOI')}
+        ${mode==='papers'?choose('scope','Search within',scopeOptions,params.get('scope')||'all'):''}
+      </div>
+      ${mode==='papers'?`<div class="refine-row">
+        ${choose('area','Filter by research area',[['','All research areas'],...db.areas.map(x=>[x.id,x.name])],a)}
+        ${choose('material','Filter by available material',materialOptions,params.get('material')||'')}
+        ${choose('year','Year of listed edition',[['','All years'],...[...new Set(deck.map(p=>String(p.year)))].sort().reverse().map(y=>[y,y])],params.get('year')||'')}
+        ${choose('sort','Order papers',[['relevance','Recommended order'],['recent','Newest records'],['old','Oldest records'],['az','Title A–Z'],['guides','Guides first']],sort)}
+      </div>`:''}
     </div>
+    ${mode==='papers'?searchHelp():''}
+    <div class="also" hidden></div>
     <div id="count" class="count" role="status"></div><div id="entries"></div><div id="pages"></div>`,'library'));
   const input=$('#search');
+  input.maxLength=searchLimit;
   let limit=30;
   function list(reset=true,write=true){
     if(reset)limit=30;
     const text=input.value,filter=$('#area')?.value||'', order=$('#sort')?.value||'';
+    const year=$('#year')?.value||'', scope=$('#scope')?.value||'all', material=$('#material')?.value||'';
     const data=query('');
+    if(year)data.set('year',year);
+    if(scope!=='all')data.set('scope',scope);
+    if(material)data.set('material',material);
     if(mode==='topics')data.set('view','topics');
     if(text)data.set('q',text);
     if(filter)data.set('area',filter);
@@ -70,26 +124,30 @@ function papersPage(params,topic) {
     let n=0,html='';
     if(mode==='topics'){
       html=topicsIndex(text);
-      n=Object.keys(db.topics).filter(t=>fold(t).includes(fold(text))).length;
+      n=Object.keys(db.topics).filter(t=>normalizeSearch(t).includes(normalizeSearch(text))).length;
     }else{
-      const result=hits(text,deck.filter(p=>!filter||filter===p.area));
+      const result=hits(text,deck.filter(p=>(!filter||filter===p.area)&&(!year||String(p.year)===year)&&hasMaterial(p,material)),scope);
+      const variants=searchTerms(text).slice(1), other=$('.also');
+      other.hidden=!variants.length;
+      other.textContent=variants.length?'Also searching for '+variants.join(' · '):'';
       if(order==='az')result.sort((x,y)=>x.title.localeCompare(y.title));
       if(order==='recent')result.sort((x,y)=>y.year-x.year||(y.records?.[0].id||0)-(x.records?.[0].id||0));
       if(order==='old')result.sort((x,y)=>x.year-y.year||(x.records?.[0].id||0)-(y.records?.[0].id||0));
       if(order==='guides')result.sort((x,y)=>Number(!!guides[y.id])-Number(!!guides[x.id]));
       if(!text&&!filter&&!topic&&order==='relevance')result.sort((x,y)=>(guides[y.id]?.rank||0)-(guides[x.id]?.rank||0));
       n=result.length;
-      html=result.slice(0,limit).map(row).join('');
+      html=result.slice(0,limit).map(p=>row(p,text,scope)).join('');
     }
-    $('#count').innerHTML=`<span>${plural(n,mode==='papers'?'paper':'topic')}</span>${text||filter?'<button id="clear" class="text-btn">Clear filters</button>':''}`;
+    $('#count').innerHTML=`<span>${plural(n,mode==='papers'?'paper':'topic')}</span>${text||filter||year||scope!=='all'||material||(order&&order!=='relevance')?'<button id="clear" class="text-btn">Clear filters</button>':''}`;
     $('#entries').innerHTML=n?html:empty('No matches','<p>Check the spelling or use a shorter search.</p>');
+    if(text)formatResults();
     $('#pages').innerHTML=mode==='papers'&&n>limit?`<button class="button" id="more">Show ${Math.min(30,n-limit)} more</button><span>Showing ${limit} of ${n}</span>`:'';
     $('#more')?.addEventListener('click',()=>{
       const prev=limit;limit+=30;list(false);
       $$('.catalog-row')[prev]?.querySelector('h3 a')?.focus({preventScroll:true});
     });
     $('#clear')?.addEventListener('click',()=>{
-      input.value='';if($('#area'))$('#area').value='';list();input.focus();
+      input.value='';$$('.filters select').forEach(el=>el.selectedIndex=0);list();input.focus();
     });
   }
   input.oninput=()=>list();$$('.filters select').forEach(el=>el.onchange=()=>list());
@@ -451,7 +509,11 @@ async function start(){
       const p=db.byId.get(b.dataset.save);
       const state=!entry(p).bookmark;
       const ok=updateEntry(p,{bookmark:state});
-      if(location.hash==='#notebook')notebook();else b.outerHTML=saveButton(p);
+      if(location.hash==='#notebook')notebook();
+      else if($('#material')?.value==='saved'&&!inBook(p)){
+        $('#material').dispatchEvent(new Event('change',{bubbles:true}));
+        $('#material')?.focus();
+      }else b.outerHTML=saveButton(p);
       if(ok)notify(state?'Saved to notebook':entry(p).text?'Bookmark removed. Your note is still saved.':'Bookmark removed');
     }
     switch(b.dataset.act){

@@ -1,3 +1,4 @@
+import { normalizeSearch } from './search.js';
 import { $, $$, db, esc, slug, icon, iconBtn, subjectDot, hits, related, plural, paperLine, searchBox, paperHref, areaHref, topicHref, chip, modal, download, home } from './core.js';
 
 // All views use the same paper–topic membership table. Layout is illustrative.
@@ -392,8 +393,8 @@ export function bindAtlas(signal) {
     const query=search.value.trim();
     clearSelection();matched=null;
     if(!query){results.hidden=true;refresh();return;}
-    const found=hits(query);const lower=query.toLowerCase();
-    const topics=Object.keys(db.topics).filter(t=>t.toLowerCase().includes(lower));
+    const found=hits(query);const lower=normalizeSearch(query);
+    const topics=Object.keys(db.topics).filter(t=>lower&&normalizeSearch(t).includes(lower));
     matched=new Set(mode==='papers'?found.map(p=>p.id):[...topics,...found.flatMap(p=>p.topics)]);
     results.innerHTML=`${topics.length?'<div class="chips">'+topics.slice(0,3).map(chip).join('')+'</div>':''}
       ${found.slice(0,4).map(paperLine).join('')}

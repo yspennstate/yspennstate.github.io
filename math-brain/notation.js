@@ -16,8 +16,13 @@ export function mathParts(value){
   return out;
 }
 
+const projectPattern=/https:\/\/github\.com\/yspennstate\/[a-zA-Z0-9_-](?:[a-zA-Z0-9_.-]*[a-zA-Z0-9_-])?(?:\/tree\/[a-zA-Z0-9_-]+(?:\.[a-zA-Z0-9_-]+)*)?(?=$|[\s)\],;:]|\.(?:\s|$))/g;
+export function projectLinks(text){
+  return [...new Set(Array.from(String(text||'').matchAll(projectPattern),m=>m[0]))];
+}
+
 function plain(text){
-  const re=/https:\/\/github\.com\/yspennstate\/[a-zA-Z0-9_-](?:[a-zA-Z0-9_.-]*[a-zA-Z0-9_-])?(?![a-zA-Z0-9_\/?#-])/g;
+  const re=projectPattern;
   let at=0,s='';
   for(const m of text.matchAll(re)){
     const href=esc(m[0]);

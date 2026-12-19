@@ -1,3 +1,4 @@
+import { prepareSearch, searchPapers } from './search.js';
 // Shared catalogue and small, local-only UI utilities.
 export const $ = (selector, root = document) => root.querySelector(selector);
 export const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -43,6 +44,7 @@ export const ext = (url,label,cl='') => `<a class="${cl}" href="${esc(url)}" tar
 
 export const db = { papers:[], byId:new Map(), areas:[], area:{}, topics:{}, members:new Map(), n:0 };
 export function loadData(catalog) {
+  db.byId.clear();db.members.clear();db.area=Object.create(null);db.n=0;
   db.areas=catalog.areas;
   db.topics=catalog.topics;
   db.papers=catalog.papers;
@@ -54,9 +56,7 @@ export function loadData(catalog) {
       if(!db.members.has(topic)) db.members.set(topic,[]);
       db.members.get(topic).push(p);
     }
-    p.searchTitle=fold(p.title);
-    p.search=fold([p.title,p.authors,p.year,p.id,p.arxiv,p.venue,p.doi,db.area[p.area].name,
-      ...p.topics,...(p.records||[]).flatMap(r=>[r.id,r.doi,r.date]),p.abstract].join(' '));
+    p.fields=prepareSearch(p,db.area[p.area]);
     db.n+=(p.records||[]).length;
   }
 }
@@ -76,14 +76,8 @@ export function pdfLink(p) {
   }
   return p.preprint?.replace('github.com/','raw.githubusercontent.com/').replace('/blob/','/');
 }
-export function hits(query,papers=db.papers) {
-  const q=fold(query);
-  if(!q) return papers.slice();
-  const parts=q.split(' ');
-  return papers.filter(p=>parts.every(t=>p.search.includes(t)))
-    .map(p=>[p,Number(p.searchTitle.startsWith(q))*20+Number(p.searchTitle.includes(q))*10+
-      parts.reduce((n,t)=>n+Number(p.searchTitle.includes(t)),0)])
-    .sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+export function hits(query,papers=db.papers,scope='all') {
+  return searchPapers(query,papers,scope);
 }
 export function related(p) {
   const found=new Map();
