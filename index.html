@@ -13,6 +13,7 @@
 
 <link href="style.css?v=20260909-clean" rel="stylesheet"/>
 <link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23101623'/%3E%3Ccircle cx='24' cy='36' r='5' fill='%23f7f4ee'/%3E%3Ccircle cx='34' cy='30' r='5' fill='%23f7f4ee'/%3E%3Ccircle cx='50' cy='22' r='5' fill='%23e0a24a'/%3E%3C/svg%3E" rel="icon"/>
+<meta name="web-analytics" content="4efcf243f579423e979f897f0dd1dad7">
 </head>
 <body>
 <nav class="nav"><div class="wrap">
@@ -32,7 +33,7 @@
   <img class="headshot" src="assets/portrait.jpg" alt="Yitzchak Shmalo" width="144" height="144">
   <div><h1>Yitzchak Shmalo</h1>
   <p class="position">Postdoctoral researcher<br>Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem</p>
-  <p>I build Math Brain, a shared memory for AI agents that do mathematical research. I also work on random matrix theory and deep learning, high-dimensional probability, operator algebras and K-theory.</p>
+  <p>I build <a href="math-brain/">Math Brain</a>, a shared memory for AI agents that do mathematical research. I also work on random matrix theory and deep learning, high-dimensional probability, operator algebras and K-theory.</p>
   <ul class="links">
 <li><a href="https://arxiv.org/search/?searchtype=author&amp;query=Shmalo%2C+Yitzchak" rel="noopener" target="_blank">arXiv</a></li>
 <li><a href="https://scholar.google.com/citations?user=wV2TqwsAAAAJ" rel="noopener" target="_blank">Google Scholar</a></li>
@@ -50,8 +51,9 @@
   <p>Agents that do research mathematics lose their work when a session ends: a counterexample found in one session is unknown to the next agent that takes up the same problem. Math Brain keeps that work. It is a store of mathematical cards joined by typed links, about 13,000 cards in October 2026. The cards hold definitions, theorems with their exact hypotheses, sources, and the agents' own proofs, counterexamples, computations and corrected statements. Agents read it through a recall tool and through a hook that serves a few cards on each prompt. New cards are admitted only when a held-out recall test shows they cost no answer. Every revision is kept, so the record can be audited.</p>
   <p>The tests were paired: same model, same budget, same questions. On 1,000 questions whose answers are in the store, agents with the memory answered all 1,000; agents without it answered 538. On 100 questions about results in the store, agents scored 0 with no tools, 75 with text search over the files and 83 with the recall tool. The paper reports the nulls and losses too. There was no significant gain over agents that had the documents and a recall tool, and none on thirteen new open problems.</p>
   <ul class="links">
-<li><a href="https://github.com/yspennstate/math-brain-public" rel="noopener" target="_blank">Code and data on GitHub</a></li>
-<li><a href="https://github.com/yspennstate/brain-framework-public" rel="noopener" target="_blank">Brain framework code (memory, recall, dreaming, reflexes)</a></li>
+<li><a href="math-brain/">Explore the Math Brain research atlas</a></li>
+<li><a href="https://github.com/yspennstate/math-brain-public" rel="noopener" target="_blank">Math Brain methodology on GitHub</a></li>
+<li><a href="https://github.com/yspennstate/brain-framework-public" rel="noopener" target="_blank">Brain Framework methodology</a></li>
 <li><a href="https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24" rel="noopener" target="_blank">Paper (open access)</a></li>
 <li><a href="https://vanillabrain.ai" rel="noopener" target="_blank">Vanilla Brain, the consumer version</a></li>
 <li><a href="ai.html">AI and open problems</a></li>
@@ -115,6 +117,6 @@
 <script src="abstracts.js"></script>
 <script src="links.js"></script>
 <script src="site.js?v=20260909-clean"></script>
-<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4efcf243f579423e979f897f0dd1dad7"}'></script><!-- End Cloudflare Web Analytics -->
+<script type="module" src="math-brain/visits.js"></script>
 </body>
 </html>

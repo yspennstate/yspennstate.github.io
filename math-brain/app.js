@@ -309,7 +309,8 @@ function paperPage(p,opts) {
     <div class="entry-tools"><div class="chips">${p.topics.map(chip).join('')}</div><div class="actions">
       ${saveButton(p)}<button data-act="copy" class="button">${icon('link')}Copy link</button>
       <a class="button" href="library/${slug(p.id)}.html">Print view</a><button class="button" id="cite">Cite</button>
-      <a class="button" id="desk-paper" href="workbench/${paperHref(p)}">Research desk</a>${ext(pdfLink(p),'Open PDF','button primary')}</div></div>
+      <a class="button" id="desk-paper" href="workbench/${paperHref(p)}">Research desk</a>${ext(pdfLink(p),'Open PDF','button')}
+      <a class="button primary" id="read-interactive" href="read/${paperHref(p)}">${icon('book',18)}Read interactively</a></div></div>
     ${p.reading?`<p class="reading-link">${icon('book')} <a href="../${esc(p.reading)}">Read the illustrated companion on the academic site</a></p>`:''}
     ${firstReading(p,false,opts.get('worked')==='1')}
     ${p.abstract?`<details class="abstract" ${guide||firstRead(p.id)?'':'open'}><summary>${p.abstractSource?'Author abstract':'Overview'}</summary><p class="paper-overview" dir="auto">${esc(p.abstract)}</p>${abstractCredit(p)}</details>`:''}

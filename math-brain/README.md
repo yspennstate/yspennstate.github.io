@@ -14,6 +14,19 @@ The [citation map](https://yspennstate.github.io/math-brain/#citations) links th
 
 The main map connects papers by editorial topic. The illustrated idea network explains more specific relationships and gives a route to the worked example and source page. A shared topic by itself says nothing about whether one theorem proves the other.
 
+## Read the PDF with notes
+
+The [interactive reader](https://yspennstate.github.io/math-brain/read/) starts with a searchable catalogue. For example, [open Theorem 4.2 on page 14](https://yspennstate.github.io/math-brain/read/#paper/2503.01922?page=14&item=theorem-4.2). A link stores a paper ID, a physical page number, an optional heading and an edition key when needed. It contains no local file name.
+
+- **This page** highlights detected labels and offers an explanation where a guide covers the page.
+- **Headings** finds numbered statements and proofs in the selected PDF. A typographical match can be a reference in prose. Check the statement and its hypotheses in the original.
+- **Find** searches extracted text on the device, including words split over line breaks. Symbols and reading order may differ from the typeset page.
+- **Explore** connects the paper to original worked examples, guided steps and other titles on the same topic. A nearby example in the PDF can illustrate a different statement.
+
+The browser first requests one public file from the academic site, a versioned GitHub copy where available, or Zenodo. Some archives limit access from other sites. A reader can choose a matching downloaded copy instead. The reader checks the byte count and SHA-256 digest from `read/editions.json` before display. A match identifies a file and says nothing about the validity of its results. Supplementary files and other editions use separate keys. Page-specific guide material follows the guide’s edition.
+
+The [Mozilla PDF.js](https://mozilla.github.io/pdf.js/) engine and worker load on demand from [pdfjs-dist 6.5.438](https://github.com/mozilla/pdf.js/releases/tag/v6.5.438) via jsDelivr, with unpkg as a second source. Each module must match the byte length and SHA-256 digest in [engine.js](read/engine.js) before the browser runs it. These requests omit cookies and referrers and include no paper information. The providers can see the network address of a browser making a request. See the [Apache 2.0 license](read/pdfjs/LICENSE.txt). Search and file selection stay in the tab. The reader has no analytics beacon.
+
 ## Follow a full proof
 
 The long guides have numbered figures, cited pages and links to individual sections. They can be read and printed with JavaScript disabled. The interactive controls live in the corresponding paper reader.

@@ -641,7 +641,8 @@ export function guideEdition(p){
   if(!r)throw Error('Missing guide edition '+pin);
   return {...p,pdf:null,records:[r]};
 }
-const ref=(p,page,label)=>ext(pdfLink(guideEdition(p))+'#page='+page,icon('file',15)+' '+esc(label)+' · PDF p. '+page,'ref');
+const ref=(p,page,label)=>ext(pdfLink(guideEdition(p))+'#page='+page,icon('file',15)+' '+esc(label)+' · PDF p. '+page,'ref')+
+  `<p><a class="text-btn" href="read/${paperHref(p)}?page=${page}">${icon('book',15)}Read page ${page} with notes</a></p>`;
 export function guideView(g,p){
   const [name,statement,explain,n]=g.theorem;
   return `<div class="guide">

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'self' https://raw.githubusercontent.com https://zenodo.org https://cdn.jsdelivr.net https://unpkg.com; form-action 'none'; frame-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fafbfe">
+  <title>Interactive paper reader · Math Brain</title>
+  <meta name="description" content="Open a mathematics paper, follow theorem labels in the PDF, look for a proof and keep a worked example or a guide alongside the original.">
+  <link rel="canonical" href="https://yspennstate.github.io/math-brain/read/">
+  <link rel="alternate" type="application/atom+xml" title="Math Brain updates" href="../feed.xml">
+  <link rel="icon" href="../mark.svg" type="image/svg+xml">
+  <link rel="preload" href="../fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="read.css">
+  <script type="module" src="start.js"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to the paper</a>
+  <header class="mast">
+    <a class="brand" href="../"><img width="40" height="40" src="../mark.svg" alt="">Math Brain</a>
+    <nav aria-label="Reader"><a href="#choose" id="switch">Choose paper</a>
+      <a href="../library/">Library</a><a href="../workbench/" id="desk">Research desk</a>
+      <button type="button" id="help" aria-haspopup="dialog">How to read</button>
+    </nav>
+  </header>
+  <main id="content" tabindex="-1">
+    <section id="opening">
+      <p class="kicker">Interactive reader</p>
+      <h1>Where does the proof begin?</h1>
+      <p id="load" role="status">Opening the paper catalogue…</p>
+      <noscript>Interactive reading needs JavaScript. The <a href="../library/">paper library</a> links to the original PDFs.</noscript>
+      <div id="picker" hidden>
+        <form id="catalog-search" role="search">
+          <label for="query">Find a title, author or topic</label>
+          <div><input id="query" type="search" autocomplete="off" spellcheck="false" maxlength="175" placeholder="Try spectral gap, pruning or fixed point">
+          <button class="solid">Search</button></div>
+        </form>
+        <div id="featured">
+          <h2>Start at a theorem</h2>
+          <div class="starts">
+            <a href="#paper/2503.01922?page=14&amp;item=theorem-4.2"><span>Machine learning · p. 14</span><strong>What changes when you prune a layer?</strong><small>Compare the two limits →</small></a>
+            <a href="#paper/2607.07778?page=3&amp;item=theorem-1.2"><span>Learning theory · p. 3</span><strong>Can a narrow model fit random labels?</strong><small>Explore a width bound →</small></a>
+            <a href="#paper/z23329729?page=2&amp;item=theorem-1.1"><span>Graph theory · p. 2</span><strong>What makes a graph act like a cycle?</strong><small>Follow a ring of copies →</small></a>
+          </div>
+        </div>
+        <div class="between"><p id="total" role="status"></p><span id="pager"></span></div>
+        <ol id="choices"></ol>
+      </div>
+    </section>
+    <div id="paper" hidden>
+      <header class="document">
+        <div><a class="kicker" id="about" href="../library/">Paper details</a>
+          <h1 id="title" tabindex="-1"></h1>
+          <p id="authors"></p>
+        </div>
+        <div class="edition">
+          <label for="edition">Choose an edition</label><select id="edition"></select>
+          <div class="actions"><a id="source" target="_blank" rel="noopener noreferrer">Source</a>
+            <a id="original" target="_blank" rel="noopener noreferrer">Original PDF ↗</a></div>
+        </div>
+      </header>
+      <div class="paper-bar">
+        <div class="group" role="group" aria-label="Page controls">
+          <button id="back" aria-label="Previous page" title="Previous page">←</button>
+          <form id="jump"><label for="page">Page</label><input id="page" type="number" min="1" value="1" required inputmode="numeric"><span id="pages"></span><button id="go">Go</button></form>
+          <button id="forward" aria-label="Next page" title="Next page">→</button>
+        </div>
+        <div class="group">
+          <button id="smaller" title="Zoom out" aria-label="Zoom out">−</button>
+          <button id="fit" title="Fit to width">Fit width</button>
+          <button id="bigger" title="Zoom in" aria-label="Zoom in">+</button>
+          <button id="markers" aria-pressed="true" title="Show or hide clickable labels on the PDF">Labels</button>
+          <button id="copy" title="Copy a link to this PDF page or selected label">Copy link</button>
+        </div>
+        <button class="mobile" id="to-notes">Reading notes ↓</button>
+      </div>
+      <div id="spread">
+        <div id="page-column">
+          <div id="progress" role="status"></div>
+          <div id="no-engine" hidden><p>The file matched. The PDF viewer could not load. Check the connection and try again, or use <strong>Original PDF</strong> above.</p><button id="load-engine" type="button">Try viewer again</button></div>
+          <div id="recovery" hidden>
+            <h2>Use a copy of this edition</h2>
+            <p id="problem"></p>
+            <p>Download the file from <a id="download" target="_blank" rel="noopener noreferrer">the public source</a>. Choose it below to read it in this tab. The reader checks the file against the public edition before opening it.</p>
+            <label for="file">Select a PDF on your device</label>
+            <input id="file" type="file" accept="application/pdf,.pdf">
+            <p class="small" id="file-info"></p>
+            <button id="retry">Try public copy again</button>
+          </div>
+          <div id="stage" tabindex="0" aria-label="Scrollable PDF page" role="region">
+            <div id="sheet"></div>
+          </div>
+          <details id="transcript" hidden>
+            <summary>Plain text from this page</summary>
+            <p>Mathematical symbols and line order can change during text extraction. Check formulas on the PDF.</p>
+            <div id="words"></div>
+          </details>
+        </div>
+        <aside id="aside" aria-label="Reading notes">
+          <div class="tabs" role="group" aria-label="Reading notes">
+            <button data-tab="notes" aria-pressed="true">This page</button>
+            <button data-tab="outline" aria-pressed="false">Headings</button>
+            <button data-tab="find" aria-pressed="false">Find</button>
+            <button data-tab="study" aria-pressed="false">Explore</button>
+          </div>
+          <section id="notes" class="panel"></section>
+          <section id="outline" class="panel" hidden>
+            <h2>Across the paper</h2>
+            <label for="kind">Show detected headings</label>
+            <select id="kind">
+              <option value="">All headings</option><option value="result">Results</option>
+              <option value="proof">Proofs</option><option value="example">Examples and algorithms</option>
+              <option value="definition">Definitions and assumptions</option>
+              <option value="question">Open questions and conjectures</option><option value="remark">Remarks</option>
+            </select>
+            <p id="count" class="small"></p><div id="headings"></div>
+          </section>
+          <section id="find" class="panel" hidden>
+            <h2>Find in the paper</h2>
+            <form role="search" id="search"><label for="term">Text or statement number</label>
+              <div><input id="term" type="search" autocomplete="off" maxlength="128" placeholder="e.g. Lemma 2"><button class="solid">Find</button></div></form>
+            <p id="hits" role="status" class="small"></p><div id="found"></div>
+          </section>
+          <section id="study" class="panel" hidden></section>
+          <p id="index-status" class="small"></p>
+          <button class="mobile" id="to-paper">Back to the paper ↑</button>
+        </aside>
+      </div>
+    </div>
+  </main>
+  <footer>
+    <a href="../">Math Brain</a><a href="../library/">All papers</a><a href="../../">Yitzchak Shmalo</a>
+    <a href="https://github.com/yspennstate">GitHub</a>
+    <a href="pdfjs/LICENSE.txt">PDF.js license</a>
+  </footer>
+  <div id="notice" role="status"></div>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <button data-close type="button">Close</button><h2 id="guide-title">Reading a paper</h2>
+    <p>Choose a paper and an edition. A colored underline marks a possible heading. Select it on the page or in <strong>Headings</strong> to see nearby examples, matching proof labels and any guide to that page.</p>
+    <p><strong>Explore</strong> opens the paper’s study materials. The guides and original examples are separate from the PDF. Page references use the position in the file, counting from one.</p>
+    <p>Heading detection uses text and position. It can miss statements or pick up references in prose. A nearby example can address another result. Check the original for the exact statement and assumptions.</p>
+    <p>Use the left and right arrow keys to turn pages when the page fits. Press / to search. Use <strong>Copy link</strong> to share this page or heading.</p>
+    <p>This reader requests public files from the academic website, GitHub or Zenodo. It checks their contents before display. The PDF.js software comes from jsDelivr or unpkg. The requests for that software omit cookies and the referring page. All searching and local file reading happens in this tab. A file you choose stays on your device.</p>
+  </dialog>
+  <dialog id="link-dialog" aria-labelledby="link-title">
+    <button data-close type="button">Close</button><h2 id="link-title">Copy a link</h2>
+    <label for="address">Page address</label><input id="address" type="text" readonly>
+  </dialog>
+</body>
+</html>

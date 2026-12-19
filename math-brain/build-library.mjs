@@ -136,7 +136,7 @@ function paperPage(p){
 </div>
 <div class="entry-tools">
 <div class="chips">${p.topics.map(t=>link('/math-brain/'+topicHref(t),t,'chip')).join('')}</div>
-<div class="actions">${link('/math-brain/'+paperHref(p),g?'Interactive proof guide':'Open reader','button')}${link(url(pdfLink(p)),'Read PDF','button primary')}</div>
+<div class="actions">${link('/math-brain/'+paperHref(p),g?'Interactive proof guide':'Paper overview','button')}${link(url(pdfLink(p)),'Read PDF','button')}${link('/math-brain/read/'+paperHref(p),'Read interactively','button primary')}</div>
 </div>
 ${p.reading?`<p class="reading-link">${link(url('../'+p.reading),'Read the illustrated companion')}</p>`:''}
 ${firstReading(p,true)}${p.abstract?`<section class="shelf-section shelf-overview"><h2>${p.abstractSource?'Author abstract':'Overview'}</h2><p class="paper-overview" dir="auto">${typeset(p.abstract,equations)}</p>${abstractCredit(p)}</section>`:''}`;
@@ -163,7 +163,7 @@ export function buildPages(catalog){
   add(prefix+'index.html',index());
   for(const a of db.areas)add(areaPath(a.id),areaPage(a));
   for(const p of db.papers)add(titlePath(p),paperPage(p));
-  const urls=['','updates.html','workbench/','walks/work-with-the-brain/',...[...pages.keys()].map(k=>k.replace(/index\.html$/,'')),...Object.values(guides).map(g=>g.walk).filter(Boolean)];
+  const urls=['','updates.html','read/','workbench/','walks/work-with-the-brain/',...[...pages.keys()].map(k=>k.replace(/index\.html$/,'')),...Object.values(guides).map(g=>g.walk).filter(Boolean)];
   const xml=`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(k=>`  <url><loc>${esc(url(k))}</loc></url>`).join('\n')}

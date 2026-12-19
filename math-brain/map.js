@@ -168,7 +168,8 @@ export function atlasPage(section) {
     <a href="#citations">${icon('network',20)}Citation map <span>${citations.length} checked references</span></a>
     <a href="#ideas">${icon('link',18)}Ideas and comparisons</a>
     <a href="#examples">${icon('file',18)}Illustrated examples</a>
-    <a href="library/">${icon('book',18)}Printable library</a>
+    <a href="read/">${icon('book',18)}Interactive reader</a>
+    <a href="library/">${icon('list',18)}Printable library</a>
     <a href="workbench/">${icon('note',18)}Research desk</a>
   </nav>${section}`;
 }
