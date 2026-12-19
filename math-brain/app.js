@@ -1,6 +1,8 @@
 import { $, $$, db, home, loadData, esc, slug, fold, plural, icon, iconBtn, subjectDot, ext, paperHref, topicHref, areaHref, zenURL, pdfURL, pdfLink, repoLink, recordURL, hits, related, areaLink, chip, paperLine, choose, searchBox, notify, modal, copy, download, entry, inBook, updateEntry, saveButton } from './core.js';
 import { atlasPage, bindAtlas, graphDownload, mapGuide } from './map.js';
 import { guides, guideEdition, featureSection, guideView, bindGuide } from './guides.js';
+import { ideasHome, bindIdeas, ideaPage, connectionPage } from './idea-view.js';
+import { byIdea, connections } from './ideas.js';
 const main=$('#main');
 let page;
 const title=t=>document.title=t+' · Math Brain';
@@ -373,6 +375,7 @@ function about() {
     <p>Entries include preprints and a dissertation. Their presence here does not imply peer review or independent verification. Read the linked edition for exact hypotheses, proofs and corrections. The guides distinguish a paper’s claims from examples written to explain them.</p>
     <h2>Following a connection</h2>
     <p>Each title has a primary research area and one or more editorial topics. A path through the atlas follows these topics. It does not establish a citation, implication or proof dependency. A guide describes stronger relationships individually and gives the relevant source pages.</p>
+    <p>The <a href="#ideas">network of ideas</a> has a separate set of illustrated definitions, worked examples and side-by-side comparisons. Every card links to a proof guide and its source page. Its export includes both ends of each link and the reason for the comparison.</p>
     <p>The downloadable graph contains these public paper, area and topic cards and their links. The interactive atlas is built from public research. Personal notes are kept separately on this device.</p>
     <div class="actions"><button class="button primary" data-act="export-map">${icon('download')}Export graph as JSON</button><a class="button" href="#connect">Find a path</a></div>
     <h2>Read and contribute</h2><p>Use the slash key to search from the atlas or the index. Save a title to your notebook, write down a step you want to revisit and export your notes as Markdown. Clearing browser data can remove saved notes.</p>
@@ -385,7 +388,7 @@ function route(){
   const [view,...pieces]=hash.split('/');
   let id;
   try{id=decodeURIComponent(pieces.join('/'));}catch{id='';}
-  const active=({paper:'papers',topic:'papers',connect:'atlas'})[view]||view;
+  const active=({paper:'papers',topic:'papers',connect:'atlas',idea:'ideas',link:'ideas'})[view]||view;
   $$('.bar a[href^="#"]').forEach(a=>{
     const chosen=a.getAttribute('href')==='#'+active;
     a.classList.toggle('active',chosen);
@@ -395,6 +398,19 @@ function route(){
   else if(view==='papers')papersPage(query(qs));
   else if(view==='topic')papersPage(query(qs),id);
   else if(view==='paper')paperPage(db.byId.get(id),query(qs));
+  else if(view==='ideas'){
+    setPage('Network of ideas',ideasHome(query(qs).get('view')||''));
+    bindIdeas();
+  }
+  else if(view==='idea'){
+    const d=byIdea.get(id);
+    if(!d)notFound();else setPage(d.title,ideaPage(d));
+  }
+  else if(view==='link'){
+    const e=connections.find(edge=>edge.from+'/'+edge.to===id||edge.to+'/'+edge.from===id);
+    if(!e)notFound();
+    else setPage(byIdea.get(e.from).title+' and '+byIdea.get(e.to).title,connectionPage(e));
+  }
   else if(view==='guides')setPage('Proof guides',featureSection(true));
   else if(view==='notebook')notebook();
   else if(view==='collaborate')collaborate();
@@ -431,7 +447,13 @@ async function start(){
   document.addEventListener('keydown',e=>{
     if(e.key!=='/'||e.metaKey||e.altKey||e.ctrlKey||e.target.closest('input,textarea,select,[contenteditable]')||$('#dialog').open)return;
     const search=$('#search');
-    if(search){e.preventDefault();search.focus();search.select();}
+    if(search){
+      e.preventDefault();
+      if($('.idea-plot')&&!$('.idea-index.full')){
+        window.addEventListener('hashchange',()=>$('#search')?.focus(),{once:true});
+        location.hash='#ideas?view=list';
+      }else {search.focus();search.select();}
+    }
   });
   window.addEventListener('hashchange',route);
   route();

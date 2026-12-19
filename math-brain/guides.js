@@ -1,5 +1,6 @@
 import { $, $$, db, esc, slug, icon, paperHref, areaLink, pdfLink, ext, plural } from './core.js';
 import { figure, experiment } from './labs.js';
+import { ideaHref, stepIdeas } from './ideas.js';
 
 // Page numbers refer to the edition linked by the guide. Archive references pin a record.
 export const guides={
@@ -80,6 +81,7 @@ export function featureSection(full=false){
   return `<section class="wrap features ${full?'all':''}">
     <div class="heading-row">${full?'<h1>Proof guides</h1>':'<h2>Proof guides</h2><a class="text-btn" href="#guides">View all guides</a>'}</div>
     ${full?'<p class="lead">Follow an argument one step at a time. Change the example, inspect the theorem and check each step against the original paper.</p>':''}
+    ${full?`<a class="idea-more" href="#ideas">${icon('network',19)} Explore the ideas behind these proofs</a>`:''}
     <div class="feature-grid">${collection.map(([id,g])=>{
       const p=db.byId.get(id);
       return `<a class="feature ${g.lab}" href="${paperHref(p)}">
@@ -136,9 +138,11 @@ export function bindGuide(p,g,{step=0,result=false,changed=()=>{}}={}){
   function select(i,show=false,fromButton=false){
     pos=i;
     const [label,description,n,source]=g.steps[i];
+    const terms=stepIdeas(p.id,i+1);
     $$('.step-map button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.step===i)));
     $('#explain').innerHTML=`<p class="meta">Step ${i+1} of ${g.steps.length}</p><h3 tabindex="-1">${esc(label)}</h3>
       <p>${esc(description)}</p>${ref(p,n,source)}
+      ${terms.length?`<div class="in-step"><span class="meta">Explore</span>${terms.map(d=>`<a href="${ideaHref(d.id)}">${esc(d.title)}</a>`).join('')}</div>`:''}
       <div class="actions">
         <button class="button compact" data-prev ${i===0?'disabled':''}>Previous</button>
         <button class="button compact primary" data-next>${i===g.steps.length-1?'View result':'Next step'}</button>
