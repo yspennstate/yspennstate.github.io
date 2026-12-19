@@ -201,3 +201,41 @@
     if (location.hash) { const el = document.getElementById(location.hash.slice(1)); if (el) setTimeout(() => el.scrollIntoView({ block: "start" }), 80); }
   });
 })();
+
+// Place links to the atlas beside the research they describe.
+(function () {
+function linkResearchAtlas() {
+  const anchor = (href, label) => {
+    const a = document.createElement('a');
+    a.href = href;
+    a.textContent = label;
+    return a;
+  };
+  const intro = Array.from(document.querySelectorAll('main p')).find(p=>p.textContent.startsWith('I build Math Brain,'));
+  if (intro && !intro.querySelector('a') && intro.childElementCount === 0) {
+    const text = intro.textContent;
+    intro.replaceChildren('I build ',anchor('math-brain/', 'Math Brain'),text.slice('I build Math Brain'.length));
+  }
+  const project = document.getElementById('math-brain');
+  const list = project?.querySelector('ul.links');
+  if (list && !list.querySelector('a[href="math-brain/"]')) {
+    const item = document.createElement('li');
+    item.append(anchor('math-brain/', 'Explore the Math Brain research atlas'));
+    list.prepend(item);
+    const brain = list.querySelector('a[href="https://github.com/yspennstate/math-brain-public"]');
+    const framework = list.querySelector('a[href="https://github.com/yspennstate/brain-framework-public"]');
+    if (brain) brain.textContent = 'Math Brain methodology on GitHub';
+    if (framework) framework.textContent = 'Brain Framework methodology';
+  }
+  const heading = document.querySelector('h1');
+  if (heading?.textContent.trim()==='Papers and preprints' && !document.querySelector('a[href="math-brain/#papers"]')) {
+    const p = document.createElement('p');
+    p.append('Explore the ', anchor('math-brain/', 'Math Brain research atlas'),
+      ', browse the ', anchor('math-brain/#papers', 'full paper index'),
+      ' or try an ', anchor('math-brain/#guides', 'interactive proof guide'), '.');
+    heading.after(p);
+  }
+}
+if (document.readyState==='loading') document.addEventListener('DOMContentLoaded', linkResearchAtlas);
+else linkResearchAtlas();
+})();

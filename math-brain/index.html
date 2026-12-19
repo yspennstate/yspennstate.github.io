@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Research atlas · Math Brain</title>
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Explore Yitzchak Shmalo’s mathematics through a map of papers, interactive proof guides, worked examples and connections between ideas.">
+  <meta property="og:title" content="Math Brain · Yitzchak Shmalo’s research atlas">
+  <meta property="og:description" content="Follow a proof, try an example and see which papers share an idea.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://yspennstate.github.io/math-brain/">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="atlas.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar">
+    <div class="wrap">
+      <a href="#atlas" class="brand" aria-label="Math Brain, research atlas"><img src="mark.svg" alt="" width="46" height="46">Math Brain</a>
+      <nav aria-label="Primary">
+        <a href="#atlas">Atlas</a>
+        <a href="#papers">Papers</a>
+        <a href="#guides">Proof guides</a>
+        <a href="#notebook">Notebook</a>
+      </nav>
+      <div class="links">
+        <a href="#collaborate" class="button compact" id="join">Collaborate</a>
+        <a href="https://github.com/yspennstate" aria-label="Yitzchak Shmalo on GitHub" title="GitHub" class="github"><svg aria-hidden="true" viewBox="0 0 24 24" width="23" height="23"><path fill="currentColor" d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.3.8-.6v-2.2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.7.4-1.2.7-1.5-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.2-.1-.3-.5-1.5.2-3.1 0 0 1-.3 3.3 1.2a11.3 11.3 0 0 1 6 0C17.6 5.1 18.6 5.4 18.6 5.4c.7 1.6.3 2.8.2 3.1.8.9 1.2 1.9 1.2 3.2 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.1c0 .3.3.7.8.6A11.7 11.7 0 0 0 12 .6Z"/></svg></a>
+        <a href="../" title="Yitzchak Shmalo’s academic homepage" class="avatar"><img alt="Yitzchak Shmalo" src="../assets/portrait_square.jpg" width="34" height="34"></a>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="wrap fallback">
+      <h1>Research atlas</h1>
+      <p id="starting">Opening Yitzchak Shmalo’s research atlas…</p>
+      <noscript>The interactive map needs JavaScript.</noscript>
+      <p><a href="../research.html">Research page</a> · <a href="https://arxiv.org/search/?searchtype=author&amp;query=Shmalo%2C+Yitzchak">Papers on arXiv</a></p>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a href="#atlas" class="brand"><img src="mark.svg" alt="" width="30" height="30">Math Brain</a>
+    <a href="../">Yitzchak Shmalo</a><a href="../research.html">Research</a>
+    <a href="https://github.com/yspennstate/yspennstate.github.io/tree/main/math-brain">Source on GitHub</a>
+    <a href="#about">About the atlas</a><a href="#collaborate">Collaborate</a>
+  </footer>
+  <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+  <div id="notice" role="status" aria-live="polite"></div>
+</body>
+</html>

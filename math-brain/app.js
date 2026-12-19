@@ -1,0 +1,404 @@
+import { $, $$, db, home, loadData, esc, slug, fold, plural, icon, iconBtn, subjectDot, ext, paperHref, topicHref, areaHref, zenURL, pdfURL, pdfLink, repoLink, recordURL, hits, related, areaLink, chip, paperLine, choose, searchBox, notify, modal, copy, download, entry, inBook, updateEntry, saveButton } from './core.js';
+import { atlasPage, bindAtlas, graphDownload, mapGuide } from './map.js';
+import { guides, featureSection, guideView, bindGuide } from './guides.js';
+const main=$('#main');
+let page;
+const title=t=>document.title=t+' · Math Brain';
+const query=(s)=>new URLSearchParams(s);
+function setPage(name,html) {
+  title(name);main.innerHTML=html;
+}
+function box(s,c=''){
+  return `<div class="wrap section ${c}">${s}</div>`;
+}
+function crumbs(list){
+  return `<nav class="crumbs" aria-label="Breadcrumbs">${list.map(([href,label])=>href?`<a href="${href}">${esc(label)}</a>`:`<span>${esc(label)}</span>`).join('<span class="sep" aria-hidden="true">/</span>')}</nav>`;
+}
+function notFound(){
+  setPage('Page unavailable',box(`<h1>Page unavailable</h1><p class="lead">This address doesn’t match a paper, topic or guide in this edition.</p><div class="actions"><a class="button" href="#papers">Browse papers</a><a class="button" href="#atlas">Open the atlas</a></div>`));
+}
+function empty(what,action){
+  return `<section class="empty"><h3>${esc(what)}</h3>${action}</section>`;
+}
+function row(p){
+  return `<article class="catalog-row">
+    <div class="row-info">
+      <div class="meta">${areaLink(p.area)}<span>·</span><span>${p.year}${p.yearType?' record':''}</span>
+      ${guides[p.id]?`<a class="guide-badge" href="${paperHref(p)}">${icon('book',15)} Guided reading</a>`:''}</div>
+      <h3><a href="${paperHref(p)}">${esc(p.title)}</a></h3>
+      <p class="authors">${esc(p.authors)}</p>
+      <div class="chips">${p.topics.map(chip).join('')}</div>
+    </div>
+    <div class="row-end">${saveButton(p)}${ext(pdfLink(p),'PDF','text-btn')}</div>
+  </article>`;
+}
+function topicsIndex(q=''){
+  const entries=Object.keys(db.topics).filter(t=>fold(t).includes(fold(q))).sort((a,b)=>a.localeCompare(b));
+  return `<div class="topic-index">${entries.map(t=>`<a href="${topicHref(t)}">${subjectDot(db.area[db.topics[t]].color)}<span>${esc(t)}</span><small>${db.members.get(t).length}</small></a>`).join('')}</div>`;
+}
+function papersPage(params,topic) {
+  if(topic&&!db.members.has(topic))return notFound();
+  const mode=params.get('view')==='topics'&&!topic?'topics':'papers';
+  const a=params.get('area')||'', q=params.get('q')||'',sort=params.get('sort')||'relevance';
+  const deck=topic?db.members.get(topic):db.papers;
+  const header=topic?crumbs([['#atlas','Atlas'],['#papers?view=topics','Topics'],[null,topic]])+
+    `<h1>${esc(topic)}</h1><p class="lead">${plural(deck.length)} filed under this topic. ${areaLink(db.topics[topic])}</p>`:
+    `<div class="heading-row"><h1>Paper index</h1><a class="button compact" href="#connect">${icon('path')}Find a path</a></div>
+      <p class="lead">Browse ${db.papers.length} titles across ${db.areas.length} research areas. Search by author, title, topic or identifier.</p>
+      <nav class="tabs" aria-label="Index views"><a href="#papers" ${mode==='papers'?'aria-current="page"':''}>Papers <span>${db.papers.length}</span></a><a href="#papers?view=topics" ${mode==='topics'?'aria-current="page"':''}>Topics <span>${db.members.size}</span></a></nav>`;
+  setPage(topic||'Paper index',box(`${header}
+    <div class="filters">
+      ${searchBox(q,'search',mode==='topics'?'Search topics':'Search papers, authors or topics')}
+      ${mode==='papers'?choose('area','Filter by research area',[['','All research areas'],...db.areas.map(x=>[x.id,x.name])],a)+
+      choose('sort','Order papers',[['relevance','Recommended order'],['recent','Newest records'],['old','Oldest records'],['az','Title A–Z'],['guides','Guides first']],sort):''}
+    </div>
+    <div id="count" class="count" role="status"></div><div id="entries"></div><div id="pages"></div>`,'library'));
+  const input=$('#search');
+  let limit=30;
+  function list(reset=true,write=true){
+    if(reset)limit=30;
+    const text=input.value,filter=$('#area')?.value||'', order=$('#sort')?.value||'';
+    const data=query('');
+    if(mode==='topics')data.set('view','topics');
+    if(text)data.set('q',text);
+    if(filter)data.set('area',filter);
+    if(order&&order!=='relevance')data.set('sort',order);
+    if(write)history.replaceState(history.state,'',location.hash.split('?')[0]+(data.size?'?'+data:''));
+    let n=0,html='';
+    if(mode==='topics'){
+      html=topicsIndex(text);
+      n=Object.keys(db.topics).filter(t=>fold(t).includes(fold(text))).length;
+    }else{
+      const result=hits(text,deck.filter(p=>!filter||filter===p.area));
+      if(order==='az')result.sort((x,y)=>x.title.localeCompare(y.title));
+      if(order==='recent')result.sort((x,y)=>y.year-x.year||(y.records?.[0].id||0)-(x.records?.[0].id||0));
+      if(order==='old')result.sort((x,y)=>x.year-y.year||(x.records?.[0].id||0)-(y.records?.[0].id||0));
+      if(order==='guides')result.sort((x,y)=>Number(!!guides[y.id])-Number(!!guides[x.id]));
+      if(!text&&!filter&&!topic&&order==='relevance')result.sort((x,y)=>(guides[y.id]?.rank||0)-(guides[x.id]?.rank||0));
+      n=result.length;
+      html=result.slice(0,limit).map(row).join('');
+    }
+    $('#count').innerHTML=`<span>${plural(n,mode==='papers'?'paper':'topic')}</span>${text||filter?'<button id="clear" class="text-btn">Clear filters</button>':''}`;
+    $('#entries').innerHTML=n?html:empty('No matches','<p>Check the spelling or use a shorter search.</p>');
+    $('#pages').innerHTML=mode==='papers'&&n>limit?`<button class="button" id="more">Show ${Math.min(30,n-limit)} more</button><span>Showing ${limit} of ${n}</span>`:'';
+    $('#more')?.addEventListener('click',()=>{
+      const prev=limit;limit+=30;list(false);
+      $$('.catalog-row')[prev]?.querySelector('h3 a')?.focus({preventScroll:true});
+    });
+    $('#clear')?.addEventListener('click',()=>{
+      input.value='';if($('#area'))$('#area').value='';list();input.focus();
+    });
+  }
+  input.oninput=()=>list();$$('.filters select').forEach(el=>el.onchange=()=>list());
+  list(true,false);
+}
+function sourceLinks(p){
+  const sources=[];
+  if(p.pdf)sources.push(ext(p.pdf,'Academic site PDF','text-btn'));
+  if(p.preprint)sources.push(ext(p.preprint,'Preprint on GitHub','text-btn'));
+  if(p.arxiv)sources.push(ext('https://arxiv.org/abs/'+slug(p.arxiv),'arXiv '+esc(p.arxiv),'text-btn'));
+  if(p.doi)sources.push(ext('https://doi.org/'+p.doi,'DOI '+esc(p.doi),'text-btn'));
+  if(p.code)sources.push(ext('https://github.com/yspennstate/'+slug(p.code)+'/tree/main/code','Code on GitHub','text-btn'));
+  return `<section class="source-list" id="sources"><h2>Sources and versions</h2>
+    ${sources.length?`<div class="actions">${sources.join('')}</div>`:''}
+    ${(p.records||[]).length>1?'<p>These records share a title. Each file has its own source and may differ in content.</p>':''}
+    ${(p.records||[]).map(r=>`<div class="record">
+      <p>${ext(zenURL(r),'Zenodo '+r.id)} ${r.version?'· v'+esc(r.version):''} ${r.doi?`· ${ext('https://doi.org/'+r.doi,esc(r.doi))}`:''}</p>
+      ${r.authors?`<p class="meta">Record credits · ${esc(r.authors)}</p>`:''}
+      ${r.files.map(f=>`<div class="src-file">${icon('file',17)}${ext(pdfURL(r,f),esc(f.name))}<span>${f.pages?plural(f.pages,'page'):''}</span>${f.github?ext(repoLink(...f.github),'GitHub copy'):''}</div>`).join('')}
+    </div>`).join('')}</section>`;
+}
+function linked(p) {
+  const matches=related(p);
+  const cards=matches.map(({paper,via})=>`<article><p class="meta">${subjectDot(db.area[paper.area].color)}Shared topic · ${via.map(esc).join(' · ')}</p>
+      <h3><a href="${paperHref(paper)}">${esc(paper.title)}</a></h3></article>`);
+  return `<section class="related"><div class="heading-row"><h2>Connected papers</h2><a href="#connect?from=${slug(p.id)}" class="button compact">${icon('path')}Find a path</a></div>
+    ${cards.length?`<div class="connections">${cards.slice(0,4).join('')}</div>
+    ${cards.length>4?`<details><summary>Show ${cards.length-4} more</summary><div class="connections">${cards.slice(4).join('')}</div></details>`:''}`:`<p>No other title has this exact topic yet. ${areaLink(p.area)}</p>`}
+    </section>`;
+}
+function noteView(p) {
+  return `<div class="notes-editor"><h3>Reading notes</h3>
+    <textarea id="note" aria-label="Private notes on this paper" rows="7" placeholder="A question, a proof step, or a connection to another paper…">${esc(entry(p).text||'')}</textarea>
+    <p class="meta" id="save-state" role="status">Notes stay in this browser. Export a copy from your <a href="#notebook">notebook</a>.</p>
+  </div>`;
+}
+function bindNotes(p) {
+  const input=$('#note');if(!input)return;
+  input.oninput=()=>{
+    const ok=updateEntry(p,{text:input.value});
+    $('#save-state').textContent=ok?'Saved on this device':'Storage unavailable. Copy your notes before leaving.';
+  };
+}
+function reader(p) {
+  const guide=guides[p.id];
+  const tabs=guide?[['guide','Guide','network'],['paper','Read paper','file'],['notes','Notes','note']]:[['paper','Read paper','file'],['notes','Notes','note']];
+  const active=guide?'guide':'paper';
+  return `<section class="reader ${guide?'with-guide':''}">
+    <nav class="reader-tabs" aria-label="Reader tools">${tabs.map(([k,label,name])=>`<button data-pane="${k}" aria-pressed="${k===active}">${icon(name,17)}${label}</button>`).join('')}
+      ${ext(pdfLink(p),'Open PDF','pdf-new')}</nav>
+    ${guide?`<div data-block="guide">${guideView(guide,p)}</div>`:''}
+    <div data-block="paper" ${guide?'hidden':''}>
+      <div class="pdf-box" id="pdf"></div>
+    </div>
+    <div data-block="notes" hidden>${noteView(p)}</div>
+  </section>`;
+}
+function bindReader(p){
+  let loaded=false;
+  function show(id) {
+    $$('.reader-tabs button').forEach(b=>b.setAttribute('aria-pressed',String(id===b.dataset.pane)));
+    $$('[data-block]').forEach(el=>el.hidden=id!==el.dataset.block);
+    if((id==='paper'||id==='notes')&&!loaded){
+      const url=pdfLink(p);
+      // Load third-party content only after the visitor chooses to open it.
+      if(p.pdf){
+        $('#pdf').innerHTML=`<iframe title="${esc(p.title)}" src="${esc(url)}#view=FitH" referrerpolicy="no-referrer"></iframe>`;
+      }else {
+        const rec=p.records?.[0],f=rec?.files.find(f=>!/supplement/i.test(f.name))||rec?.files[0];
+        $('#pdf').innerHTML=`<div class="pdf-prompt">
+          <div class="sheet">${icon('file',40)}</div>
+          <h3>${esc(p.title)}</h3>
+          <p>${f?plural(f.pages,'page')+' · Zenodo '+rec.id:'Preprint on GitHub'}</p>
+          <div class="actions">${ext(url,'Open PDF','button primary')}${ext(recordURL(p),'Source record','button')}<button class="button" id="embed">Read here</button></div>
+          <p class="meta">Reading here loads a file from ${rec?'Zenodo':'GitHub'}. If your browser blocks the preview, open the PDF above.</p>
+        </div>`;
+        $('#embed').onclick=()=>{
+          $('#pdf').innerHTML=`<iframe title="${esc(p.title)}" src="${esc(url)}" referrerpolicy="no-referrer"></iframe>`;
+        };
+      }
+      loaded=true;
+    }
+    if(id==='notes')$('#note').focus({preventScroll:true});
+  }
+  $$('.reader-tabs button').forEach(b=>b.onclick=()=>show(b.dataset.pane));
+  if(!guides[p.id])show('paper');
+  else bindGuide(p,guides[p.id]);
+  bindNotes(p);
+}
+function paperPage(p) {
+  if(!p)return notFound();
+  const guide=guides[p.id];
+  setPage(p.title,box(`${crumbs([['#atlas','Atlas'],['#papers','Papers'],[areaHref(p.area),db.area[p.area].name]])}
+    <div class="entry-head"><div class="meta">${areaLink(p.area)} · ${esc(p.venue||((p.yearType?'Zenodo record · ':'')+p.year))}</div>
+    <h1>${esc(p.title)}</h1>
+    <p class="authors">${esc(p.authors)}</p></div>
+    <div class="entry-tools"><div class="chips">${p.topics.map(chip).join('')}</div><div class="actions">
+      ${saveButton(p)}<button data-act="copy" class="button">${icon('link')}Copy link</button>
+      <button class="button" id="cite">Cite</button>${ext(pdfLink(p),'Open PDF','button primary')}</div></div>
+    ${p.reading?`<p class="reading-link">${icon('book')} <a href="../${esc(p.reading)}">Read the illustrated companion on the academic site</a></p>`:''}
+    ${p.abstract?`<details class="abstract" ${guide?'':'open'}><summary>Overview</summary><p>${esc(p.abstract)}</p></details>`:''}
+    ${reader(p)}${linked(p)}${sourceLinks(p)}`,'paper-page'));
+  bindReader(p);
+  $('#cite').onclick=()=>{
+    const info=[p.authors,p.title,p.venue||p.year,p.doi?'https://doi.org/'+p.doi:p.arxiv?'https://arxiv.org/abs/'+p.arxiv:p.records?.[0]?.doi?'https://doi.org/'+p.records[0].doi:new URL(recordURL(p),home).href].filter(Boolean).join('. ');
+    const d=modal('Citation',`<p class="citation">${esc(info)}</p><div class="actions"><button class="button primary" id="copy-cite">${icon('copy')}Copy citation</button>${ext(recordURL(p),'Check source','button')}</div><p class="meta">Review the author list, date and version in the original record before citing.</p>`);
+    $('#copy-cite',d).onclick=()=>copy(info);
+  };
+}
+
+function notebook(){
+  const list=db.papers.filter(inBook).sort((a,b)=>entry(b).updated.localeCompare(entry(a).updated));
+  const content=list.map(p=>`<article class="note-row">${row(p)}
+    ${entry(p).text?`<blockquote>${esc(entry(p).text)}</blockquote>`:''}
+    <button class="text-btn" data-edit="${esc(p.id)}">${entry(p).text?'Edit note':'Add a note'}</button>
+  </article>`).join('');
+  setPage('Notebook',box(`<div class="heading-row"><h1>Notebook</h1>${list.length?`<button class="button" id="export-notes">${icon('download')}Export notes</button>`:''}</div>
+    <p class="lead">Saved papers and notes live in this browser. Export them before clearing site data or switching devices.</p>
+    ${content||empty('Your notebook is empty',`<p>Save a paper or add a note while you read.</p><a class="button primary" href="#papers">Browse papers</a>`)}`,'library notebook'));
+  $('#export-notes')?.addEventListener('click',()=>{
+    const content=list.map(p=>`## ${p.title}\n\n${p.authors} · ${p.year}\n\n${home}${paperHref(p)}\n\n${entry(p).text||''}\n`).join('\n');
+    download('math-brain-notes.md','# Math Brain · Reading notes\n\n'+content,'text/markdown;charset=utf-8');
+  });
+  $$('[data-edit]').forEach(el=>el.onclick=()=>{
+    const p=db.byId.get(el.dataset.edit);
+    modal('Notes on this paper',`<p>${esc(p.title)}</p>${noteView(p)}<div class="actions"><button class="button" data-act="dismiss">Done</button></div>`);
+    bindNotes(p);$('#note').focus();
+    $('#dialog').addEventListener('close',()=>{if(location.hash==='#notebook')notebook();},{once:true});
+  });
+}
+function collaborate(){
+  const email='Yitzchak.Shmalo@mail.huji.ac.il';
+  setPage('Collaborate',box(`${crumbs([['#atlas','Atlas'],[null,'Collaborate']])}
+    <h1>Research with Math Brain</h1>
+    <p class="lead">Have a question, a proof to explore or a connection to add? Send a short research proposal to Yitzchak Shmalo.</p>
+    <div class="two-col">
+      <form id="request">
+        <label>Your name<input name="name" required maxlength="90" autocomplete="name"></label>
+        <label>Email for replies<input name="email" type="email" required maxlength="150" autocomplete="email"></label>
+        <label>Research area or paper<input name="subject" required maxlength="140" placeholder="e.g. Random walks on graphs"></label>
+        <label>Your question<textarea name="question" rows="6" required maxlength="1100" placeholder="What is the problem? What have you tried? A link to a public paper is helpful."></textarea></label>
+        <div class="actions"><button class="button primary" type="submit">${icon('mail')}Prepare email</button></div>
+      </form>
+      <aside class="prose"><h2>How it works</h2>
+        <p>Math Brain organizes definitions, statements, proof ideas and open questions into linked cards. A collaboration can involve finding relevant results, checking a step, or working through examples with research agents.</p>
+        <p>Requests go to Yitzchak for review. If the project is a fit, you can agree by email on the question, what the agents may work with and how to check the results.</p>
+        <p>Include only material you can share. This form prepares a draft on your device. You choose whether to send it from your mail app.</p>
+        <p><a href="mailto:${email}">${email}</a></p>
+      </aside>
+    </div>`,'collaboration'));
+  $('#request').onsubmit=e=>{
+    e.preventDefault();
+    const form=new FormData(e.currentTarget), read=k=>String(form.get(k)).trim();
+    if(!['name','email','subject','question'].every(k=>read(k))){notify('Fill in each field first.');return;}
+    const sub='Math Brain collaboration · '+read('subject');
+    const body=`Hello Yitzchak,\n\n${read('question')}\n\n${read('name')}\n${read('email')}`;
+    const url='mailto:'+email+'?subject='+slug(sub)+'&body='+slug(body);
+    const d=modal('Review your email',`<p>To ${esc(email)}</p><p><strong>${esc(sub)}</strong></p><p class="draft">${esc(body)}</p>
+      <div class="actions"><a href="${esc(url)}" class="button primary">Open email app</a><button class="button" id="copy-draft">Copy draft</button></div>
+      <p class="meta">Nothing has been sent. Check the draft in your mail app before sending.</p>`);
+    $('#copy-draft',d).onclick=()=>copy(email+'\n\n'+sub+'\n\n'+body);
+  };
+}
+// Breadth-first search on the full membership graph, independent of the displayed sample.
+function findPath(start,end,allowArea=false){
+  const prev=new Map([[start,null]]),queue=[start],used=new Set();
+  for(const u of queue){
+    if(u===end)break;
+    const sets=u.topics.map(t=>[t,db.members.get(t),true]);
+    if(allowArea)sets.push([u.area,db.area[u.area].papers,false]);
+    for(const [key,neighbors,topic] of sets){
+      if(used.has(key))continue;
+      used.add(key);
+      for(const v of neighbors)if(!prev.has(v)){
+        prev.set(v,{from:u,key,topic});queue.push(v);
+      }
+    }
+  }
+  if(!prev.has(end))return [];
+  const chain=[];
+  for(let p=end;p;p=prev.get(p)?.from)chain.unshift({paper:p,edge:prev.get(p)});
+  return chain;
+}
+function connect(params) {
+  const a=db.byId.get(params.get('from'))||db.byId.get('1708.07175');
+  const b=db.byId.get(params.get('to'))||db.byId.get('2608.14638');
+  const which={from:a,to:b};
+  function field(k,label){
+    return `<div class="path-field"><label for="${k}">${label}</label>
+      ${searchBox('',k,'Find a paper by title or topic',false)}
+      <div class="path-results" hidden></div>
+      <div class="selected-paper"></div></div>`;
+  }
+  setPage('Find a path',box(`${crumbs([['#atlas','Atlas'],[null,'Find a path']])}
+    <div class="heading-row"><h1>Find a path</h1><button class="button" data-act="copy">${icon('link')}Copy link</button></div>
+    <p class="lead">Choose any two papers to trace a route through shared topics. Each step is a suggested reading connection.</p>
+    <div class="path-form">${field('from','Start with')}${field('to','Connect to')}</div>
+    <div id="path" aria-live="polite"></div>`,'library path-page'));
+  function show(){
+    const {from,to}=which;
+    for(const k of ['from','to']){
+      const p=which[k];
+      $('#'+k).closest('.path-field').querySelector('.selected-paper').innerHTML=paperLine(p);
+    }
+    history.replaceState(null,'','#connect?from='+slug(from.id)+'&to='+slug(to.id));
+    const exact=findPath(from,to),route=exact.length?exact:findPath(from,to,true);
+    if(!route.length){$('#path').innerHTML=empty('No path in this edition','<p>Try another paper, or browse all the <a href="#papers?view=topics">topics</a>.</p>');return;}
+    if(route.length===1){$('#path').innerHTML=empty('One paper selected','<p>Choose two different papers.</p>');return;}
+    $('#path').innerHTML=`<h2>${plural(route.length,'paper')} · ${plural(route.length-1,'connection')}</h2>
+      <p>${exact.length?'This is a shortest path through shared topics.':'The topic networks are separate. This route also uses broad research areas, marked below.'}</p>
+      <ol>${route.map(({paper:p,edge})=>`<li>
+      ${edge?`<p class="between">${edge.topic?'Shared topic':'Shared research area'} <a href="${edge.topic?topicHref(edge.key):areaHref(edge.key)}">${esc(edge.topic?edge.key:db.area[edge.key].name)}</a></p>`:''}
+      <div class="path-item" style="--area:${db.area[p.area].color}"><h3><a href="${paperHref(p)}">${esc(p.title)}</a></h3><p class="meta">${esc(p.authors)} · ${p.year}</p></div>
+      </li>`).join('')}</ol>`;
+  }
+  for(const k of ['from','to']){
+    const inp=$('#'+k),menu=inp.closest('.path-field').querySelector('.path-results');
+    function search(){
+      const items=hits(inp.value).slice(0,8);
+      menu.innerHTML=items.map(p=>`<button class="paper-line" data-pick="${esc(p.id)}">${subjectDot(db.area[p.area].color)}${esc(p.title)}</button>`).join('')||'<p>No matches</p>';
+      menu.hidden=false;
+    }
+    inp.oninput=search;inp.onfocus=search;
+    inp.onkeydown=e=>{
+      if(e.key==='Enter')$('button',menu)?.click();
+      if(e.key==='ArrowDown'){e.preventDefault();$('button',menu)?.focus();}
+      if(e.key==='Escape')menu.hidden=true;
+    };
+    menu.onclick=e=>{
+      const button=e.target.closest('button');
+      if(!button)return;
+      which[k]=db.byId.get(button.dataset.pick);
+      inp.value='';menu.hidden=true;show();
+    };
+    document.addEventListener('pointerdown',e=>{
+      if(!e.target.closest('.path-field')?.contains(inp))menu.hidden=true;
+    },{signal:page.signal});
+  }
+  show();
+}
+function about() {
+  setPage('About',box(`<h1>About the atlas</h1>
+    <p class="lead">An interactive companion to the mathematical research of <a href="../">Yitzchak Shmalo</a> and his coauthors.</p>
+    <div class="prose"><h2>What’s here</h2>
+    <p>This edition brings together the <a href="../research.html">academic bibliography</a> and ${db.n} open Zenodo records. Identical normalized titles appear together with their separate source links. A title can have several versions and supplementary files. The archive year describes the record and may differ from the year a paper first appeared.</p>
+    <p>Entries include preprints and a dissertation. Their presence here does not imply peer review or independent verification. Read the linked edition for exact hypotheses, proofs and corrections. The guides distinguish a paper’s claims from examples written to explain them.</p>
+    <h2>Following a connection</h2>
+    <p>Each title has a primary research area and one or more editorial topics. A path through the atlas follows these topics. It does not establish a citation, implication or proof dependency. A guide describes stronger relationships individually and gives the relevant source pages.</p>
+    <p>The downloadable graph contains these public paper, area and topic cards and their links. The interactive atlas is built from public research. Personal notes are kept separately on this device.</p>
+    <div class="actions"><button class="button primary" data-act="export-map">${icon('download')}Export graph as JSON</button><a class="button" href="#connect">Find a path</a></div>
+    <h2>Read and contribute</h2><p>Use the slash key to search from the atlas or the index. Save a title to your notebook, write down a step you want to revisit and export your notes as Markdown. Clearing browser data can remove saved notes.</p>
+    <p>For a correction, include the exact edition, page and proposed change in a <a href="#collaborate">research request</a>. You can also explore the <a href="https://github.com/yspennstate">author’s GitHub repositories</a>.</p></div>`,'about'));
+}
+function route(){
+  page?.abort();page=new AbortController();
+  if($('#dialog').open)$('#dialog').close();
+  const [hash,qs='']=(location.hash.slice(1)||'atlas').split('?');
+  const [view,...pieces]=hash.split('/');
+  let id;
+  try{id=decodeURIComponent(pieces.join('/'));}catch{id='';}
+  const active=({paper:'papers',topic:'papers',connect:'atlas'})[view]||view;
+  $$('.bar a[href^="#"]').forEach(a=>{
+    const chosen=a.getAttribute('href')==='#'+active;
+    a.classList.toggle('active',chosen);
+    if(chosen)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+  });
+  if(view==='atlas'||view==='main'){ setPage('Research atlas',atlasPage(featureSection()));bindAtlas(page.signal); }
+  else if(view==='papers')papersPage(query(qs));
+  else if(view==='topic')papersPage(query(qs),id);
+  else if(view==='paper')paperPage(db.byId.get(id));
+  else if(view==='guides')setPage('Proof guides',featureSection(true));
+  else if(view==='notebook')notebook();
+  else if(view==='collaborate')collaborate();
+  else if(view==='about')about();
+  else if(view==='connect')connect(query(qs));
+  else notFound();
+  window.scrollTo(0,0);
+  main.focus({preventScroll:true});
+}
+async function start(){
+  const res=await fetch('./catalog.json');
+  if(!res.ok)throw Error('Paper index unavailable');
+  loadData(await res.json());
+  document.addEventListener('click',e=>{
+    const anchor=e.target.closest('a');
+    if(anchor?.classList.contains('skip')){e.preventDefault();main.focus();return;}
+    if(anchor?.getAttribute('href')===location.hash&&location.hash){e.preventDefault();route();return;}
+    const b=e.target.closest('button');
+    if(!b)return;
+    if(b.dataset.save){
+      const p=db.byId.get(b.dataset.save);
+      const state=!entry(p).bookmark;
+      const ok=updateEntry(p,{bookmark:state});
+      if(location.hash==='#notebook')notebook();else b.outerHTML=saveButton(p);
+      if(ok)notify(state?'Saved to notebook':entry(p).text?'Bookmark removed. Your note is still saved.':'Bookmark removed');
+    }
+    switch(b.dataset.act){
+      case 'dismiss':$('#dialog').close();break;
+      case 'copy':copy(location.href);break;
+      case 'export-map':graphDownload();break;
+    }
+  });
+  $('#dialog').addEventListener('click',e=>{if(e.target===$('#dialog'))$('#dialog').close();});
+  document.addEventListener('keydown',e=>{
+    if(e.key!=='/'||e.metaKey||e.altKey||e.ctrlKey||e.target.closest('input,textarea,select,[contenteditable]')||$('#dialog').open)return;
+    const search=$('#search');
+    if(search){e.preventDefault();search.focus();search.select();}
+  });
+  window.addEventListener('hashchange',route);
+  route();
+}
+start().catch(error=>{
+  console.error(error);
+  setPage('Could not load the atlas',box('<h1>Could not load the atlas</h1><p class="lead">Refresh this page or open the <a href="../research.html">academic bibliography</a>.</p>'));
+});

@@ -1,0 +1,152 @@
+// Browser-only illustrations. Inputs are bounded by the sliders below.
+import { $, $$, icon, esc } from './core.js';
+const seq=(n,fn)=>Array.from({length:n},(_,i)=>fn(i));
+const round=(n,p=2)=>Number(n.toFixed(p));
+const line=(x,y,u,v,c='#74839d',w=1,d='')=>`<line x1="${x}" x2="${u}" y1="${y}" y2="${v}" stroke="${c}" stroke-width="${w}" stroke-dasharray="${d}"/>`;
+const txt=(x,y,t,c='#304462',s=14,anchor='middle')=>`<text font-family="DM Sans,sans-serif" x="${x}" y="${y}" fill="${c}" font-size="${s}" text-anchor="${anchor}">${esc(t)}</text>`;
+const dot=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="#fff" stroke-width="1.8"/>`;
+const svg=(inner,label,h=250)=>`<svg viewBox="0 0 400 ${h}" role="img" aria-label="${esc(label)}">${inner}</svg>`;
+const path=(d,c,w=2,fill='none')=>`<path d="${d}" stroke="${c}" fill="${fill}" stroke-width="${w}" stroke-linejoin="round"/>`;
+const shade=(d,c,o)=>`<path fill="${c}" opacity="${o}" d="${d}"/>`;
+const blue='#2456e3', teal='#038f80', purple='#7645ce', rose='#ce3b6f';
+function polygon(n,k,thumb=false){
+  const cx=200,cy=thumb?86:124,R=thumb?72:94;
+  const angle=i=>i*2*Math.PI/n-Math.PI/2+(n%2?0:Math.PI/n);
+  const xy=(i,r=R)=>[round(cx+r*Math.cos(angle(i))),round(cy+r*Math.sin(angle(i)))];
+  let out='';
+  const chosen=k-1,outer=xy(chosen);
+  for(let i=0;i<n;i++){
+    const miss=i===chosen||(i+1)%n===chosen;
+    const tri=`M${cx},${cy} L${xy(i).join(',')} L${xy(i+1).join(',')} Z`;
+    out+=path(tri,miss?'#b1bed0':blue,1.4,miss?'#edf1f6':i%2?'#bed4ff':'#dae7ff');
+  }
+  if(thumb){
+    const anchors=[xy(0),xy(3),xy(6)];
+    for(const [j,origin] of anchors.entries())for(let i=0;i<n;i++){
+      if(i!==chosen&&i!==j*3)out+=line(...origin,...xy(i),'#4074e799',.9);
+    }
+  }
+  for(let i=0;i<n;i++) {
+    const [x,y]=xy(i);
+    out+=dot(x,y,thumb?4.6:5.7,i===chosen?rose:blue);
+    if(!thumb)out+=txt(...xy(i,R+18).map((a,j)=>a+(j?5:0)),i+1,i===chosen?rose:'#213b69',15);
+  }
+  if(!thumb)out+=line(cx,cy,...outer,rose,2,'4 4');
+  out+=dot(cx,cy,thumb?6:13,rose);
+  if(!thumb)out+=txt(cx,cy+5,k,'#fff',15);
+  return svg(out,`Polygon with ${n} sides. The center and vertex ${k} have the same label. ${n-2} complete triangles.`,thumb?174:250);
+}
+export function edges(c,variance) {
+  return [variance*(1-Math.sqrt(c))**2,variance*(1+Math.sqrt(c))**2];
+}
+function spectrum(c,v,thumb=false){
+  const [a,b]=edges(c,v), base=thumb?144:204,L=thumb?48:33,R=thumb?365:381;
+  const top=thumb?18:23;
+  const series=thumb?[[.14,1.05,'#008979'],[.31,1,'#069f8a'],[.49,1.14,'#379ed1'],[.63,1.32,'#8bafcc']]:[[c,v,teal]];
+  const xmax=thumb?4.6:Math.max(2,Math.ceil(b*1.16*2)/2);
+  const X=x=>L+x*(R-L)/xmax;
+  const curves=series.map(([c,v,col])=>{
+    const [l,r]=edges(c,v);
+    const values=seq(241,i=>{
+      const x=l+(r-l)*(.5-.5*Math.cos(i*Math.PI/240));
+      return [x,Math.sqrt(Math.max(0,(r-x)*(x-l)))/(2*Math.PI*c*v*x)];
+    });
+    return {l,r,values,col};
+  });
+  const ymax=Math.max(...curves.flatMap(g=>g.values.map(([x,y])=>y)))*1.075;
+  const Y=y=>base-(base-top)*y/ymax;
+  let out=seq(5,i=>line(L,Y(i*ymax/4),R,Y(i*ymax/4),'#d5e1e7')).join('');
+  out+=line(L,base,R,base)+line(L,base,L,top);
+  if(!thumb)out+=txt(L,14,'Density','#4c6171',13,'start')+txt(L,base+18,'0','#536981',12)+txt(R,base+18,xmax,'#536981',12)+txt(200,245,'Normalized eigenvalue λ');
+  for(const {l,r,values,col} of curves.reverse()){
+    const d='M'+values.map(([x,y])=>round(X(x))+','+round(Y(y))).join('L');
+    out+=shade(d+' Z',col,thumb ? .08 : .14)+path(d,col,thumb?2:2.6);
+    if(thumb)out+=line(X(r),base,X(r),base-24,col,1,'2 2')+dot(X(r),base,3.5,col);
+  }
+  if(!thumb){
+    out+=line(X(b),base,X(b),top,rose,1.6,'4 4')+dot(X(b),base,5,rose)+txt(X(b),top-8,'λ+','#ac265c');
+    out+=dot(X(a),base,4.5,teal)+txt(X(a)+7,base-14,'λ−','#096d63',14,'end');
+  }
+  return svg(out,`Marchenko–Pastur reference density. Bulk from ${round(a,4)} to ${round(b,4)}.`,thumb?174:250);
+}
+function fixed(x,r,thumb=false){
+  const top=thumb?14:20,base=thumb?156:214,side=base-top,L=(400-side)/2,R=L+side;
+  const X=x=>L+x*side,Y=y=>base-y*side, xy=(x,y)=>[X(x),Y(y)].join(',');
+  let out=seq(5,i=>line(X(i/4),top,X(i/4),base,'#dedbef')+line(L,Y(i/4),R,Y(i/4),'#dedbef')).join('');
+  const band=`M${xy(0,1)} L${xy(r,1)} L${xy(1,r)} L${xy(1,0)} L${xy(1-r,0)} L${xy(0,1-r)} Z`;
+  out+=path(band,purple,1.4,'#d5c6ff')+line(L,base,R,top,purple,2.2)+line(L,base,L,top)+line(L,base,R,base);
+  const lo=(1-r)/2,hi=(1+r)/2;
+  out+=line(X(lo),Y(lo),X(hi),Y(hi),rose,4);
+  if(thumb)out+=seq(8,i=>line(X((i+1)/9),Y(Math.min(1,1-(i+1)/9+r)),X((i+1)/9),Y(Math.max(0,1-(i+1)/9-r)),'#8c64d7',1.15)).join('');
+  if(!thumb) {
+    const low=Math.max(0,1-x-r), high=Math.min(1,1-x+r);
+    out+=line(X(x),base,X(x),top,'#706887',1,'4 4')+line(X(x),Y(low),X(x),Y(high),purple,5);
+    out+=dot(X(x),Y(x),6,x>=lo&&x<=hi?teal:rose)+txt(R+12,top+3,'y = x',purple,15,'start')+
+      txt(L-12,top+4,'1')+txt(L-12,base+5,'0')+txt(R,base+18,'1')+txt(X(x),base+32,'x');
+  }
+  for(const t of [lo,hi])out+=dot(X(t),Y(t),4.5,rose);
+  return svg(out,`The band of possible outputs intersects the diagonal from ${round(lo,3)} to ${round(hi,3)}.`,thumb?174:250);
+}
+function blocks(m,n,r,thumb=false){
+  const mid=thumb?86:112,scale=92/Math.max(m,n);
+  function matrix(cx,rows,cols,name,color){
+    const w=cols*scale,h=rows*scale,x=cx-w/2,y=mid-h/2;
+    const rr=Math.max(1,Math.round(h/8)),cc=Math.max(1,Math.round(w/8));
+    const rect=seq(rr,i=>seq(cc,j=>`<rect x="${round(x+j*w/cc)}" y="${round(y+i*h/rr)}" width="${round(w/cc-.8)}" height="${round(h/rr-.8)}" fill="${color}" opacity="${round(.2+.75*(Math.cos(i*3.5+j*5)+1)/2)}"/>`).join('')).join('');
+    return rect+(thumb?'':txt(cx,mid+73,rows+' × '+cols)+txt(cx,mid-65,name,color,16));
+  }
+  return svg(matrix(65,m,n,'W',blue)+matrix(215,m,r,'A',purple)+matrix(337,r,n,'B',teal)+txt(139,mid+7,'≈','#455875',22)+txt(272,mid+7,'×','#455875',20),`Matrix of shape ${m} by ${n} compared with two factors of inner dimension ${r}.`,thumb?174:225);
+}
+export function figure(k){
+  if(k==='polygon')return polygon(11,3,true);
+  if(k==='spectra')return spectrum(.25,1,true);
+  if(k==='fixed')return fixed(.65,.32,true);
+  return blocks(96,72,25,true);
+}
+const models={
+  polygon:{title:'A fan of triangles',controls:[['n','Polygon sides',3,12,1,7],['k','Center label',1,7,1,3]],paint:({n,k})=>[
+    polygon(n,k),`${n-2} of ${n} triangles complete`,
+    `The two gray triangles share vertex ${k} with the center’s label. Changing the label moves the pair. The remaining ${n} − 2 = ${n-2} triangles have three distinct labels.`]},
+  spectra:{title:'Move the spectral edge',controls:[['c','Aspect ratio M / N',.05,.95,.05,.25],['v','Variance σ²',.2,2,.1,1]],paint:({c,v})=>{
+    const [a,b]=edges(c,v);
+    return [spectrum(c,v),`λ− ≈ ${round(a,4)}    ·    λ+ ≈ ${round(b,4)}`,`The colored band runs from σ²(1 − √c)² to σ²(1 + √c)². The matching upper edge for singular values of W / √N is about ${round(Math.sqrt(b),3)}. The vertical scale adjusts to the peak.`];
+  }},
+  fixed:{title:'Find the fixed points',controls:[['r','Half-width r',0,.85,.05,.3],['x','Input x',0,1,.01,.55]],paint:({r,x})=>{
+    const lo=Math.max(0,1-x-r),hi=Math.min(1,1-x+r),L=(1-r)/2,H=(1+r)/2;
+    return [fixed(x,r),`${x} ${x>=L-1e-9&&x<=H+1e-9?'∈':'∉'} [${round(lo,3)}, ${round(hi,3)}]`,
+      `The band lies within r of 1 − x, clipped to [0, 1]. The red diagonal segment marks all fixed inputs, from ${round(L,3)} to ${round(H,3)}. Set r to zero to recover a single output.`];
+  }},
+  svd:{title:'Count the parameters',controls:[['m','Output dimension m',20,200,10,100],['n','Input dimension n',20,200,10,100],['r','Retained rank r',1,100,1,30]],paint:({m,n,r})=>{
+    const old=m*n,now=(m+n)*r,ratio=round(100*Math.abs(now-old)/old,1);
+    return [blocks(m,n,r),`${old.toLocaleString('en')} vs ${now.toLocaleString('en')} entries`,
+      `${now===old?'Equal storage.':`The split uses ${ratio}% ${now<old?'fewer':'more'} entries.`} The largest integer rank giving a strict saving is ${Math.ceil(old/(m+n))-1}. The block colors are illustrative.`];
+  }}
+};
+export function experiment(k,el){
+  const m=models[k];
+  el.innerHTML=`<div class="heading-row"><h3>${m.title}</h3>
+    <button type="button" class="quiet" data-reset>${icon('reset',16)}Reset</button></div>
+    <div class="plot"></div>
+    <div class="controls">${m.controls.map(([key,label,min,max,step,val])=>`<label><span>${label}</span>
+      <output id="value-${key}">${val}</output><input type="range" data-control="${key}" min="${min}" max="${max}" step="${step}" value="${val}" aria-label="${label}"></label>`).join('')}</div>
+    <div class="readout" role="status"></div>`;
+  const fields=Object.fromEntries($$('[data-control]',el).map(x=>[x.dataset.control,x]));
+  function update(){
+    if(k==='polygon')fields.k.max=fields.n.value;
+    if(k==='svd')fields.r.max=Math.min(+fields.m.value,+fields.n.value);
+    const vals={};
+    for(const [key,input] of Object.entries(fields)){
+      vals[key]=Number(input.value);
+      $('#value-'+key,el).textContent=String(vals[key]);
+    }
+    const [art,value,desc]=m.paint(vals);
+    $('.plot',el).innerHTML=art;
+    $('.readout',el).innerHTML=`<strong>${esc(value)}</strong><p>${esc(desc)}</p>`;
+  }
+  el.oninput=update;
+  $('[data-reset]',el).onclick=()=>{
+    for(const [key,,,max,,val] of m.controls){fields[key].max=max;fields[key].value=val;}
+    update();
+  };
+  update();
+}
