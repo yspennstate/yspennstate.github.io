@@ -1,3 +1,4 @@
+import { firstReading, firstRead } from './first-reading.js';
 import { bibliography, referencePage, labels as citationLabels } from './citations.js';
 import { normalizeSearch, passage, searchTerms } from './search.js';
 import { mathParts, projectLinks, typeset } from './notation.js';
@@ -27,9 +28,10 @@ function empty(what,action){
 }
 const scopeOptions=[['all','All fields'],['title','Title'],['authors','Authors'],['topics','Topics and areas'],['abstracts','Abstracts and overviews'],['identifiers','Year, venue or ID']];
 const searchLimit=350;
-const materialOptions=[['','Any material'],['guided','Guided reading'],['overview','Abstract or overview'],['project','Linked project'],['code','Linked code'],['git','PDF on GitHub'],['saved','In notebook']];
+const materialOptions=[['','Any material'],['guided','Guided reading'],['illustrated','Illustrated example'],['overview','Abstract or overview'],['project','Linked project'],['code','Linked code'],['git','PDF on GitHub'],['saved','In notebook']];
 const hasMaterial=(p,type)=>{
   if(type==='guided')return Boolean(guides[p.id]);
+  if(type==='illustrated')return Boolean(firstRead(p.id));
   if(type==='overview')return Boolean(p.abstract);
   if(type==='project')return Boolean(p.code||projectLinks(p.abstract).length);
   if(type==='code')return Boolean(p.code);
@@ -67,7 +69,8 @@ function row(p,text='',scope='all'){
   return `<article class="catalog-row">
     <div class="row-info">
       <div class="meta">${areaLink(p.area)}<span>·</span><span>${p.year}${p.yearType?' record':''}</span>
-      ${guides[p.id]?`<a class="guide-badge" href="${paperHref(p)}">${icon('book',15)} Guided reading</a>`:''}</div>
+      ${guides[p.id]?`<a class="guide-badge" href="${paperHref(p)}">${icon('book',15)} Guided reading</a>`:''}
+      ${firstRead(p.id)?`<a class="guide-badge sketch-badge" href="${paperHref(p)}">${icon('network',15)} Illustrated example</a>`:''}</div>
       <h3><a href="${paperHref(p)}">${esc(p.title)}</a></h3>
       <p class="authors">${esc(p.authors)}</p>
       ${excerpt(p,text,scope)}
@@ -224,6 +227,7 @@ function bindReader(p,opts) {
     if(g&&(step||opts.has('step')))params.set('step',step+1);
     if(result)params.set('result',1);
     if(g&&sample)params.set('example',sample);
+    if(answer?.open)params.set('worked','1');
     return paperHref(p)+(params.size?'?'+params:'');
   }
   function sync(){
@@ -269,6 +273,8 @@ function bindReader(p,opts) {
     sync();open();
     if(pane==='notes'&&focus)$('#note').focus({preventScroll:true});
   }
+  const answer=$('.first-reading .worked');
+  if(answer)answer.addEventListener('toggle',sync);
   tabs.forEach(b=>b.onclick=()=>show(b.dataset.pane));
   bindNotes(p);
   if(g)bindGuide(p,g,{step,result,preset:sample,updated:value=>{sample=value;sync();},changed:(i,shown)=>{
@@ -303,7 +309,8 @@ function paperPage(p,opts) {
       ${saveButton(p)}<button data-act="copy" class="button">${icon('link')}Copy link</button>
       <a class="button" href="library/${slug(p.id)}.html">Print view</a><button class="button" id="cite">Cite</button>${ext(pdfLink(p),'Open PDF','button primary')}</div></div>
     ${p.reading?`<p class="reading-link">${icon('book')} <a href="../${esc(p.reading)}">Read the illustrated companion on the academic site</a></p>`:''}
-    ${p.abstract?`<details class="abstract" ${guide?'':'open'}><summary>${p.abstractSource?'Author abstract':'Overview'}</summary><p class="paper-overview" dir="auto">${esc(p.abstract)}</p>${abstractCredit(p)}</details>`:''}
+    ${firstReading(p,false,opts.get('worked')==='1')}
+    ${p.abstract?`<details class="abstract" ${guide||firstRead(p.id)?'':'open'}><summary>${p.abstractSource?'Author abstract':'Overview'}</summary><p class="paper-overview" dir="auto">${esc(p.abstract)}</p>${abstractCredit(p)}</details>`:''}
     ${reader(p)}${bibliography(p)}${linked(p)}${sourceLinks(p)}`,'paper-page'));
   formatPaper(p);
   bindReader(p,opts);
@@ -451,6 +458,7 @@ function about() {
     <p>This edition brings together the <a href="../research.html">academic bibliography</a>, selected public preprints and ${db.n} open Zenodo records. Identical normalized titles appear together with their separate source links. A title can have several versions and supplementary files. The archive year describes the record and may differ from the year a paper first appeared.</p>
     <p>Entries include preprints and a dissertation. Their presence here does not imply peer review or independent verification. Read the linked edition for exact hypotheses, proofs and corrections. The guides distinguish a paper’s claims from examples written to explain them.</p>
     <p>Where available, author abstracts come from the linked public edition. The <a href="https://support.datacite.org/docs/rest-api">DataCite public index</a> supplies DOI metadata. Each imported abstract identifies its source. An “Overview” is a short introduction from the academic bibliography or an editorial summary of a public preprint.</p>
+    <p>An <a href="#papers?material=illustrated">illustrated reading</a> gives you a starting question, a diagram and a short exercise. Its scope note states which assumptions matter. The longer <a href="#guides">proof guides</a> also cite the pages that support each step.</p>
     <h2>Following a connection</h2>
     <p>Each title has a primary research area and one or more editorial topics. A <a href="#connect">topic path</a> follows shared subjects. The <a href="#citations">citation map</a> lists references checked against the bibliographies. Neither kind of link alone establishes a proof dependency. A guide describes stronger relationships individually and gives the relevant source pages.</p>
     <p>The <a href="#ideas">network of ideas</a> has a separate set of illustrated definitions, worked examples and side-by-side comparisons. Every card links to a proof guide and its source page. Its export includes both ends of each link and the reason for the comparison.</p>

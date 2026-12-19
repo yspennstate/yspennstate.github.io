@@ -699,3 +699,43 @@ dialog::backdrop{background:#10244450;backdrop-filter:blur(3px)}
 .atlas-updates:hover{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:720px){.atlas-updates{margin-bottom:12px}}
 @media print{.atlas-updates{display:none}}
+
+/* The first reading also appears in the printable paper library. */
+.first-reading{--wash:#f3f7fe;--edge-line:#d0ddec;margin-top:29px;border-top:1px solid var(--edge-line);padding:26px 0 2px}
+.first-reading .reading-heading{display:flex;gap:12px 30px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:14px;font-weight:590;color:#24519c}
+.first-reading .reading-heading span{display:inline-flex;align-items:center;gap:9px}
+.first-reading .reading-heading span:before{content:"";width:8px;height:8px;display:block;background:#246ab0;border-radius:50%}
+.first-reading h2{font-family:var(--s);font-weight:530;line-height:1.09;letter-spacing:-.02em;max-width:850px;font-size:clamp(28px,3vw,42px);margin:16px 0 25px}
+.first-reading p,.first-reading figcaption{font-family:var(--ui);color:var(--text);font-size:17px;line-height:1.62;margin:0}
+.first-reading h3{font:650 17px/1.4 var(--ui);color:var(--ink);letter-spacing:0;margin:0 0 5px}
+.first-reading .study-argument p+h3{margin-top:19px}
+.study-columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.77fr);gap:clamp(20px,4vw,60px);align-items:center}
+.first-reading figure{margin:0;background:var(--wash);border-radius:16px;padding:10px 18px 15px;min-width:0;border:1px solid #e4ebf7}
+.first-reading .example-plot{display:block;width:100%;max-width:420px;margin:auto;height:auto;font-family:var(--ui);font-variant-numeric:tabular-nums}
+.first-reading figcaption{border-top:1px solid var(--edge-line);margin-top:4px;padding-top:11px;font-size:14px;color:#334965;line-height:1.5}
+.first-reading .try-it{padding:17px 23px 19px;border-radius:0 10px 10px 0;border-left:3px solid #12836e;background:#f0f8f5;margin:26px 0 16px}
+.first-reading .try-it h3,.first-reading .worked summary{color:#005e54}
+.first-reading .worked summary{cursor:pointer;font-size:15px;font-weight:640;line-height:1.45;padding:8px 0 3px;width:max-content;max-width:100%}
+.first-reading .worked:not([open]) summary span+span,.first-reading .worked[open] summary span:first-child{display:none}
+.first-reading .work-through p{margin-top:7px}
+.first-reading .qualification,.first-reading .lesson-credit{font-size:15px;line-height:1.55;margin:9px 0;color:#465770}
+.first-reading .qualification strong{margin-right:6px;color:var(--ink);font-weight:640}
+.first-reading .lesson-credit{font-size:14px}
+.first-reading .lesson-credit a,.first-reading .reading-heading a{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:770px){
+ .study-columns{grid-template-columns:1fr;gap:20px}
+ .first-reading .try-it{padding:15px 16px}
+ .first-reading p{font-size:16px}
+ .first-reading h2{margin-bottom:18px}
+}
+@media print{
+ .first-reading h2,.first-reading h3,.first-reading .reading-heading{break-after:avoid}
+ .first-reading figure,.first-reading .try-it{break-inside:avoid}
+ .first-reading .reading-heading a,.first-reading .worked summary{display:none}
+ .first-reading .example-plot{max-width:290px}
+ .first-reading .worked>*:not(summary){display:block!important}
+ .first-reading p,.first-reading h3{font-size:11pt}
+ .first-reading .study-columns{display:grid;grid-template-columns:1fr 43%;gap:20px}
+}
+
+.sketch-badge{color:#026752}

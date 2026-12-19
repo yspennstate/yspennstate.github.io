@@ -24,6 +24,7 @@ Use the [paper index](https://yspennstate.github.io/math-brain/#papers) to searc
 - `search.js` normalizes mathematical notation, ranks matching fields and selects the passages shown with search results.
 - `map.js` lays out the atlas and exports the paper and topic network.
 - `citations.js` pairs bibliography labels with pages and draws the citation diagrams.
+- `readings.js` contains concise introductions with original examples, separate from the author abstracts. `first-reading.js` and `diagrams.js` present the same material in the interactive and printable editions.
 - `guides.js` links each proof step to the PDF page used by the reader.
 - `ideas.js` stores the illustrated concepts and the explanation of each comparison.
 - `notation.js` matches delimited formulas to `equations.js`, a local dictionary of MathML built with [KaTeX](https://katex.org/). Readers do not load an external math service.

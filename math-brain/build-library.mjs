@@ -1,3 +1,4 @@
+import { firstReading } from './first-reading.js';
 import { bibliography } from './citations.js';
 import {typeset} from './notation.js';
 import {equations} from './equations.js';
@@ -138,7 +139,7 @@ function paperPage(p){
 <div class="actions">${link('/math-brain/'+paperHref(p),g?'Interactive proof guide':'Open reader','button')}${link(url(pdfLink(p)),'Read PDF','button primary')}</div>
 </div>
 ${p.reading?`<p class="reading-link">${link(url('../'+p.reading),'Read the illustrated companion')}</p>`:''}
-${p.abstract?`<section class="shelf-section shelf-overview"><h2>${p.abstractSource?'Author abstract':'Overview'}</h2><p class="paper-overview" dir="auto">${typeset(p.abstract,equations)}</p>${abstractCredit(p)}</section>`:''}`;
+${firstReading(p,true)}${p.abstract?`<section class="shelf-section shelf-overview"><h2>${p.abstractSource?'Author abstract':'Overview'}</h2><p class="paper-overview" dir="auto">${typeset(p.abstract,equations)}</p>${abstractCredit(p)}</section>`:''}`;
   return shell({name:title,pathname:titlePath(p),description,article:true,
     content:opening+`
 ${guideText(p)}

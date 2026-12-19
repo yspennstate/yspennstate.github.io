@@ -2,11 +2,20 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
   <title>Math Brain · Updates to the research atlas</title>
   <id>https://yspennstate.github.io/math-brain/feed.xml</id>
-  <updated>2026-12-19T13:31:39.000Z</updated>
+  <updated>2026-12-19T13:47:08.000Z</updated>
   <link rel="self" type="application/atom+xml" href="https://yspennstate.github.io/math-brain/feed.xml"/>
   <link href="https://yspennstate.github.io/math-brain/updates.html"/>
   <icon>https://yspennstate.github.io/math-brain/mark.svg</icon>
   <author><name>Math Brain</name><uri>https://yspennstate.github.io/math-brain/</uri></author>
+  <entry>
+    <id>https://yspennstate.github.io/math-brain/updates.html#illustrated-openings</id>
+    <title>Try a small case before the proof</title>
+    <updated>2026-12-19T13:47:08.000Z</updated>
+    <category term="First readings"/>
+    <link href="https://yspennstate.github.io/math-brain/updates.html#illustrated-openings"/>
+    <summary>Eleven new introductions start with a diagram and a question you can solve by hand. See why a phase error survives a correction or why flipping every sign can preserve a prediction. All 601 titles now have an author abstract or an editorial overview.</summary>
+    <content type="html">&lt;p&gt;Eleven new introductions start with a diagram and a question you can solve by hand. See why a phase error survives a correction or why flipping every sign can preserve a prediction. All 601 titles now have an author abstract or an editorial overview.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://yspennstate.github.io/math-brain/#papers?material=illustrated&quot;&gt;Browse the illustrated examples&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://yspennstate.github.io/math-brain/#paper/z24449510?worked=1&quot;&gt;Check the half-step error&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://yspennstate.github.io/math-brain/#paper/z23329734&quot;&gt;See how long two peaks can survive&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
   <entry>
     <id>https://yspennstate.github.io/math-brain/updates.html#reader-news</id>
     <title>Follow the library as it grows</title>
