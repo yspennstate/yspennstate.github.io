@@ -1,5 +1,6 @@
 // Browser-only illustrations. Inputs are bounded by the sliders below.
 import { $, $$, icon, esc } from './core.js';
+import { diagrams, product, same } from './planar.js';
 const seq=(n,fn)=>Array.from({length:n},(_,i)=>fn(i));
 const round=(n,p=2)=>Number(n.toFixed(p));
 const line=(x,y,u,v,c='#74839d',w=1,d='')=>`<line x1="${x}" x2="${u}" y1="${y}" y2="${v}" stroke="${c}" stroke-width="${w}" stroke-dasharray="${d}"/>`;
@@ -117,7 +118,112 @@ function jumps(delta,q,thumb=false){
   }
   return svg(art,'A common ratio must meet both targets, 1 and exp of delta. The dark dots move together.',thumb?170:250);
 }
+// Signs of the displacement under seven Hénon iterates. These are
+// sampled vertex labels. They do not certify an index or an exact orbit.
+const directions=['#294fe0','#00826d','#bc2461','#ae6503'];
+const fmt=(x,p=6)=>Number(x.toFixed(p)).toString().replace('-','−');
+function henon(a,x,y){
+  for(let s=0;s<7;s++)[x,y]=[a-x*x+.3*y,x];
+  return [x,y];
+}
+export function henonSamples(a,w,n){
+  const cx=-.124198,cy=-1.362789,h=2*w/n;
+  const cells=[],labels=[];
+  for(let row=0;row<=n;row++){
+    const values=[];
+    for(let col=0;col<=n;col++){
+      const x=cx-w+h*col,y=cy-w+h*row;
+      const [u,v]=henon(a,x,y);
+      values.push(!Number.isFinite(u)||!Number.isFinite(v)?-1:u>=x?(v>=y?0:3):(v>=y?1:2));
+    }
+    labels.push(values);
+  }
+  for(let i=0;i<n;i++)for(let j=0;j<n;j++){
+    const signs=new Set([labels[i][j],labels[i][j+1],labels[i+1][j],labels[i+1][j+1]]);
+    if(signs.has(-1)||signs.size<3)continue;
+    const x=cx-w+(j+.5)*h,y=cy-w+(i+.5)*h;
+    const [u,v]=henon(a,x,y);
+    cells.push({i,j,x,y,error:Math.max(Math.abs(u-x),Math.abs(v-y))});
+  }
+  cells.sort((u,v)=>u.error-v.error);
+  return {cx,cy,labels,cells};
+}
+function henonPaint({a,w,n},thumb=false){
+  const {cx,cy,labels,cells}=henonSamples(a,w,n);
+  const size=thumb?148:222,step=size/n,left=thumb?126:36,top=thumb?14:27;
+  const X=j=>round(left+j*step),Y=i=>round(top+size-i*step);
+  let art=`<rect x="${left}" y="${top}" width="${size}" height="${size}" fill="#fafcff"/>`;
+  const grid=[];
+  for(let j=0;j<=n;j++)grid.push(`M${X(0)} ${Y(j)}h${size}M${X(j)} ${Y(0)}v-${size}`);
+  art+=`<path d="${grid.join(' ')}" fill="none" stroke="#d2dced" stroke-width=".82"/>`;
+  for(const {i,j} of cells){
+    art+=`<rect x="${X(j)}" y="${Y(i+1)}" width="${round(step)}" height="${round(step)}" fill="#f8dc88" stroke="#16203b" stroke-width="${n>24?1.2:2}"/>`;
+  }
+  for(let i=0;i<=n;i++)for(let j=0;j<=n;j++){
+    const q=labels[i][j];
+    art+=`<circle cx="${X(j)}" cy="${Y(i)}" r="${round(Math.min(4.8,step*.28))}" fill="${directions[q]||'#a1aebf'}" stroke="#fff" stroke-width="${n>24 ? .45 : 1}"/>`;
+  }
+  if(!thumb){
+    art+=txt(left,14,'y = '+fmt(cy+w,4),'#546983',12,'start');
+    art+=txt(left,270,fmt(cx-w,4),'#546983',12,'start')+txt(left+size,270,fmt(cx+w,4),'#546983',12,'end')+txt(left+size/2,270,'x');
+    art+=txt(280,44,'f⁷(z) − z','#172640',16,'start');
+    ['(+,+)','(−,+)','(−,−)','(+,−)'].forEach((word,q)=>{
+      const y=69+q*27;
+      art+=dot(287,y-4,5.5,directions[q])+txt(304,y,['↗','↖','↙','↘'][q],directions[q],18)+txt(319,y,word,'#394760',14,'start');
+    });
+    art+=`<rect x="281" y="188" width="12" height="12" fill="#f8dc88" stroke="#16203b" stroke-width="2"/>`;
+    art+=txt(301,199,'3 or more','#273856',12,'start')+txt(301,215,'labels','#273856',12,'start');
+  }
+  const count=cells.length;
+  const label=`For f(x, y) = (a − x² + 0.3y, x), ${n} by ${n} cells are centered near (−0.1242, −1.3628). Each dot records the quadrant of f⁷(z) − z. ${count} outlined cells have three or more labels.`;
+  const summary=count+' candidate '+(count===1?'cell':'cells')+' at a = '+a;
+  const closest=cells[0];
+  const detail=closest?`Among outlined cells, the center with the smallest displacement is (${fmt(closest.x)}, ${fmt(closest.y)}). After seven steps its largest coordinate change is ${closest.error.toExponential(2)}.`:
+    'None of the sampled cells has three different quadrant labels. Try a wider window, more cells or a value of a closer to 1.25. A missed point can lie between samples.';
+  return [svg(art,label,thumb?176:283),summary,detail+' The dots show the direction at each vertex. A proof needs the index argument even when the grid suggests a candidate.'];
+}
+
+// Each cap stays in the outer third of its rectangle. Through strands
+// travel vertically until clear of the caps and join in their cyclic order.
+function strandPanel(mate,n,x,y,w,h,color,hidden=[],upper=false){
+  const X=k=>round(x+(k%n+.5)*w/n),B=y+h,T=y;
+  const ink=[],loops=[];
+  mate.forEach((q,p)=>{
+    if(q<p)return;
+    const low=q<n,high=p>=n;
+    const onJoin=upper?low:high;
+    const target=onJoin&&hidden[p%n]?loops:ink;
+    if(low||high){
+      const yy=low?B:T,rx=round((q-p)*w/n/2),ry=round((q-p)*h/(3*n));
+      target.push(`M${X(p)} ${yy}A${rx} ${ry} 0 0 ${low?1:0} ${X(q)} ${yy}`);
+    }else{
+      target.push(`M${X(p)} ${B}V${round(B-h/3)}C${X(p)} ${B-h/2} ${X(q)} ${T+h/2} ${X(q)} ${round(T+h/3)}V${T}`);
+    }
+  });
+  const dots=seq(n,k=>[T,B].map(v=>`<circle cx="${X(k)}" cy="${v}" r="3.1" fill="#26354e"/>`).join('')).join('');
+  return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#bfccde"/>`+
+    path(ink.join(' '),color,2.4)+(loops.length?path(loops.join(' '),'#ba6312',3.5):'')+dots;
+}
+function planarPaint({n,i,j},thumb=false){
+  const list=diagrams(n),a=list[i-1],b=list[j-1], [result,count,inner]=product(a,b,n);
+  const k=list.findIndex(x=>same(x,result))+1;
+  const exponent=count?['','d','d²','d³'][count]:'';
+  const top=thumb?18:42,h=thumb?66:84;
+  const labels=thumb?'':txt(98,26,`D${j} above`,teal)+txt(98,232,`D${i} below`,purple)+txt(329,192,'D'+k,rose);
+  const middle=top+h;
+  const combined=strandPanel(b,n,20,top,156,h,teal,inner,true)+strandPanel(a,n,20,middle,156,h,purple,inner);
+  const art=labels+combined+txt(203,middle+6,'=','#41536b',22)+
+    (count?txt(239,middle+6,exponent,'#9e5107',19):'')+
+    strandPanel(result,n,268,middle-h/2,120,h,rose);
+  const summary=`D${i} · D${j} = ${count?exponent+' · ':''}D${k}`;
+  const sentence=`With D${i} below D${j}, the outside ends give D${k}. ${count?count===1?'One closed loop in ochre contributes a factor of d.':'Each of the '+count+' ochre loops contributes a factor of d.':'Every strand reaches the outside, so there is no loop factor.'}`;
+  const detail=`${sentence} These ${list.length} diagrams for ${n} strands are numbered with the identity first. Move either diagram to 1 to see the other diagram survive.`;
+  return [svg(art,sentence,thumb?169:254),summary,detail];
+}
+
 export function figure(k){
+  if(k==='henon')return henonPaint({a:1.25,w:.04,n:12},true)[0];
+  if(k==='planar')return planarPaint({n:4,i:9,j:3},true)[0];
   if(k==='jumps')return jumps(.9,1.5,true);
   if(k==='polygon')return polygon(11,3,true);
   if(k==='spectra')return spectrum(.25,1,true);
@@ -125,6 +231,12 @@ export function figure(k){
   return blocks(96,72,25,true);
 }
 const models={
+  henon:{title:'Where does the seventh iterate return?',controls:[['a','Parameter a',1.2,1.3,.005,1.25],['w','Half-width',.002,.2,.002,.04],['n','Cells per side',4,40,1,16]],paint:henonPaint},
+  planar:{title:'Multiply two planar diagrams',controls:[['n','Strands',2,6,1,4],['i','Lower diagram',1,14,1,9],['j','Upper diagram',1,14,1,3]],paint:planarPaint,
+    limits:f=>{const count=diagrams(+f.n.value).length;
+      for(const x of [f.i,f.j]){x.max=count;if(+x.value>count)x.value=count;}
+    }
+  },
   jumps:{title:'Try one ratio at two points',controls:[['delta','Difference δ',-1,1,.05,.7],['q','Ratio d / c',-1,3.5,.05,1]],paint:({delta,q})=>{
     const r=Math.exp(delta);
     return [jumps(delta,q),`Required ratios · 1 and ${round(r,4)}`,
@@ -160,6 +272,7 @@ export function experiment(k,el){
   function update(){
     if(k==='polygon')fields.k.max=fields.n.value;
     if(k==='svd')fields.r.max=Math.min(+fields.m.value,+fields.n.value);
+    m.limits?.(fields);
     const vals={};
     for(const [key,input] of Object.entries(fields)){
       vals[key]=Number(input.value);

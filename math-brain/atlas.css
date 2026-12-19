@@ -587,3 +587,16 @@ dialog::backdrop{background:#10244450;backdrop-filter:blur(3px)}
   .refine-row .select:first-child,.refine-row .select:nth-child(2){grid-column:1/-1}
 }
 @media print{.query-help{display:none!important}}
+
+/* Allow room for the labels on longer arguments. */
+.feature.henon .feature-img{background:#f2f7ef radial-gradient(#87a59341 1px,transparent 1px);background-size:17px 17px}
+.feature.planar .feature-img{background:#f6f4ff}
+.step-map button{min-width:0;overflow-wrap:anywhere}
+@media(min-width:801px) and (max-width:1260px){
+  .reader:not(.split) .step-map.long{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .reader:not(.split) .step-map.long button:nth-child(3n):after{display:none}
+}
+@media(max-width:420px){
+  .reader.split .step-map{grid-template-columns:minmax(0,1fr)}
+  .reader.split .step-map button:after{display:none}
+}

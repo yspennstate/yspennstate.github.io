@@ -4,6 +4,38 @@ import { ideaHref, stepIdeas } from './ideas.js';
 
 // Page numbers refer to the edition linked by the guide. Archive references pin a record.
 export const guides={
+  '1706.08960':{
+    rank:95,lab:'henon',title:'A return hidden in a grid',kind:'Topological dynamics',
+    question:'How can a few signs tell us where an orbit comes back?',
+    insight:'At each corner, draw the displacement between the starting point and the end of the trip. A winding that survives subdivision gives the topological argument. The colors in the example suggest where to look more closely.',
+    steps:[
+      ['Choose a window','Take a region with coordinates like a rectangle. In one direction we want the dynamics to carry points across it. In the other direction we want their images to stay between its sides. A change of coordinates lets the actual window bend.',10,'Definition 4.1'],
+      ['Check the sides','In the planar saddle case, the image of the first square lies in the horizontal strip through the target. The two vertical edges must land beyond opposite sides of the target. Their left-to-right order may reverse. These are conditions on entire sets, including points between samples.',11,'Definition 4.2'],
+      ['Record directions','Write g for the map in the two coordinate systems. Compare g(z) with z. A label specifies which closed quadrant contains g(z) − z. On an axis there may be a choice. If the labels at the corners include three different quadrants, their intersection is the origin. This makes the cell completely labeled.',11,'Condition O'],
+      ['Keep the index','The index counts with orientation. For a nondegenerate labeling it agrees with a degree up to sign. Contributions along shared faces cancel under subdivision. A nonzero total cannot be a sum of zeros, so some small cell must carry nonzero index.',6,'Proposition 2.4 and Lemma 2.5'],
+      ['Close the cycle','Arrange windows so each is correctly aligned with the next and the last with the first. The cycle theorem supplies an orbit visiting them in order and returning after k steps. The extra hypotheses in the proposition govern localization in smaller cells.',20,'Proposition 4.12'],
+      ['Try seven steps','Start with f(x,y) = (1.25 − x² + 0.3y, x) and take seven iterates. Near (−0.1242, −1.3628), refine the grid and look for the highlighted cells. Our picture keeps all four quadrants. The paper combines two of them in its three-label picture.',23,'Section 5, Figures 7–8']
+    ],
+    theorem:['Proposition 4.12 · Following a cycle','For a cycle of k correctly aligned windows under the map, there is a point in the first window whose successive images visit the specified windows and whose kth image is the original point.','The return equation is fᵏ(z) = z. If the orbit closes sooner, its least period divides k. Proving that the least period equals k would require ruling out each earlier return that divides k.',20],
+    limit:'The grid checks only the vertices. It shows candidate cells and the residual at one center. It does not check alignment, boundary nondegeneracy or the index. Zero candidates on a coarse grid can miss a return.',
+    next:['1708.07175','Follow the same idea of counting with labels into a different setting, a triangulated polytope.']
+  },
+  '2109.03306':{
+    rank:99,lab:'planar',title:'Why a loop is worth d',kind:'Diagram algebras',
+    question:'If a drawing stands for an algebra element, what should its square look like?',
+    insight:'Stack two rectangles. Follow each strand that starts on the outside. What remains in the seam consists of closed loops. Each one contributes the same scalar, so the entire answer fits into one drawing and a power of d.',
+    steps:[
+      ['Pair the ends','Put n endpoints on the top and n on the bottom. Each endpoint has exactly one partner. Strands can bend without changing the diagram, provided no strands cross and all partners stay the same. The picture with straight vertical strands acts as the identity.',3,'Section 1.2'],
+      ['Count the choices','Read the boundary cyclically, reversing direction along the top. If the first point connects to another, the two remaining arcs of the boundary each need an even number of points. With three strands, the three legal positions for the first partner leave 2, 1 and 2 choices. That makes five diagrams.',4,'The Catalan count'],
+      ['Record a pairing','In a connection matrix each row has a single 1. Symmetry records that pairing i to j also pairs j to i. The matrix does not enforce planarity by itself. Once a chord divides the disk, a later chord cannot join points on opposite sides of it.',4,'Section 2.1'],
+      ['Build the basis','The paper grows partially filled diagrams by extending the allowed connections. The example here recursively fills the two regions on either side of the first chord. Every final diagram has a unique first chord, so no diagram is counted twice.',7,'Generating diagrams'],
+      ['Trace the product','Glue the top of the lower box to the bottom of the upper box. An outer endpoint starts a path ending at exactly one other outer endpoint. The paper uses matrix powers to detect connections. In this example the browser groups connected points and counts the components that never meet the outside.',9,'Section 2.2'],
+      ['Square a generator','Choose two strands and set both inputs to D2. This diagram pairs the two top endpoints with each other and likewise the two lower endpoints. The inner arcs close into one loop and the two outer arcs stay put. The drawing gives the generator relation U₁² = dU₁.',10,'Section 3']
+    ],
+    theorem:['Basis count · Catalan numbers','The loop-free planar pairings give a basis of TLₙ(d). Its size is the Catalan number Cₙ = (2n)! / (n! (n + 1)!).','To count by the first chord, put 2j of the remaining points on one side and 2(n − 1 − j) on the other. Pair the sides independently and sum Cⱼ Cₙ₋₁₋ⱼ over j from 0 to n − 1, starting from C₀ = 1. The first five counts available here are 2, 5, 14, 42 and 132.',4],
+    limit:'The diagram numbers belong to this example. We put the first factor below the second and keep d formal. The experiment illustrates multiplication in the diagram algebra. Computing a braid representation requires additional choices.',
+    next:['1708.07175','Compare two ways a planar picture controls a count. A chord separates two regions here, while labels pick out particular triangles in a subdivision.']
+  },
   'z25408391':{
     rank:97,record:25408391,walk:'walks/equal-periodic/',walkLabel:'Try three illustrated experiments',lab:'jumps',title:'What a round trip can hide',kind:'Dynamical systems',
     question:'If all returns agree, can a continuous change of coordinates relate two systems?',
@@ -112,7 +144,7 @@ export function guideView(g,p){
   return `<div class="guide">
     <h2>${esc(g.question)}</h2><p class="insight">${esc(g.insight)}</p>
     ${g.walk?`<p class="walk-link"><a class="text-btn" href="${esc(g.walk)}">${icon('sliders',19)} ${esc(g.walkLabel)}</a></p>`:''}
-    <div class="step-map" role="group" aria-label="Steps of the argument" style="--steps:${g.steps.length}">
+    <div class="step-map${g.steps.length>4?' long':''}" role="group" aria-label="Steps of the argument" style="--steps:${g.steps.length}">
       ${g.steps.map(([title],i)=>`<button data-step="${i}" aria-pressed="${i===0}"><span>${i+1}</span>${esc(title)}</button>`).join('')}
     </div>
     <div class="guide-detail">
