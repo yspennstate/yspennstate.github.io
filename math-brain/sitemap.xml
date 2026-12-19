@@ -11,6 +11,11 @@
   <url><loc>https://yspennstate.github.io/math-brain/library/subjects/analysis.html</loc></url>
   <url><loc>https://yspennstate.github.io/math-brain/library/subjects/matrices.html</loc></url>
   <url><loc>https://yspennstate.github.io/math-brain/library/subjects/learning.html</loc></url>
+  <url><loc>https://yspennstate.github.io/math-brain/library/cantor-families-variation.html</loc></url>
+  <url><loc>https://yspennstate.github.io/math-brain/library/distinct-windows-prescribed-distances.html</loc></url>
+  <url><loc>https://yspennstate.github.io/math-brain/library/invariant-chaos-finite-orders.html</loc></url>
+  <url><loc>https://yspennstate.github.io/math-brain/library/least-imbalance-random-digit-series.html</loc></url>
+  <url><loc>https://yspennstate.github.io/math-brain/library/tracking-costs-distributional-chaos.html</loc></url>
   <url><loc>https://yspennstate.github.io/math-brain/library/z25394496.html</loc></url>
   <url><loc>https://yspennstate.github.io/math-brain/library/z25393739.html</loc></url>
   <url><loc>https://yspennstate.github.io/math-brain/library/z25393687.html</loc></url>
@@ -607,5 +612,10 @@
   <url><loc>https://yspennstate.github.io/math-brain/library/meso-spikes.html</loc></url>
   <url><loc>https://yspennstate.github.io/math-brain/library/four-type-averaging.html</loc></url>
   <url><loc>https://yspennstate.github.io/math-brain/library/roe-reduction.html</loc></url>
+  <url><loc>https://yspennstate.github.io/math-brain/walks/cantor-families-variation/</loc></url>
+  <url><loc>https://yspennstate.github.io/math-brain/walks/distinct-windows-prescribed-distances/</loc></url>
+  <url><loc>https://yspennstate.github.io/math-brain/walks/invariant-chaos-finite-orders/</loc></url>
+  <url><loc>https://yspennstate.github.io/math-brain/walks/least-imbalance-random-digit-series/</loc></url>
+  <url><loc>https://yspennstate.github.io/math-brain/walks/tracking-costs-distributional-chaos/</loc></url>
   <url><loc>https://yspennstate.github.io/math-brain/walks/equal-periodic/</loc></url>
 </urlset>

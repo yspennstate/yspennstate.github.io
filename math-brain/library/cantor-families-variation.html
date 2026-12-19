@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Continuity in variation and Cantor families of measures · Math Brain</title>
+<meta name="description" content="A mixture usually hides which component produced each observation. This paper builds families of diffuse probability measures in which a continuous map recovers that label. Mixing then…">
+<link rel="canonical" href="https://yspennstate.github.io/math-brain/library/cantor-families-variation.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Continuity in variation and Cantor families of measures">
+<meta property="og:description" content="A mixture usually hides which component produced each observation. This paper builds families of diffuse probability measures in which a continuous map recovers that label. Mixing then…">
+<meta property="og:url" content="https://yspennstate.github.io/math-brain/library/cantor-families-variation.html">
+<link rel="icon" href="/math-brain/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/math-brain/atlas.css">
+<link rel="stylesheet" href="/math-brain/library.css">
+</head>
+<body class="shelf">
+<a class="skip" href="#work">Skip to content</a>
+<header class="bar"><div class="wrap">
+<a class="brand" href="/math-brain/"><img alt="" src="/math-brain/mark.svg" width="46" height="46">Math Brain</a>
+<nav aria-label="Primary"><a href="/math-brain/library/" aria-current="page" class="active">Library</a><a href="/math-brain/">Atlas</a><a href="/math-brain/#ideas">Ideas</a><a href="/math-brain/#guides">Proof guides</a></nav>
+<div class="links"><a class="button compact" href="/math-brain/#collaborate">Collaborate</a></div>
+</div></header>
+<main id="work" class="wrap section" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumbs"><a href="/math-brain/library/">Library</a><span class="sep">/</span><a href="/math-brain/library/subjects/analysis.html">Analysis &amp; operators</a></nav>
+<article>
+<div class="entry-head">
+<p class="meta">AI-assisted preprint · December 2026</p>
+<h1>Continuity in variation and Cantor families of measures</h1><p class="authors">Yitzchak Shmalo</p>
+</div>
+<div class="entry-tools">
+<div class="chips"><a href="/math-brain/#topic/Functional%20analysis" class="chip">Functional analysis</a><a href="/math-brain/#topic/Total%20variation" class="chip">Total variation</a><a href="/math-brain/#topic/Cantor%20sets" class="chip">Cantor sets</a><a href="/math-brain/#topic/Dependence" class="chip">Dependence</a></div>
+<div class="actions"><a href="/math-brain/#paper/cantor-families-variation" class="button">Interactive proof guide</a><a href="https://raw.githubusercontent.com/yspennstate/cantor-families-variation/24b9d3c274c24b6972ad488f9d0ffd5e5e6a8347/cantor.pdf" class="button primary">Read PDF</a></div>
+</div>
+
+<section class="shelf-section shelf-overview"><h2>Overview</h2><p class="paper-overview" dir="auto">A mixture usually hides which component produced each observation. This paper builds families of diffuse probability measures in which a continuous map recovers that label. Mixing then preserves total variation distance, even within classes described by tests with limited continuity.</p></section>
+<section class="shelf-section paper-guide">
+<h2>When does mixing preserve every gap in probability?</h2>
+<p>Imagine drawing a bag and then a ball. Can the ball tell you which bag it came from? If it can, the two stages of the experiment preserve more information than a bar chart might suggest.</p>
+<p><a href="/math-brain/walks/cantor-families-variation/">Compare two bags that share an outcome</a></p>
+<ol><li id="step-1"><h3>Find the largest gap</h3>
+<p>Pick any event and compare its probability under two laws. The largest absolute difference is their total variation distance. For two labels, A and B, the gap for A already gives this distance. The gap for B has the same size and opposite sign.</p>
+<div class="actions"><a href="https://raw.githubusercontent.com/yspennstate/cantor-families-variation/24b9d3c274c24b6972ad488f9d0ffd5e5e6a8347/cantor.pdf#page=1">Variation convention · PDF p. 1</a> <a href="/math-brain/#paper/cantor-families-variation?step=1">Interactive step 1</a>
+</div>
+</li>
+<li id="step-2"><h3>Keep the labels apart</h3>
+<p>In the paper, a label is an infinite binary string. A continuous map π assigns each point of a Cantor set to a label. The entire support of the law with label t lies in the fiber π⁻¹(t). No two fibers overlap.</p>
+<div class="actions"><a href="https://raw.githubusercontent.com/yspennstate/cantor-families-variation/24b9d3c274c24b6972ad488f9d0ffd5e5e6a8347/cantor.pdf#page=3">Theorem 2.1, part 2 · PDF p. 3</a> <a href="/math-brain/#paper/cantor-families-variation?step=2">Interactive step 2</a>
+</div>
+</li>
+<li id="step-3"><h3>Mix the laws</h3>
+<p>Choose a label using a probability law σ, then draw a point from its component. Call the resulting law Tσ. Given any event, its conditional probability is between zero and one. Averaging this function against two different label laws can change the answer by at most their total variation distance.</p>
+<div class="actions"><a href="https://raw.githubusercontent.com/yspennstate/cantor-families-variation/24b9d3c274c24b6972ad488f9d0ffd5e5e6a8347/cantor.pdf#page=3">Theorem 2.1, part 4 · PDF p. 3</a> <a href="/math-brain/#paper/cantor-families-variation?step=3">Interactive step 3</a>
+</div>
+</li>
+<li id="step-4"><h3>Read the label back</h3>
+<p>The label of the observed point has law σ. Applying π to two mixtures cannot increase their distance, since every label event pulls back to an event of points. This gives the reverse inequality. The distances must agree.</p>
+<div class="actions"><a href="https://raw.githubusercontent.com/yspennstate/cantor-families-variation/24b9d3c274c24b6972ad488f9d0ffd5e5e6a8347/cantor.pdf#page=4">Section 2.1 · PDF p. 4</a> <a href="/math-brain/#paper/cantor-families-variation?step=4">Interactive step 4</a>
+</div>
+</li>
+<li id="step-5"><h3>Keep every mixture</h3>
+<p>An extra difficulty is that the requested class of laws can fail to be convex. The construction controls the defining tests uniformly over all choices of σ. It also reserves spatial cells for finite configurations while satisfying conditions on tuples.</p>
+<div class="actions"><a href="https://raw.githubusercontent.com/yspennstate/cantor-families-variation/24b9d3c274c24b6972ad488f9d0ffd5e5e6a8347/cantor.pdf#page=4">Figure 1 and the witness argument · PDF p. 4</a> <a href="/math-brain/#paper/cantor-families-variation?step=5">Interactive step 5</a>
+</div>
+</li></ol>
+<h3><a href="https://raw.githubusercontent.com/yspennstate/cantor-families-variation/24b9d3c274c24b6972ad488f9d0ffd5e5e6a8347/cantor.pdf#page=3">Theorem 2.1 · A family with recoverable labels</a></h3><p>Under the hypotheses on page 3, the paper constructs a weakly continuous family of diffuse laws on disjoint Cantor fibers. Mixing embeds the label laws into the prescribed class and weakly open region, preserving total variation.</p><p>The construction starts with a diffuse law of full support on a Polish space. The class contains the specified finite mixtures and is defined by tests that are weakly upper semicontinuous and uniformly equicontinuous for variation. Page 3 gives the additional tuple and witness conditions.</p>
+<p class="scope">The two-label experiment illustrates the distance calculation. The paper builds uncountably many diffuse components and arranges additional constraints on their supports. The example with noisy labels deliberately loses recoverability.</p>
+</section>
+<section class="shelf-section editions">
+<h2>Sources and versions</h2>
+<div class="actions"><a href="https://github.com/yspennstate/cantor-families-variation/blob/24b9d3c274c24b6972ad488f9d0ffd5e5e6a8347/cantor.pdf">GitHub preprint</a></div>
+
+
+</section>
+<section class="shelf-section"><div class="heading-row"><h2>Connected papers</h2><a href="/math-brain/#connect?from=cantor-families-variation" class="button compact">Find a path</a></div>
+<ul class="shelf-list related-list">
+<li><div><a href="/math-brain/library/least-imbalance-random-digit-series.html">Least imbalance for random digit series</a><p>Shared topic · Cantor sets · Dependence</p></div></li>
+<li><div><a href="/math-brain/library/z25389291.html">Total variation cutoff for the stochastic sandpile on an interval</a><p>Shared topic · Total variation</p></div></li>
+<li><div><a href="/math-brain/library/z25163932.html">Total variation cutoff for activated random walk on balls under a density hypothesis</a><p>Shared topic · Total variation</p></div></li>
+<li><div><a href="/math-brain/library/z24522228.html">Setwise convergence of shifted laws without total variation convergence</a><p>Shared topic · Total variation</p></div></li>
+<li><div><a href="/math-brain/library/z25164661.html">A continuum-wise hyperbolic homeomorphism with a Cantor set of fixed points</a><p>Shared topic · Cantor sets</p></div></li>
+<li><div><a href="/math-brain/library/z24147448.html">The binary and ternary harmonic measures of the Cantor set are mutually singular</a><p>Shared topic · Cantor sets</p></div></li></ul>
+</section>
+<p class="shelf-note">Connections follow shared topics. Open the source record to check the exact version before citing it.</p>
+</article>
+</main>
+<footer class="wrap"><a class="brand" href="/math-brain/"><img alt="" src="/math-brain/mark.svg" width="30" height="30">Math Brain</a>
+<a href="/math-brain/library/">Paper library</a><a href="/">Yitzchak Shmalo</a><a href="/research.html">Academic bibliography</a>
+<a href="https://github.com/yspennstate">GitHub</a><a href="/math-brain/#about">About the atlas</a></footer>
+</body>
+</html>

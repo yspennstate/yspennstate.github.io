@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Distinct windows at prescribed distances · Math Brain</title>
+<meta name="description" content="Two starting positions in a symbolic sequence should show different words whenever their distance belongs to a prescribed list. The paper bounds the window length using the number of…">
+<link rel="canonical" href="https://yspennstate.github.io/math-brain/library/distinct-windows-prescribed-distances.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Distinct windows at prescribed distances">
+<meta property="og:description" content="Two starting positions in a symbolic sequence should show different words whenever their distance belongs to a prescribed list. The paper bounds the window length using the number of…">
+<meta property="og:url" content="https://yspennstate.github.io/math-brain/library/distinct-windows-prescribed-distances.html">
+<link rel="icon" href="/math-brain/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/math-brain/atlas.css">
+<link rel="stylesheet" href="/math-brain/library.css">
+</head>
+<body class="shelf">
+<a class="skip" href="#work">Skip to content</a>
+<header class="bar"><div class="wrap">
+<a class="brand" href="/math-brain/"><img alt="" src="/math-brain/mark.svg" width="46" height="46">Math Brain</a>
+<nav aria-label="Primary"><a href="/math-brain/library/" aria-current="page" class="active">Library</a><a href="/math-brain/">Atlas</a><a href="/math-brain/#ideas">Ideas</a><a href="/math-brain/#guides">Proof guides</a></nav>
+<div class="links"><a class="button compact" href="/math-brain/#collaborate">Collaborate</a></div>
+</div></header>
+<main id="work" class="wrap section" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumbs"><a href="/math-brain/library/">Library</a><span class="sep">/</span><a href="/math-brain/library/subjects/dynamics.html">Dynamical systems</a></nav>
+<article>
+<div class="entry-head">
+<p class="meta">AI-assisted preprint · December 2026</p>
+<h1>Distinct windows at prescribed distances</h1><p class="authors">Yitzchak Shmalo</p>
+</div>
+<div class="entry-tools">
+<div class="chips"><a href="/math-brain/#topic/Symbolic%20dynamics" class="chip">Symbolic dynamics</a><a href="/math-brain/#topic/Mixing%20and%20entropy" class="chip">Mixing and entropy</a><a href="/math-brain/#topic/Combinatorics" class="chip">Combinatorics</a></div>
+<div class="actions"><a href="/math-brain/#paper/distinct-windows-prescribed-distances" class="button">Interactive proof guide</a><a href="https://raw.githubusercontent.com/yspennstate/distinct-windows-prescribed-distances/e02571514835f94b08c178eb154a4e3a38ca1ef9/windows.pdf" class="button primary">Read PDF</a></div>
+</div>
+
+<section class="shelf-section shelf-overview"><h2>Overview</h2><p class="paper-overview" dir="auto">Two starting positions in a symbolic sequence should show different words whenever their distance belongs to a prescribed list. The paper bounds the window length using the number of distances and the entropy of the shift. It constructs periodic solutions even for lists containing very large distances.</p></section>
+<section class="shelf-section paper-guide">
+<h2>How many letters tell two places apart?</h2>
+<p>On a loop of sixteen bits, each four-bit word can appear exactly once. A shift by any number of complete laps defeats this example. The paper chooses a loop after seeing which distances it must handle.</p>
+<p><a href="/math-brain/walks/distinct-windows-prescribed-distances/">Compare all starting positions on an eight-symbol loop</a></p>
+<ol><li id="step-1"><h3>Read a window</h3>
+<p>Read L symbols from a starting position. For each prescribed distance d, the word at every position must differ from the word starting d places later. Two windows may overlap and still differ.</p>
+<div class="actions"><a href="https://raw.githubusercontent.com/yspennstate/distinct-windows-prescribed-distances/e02571514835f94b08c178eb154a4e3a38ca1ef9/windows.pdf#page=1">Distance condition (1) · PDF p. 1</a> <a href="/math-brain/#paper/distinct-windows-prescribed-distances?step=1">Interactive step 1</a>
+</div>
+</li>
+<li id="step-2"><h3>Count possible words</h3>
+<p>For the distances 1 through M the first M + 1 windows must all be different. A binary alphabet gives at most 2ᴸ words. For M = 15 the lower bound is four symbols. The loop in the example attains it.</p>
+<div class="actions"><a href="https://raw.githubusercontent.com/yspennstate/distinct-windows-prescribed-distances/e02571514835f94b08c178eb154a4e3a38ca1ef9/windows.pdf#page=2">Counting lower bound · PDF p. 2</a> <a href="/math-brain/#paper/distinct-windows-prescribed-distances?step=2">Interactive step 2</a>
+</div>
+</li>
+<li id="step-3"><h3>Locate the obstruction</h3>
+<p>A single loop of length Q repeats all windows at every multiple of Q. The construction gives two ways to traverse one circuit. A marker changes the traversal time by a bounded amount p, while each long enough window still reveals a position on the circuit.</p>
+<div class="actions"><a href="https://raw.githubusercontent.com/yspennstate/distinct-windows-prescribed-distances/e02571514835f94b08c178eb154a4e3a38ca1ef9/windows.pdf#page=3">Section 2.1 and Figure 1 · PDF p. 3</a> <a href="/math-brain/#paper/distinct-windows-prescribed-distances?step=3">Interactive step 3</a>
+</div>
+</li>
+<li id="step-4"><h3>Bound the drift</h3>
+<p>Choose a target average lap length β. Round the planned start jβ of each lap down to a multiple of p. Rounding absolute starts keeps the timing error bounded over many laps. A collision would put d within 4p of some positive multiple of β.</p>
+<div class="actions"><a href="https://raw.githubusercontent.com/yspennstate/distinct-windows-prescribed-distances/e02571514835f94b08c178eb154a4e3a38ca1ef9/windows.pdf#page=3">Timing estimate · PDF p. 3</a> <a href="/math-brain/#paper/distinct-windows-prescribed-distances?step=4">Interactive step 4</a>
+</div>
+</li>
+<li id="step-5"><h3>Avoid the list</h3>
+<p>Each listed distance excludes only a small fraction of the candidate reciprocal lap lengths. Choosing the circuit size proportional to the number of distances leaves an admissible choice. The cost of marking the positions gives the logarithmic window length.</p>
+<div class="actions"><a href="https://raw.githubusercontent.com/yspennstate/distinct-windows-prescribed-distances/e02571514835f94b08c178eb154a4e3a38ca1ef9/windows.pdf#page=3">Parameter exclusion · PDF p. 3</a> <a href="/math-brain/#paper/distinct-windows-prescribed-distances?step=5">Interactive step 5</a>
+</div>
+</li></ol>
+<h3><a href="https://raw.githubusercontent.com/yspennstate/distinct-windows-prescribed-distances/e02571514835f94b08c178eb154a4e3a38ca1ef9/windows.pdf#page=2">Theorem 2.1 · Prescribed distances</a></h3><p>For a mixing shift of finite type with positive entropy h, the worst minimum window length over lists of M positive distances is (log M)/h up to an additive constant depending on the shift.</p><p>The paper proves a positive entropy estimate for the subshift satisfying the restrictions and obtains periodic solutions. Theorem 2.2 treats the separate question of a prescribed period.</p>
+<p class="scope">This example uses a fixed binary cycle. It can test particular gaps. Handling every finite list requires a construction tailored to that list, and a general shift can forbid many binary patterns.</p>
+</section>
+<section class="shelf-section editions">
+<h2>Sources and versions</h2>
+<div class="actions"><a href="https://github.com/yspennstate/distinct-windows-prescribed-distances/blob/e02571514835f94b08c178eb154a4e3a38ca1ef9/windows.pdf">GitHub preprint</a></div>
+
+
+</section>
+<section class="shelf-section"><div class="heading-row"><h2>Connected papers</h2><a href="/math-brain/#connect?from=distinct-windows-prescribed-distances" class="button compact">Find a path</a></div>
+<ul class="shelf-list related-list">
+<li><div><a href="/math-brain/library/invariant-chaos-finite-orders.html">Invariant chaos at every finite order</a><p>Shared topic · Symbolic dynamics · Mixing and entropy</p></div></li>
+<li><div><a href="/math-brain/library/tracking-costs-distributional-chaos.html">The cost of tracking in distributionally chaotic sets</a><p>Shared topic · Symbolic dynamics · Mixing and entropy</p></div></li>
+<li><div><a href="/math-brain/library/z25178049.html">Independent windows at zero entropy and the rate of exponential mixing</a><p>Shared topic · Mixing and entropy</p></div></li>
+<li><div><a href="/math-brain/library/z25164252.html">Periodic collisions of quadratic cellular automata over finite fields</a><p>Shared topic · Symbolic dynamics</p></div></li>
+<li><div><a href="/math-brain/library/z25164096.html">Entropy and periodic points of sofic shifts modulo sofic equivalence relations</a><p>Shared topic · Symbolic dynamics</p></div></li>
+<li><div><a href="/math-brain/library/z25163812.html">The zeta function of the random period-doubling substitution</a><p>Shared topic · Symbolic dynamics</p></div></li></ul>
+</section>
+<p class="shelf-note">Connections follow shared topics. Open the source record to check the exact version before citing it.</p>
+</article>
+</main>
+<footer class="wrap"><a class="brand" href="/math-brain/"><img alt="" src="/math-brain/mark.svg" width="30" height="30">Math Brain</a>
+<a href="/math-brain/library/">Paper library</a><a href="/">Yitzchak Shmalo</a><a href="/research.html">Academic bibliography</a>
+<a href="https://github.com/yspennstate">GitHub</a><a href="/math-brain/#about">About the atlas</a></footer>
+</body>
+</html>

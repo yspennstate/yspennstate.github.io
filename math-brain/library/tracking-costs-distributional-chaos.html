@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The cost of tracking in distributionally chaotic sets · Math Brain</title>
+<meta name="description" content="A copying rule can introduce fewer and fewer errors while its outputs still alternate between agreement and separation. For mixing symbolic systems, the paper relates the feasibility of this…">
+<link rel="canonical" href="https://yspennstate.github.io/math-brain/library/tracking-costs-distributional-chaos.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The cost of tracking in distributionally chaotic sets">
+<meta property="og:description" content="A copying rule can introduce fewer and fewer errors while its outputs still alternate between agreement and separation. For mixing symbolic systems, the paper relates the feasibility of this…">
+<meta property="og:url" content="https://yspennstate.github.io/math-brain/library/tracking-costs-distributional-chaos.html">
+<link rel="icon" href="/math-brain/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/math-brain/atlas.css">
+<link rel="stylesheet" href="/math-brain/library.css">
+</head>
+<body class="shelf">
+<a class="skip" href="#work">Skip to content</a>
+<header class="bar"><div class="wrap">
+<a class="brand" href="/math-brain/"><img alt="" src="/math-brain/mark.svg" width="46" height="46">Math Brain</a>
+<nav aria-label="Primary"><a href="/math-brain/library/" aria-current="page" class="active">Library</a><a href="/math-brain/">Atlas</a><a href="/math-brain/#ideas">Ideas</a><a href="/math-brain/#guides">Proof guides</a></nav>
+<div class="links"><a class="button compact" href="/math-brain/#collaborate">Collaborate</a></div>
+</div></header>
+<main id="work" class="wrap section" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumbs"><a href="/math-brain/library/">Library</a><span class="sep">/</span><a href="/math-brain/library/subjects/dynamics.html">Dynamical systems</a></nav>
+<article>
+<div class="entry-head">
+<p class="meta">AI-assisted preprint · December 2026</p>
+<h1>The cost of tracking in distributionally chaotic sets</h1><p class="authors">Yitzchak Shmalo</p>
+</div>
+<div class="entry-tools">
+<div class="chips"><a href="/math-brain/#topic/Distributional%20chaos" class="chip">Distributional chaos</a><a href="/math-brain/#topic/Symbolic%20dynamics" class="chip">Symbolic dynamics</a><a href="/math-brain/#topic/Mixing%20and%20entropy" class="chip">Mixing and entropy</a><a href="/math-brain/#topic/Dependence" class="chip">Dependence</a></div>
+<div class="actions"><a href="/math-brain/#paper/tracking-costs-distributional-chaos" class="button">Interactive proof guide</a><a href="https://raw.githubusercontent.com/yspennstate/tracking-costs-distributional-chaos/530bcab7748bc5314d02d4b829c7e51bb976fb1e/tracking.pdf" class="button primary">Read PDF</a></div>
+</div>
+
+<section class="shelf-section shelf-overview"><h2>Overview</h2><p class="paper-overview" dir="auto">A copying rule can introduce fewer and fewer errors while its outputs still alternate between agreement and separation. For mixing symbolic systems, the paper relates the feasibility of this construction to a series whose power depends on how many copies must move together.</p></section>
+<section class="shelf-section paper-guide">
+<h2>How accurate can a copy be if every group must keep coming together?</h2>
+<p>Each copy may change a symbol with a probability that tends to zero. How can a rule spend that shrinking allowance to create long stretches of agreement, even between copies of unrelated inputs?</p>
+<p><a href="/math-brain/walks/tracking-costs-distributional-chaos/">Group terms in the tracking test and find the dividing line</a></p>
+<ol><li id="step-1"><h3>Fix the observation times</h3>
+<p>In ordinary time the ith observation reads symbol i − 1. Allow a linear budget b(N) = N. A test passes if there are arbitrarily long prefixes on which the fraction of failures becomes arbitrarily small. Each test may use its own prefixes.</p>
+<div class="actions"><a href="https://raw.githubusercontent.com/yspennstate/tracking-costs-distributional-chaos/530bcab7748bc5314d02d4b829c7e51bb976fb1e/tracking.pdf#page=2">Schedule and budget (1) · PDF p. 2</a> <a href="/math-brain/#paper/tracking-costs-distributional-chaos?step=1">Interactive step 1</a>
+</div>
+</li>
+<li id="step-2"><h3>Double the budget</h3>
+<p>Start at T₀ = 1 and ask when the budget first reaches twice the last threshold. Here Tⱼ = 2ʲ. At the corresponding symbol position 2ʲ − 1 the allowable probability of a copying error is e at that position.</p>
+<div class="actions"><a href="https://raw.githubusercontent.com/yspennstate/tracking-costs-distributional-chaos/530bcab7748bc5314d02d4b829c7e51bb976fb1e/tracking.pdf#page=3">Equation (3) · PDF p. 3</a> <a href="/math-brain/#paper/tracking-costs-distributional-chaos?step=2">Interactive step 2</a>
+</div>
+</li>
+<li id="step-3"><h3>Count simultaneous errors</h3>
+<p>Sample k input–output pairs independently. On a long block of almost perfect agreement, the proof shows why each copy usually needs a positive fraction of errors. Independence across copies raises the probability bound to the kth power. Within a single copy the errors can depend on each other.</p>
+<div class="actions"><a href="https://raw.githubusercontent.com/yspennstate/tracking-costs-distributional-chaos/530bcab7748bc5314d02d4b829c7e51bb976fb1e/tracking.pdf#page=4">Section 3.1, Figure 2 · PDF p. 4</a> <a href="/math-brain/#paper/tracking-costs-distributional-chaos?step=3">Interactive step 3</a>
+</div>
+</li>
+<li id="step-4"><h3>Spend the allowance</h3>
+<p>For the converse, the construction assigns long intervals to sets of random bit streams with specified initial digits. Divergence provides enough total volume to cover every choice of the random bits at each stage. Refining the input regions addresses all distinct tuples.</p>
+<div class="actions"><a href="https://raw.githubusercontent.com/yspennstate/tracking-costs-distributional-chaos/530bcab7748bc5314d02d4b829c7e51bb976fb1e/tracking.pdf#page=4">Construction outline · PDF p. 4</a> <a href="/math-brain/#paper/tracking-costs-distributional-chaos?step=4">Interactive step 4</a>
+</div>
+</li>
+<li id="step-5"><h3>Locate the threshold</h3>
+<p>For the example eₜ = (1 + log₂(t + 1))⁻ᵅ, the sampled terms are (1 + j) raised to the power −αk. The harmonic series lies exactly at αk = 1. The sum diverges at and below that threshold, precisely the regime that permits tracking.</p>
+<div class="actions"><a href="https://raw.githubusercontent.com/yspennstate/tracking-costs-distributional-chaos/530bcab7748bc5314d02d4b829c7e51bb976fb1e/tracking.pdf#page=3">Apply the criterion · PDF p. 3</a> <a href="/math-brain/#paper/tracking-costs-distributional-chaos?step=5">Interactive step 5</a>
+</div>
+</li></ol>
+<h3><a href="https://raw.githubusercontent.com/yspennstate/tracking-costs-distributional-chaos/530bcab7748bc5314d02d4b829c7e51bb976fb1e/tracking.pdf#page=3">Theorem 3.1 · Tracking in ordinary time</a></h3><p>For a one-sided mixing shift of finite type with positive entropy and a positive nonincreasing error allowance tending to zero, the test here admits the required embedding through order k exactly when the sum of the kth powers of e at positions 2ʲ − 1 diverges.</p><p>The image gives agreement at every scale and separation at the paper’s specified window length. The full statement covers a countable list of schedules and budgets. Each resulting series must diverge.</p>
+<p class="scope">The slider uses one family of allowances and ordinary time. Its graph displays fifteen terms. The conclusion uses the convergence criterion for sums of reciprocal powers, independently of the graph.</p>
+</section>
+<section class="shelf-section editions">
+<h2>Sources and versions</h2>
+<div class="actions"><a href="https://github.com/yspennstate/tracking-costs-distributional-chaos/blob/530bcab7748bc5314d02d4b829c7e51bb976fb1e/tracking.pdf">GitHub preprint</a></div>
+
+
+</section>
+<section class="shelf-section"><div class="heading-row"><h2>Connected papers</h2><a href="/math-brain/#connect?from=tracking-costs-distributional-chaos" class="button compact">Find a path</a></div>
+<ul class="shelf-list related-list">
+<li><div><a href="/math-brain/library/invariant-chaos-finite-orders.html">Invariant chaos at every finite order</a><p>Shared topic · Distributional chaos · Symbolic dynamics · Mixing and entropy</p></div></li>
+<li><div><a href="/math-brain/library/distinct-windows-prescribed-distances.html">Distinct windows at prescribed distances</a><p>Shared topic · Symbolic dynamics · Mixing and entropy</p></div></li>
+<li><div><a href="/math-brain/library/dense-chaos.html">Dense simultaneous distributional chaos and infinite entropy in the full space of non-autonomous interval systems</a><p>Shared topic · Distributional chaos</p></div></li>
+<li><div><a href="/math-brain/library/z25178049.html">Independent windows at zero entropy and the rate of exponential mixing</a><p>Shared topic · Mixing and entropy</p></div></li>
+<li><div><a href="/math-brain/library/cantor-families-variation.html">Continuity in variation and Cantor families of measures</a><p>Shared topic · Dependence</p></div></li>
+<li><div><a href="/math-brain/library/least-imbalance-random-digit-series.html">Least imbalance for random digit series</a><p>Shared topic · Dependence</p></div></li></ul>
+</section>
+<p class="shelf-note">Connections follow shared topics. Open the source record to check the exact version before citing it.</p>
+</article>
+</main>
+<footer class="wrap"><a class="brand" href="/math-brain/"><img alt="" src="/math-brain/mark.svg" width="30" height="30">Math Brain</a>
+<a href="/math-brain/library/">Paper library</a><a href="/">Yitzchak Shmalo</a><a href="/research.html">Academic bibliography</a>
+<a href="https://github.com/yspennstate">GitHub</a><a href="/math-brain/#about">About the atlas</a></footer>
+</body>
+</html>

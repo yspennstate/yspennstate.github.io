@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-C5sN+ifRb6ub34P0i2ohlbBTznQBDh021W8EWOVVFYE='; style-src 'sha256-MM77NbtB7zImWw2Wwskii8mut/JcXphJVRDfaqqHVtQ='; object-src 'none'; base-uri 'none'; connect-src 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'">
+<link rel="canonical" href="https://yspennstate.github.io/math-brain/walks/cantor-families-variation/">
+<title>Continuity in variation and Cantor families of measures · Math Brain</title>
+<meta name="description" content="If you mix many distributions, when can you still recover exactly how much weight each one received?">
+<style>*{box-sizing:border-box}
+:root{--ink:#152e34;--muted:#496268;--paper:#fbfaf5;--wash:#eeeee6;--line:#cad4ce;--green:#006350;--warm:#993e1e;--cold:#224e89;--serif:Georgia,"Times New Roman",serif;--sans:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.56 var(--sans);text-rendering:optimizeLegibility}
+a{color:var(--green);text-decoration-thickness:.07em;text-underline-offset:.23em}a:hover{text-decoration-thickness:.14em}
+:focus-visible{outline:3px solid var(--cold);outline-offset:4px;border-radius:.1em}
+a,button,input,select,summary{touch-action:manipulation}
+.skip{position:fixed;top:-12rem;left:1rem;z-index:100;background:white;padding:.6rem 1rem}.skip:focus{top:1rem}
+header,main,footer{width:min(1180px,92%);margin:auto}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem;padding:1.35rem 0;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:.62rem;font:600 1.22rem var(--serif)}
+header nav{display:flex;flex-wrap:wrap;column-gap:1.2rem;font-size:.91rem}
+.eyebrow{font:650 .78rem/1.4 var(--sans);letter-spacing:.115em;text-transform:uppercase;color:var(--green);margin:0 0 .8rem}
+.hero{padding:clamp(2.2rem,5vw,4.7rem) 0 1.9rem;display:grid;grid-template-columns:1fr minmax(13rem,26%);gap:1.65rem;align-items:end}
+h1,h2,h3,figure,p{margin:0}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.09;text-wrap:balance}
+h1{font-size:clamp(2.18rem,4.55vw,4.25rem);letter-spacing:-.038em;max-width:22ch}
+.question{margin-top:1rem;font:clamp(1.2rem,1.9vw,1.55rem)/1.37 var(--serif);max-width:50ch;color:var(--muted)}
+.meta{font-size:.9rem;max-width:36ch;color:var(--muted)}.meta a{display:block;width:fit-content;font-weight:650;margin-top:.65rem}
+.bridge{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:1.4rem 0;gap:1.8rem;border-block:1px solid var(--line)}
+.bridge a{position:relative;display:block;padding:.3rem .5rem .3rem 0;text-decoration:none;color:inherit}
+.bridge a:not(:last-child):after{content:"→";position:absolute;right:-1rem;top:1.4rem;color:var(--green);font-size:1.4rem}
+.bridge b{font:650 .77rem var(--sans);letter-spacing:.07em;color:var(--green)}
+.bridge strong{font:600 1.18rem var(--serif);display:block;margin:.3rem 0}.bridge a:hover strong{text-decoration:underline;text-underline-offset:.2em}
+.bridge span{font-size:.93rem;color:var(--muted);line-height:1.46;display:block}
+.read{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.16fr);gap:clamp(1.8rem,5vw,5rem);padding:2.5rem 0}
+article{min-width:0}article section{padding:1.7rem 0;border-top:1px solid var(--line)}article section:first-child{border:0;padding-top:.25rem}
+h2{font-size:clamp(1.75rem,2.6vw,2.3rem);letter-spacing:-.025em;margin-bottom:.85rem}
+h3{font-size:1.33rem;letter-spacing:-.01em}
+article p{max-width:60ch}p+p{margin-top:.77rem}
+.equation{font:1.23rem/1.45 var(--serif);padding:.76rem 1rem;background:var(--wash);margin:1rem 0;border-left:3px solid var(--green);overflow-wrap:anywhere}
+.ref{display:inline-block;font-size:.87rem;margin-top:.85rem;font-weight:600}
+details{border-top:1px solid var(--line);margin-top:1.15rem}summary{padding:1rem .1rem .5rem;cursor:pointer;color:var(--green);font-weight:600}details p{font-size:.96rem}
+.panel{min-width:0;align-self:start;padding:clamp(1rem,2.4vw,1.85rem);background:#fff;border:1px solid var(--line);border-top:4px solid var(--green);box-shadow:0 5px 25px #223a3807}
+@media(min-width:951px) and (min-height:870px){.panel{position:sticky;top:1rem}}
+.panel h2{font-size:1.7rem}.panel p,.panel label,.panel button,.panel select,figcaption{font: .935rem/1.5 var(--sans)}
+.panel p{color:var(--muted)}.controls{display:flex;flex-wrap:wrap;align-items:flex-end;gap:.85rem 1rem;margin:1rem 0}
+.controls label{flex:1 1 9rem;min-width:0;font-weight:600}.controls label>span{font-weight:600;color:var(--green);float:right}
+input,select,button{accent-color:var(--green);cursor:pointer}
+button,select{background:white;color:var(--green);border:1px solid var(--green);border-radius:.23rem;min-height:2.65rem;padding:.44rem .8rem}
+button:hover,button[aria-pressed=true]{background:var(--green);color:white}
+input[type=range]{display:block;width:100%;margin:.32rem 0 0;height:2rem}
+select{width:100%;display:block;margin-top:.3rem}
+figure{background:var(--paper);padding:.68rem .65rem .9rem;border-block:1px solid var(--line);margin:.3rem 0 1rem}
+figure svg{width:100%;display:block;height:auto}svg text{font-family:var(--sans);font-variant-numeric:tabular-nums}
+figcaption{padding:.4rem .24rem 0;color:var(--muted);font-size:.855rem}
+.measure{display:flex;flex-wrap:wrap;gap:.8rem 1.5rem;justify-content:space-between;margin:.8rem 0}
+.measure div{flex:1 1 8rem;font:500 .86rem var(--sans);color:var(--muted)}
+.measure strong{display:block;color:var(--ink);font:1.71rem/1.4 var(--serif);font-variant-numeric:tabular-nums}
+.note{border-left:3px solid var(--warm);padding-left:.85rem;font-size:.93rem;color:var(--muted)}
+.tag{font:600 .81rem var(--sans);color:var(--warm);display:inline-block;padding-bottom:.2rem}
+#connections{border-block:1px solid var(--line);padding:2rem 0;display:grid;grid-template-columns:1fr 1fr;gap:2rem}#connections h2{grid-column:1/-1;margin:0}#connections p{font-size:.96rem;margin-top:.5rem}
+footer{font-size:.84rem;color:var(--muted);padding:1.35rem 0 3rem;overflow-wrap:anywhere}
+footer details{margin-top:1rem}footer summary{padding:.75rem 0}
+code{font-size:.83rem}
+sup,sub{font-size:.72em;line-height:0}section{scroll-margin-top:1rem}
+@media(max-width:950px){.read{grid-template-columns:1fr}.panel{grid-row:1}article p{max-width:78ch}.hero{grid-template-columns:1fr}.meta{max-width:none}.meta a{display:inline-block;margin:.6rem 1.25rem 0 0}}
+@media(max-width:675px){body{font-size:16px}.bridge,#connections{grid-template-columns:1fr;gap:1rem}.bridge a{padding:0 1.1rem 0 2.1rem}.bridge b{position:absolute;left:0;top:.32rem}.bridge strong{margin:.08rem 0 .28rem}.bridge a:not(:last-child):after{content:"↓";right:auto;left:.25rem;top:1.55rem}.hero{gap:1.1rem}.read{padding:1.65rem 0 1rem}.measure strong{font-size:1.45rem}header nav{column-gap:.7rem}.controls{gap:.6rem}.controls label{flex:1 1 8.6rem}figure{padding:.25rem 0 .7rem;margin-inline:-.46rem}.panel p,.panel label,.panel button,.panel select{font-size:.94rem}}
+@media print{.skip,.controls,header nav{display:none}.hero,.read,.bridge,#connections{display:block}.panel{position:static;box-shadow:none;margin-bottom:1rem}.panel,figure,details,section{break-inside:avoid}details:not([open])>*{display:block}body{font-size:11pt;background:white}h1{font-size:27pt}.bridge a{padding:.2rem 0}.bridge a:after{display:none}svg{max-height:17rem}a{color:inherit}.ref{margin:.15rem 0}.read{padding:1rem 0}}</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the paper guide</a>
+<header>
+<a class="brand" href="../../"><svg xmlns="http://www.w3.org/2000/svg" width="36" height="33" viewBox="0 0 36 33" aria-hidden="true"><path d="M5 23L13 6 26 8 31 24 15 27 5 23M13 6L15 27 26 8" fill="none" stroke="#006350" stroke-width="1.7"/><g fill="#006350"><circle cx="5" cy="23" r="3.5"/><circle cx="13" cy="6" r="4"/><circle cx="26" cy="8" r="3"/><circle cx="31" cy="24" r="3.5"/></g><circle cx="15" cy="27" r="4.5" fill="#993e1e"/></svg>Math Brain</a>
+<nav aria-label="Guide"><a href="../../#paper/cantor-families-variation">Proof guide</a><a href="#model">Explore</a><a href="#idea0">Argument</a><a href="#connections">Related work</a><a href="#source">Source</a></nav>
+</header>
+<main id="content">
+<div class="hero"><div><p class="eyebrow">Probability and measure theory &nbsp; / &nbsp; Paper guide</p>
+<h1>Continuity in variation and Cantor families of measures</h1><p class="question">If you mix many distributions, when can you still recover exactly how much weight each one received?</p></div>
+<div class="meta">Yitzchak Shmalo · December 2026<br>AI-assisted preprint · 39 pages<a href="https://raw.githubusercontent.com/yspennstate/cantor-families-variation/24b9d3c274c24b6972ad488f9d0ffd5e5e6a8347/cantor.pdf#page=1">Open the paper ↗</a><a href="https://github.com/yspennstate/cantor-families-variation/tree/24b9d3c274c24b6972ad488f9d0ffd5e5e6a8347">View this edition on GitHub ↗</a></div></div>
+<nav class="bridge" aria-label="Three steps through the argument"><a href="#idea0"><b>01</b><strong>Measure the largest change</strong><span>Compare the probability of the same event under two laws.</span></a><a href="#idea1"><b>02</b><strong>Protect the label</strong><span>Put the outcomes from each component in their own region.</span></a><a href="#idea2"><b>03</b><strong>Recover the distance</strong><span>Mix, then read the labels back.</span></a></nav>
+<div class="read">
+<article aria-label="Explanation">
+<section id="idea0"><p class="eyebrow">Step 01</p><h2>Measure the largest change</h2><p>Imagine two ways of choosing a colored ball. The largest change in the probability of any set of colors is the total variation distance between the two laws.</p><div class="equation">d<sub>TV</sub>(µ, ν) = sup<sub>A</sub> |µ(A) − ν(A)|</div><p>For finitely many colors, add the absolute differences and divide by two. Each amount lost by one group of colors is gained by another, so adding both would count the transfer twice.</p><details><summary>Which event achieves the maximum?</summary><p>Take precisely the colors whose probabilities increase. Their total increase is half the sum of absolute differences. Including a color whose probability drops can only reduce this gain.</p></details><a class="ref" href="https://raw.githubusercontent.com/yspennstate/cantor-families-variation/24b9d3c274c24b6972ad488f9d0ffd5e5e6a8347/cantor.pdf#page=1">Read page 1 of the paper ↗</a></section><section id="idea1"><p class="eyebrow">Step 02</p><h2>Protect the label</h2><p>Suppose a coin chooses one of two bags. Bag A contains outcomes 1 and 2. Bag B contains outcomes 3 and 4. From the observed number you know the bag. So the chance of observing 1 or 2 is exactly the chance of choosing A.</p><p>Theorem 2.1 builds a whole Cantor family of probability laws with this property. Each law has its own disjoint support and gives zero mass to each individual point. A continuous map π reads the label from any observed point on those supports.</p><details><summary>Why mention the Cantor set?</summary><p>Infinite binary strings give an uncountable set of possible labels. The construction keeps two choices available at every stage, while also arranging the locations where each law can put mass. The probability of a label is supplied later by the mixing law.</p></details><a class="ref" href="https://raw.githubusercontent.com/yspennstate/cantor-families-variation/24b9d3c274c24b6972ad488f9d0ffd5e5e6a8347/cantor.pdf#page=3">Read page 3 of the paper ↗</a></section><section id="idea2"><p class="eyebrow">Step 03</p><h2>Recover the distance</h2><p>Write <i>Tσ</i> for the law of an observation made by first choosing a label with law σ and then sampling from its component. Mixing cannot increase the distance between laws. Reading the labels with π cannot increase it either.</p><div class="equation">π<sub>∗</sub>(Tσ) = σ</div><p>The two operations in succession recover the original law, so neither can have reduced the distance. This gives an isometry in total variation. The paper also arranges for <em>every</em> mixture to belong to the designated class, even when that class need not be convex.</p><details><summary>Why can’t mixing increase the distance?</summary><p>For any event, its conditional probability given the label is a function with values in [0, 1]. Its average under one mixing law can differ from its average under the other by at most their total variation distance. Integrating the probabilities of its level sets gives this bound directly.</p></details><a class="ref" href="https://raw.githubusercontent.com/yspennstate/cantor-families-variation/24b9d3c274c24b6972ad488f9d0ffd5e5e6a8347/cantor.pdf#page=4">Read page 4 of the paper ↗</a></section>
+<section><p class="eyebrow">Scope</p><h2>A finite model of one step</h2><p class="note">The bags illustrate distance preservation. They have atoms, while the paper constructs diffuse laws. The theorem also imposes hypotheses on the ambient space, the class of measures, the tests defining the class and the requested configurations. See page 3 for the full statement.</p></section>
+</article>
+<aside class="panel" id="model" aria-labelledby="modeltitle">
+<p class="eyebrow">Interactive example</p><h2 id="modeltitle">What survives a mixture?</h2>
+<p>Set the chance of bag A in two experiments. Then let the bags share one outcome. The bars show how the two observed distributions change.</p>
+<form id="form"><div class="controls"><label>First chance of A <span id="one"></span><input id="wa" type="range" min="0" max="20" value="15" step="1"></label><label>Second chance of A <span id="two"></span><input id="wb" type="range" min="0" max="20" value="5" step="1"></label><label>Bag contents<select id="mix"><option value="no">Separate outcomes</option><option value="yes">Both can give 2</option></select></label></div></form>
+<p id="fallback">With chances 3/4 and 1/4, the label distance is 1/2. Separate bags preserve it. If both bags give outcome 2 half the time, the observed distance falls to 1/4.</p>
+<figure><svg id="viz" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="charttext" viewBox="0 0 448 262"></svg><figcaption id="charttext">The four possible observations in the two experiments.</figcaption></figure>
+<div aria-live="polite" aria-atomic="true">
+<div class="measure"><div>Label distance<strong id="out1"></strong></div><div>Observed distance<strong id="out2"></strong></div></div>
+<p id="interpret"></p></div>
+<div class="controls"><button id="reset" type="button">Reset example</button><button type="button" id="swap">Swap chances</button></div>
+<details><summary>How the example works</summary><p>Each bag contains two equally likely numbers. Bag A always contains 1 and 2. Bag B contains 3 and 4 in the separate case or 2 and 4 in the shared case. A bar reaching the top line has probability 1/2. The observed distance is half the sum of the four absolute differences.</p><a class="ref" href="https://raw.githubusercontent.com/yspennstate/cantor-families-variation/24b9d3c274c24b6972ad488f9d0ffd5e5e6a8347/cantor.pdf#page=4">Check the argument on page 4 ↗</a></details>
+</aside>
+</div>
+<section id="connections"><h2>Read alongside</h2><div><h3><a href="../least-imbalance-random-digit-series/">Least imbalance for random digit series</a></h3><a class="ref" href="https://raw.githubusercontent.com/yspennstate/least-imbalance-random-digit-series/9ac7542d4a91fb2837130433ee45ee407405eff6/imbalance.pdf#page=1">PDF p. 1 ↗</a><p>Here a label determines which law produces an observation. In the digit paper, different choices of dependence can preserve each individual law and change a sum.</p></div><div><h3><a href="../tracking-costs-distributional-chaos/">The cost of tracking in distributionally chaotic sets</a></h3><a class="ref" href="https://raw.githubusercontent.com/yspennstate/tracking-costs-distributional-chaos/530bcab7748bc5314d02d4b829c7e51bb976fb1e/tracking.pdf#page=3">PDF p. 3 ↗</a><p>Both constructions use infinite binary labels. Compare recovering the label from a support with using one random bit stream to copy an entire sequence.</p></div></section>
+</main>
+<footer id="source">
+<p><a href="../../library/cantor-families-variation.html">Paper and editions</a> · <a href="../../#guides">More guides</a> · <a href="../../#ideas">Network of ideas</a></p>
+<p>This guide explains a research preprint. Its examples are independent illustrations. The author’s PDF is unchanged. The controls run on this device.</p>
+<details><summary>Source and edition</summary>
+<p><a href="https://github.com/yspennstate/cantor-families-variation/tree/24b9d3c274c24b6972ad488f9d0ffd5e5e6a8347">Continuity in variation and Cantor families of measures</a> · Yitzchak Shmalo, December 2026. Page references use the PDF page count. If the browser downloads the file, open the indicated page in a PDF reader.</p>
+<p>Git revision <code>24b9d3c274c24b6972ad488f9d0ffd5e5e6a8347</code><br>File <code>cantor.pdf</code><br>SHA-256 <code>5aaf50fc281b9c9292efbe43c85ef1f90a87b638003b35435f9f1b7aa6e15104</code></p>
+</details>
+</footer>
+<script>"use strict";
+(function(){
+const by=id=>document.getElementById(id);
+const f=(id,value)=>{by(id).textContent=String(value)};
+const val=id=>Number(by(id).value);
+const ns="http://www.w3.org/2000/svg";
+const ink="#152e34", green="#006350",warm="#993e1e",cold="#224e89",muted="#496268",paper="#fbfaf5",guide="#cad4ce",pale="#d2e8db";
+function put(tag,props,txt){
+ const n=document.createElementNS(ns,tag);
+ for(const [k,v] of Object.entries(props))n.setAttribute(k,String(v));
+ if(txt!==undefined)n.textContent=String(txt);
+ by("viz").appendChild(n);
+ return n
+}
+function clear(){by("viz").replaceChildren()}
+function label(x,y,t,anchor="start",size=15,color=ink,bold=500){
+ return put("text",{x,y,"text-anchor":anchor,"font-size":size,"font-weight":bold,fill:color},t)
+}
+function line(x1,y1,x2,y2,stroke=guide,w=1,d="none"){
+ return put("line",{x1,y1,x2,y2,stroke,"stroke-width":w,"stroke-dasharray":d,"stroke-linecap":"round"})
+}
+function rect(x,y,width,height,fill,r=3,stroke="none"){return put("rect",{x,y,width,height,fill,rx:r,stroke})}
+function dot(cx,cy,r,fill,stroke="none"){return put("circle",{cx,cy,r,fill,stroke})}
+function curve(points,stroke=green,w=2.4){return put("polyline",{points:points.map(a=>a.join(",")).join(" "),fill:"none",stroke,"stroke-width":w,"stroke-linejoin":"round"})}
+function gcd(a,b){while(b){let c=a%b;a=b;b=c}return a}
+function fraction(a,b){let v=gcd(Math.abs(a),b);return String(a/v)+(b===v?"":"/"+b/v)}
+function addOptions(id,opts){
+ for(const [k,v]of opts){
+ const op=document.createElement("option");op.value=String(k);op.textContent=v;by(id).appendChild(op)
+ }
+}
+function paintChart(){
+ clear();
+ render();
+ by("viz").setAttribute("aria-label",by("charttext").textContent)
+}
+function run(){
+ by("form").addEventListener("submit",e=>e.preventDefault());
+ by("form").addEventListener("input",paintChart);
+ by("form").addEventListener("change",paintChart);
+ by("reset").addEventListener("click",()=>{by("form").reset();paintChart()});
+ paintChart();
+ by("fallback").hidden=true
+}
+function render(){
+ const a=val("wa"),b=val("wb"),overlap=by("mix").value==="yes";
+ const observed=x=>overlap?[x,20,0,20-x]:[x,x,20-x,20-x];
+ const u=observed(a),v=observed(b);
+ const delta=Math.abs(a-b),diff=u.reduce((n,j,k)=>n+Math.abs(j-v[k]),0);
+ f("one",fraction(a,20));f("two",fraction(b,20));
+ by("wa").setAttribute("aria-valuetext",fraction(a,20));
+ by("wb").setAttribute("aria-valuetext",fraction(b,20));
+ f("out1",fraction(delta,20));f("out2",fraction(diff,80));
+ rect(46,8,14,14,green,2);label(68,21,"First","start",15,green,680);
+ rect(224,8,14,14,cold,2);label(246,21,"Second","start",15,cold,680);
+ for(let j=0;j<3;j++){
+ const y=197-72*j;
+ line(42,y,432,y);label(36,y+4,fraction(j,4),"end",14,muted)
+ }
+ for(let j=0;j<4;j++){
+ const x=93+j*96;
+ [u,v].forEach((row,i)=>{
+  const z=row[j],h=144*z/20,k=x+(i?20:-20);
+  rect(k-14,197-h,28,h,i?cold:green,Math.min(h/2,3));
+  label(k,189-h,fraction(z,40),"middle",12,i?cold:green,700)
+ });
+ label(x,216,j+1,"middle",15,ink,650)
+ }
+ label(237,247,"Outcome", "middle",15,muted,600);
+ f("charttext","Outcomes 1 to 4 in order. First experiment, "+u.map(x=>fraction(x,40)).join(", ")+". Second experiment, "+v.map(x=>fraction(x,40)).join(", ")+".");
+ f("interpret",delta===0?"The choices are identical. Move one slider to see a change.":overlap?"Both bags give 2 with probability one half. That half contains no information about the label. The distance halves.":"Outcomes 1 and 2 together recover the entire chance of A. The distances agree.")
+}
+by("swap").addEventListener("click",()=>{const old=by("wa").value;by("wa").value=by("wb").value;by("wb").value=old;paintChart()});
+run();
+})();</script>
+</body>
+</html>

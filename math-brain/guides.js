@@ -4,6 +4,271 @@ import { ideaHref, stepIdeas } from './ideas.js';
 
 // Page numbers refer to the edition linked by the guide. Archive references pin a record.
 export const guides={
+  "cantor-families-variation":{
+    "rank": 96,
+    "kind": "Probability measures",
+    "lab": "mixture",
+    "title": "Reading the label back",
+    "question": "When does mixing preserve every gap in probability?",
+    "insight": "Imagine drawing a bag and then a ball. Can the ball tell you which bag it came from? If it can, the two stages of the experiment preserve more information than a bar chart might suggest.",
+    "walkLabel": "Compare two bags that share an outcome",
+    "next": [
+      "least-imbalance-random-digit-series",
+      "Now keep each individual law fixed and change how the variables depend on one another."
+    ],
+    "walk": "walks/cantor-families-variation/",
+    "steps": [
+      [
+        "Find the largest gap",
+        "Pick any event and compare its probability under two laws. The largest absolute difference is their total variation distance. For two labels, A and B, the gap for A already gives this distance. The gap for B has the same size and opposite sign.",
+        1,
+        "Variation convention"
+      ],
+      [
+        "Keep the labels apart",
+        "In the paper, a label is an infinite binary string. A continuous map π assigns each point of a Cantor set to a label. The entire support of the law with label t lies in the fiber π⁻¹(t). No two fibers overlap.",
+        3,
+        "Theorem 2.1, part 2"
+      ],
+      [
+        "Mix the laws",
+        "Choose a label using a probability law σ, then draw a point from its component. Call the resulting law Tσ. Given any event, its conditional probability is between zero and one. Averaging this function against two different label laws can change the answer by at most their total variation distance.",
+        3,
+        "Theorem 2.1, part 4"
+      ],
+      [
+        "Read the label back",
+        "The label of the observed point has law σ. Applying π to two mixtures cannot increase their distance, since every label event pulls back to an event of points. This gives the reverse inequality. The distances must agree.",
+        4,
+        "Section 2.1"
+      ],
+      [
+        "Keep every mixture",
+        "An extra difficulty is that the requested class of laws can fail to be convex. The construction controls the defining tests uniformly over all choices of σ. It also reserves spatial cells for finite configurations while satisfying conditions on tuples.",
+        4,
+        "Figure 1 and the witness argument"
+      ]
+    ],
+    "theorem": [
+      "Theorem 2.1 · A family with recoverable labels",
+      "Under the hypotheses on page 3, the paper constructs a weakly continuous family of diffuse laws on disjoint Cantor fibers. Mixing embeds the label laws into the prescribed class and weakly open region, preserving total variation.",
+      "The construction starts with a diffuse law of full support on a Polish space. The class contains the specified finite mixtures and is defined by tests that are weakly upper semicontinuous and uniformly equicontinuous for variation. Page 3 gives the additional tuple and witness conditions.",
+      3
+    ],
+    "limit": "The two-label experiment illustrates the distance calculation. The paper builds uncountably many diffuse components and arranges additional constraints on their supports. The example with noisy labels deliberately loses recoverability."
+  },
+  "distinct-windows-prescribed-distances":{
+    "rank": 98,
+    "kind": "Symbolic dynamics",
+    "lab": "words",
+    "title": "A loop with no repeated windows",
+    "question": "How many letters tell two places apart?",
+    "insight": "On a loop of sixteen bits, each four-bit word can appear exactly once. A shift by any number of complete laps defeats this example. The paper chooses a loop after seeing which distances it must handle.",
+    "walkLabel": "Compare all starting positions on an eight-symbol loop",
+    "next": [
+      "invariant-chaos-finite-orders",
+      "Apply the distance test to several shifts of one orbit at once."
+    ],
+    "walk": "walks/distinct-windows-prescribed-distances/",
+    "steps": [
+      [
+        "Read a window",
+        "Read L symbols from a starting position. For each prescribed distance d, the word at every position must differ from the word starting d places later. Two windows may overlap and still differ.",
+        1,
+        "Distance condition (1)"
+      ],
+      [
+        "Count possible words",
+        "For the distances 1 through M the first M + 1 windows must all be different. A binary alphabet gives at most 2ᴸ words. For M = 15 the lower bound is four symbols. The loop in the example attains it.",
+        2,
+        "Counting lower bound"
+      ],
+      [
+        "Locate the obstruction",
+        "A single loop of length Q repeats all windows at every multiple of Q. The construction gives two ways to traverse one circuit. A marker changes the traversal time by a bounded amount p, while each long enough window still reveals a position on the circuit.",
+        3,
+        "Section 2.1 and Figure 1"
+      ],
+      [
+        "Bound the drift",
+        "Choose a target average lap length β. Round the planned start jβ of each lap down to a multiple of p. Rounding absolute starts keeps the timing error bounded over many laps. A collision would put d within 4p of some positive multiple of β.",
+        3,
+        "Timing estimate"
+      ],
+      [
+        "Avoid the list",
+        "Each listed distance excludes only a small fraction of the candidate reciprocal lap lengths. Choosing the circuit size proportional to the number of distances leaves an admissible choice. The cost of marking the positions gives the logarithmic window length.",
+        3,
+        "Parameter exclusion"
+      ]
+    ],
+    "theorem": [
+      "Theorem 2.1 · Prescribed distances",
+      "For a mixing shift of finite type with positive entropy h, the worst minimum window length over lists of M positive distances is (log M)/h up to an additive constant depending on the shift.",
+      "The paper proves a positive entropy estimate for the subshift satisfying the restrictions and obtains periodic solutions. Theorem 2.2 treats the separate question of a prescribed period.",
+      2
+    ],
+    "limit": "This example uses a fixed binary cycle. It can test particular gaps. Handling every finite list requires a construction tailored to that list, and a general shift can forbid many binary patterns."
+  },
+  "invariant-chaos-finite-orders":{
+    "rank": 95,
+    "kind": "Dynamical systems",
+    "lab": "tuple",
+    "title": "When three points pull apart",
+    "question": "Can every finite group of points take turns clustering and separating?",
+    "insight": "For a pair there is only one distance. For three points a single short gap can spoil separation, while a single long gap can spoil closeness. Watch both extremes change as one point moves.",
+    "walkLabel": "See two opposite events approach upper density one",
+    "next": [
+      "tracking-costs-distributional-chaos",
+      "What happens if these alternating behaviors must also respect a prescribed budget for errors?"
+    ],
+    "walk": "walks/invariant-chaos-finite-orders/",
+    "steps": [
+      [
+        "Include every shift",
+        "Forward invariance means that if x belongs to the set, every later point of its orbit belongs too. So a theorem about triples has to handle x, Tᑫx and T²ᑫx whenever they are distinct, with a scale that works for every lag q.",
+        1,
+        "What invariance costs"
+      ],
+      [
+        "Take both extremes",
+        "Follow a tuple in time. Closeness means that its largest pairwise distance is small. Separation means that its smallest distance exceeds one positive scale fixed for the entire order. These tests behave differently as soon as there are three points.",
+        2,
+        "Definition (1)"
+      ],
+      [
+        "Change the endpoint",
+        "Each of the two events must have upper density one. They may use different sequences of endpoints. Alternating blocks illustrate how this works. Adding a block m times as long as the whole past gives its event a share of at least m/(m + 1).",
+        2,
+        "Upper density"
+      ],
+      [
+        "Separate the lags",
+        "The proof needs separation along long intervals. Its construction uses sparse visits to two separated targets and two coprime spacings to handle different residues of the lags. The fixed point also makes it possible to impose common close behavior.",
+        4,
+        "Figure 1 and the two criteria"
+      ],
+      [
+        "Test the hypothesis",
+        "The paper constructs mixing systems that lose the uniform separation property at higher orders. For instance, when r = 2 in Theorem 2.2, an infinite invariant set cannot have the asserted uniform scrambling scale at order three.",
+        3,
+        "Theorem 2.2"
+      ]
+    ],
+    "theorem": [
+      "Theorem 2.1 · One invariant set for all finite orders",
+      "Let T be a continuous map on a compact metric space with at least two points and a fixed point. If T is exact, or surjective with specification, the paper constructs a dense forward-invariant set that is distributionally scrambled for every finite order k ≥ 2.",
+      "Exactness means that each nonempty open set eventually maps onto the whole space. The separation scale may depend on k. Under a Lipschitz assumption the theorem also gives a polynomial choice of that scale.",
+      3
+    ],
+    "limit": "The three points show what to measure at one instant. They do not realize a chaotic orbit. The second example isolates the count of times and leaves the orbit construction to the paper."
+  },
+  "least-imbalance-random-digit-series":{
+    "rank": 94,
+    "kind": "Probability and coupling",
+    "lab": "digits",
+    "title": "Why a third row changes the average",
+    "question": "How far must the average of three Cantor variables wander from one half?",
+    "insight": "Pair a number with its reflection about ½. Their sum is exactly 1. Adding a third row changes the problem, because there is no partner left for it. The preprint asks how well all three rows can cooperate.",
+    "walkLabel": "Inspect the twenty weighted triples in the certificate",
+    "next": [
+      "cantor-families-variation",
+      "Compare arranging the dependence between rows with recovering the label of a component in a mixture."
+    ],
+    "walk": "walks/least-imbalance-random-digit-series/",
+    "steps": [
+      [
+        "Keep the row laws",
+        "A fair bit in position j contributes either 0 or (b − 1)/bʲ. The bits within each row are independent. Across rows you can choose any dependence that preserves those laws. The objective is the expected absolute distance of their average from ½.",
+        1,
+        "Equation (1)"
+      ],
+      [
+        "Try one reflected pair",
+        "Flipping every bit gives a variable with the same law and value 1 − X. That pair sums to one. A third variable Y leaves a deviation |Y − ½|/3. At base three its expectation is 1/9, because conditioning on the first digit gives means 1/6 and 5/6 on opposite sides of ½.",
+        2,
+        "Reflection and the target value"
+      ],
+      [
+        "Split by the first bit",
+        "The lower bound uses the number of ones in the first column. The next digits can help most when low tail values follow high first columns. Sorting tails by their ranks gives a bound on how much compensation any coupling can achieve.",
+        4,
+        "Proof of Proposition 2.2"
+      ],
+      [
+        "Coordinate the tails",
+        "In the high case, two rows start with 1. The sum is [2(b − 1) + T₁ + T₂ + T₃]/b, with each rescaled tail between 0 and 1. To keep this sum at least 3/2 the tails must total at least (4 − b)/2. Reflect the high case to get the low case.",
+        7,
+        "Condition (15)"
+      ],
+      [
+        "Check the finite list",
+        "The paper lists twenty triples with integer weights totaling 32. Each entry fixes five bits of a rank. These prefixes suffice to bound the tails from below, since later digits contribute nonnegative amounts. At b = 8/3 and above, a polynomial inequality checks the required bound for every triple.",
+        10,
+        "Proposition 4.2"
+      ]
+    ],
+    "theorem": [
+      "Proposition 4.2 · Three fair digit series",
+      "For b ≥ 8/3 the preprint gives the least expected absolute deviation of the average as (b − 1)(2b − 5) / [6b(2b − 1)]. The corresponding value for the sum is three times as large.",
+      "At b = 3, the claimed minimum is 1/45 for the average, compared with 1/9 for the reflected pair and remaining row. The proposition extends equation (5) on page 2 down to base 8/3.",
+      10
+    ],
+    "limit": "This AI-assisted preprint is pending human review. The examples compare three fair rows within the stated range. They do not establish optimality or address other digit biases."
+  },
+  "tracking-costs-distributional-chaos":{
+    "rank": 93,
+    "kind": "Symbolic dynamics",
+    "lab": "tracking",
+    "title": "How many errors does agreement cost?",
+    "question": "How accurate can a copy be if every group must keep coming together?",
+    "insight": "Each copy may change a symbol with a probability that tends to zero. How can a rule spend that shrinking allowance to create long stretches of agreement, even between copies of unrelated inputs?",
+    "walkLabel": "Group terms in the tracking test and find the dividing line",
+    "next": [
+      "distinct-windows-prescribed-distances",
+      "See how to force different windows at a prescribed list of distances."
+    ],
+    "walk": "walks/tracking-costs-distributional-chaos/",
+    "steps": [
+      [
+        "Fix the observation times",
+        "In ordinary time the ith observation reads symbol i − 1. Allow a linear budget b(N) = N. A test passes if there are arbitrarily long prefixes on which the fraction of failures becomes arbitrarily small. Each test may use its own prefixes.",
+        2,
+        "Schedule and budget (1)"
+      ],
+      [
+        "Double the budget",
+        "Start at T₀ = 1 and ask when the budget first reaches twice the last threshold. Here Tⱼ = 2ʲ. At the corresponding symbol position 2ʲ − 1 the allowable probability of a copying error is e at that position.",
+        3,
+        "Equation (3)"
+      ],
+      [
+        "Count simultaneous errors",
+        "Sample k input–output pairs independently. On a long block of almost perfect agreement, the proof shows why each copy usually needs a positive fraction of errors. Independence across copies raises the probability bound to the kth power. Within a single copy the errors can depend on each other.",
+        4,
+        "Section 3.1, Figure 2"
+      ],
+      [
+        "Spend the allowance",
+        "For the converse, the construction assigns long intervals to sets of random bit streams with specified initial digits. Divergence provides enough total volume to cover every choice of the random bits at each stage. Refining the input regions addresses all distinct tuples.",
+        4,
+        "Construction outline"
+      ],
+      [
+        "Locate the threshold",
+        "For the example eₜ = (1 + log₂(t + 1))⁻ᵅ, the sampled terms are (1 + j) raised to the power −αk. The harmonic series lies exactly at αk = 1. The sum diverges at and below that threshold, precisely the regime that permits tracking.",
+        3,
+        "Apply the criterion"
+      ]
+    ],
+    "theorem": [
+      "Theorem 3.1 · Tracking in ordinary time",
+      "For a one-sided mixing shift of finite type with positive entropy and a positive nonincreasing error allowance tending to zero, the test here admits the required embedding through order k exactly when the sum of the kth powers of e at positions 2ʲ − 1 diverges.",
+      "The image gives agreement at every scale and separation at the paper’s specified window length. The full statement covers a countable list of schedules and budgets. Each resulting series must diverge.",
+      3
+    ],
+    "limit": "The slider uses one family of allowances and ordinary time. Its graph displays fifteen terms. The conclusion uses the convergence criterion for sums of reciprocal powers, independently of the graph."
+  },
   '2210.08415':{
     rank:97.5,lab:'slab',title:'Can lower loss mean fewer correct answers?',kind:'Learning theory',
     question:'What can keep a classifier accurate while its loss decreases?',

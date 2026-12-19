@@ -610,3 +610,9 @@ dialog::backdrop{background:#10244450;backdrop-filter:blur(3px)}
 .sample-sets button[aria-pressed="true"]{background:#244b86;color:white;border-color:#244b86}
 @media(pointer:coarse){.sample-sets button{min-height:44px}}
 @media print{.sample-sets,.lab .sample-link{display:none}}
+
+.feature.words .feature-img{background:#f4f1fd radial-gradient(#886ac42d .7px,transparent 1px);background-size:16px 16px}
+.feature.mixture .feature-img{background:#f1f3ff}
+.feature.tracking .feature-img{background:#f6f9ff}
+.feature.tuple .feature-img{background:#eff9f7}
+.feature.digits .feature-img{background:#f5f4fa}

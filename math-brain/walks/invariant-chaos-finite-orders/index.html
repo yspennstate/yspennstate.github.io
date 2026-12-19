@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lixd04swk4LXWYqkAQ/+u3vSqGOIvJdUMV6D7AflP5Y='; style-src 'sha256-MM77NbtB7zImWw2Wwskii8mut/JcXphJVRDfaqqHVtQ='; object-src 'none'; base-uri 'none'; connect-src 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'">
+<link rel="canonical" href="https://yspennstate.github.io/math-brain/walks/invariant-chaos-finite-orders/">
+<title>Invariant chaos at every finite order · Math Brain</title>
+<meta name="description" content="Can every finite group of points come arbitrarily close and spread apart again, even after all their forward shifts are included?">
+<style>*{box-sizing:border-box}
+:root{--ink:#152e34;--muted:#496268;--paper:#fbfaf5;--wash:#eeeee6;--line:#cad4ce;--green:#006350;--warm:#993e1e;--cold:#224e89;--serif:Georgia,"Times New Roman",serif;--sans:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.56 var(--sans);text-rendering:optimizeLegibility}
+a{color:var(--green);text-decoration-thickness:.07em;text-underline-offset:.23em}a:hover{text-decoration-thickness:.14em}
+:focus-visible{outline:3px solid var(--cold);outline-offset:4px;border-radius:.1em}
+a,button,input,select,summary{touch-action:manipulation}
+.skip{position:fixed;top:-12rem;left:1rem;z-index:100;background:white;padding:.6rem 1rem}.skip:focus{top:1rem}
+header,main,footer{width:min(1180px,92%);margin:auto}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem;padding:1.35rem 0;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:.62rem;font:600 1.22rem var(--serif)}
+header nav{display:flex;flex-wrap:wrap;column-gap:1.2rem;font-size:.91rem}
+.eyebrow{font:650 .78rem/1.4 var(--sans);letter-spacing:.115em;text-transform:uppercase;color:var(--green);margin:0 0 .8rem}
+.hero{padding:clamp(2.2rem,5vw,4.7rem) 0 1.9rem;display:grid;grid-template-columns:1fr minmax(13rem,26%);gap:1.65rem;align-items:end}
+h1,h2,h3,figure,p{margin:0}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.09;text-wrap:balance}
+h1{font-size:clamp(2.18rem,4.55vw,4.25rem);letter-spacing:-.038em;max-width:22ch}
+.question{margin-top:1rem;font:clamp(1.2rem,1.9vw,1.55rem)/1.37 var(--serif);max-width:50ch;color:var(--muted)}
+.meta{font-size:.9rem;max-width:36ch;color:var(--muted)}.meta a{display:block;width:fit-content;font-weight:650;margin-top:.65rem}
+.bridge{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:1.4rem 0;gap:1.8rem;border-block:1px solid var(--line)}
+.bridge a{position:relative;display:block;padding:.3rem .5rem .3rem 0;text-decoration:none;color:inherit}
+.bridge a:not(:last-child):after{content:"→";position:absolute;right:-1rem;top:1.4rem;color:var(--green);font-size:1.4rem}
+.bridge b{font:650 .77rem var(--sans);letter-spacing:.07em;color:var(--green)}
+.bridge strong{font:600 1.18rem var(--serif);display:block;margin:.3rem 0}.bridge a:hover strong{text-decoration:underline;text-underline-offset:.2em}
+.bridge span{font-size:.93rem;color:var(--muted);line-height:1.46;display:block}
+.read{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.16fr);gap:clamp(1.8rem,5vw,5rem);padding:2.5rem 0}
+article{min-width:0}article section{padding:1.7rem 0;border-top:1px solid var(--line)}article section:first-child{border:0;padding-top:.25rem}
+h2{font-size:clamp(1.75rem,2.6vw,2.3rem);letter-spacing:-.025em;margin-bottom:.85rem}
+h3{font-size:1.33rem;letter-spacing:-.01em}
+article p{max-width:60ch}p+p{margin-top:.77rem}
+.equation{font:1.23rem/1.45 var(--serif);padding:.76rem 1rem;background:var(--wash);margin:1rem 0;border-left:3px solid var(--green);overflow-wrap:anywhere}
+.ref{display:inline-block;font-size:.87rem;margin-top:.85rem;font-weight:600}
+details{border-top:1px solid var(--line);margin-top:1.15rem}summary{padding:1rem .1rem .5rem;cursor:pointer;color:var(--green);font-weight:600}details p{font-size:.96rem}
+.panel{min-width:0;align-self:start;padding:clamp(1rem,2.4vw,1.85rem);background:#fff;border:1px solid var(--line);border-top:4px solid var(--green);box-shadow:0 5px 25px #223a3807}
+@media(min-width:951px) and (min-height:870px){.panel{position:sticky;top:1rem}}
+.panel h2{font-size:1.7rem}.panel p,.panel label,.panel button,.panel select,figcaption{font: .935rem/1.5 var(--sans)}
+.panel p{color:var(--muted)}.controls{display:flex;flex-wrap:wrap;align-items:flex-end;gap:.85rem 1rem;margin:1rem 0}
+.controls label{flex:1 1 9rem;min-width:0;font-weight:600}.controls label>span{font-weight:600;color:var(--green);float:right}
+input,select,button{accent-color:var(--green);cursor:pointer}
+button,select{background:white;color:var(--green);border:1px solid var(--green);border-radius:.23rem;min-height:2.65rem;padding:.44rem .8rem}
+button:hover,button[aria-pressed=true]{background:var(--green);color:white}
+input[type=range]{display:block;width:100%;margin:.32rem 0 0;height:2rem}
+select{width:100%;display:block;margin-top:.3rem}
+figure{background:var(--paper);padding:.68rem .65rem .9rem;border-block:1px solid var(--line);margin:.3rem 0 1rem}
+figure svg{width:100%;display:block;height:auto}svg text{font-family:var(--sans);font-variant-numeric:tabular-nums}
+figcaption{padding:.4rem .24rem 0;color:var(--muted);font-size:.855rem}
+.measure{display:flex;flex-wrap:wrap;gap:.8rem 1.5rem;justify-content:space-between;margin:.8rem 0}
+.measure div{flex:1 1 8rem;font:500 .86rem var(--sans);color:var(--muted)}
+.measure strong{display:block;color:var(--ink);font:1.71rem/1.4 var(--serif);font-variant-numeric:tabular-nums}
+.note{border-left:3px solid var(--warm);padding-left:.85rem;font-size:.93rem;color:var(--muted)}
+.tag{font:600 .81rem var(--sans);color:var(--warm);display:inline-block;padding-bottom:.2rem}
+#connections{border-block:1px solid var(--line);padding:2rem 0;display:grid;grid-template-columns:1fr 1fr;gap:2rem}#connections h2{grid-column:1/-1;margin:0}#connections p{font-size:.96rem;margin-top:.5rem}
+footer{font-size:.84rem;color:var(--muted);padding:1.35rem 0 3rem;overflow-wrap:anywhere}
+footer details{margin-top:1rem}footer summary{padding:.75rem 0}
+code{font-size:.83rem}
+sup,sub{font-size:.72em;line-height:0}section{scroll-margin-top:1rem}
+@media(max-width:950px){.read{grid-template-columns:1fr}.panel{grid-row:1}article p{max-width:78ch}.hero{grid-template-columns:1fr}.meta{max-width:none}.meta a{display:inline-block;margin:.6rem 1.25rem 0 0}}
+@media(max-width:675px){body{font-size:16px}.bridge,#connections{grid-template-columns:1fr;gap:1rem}.bridge a{padding:0 1.1rem 0 2.1rem}.bridge b{position:absolute;left:0;top:.32rem}.bridge strong{margin:.08rem 0 .28rem}.bridge a:not(:last-child):after{content:"↓";right:auto;left:.25rem;top:1.55rem}.hero{gap:1.1rem}.read{padding:1.65rem 0 1rem}.measure strong{font-size:1.45rem}header nav{column-gap:.7rem}.controls{gap:.6rem}.controls label{flex:1 1 8.6rem}figure{padding:.25rem 0 .7rem;margin-inline:-.46rem}.panel p,.panel label,.panel button,.panel select{font-size:.94rem}}
+@media print{.skip,.controls,header nav{display:none}.hero,.read,.bridge,#connections{display:block}.panel{position:static;box-shadow:none;margin-bottom:1rem}.panel,figure,details,section{break-inside:avoid}details:not([open])>*{display:block}body{font-size:11pt;background:white}h1{font-size:27pt}.bridge a{padding:.2rem 0}.bridge a:after{display:none}svg{max-height:17rem}a{color:inherit}.ref{margin:.15rem 0}.read{padding:1rem 0}}</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the paper guide</a>
+<header>
+<a class="brand" href="../../"><svg xmlns="http://www.w3.org/2000/svg" width="36" height="33" viewBox="0 0 36 33" aria-hidden="true"><path d="M5 23L13 6 26 8 31 24 15 27 5 23M13 6L15 27 26 8" fill="none" stroke="#006350" stroke-width="1.7"/><g fill="#006350"><circle cx="5" cy="23" r="3.5"/><circle cx="13" cy="6" r="4"/><circle cx="26" cy="8" r="3"/><circle cx="31" cy="24" r="3.5"/></g><circle cx="15" cy="27" r="4.5" fill="#993e1e"/></svg>Math Brain</a>
+<nav aria-label="Guide"><a href="../../#paper/invariant-chaos-finite-orders">Proof guide</a><a href="#model">Explore</a><a href="#idea0">Argument</a><a href="#connections">Related work</a><a href="#source">Source</a></nav>
+</header>
+<main id="content">
+<div class="hero"><div><p class="eyebrow">Dynamical systems &nbsp; / &nbsp; Paper guide</p>
+<h1>Invariant chaos at every finite order</h1><p class="question">Can every finite group of points come arbitrarily close and spread apart again, even after all their forward shifts are included?</p></div>
+<div class="meta">Yitzchak Shmalo · December 2026<br>AI-assisted preprint · 38 pages<a href="https://raw.githubusercontent.com/yspennstate/invariant-chaos-finite-orders/1381bfa95d0c3fdddfbdd8ebc040592c47b405cd/invariant.pdf#page=1">Open the paper ↗</a><a href="https://github.com/yspennstate/invariant-chaos-finite-orders/tree/1381bfa95d0c3fdddfbdd8ebc040592c47b405cd">View this edition on GitHub ↗</a></div></div>
+<nav class="bridge" aria-label="Three steps through the argument"><a href="#idea0"><b>01</b><strong>Test the whole group</strong><span>One close pair is enough to spoil separation.</span></a><a href="#idea1"><b>02</b><strong>Count from the beginning</strong><span>A long new block can outweigh every earlier decision.</span></a><a href="#idea2"><b>03</b><strong>Find one invariant set</strong><span>The scale may depend on the order.</span></a></nav>
+<div class="read">
+<article aria-label="Explanation">
+<section id="idea0"><p class="eyebrow">Step 01</p><h2>Test the whole group</h2><p>Follow <i>k</i> distinct points at the same time. Measure the <b>largest</b> distance between any two of them. When that distance is tiny the whole group is close.</p><p>To check separation, measure the <b>smallest</b> distance between two points. It has to exceed one common positive scale δ<sub>k</sub>. For a triple, a distant third point cannot compensate for the other two being close.</p><details><summary>Why is invariance a constraint?</summary><p>For a forward-invariant set <i>S</i>, applying the map to any point in <i>S</i> gives another point of <i>S</i>. A single orbit can supply several distinct members of a tuple. A proof must therefore handle several time lags on that orbit at once.</p></details><a class="ref" href="https://raw.githubusercontent.com/yspennstate/invariant-chaos-finite-orders/1381bfa95d0c3fdddfbdd8ebc040592c47b405cd/invariant.pdf#page=2">Read page 2 of the paper ↗</a></section><section id="idea1"><p class="eyebrow">Step 02</p><h2>Count from the beginning</h2><p>Count how often a condition holds among the first <i>N</i> times. Its upper density is the largest limiting proportion along any subsequence of endpoints.</p><div class="equation">lim sup<sub>N → ∞</sub> &nbsp; # good times before N / N</div><p>A condition and its opposite can both have upper density one. To see why, start with one close time. Add a separated block whose length is twice the existing record. Add a close block three times the new total. Keep alternating and increase the multiplier at each round.</p><details><summary>An exact lower bound</summary><p>At round <i>m</i>, if the old total is <i>N</i> and the new block has length <i>mN</i>, the new condition occupies at least <i>m</i>/(<i>m</i> + 1) of the longer record. Even and odd rounds each approach one along their own endpoints.</p></details><a class="ref" href="https://raw.githubusercontent.com/yspennstate/invariant-chaos-finite-orders/1381bfa95d0c3fdddfbdd8ebc040592c47b405cd/invariant.pdf#page=2">Read page 2 of the paper ↗</a></section><section id="idea2"><p class="eyebrow">Step 03</p><h2>Find one invariant set</h2><p>Theorem 2.1 assumes a continuous map of a compact metric space with at least two points and a fixed point. It suffices that the map is exact, or that it is surjective with specification.</p><p>The paper builds one dense forward-invariant set for every finite order. For each order there is a common separation scale. At that scale the separation times have upper density one. For every positive closeness tolerance, the close times have upper density one too.</p><details><summary>Does mixing suffice?</summary><p>Theorem 2.2 gives a mixing binary example where even the weaker request for invariant scrambling can fail at order three. Theorem 2.3 shows a different obstruction to a common distributional separation scale despite mixing of every finite order.</p></details><a class="ref" href="https://raw.githubusercontent.com/yspennstate/invariant-chaos-finite-orders/1381bfa95d0c3fdddfbdd8ebc040592c47b405cd/invariant.pdf#page=3">Read page 3 of the paper ↗</a></section>
+<section><p class="eyebrow">Scope</p><h2>What the example proves</h2><p class="note">The chart is a counting argument with two exclusive labels and one fixed tolerance. An actual orbit can also spend time in between. Realizing the behavior for all tolerances, tuples and shifts is the work of the theorem.</p></section>
+</article>
+<aside class="panel" id="model" aria-labelledby="modeltitle">
+<p class="eyebrow">Interactive example</p><h2 id="modeltitle">Two kinds of near certainty</h2>
+<p>Step through the block endpoints. Every marker gives the share across the entire record up to that endpoint. Change the growth law to see what makes upper density one possible.</p>
+<form id="form"><div class="controls"><label>Last round <span id="roundname"></span><input type="range" id="round" min="2" max="14" value="8" step="1"></label><label>New block length<select id="style"><option value="grow">Round × old total</option><option value="same">Old total</option></select></label></div></form>
+<p id="fallback">When each new block has its round number times the old length, it eventually dominates the past. With constant doubling the winning share approaches two thirds.</p>
+<figure><svg id="viz" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="charttext" viewBox="0 0 448 264"></svg><figcaption id="charttext">Close and separated shares at successive endpoints.</figcaption></figure>
+<div aria-live="polite" aria-atomic="true">
+<div class="measure"><div>Close share<strong id="out1"></strong></div><div>Separated share<strong id="out2"></strong></div></div>
+<p id="interpret"></p></div>
+<div class="controls"><button id="reset" type="button">Reset example</button><button type="button" id="next">Next endpoint</button></div>
+<details><summary>How the example works</summary><p>Round 1 has one close time. Even rounds add separated times and odd rounds add close times. An increasing multiplier gives a winning share at least m/(m + 1). For the comparison with constant doubling, the winning share changes from w to 1 − w/2. Its fixed point is 2/3.</p><a class="ref" href="https://raw.githubusercontent.com/yspennstate/invariant-chaos-finite-orders/1381bfa95d0c3fdddfbdd8ebc040592c47b405cd/invariant.pdf#page=2">Check the argument on page 2 ↗</a></details>
+</aside>
+</div>
+<section id="connections"><h2>Read alongside</h2><div><h3><a href="../tracking-costs-distributional-chaos/">The cost of tracking in distributionally chaotic sets</a></h3><a class="ref" href="https://raw.githubusercontent.com/yspennstate/tracking-costs-distributional-chaos/530bcab7748bc5314d02d4b829c7e51bb976fb1e/tracking.pdf#page=3">PDF p. 3 ↗</a><p>The tracking paper asks how much error a copying rule must allow if both close and separated times are to have upper density one.</p></div><div><h3><a href="../distinct-windows-prescribed-distances/">Distinct windows at prescribed distances</a></h3><a class="ref" href="https://raw.githubusercontent.com/yspennstate/distinct-windows-prescribed-distances/e02571514835f94b08c178eb154a4e3a38ca1ef9/windows.pdf#page=1">PDF p. 1 ↗</a><p>For symbolic orbits, separating multiple shifts of one point requires mismatches at a finite list of distances.</p></div></section>
+</main>
+<footer id="source">
+<p><a href="../../library/invariant-chaos-finite-orders.html">Paper and editions</a> · <a href="../../#guides">More guides</a> · <a href="../../#ideas">Network of ideas</a></p>
+<p>This guide explains a research preprint. Its examples are independent illustrations. The author’s PDF is unchanged. The controls run on this device.</p>
+<details><summary>Source and edition</summary>
+<p><a href="https://github.com/yspennstate/invariant-chaos-finite-orders/tree/1381bfa95d0c3fdddfbdd8ebc040592c47b405cd">Invariant chaos at every finite order</a> · Yitzchak Shmalo, December 2026. Page references use the PDF page count. If the browser downloads the file, open the indicated page in a PDF reader.</p>
+<p>Git revision <code>1381bfa95d0c3fdddfbdd8ebc040592c47b405cd</code><br>File <code>invariant.pdf</code><br>SHA-256 <code>bc103b3dd7c5421960b6a5ec1d320c84ba54d0a1e223c6d2e2f76d80c87e0462</code></p>
+</details>
+</footer>
+<script>"use strict";
+(function(){
+const by=id=>document.getElementById(id);
+const f=(id,value)=>{by(id).textContent=String(value)};
+const val=id=>Number(by(id).value);
+const ns="http://www.w3.org/2000/svg";
+const ink="#152e34", green="#006350",warm="#993e1e",cold="#224e89",muted="#496268",paper="#fbfaf5",guide="#cad4ce",pale="#d2e8db";
+function put(tag,props,txt){
+ const n=document.createElementNS(ns,tag);
+ for(const [k,v] of Object.entries(props))n.setAttribute(k,String(v));
+ if(txt!==undefined)n.textContent=String(txt);
+ by("viz").appendChild(n);
+ return n
+}
+function clear(){by("viz").replaceChildren()}
+function label(x,y,t,anchor="start",size=15,color=ink,bold=500){
+ return put("text",{x,y,"text-anchor":anchor,"font-size":size,"font-weight":bold,fill:color},t)
+}
+function line(x1,y1,x2,y2,stroke=guide,w=1,d="none"){
+ return put("line",{x1,y1,x2,y2,stroke,"stroke-width":w,"stroke-dasharray":d,"stroke-linecap":"round"})
+}
+function rect(x,y,width,height,fill,r=3,stroke="none"){return put("rect",{x,y,width,height,fill,rx:r,stroke})}
+function dot(cx,cy,r,fill,stroke="none"){return put("circle",{cx,cy,r,fill,stroke})}
+function curve(points,stroke=green,w=2.4){return put("polyline",{points:points.map(a=>a.join(",")).join(" "),fill:"none",stroke,"stroke-width":w,"stroke-linejoin":"round"})}
+function gcd(a,b){while(b){let c=a%b;a=b;b=c}return a}
+function fraction(a,b){let v=gcd(Math.abs(a),b);return String(a/v)+(b===v?"":"/"+b/v)}
+function addOptions(id,opts){
+ for(const [k,v]of opts){
+ const op=document.createElement("option");op.value=String(k);op.textContent=v;by(id).appendChild(op)
+ }
+}
+function paintChart(){
+ clear();
+ render();
+ by("viz").setAttribute("aria-label",by("charttext").textContent)
+}
+function run(){
+ by("form").addEventListener("submit",e=>e.preventDefault());
+ by("form").addEventListener("input",paintChart);
+ by("form").addEventListener("change",paintChart);
+ by("reset").addEventListener("click",()=>{by("form").reset();paintChart()});
+ paintChart();
+ by("fallback").hidden=true
+}
+function render(){
+ const end=val("round"),grow=by("style").value==="grow";
+ let n=1,near=1;
+ let points=[],opposite=[];
+ const x=m=>44+(m-1)*30;
+ const y=v=>210-v*157;
+ line(20,17,42,17,green,3);dot(31,17,4,green);
+ label(51,22,"Close", "start",15,green,660);
+ line(195,17,217,17,warm,3,"5 3");rect(202,13,8,8,warm,0);
+ label(228,22,"Separated", "start",15,warm,660);
+ for(let j=0;j<=2;j++){
+ const r=j/2;line(44,y(r),434,y(r));
+ label(36,y(r)+4,r,"end",13,muted)
+ }
+ for(let m=1;m<=14;m++){
+ if(m===1||m%2===0)label(x(m),229,m,"middle",13,muted);
+ if(m>end)continue;
+ if(m>1){const extra=n*(grow?m:1);if(m%2)near+=extra;n+=extra}
+ points.push([x(m),y(near/n)]);opposite.push([x(m),y(1-near/n)])
+ }
+ label(237,253,"Round", "middle",14,ink,600);
+ line(x(end),44,x(end),211,muted,1.5,"3 5");
+ curve(points,green);curve(opposite,warm).setAttribute("stroke-dasharray","6 4");
+ points.forEach(([a,b],i)=>dot(a,b,i===end-1?6:4,green,paper));
+ opposite.forEach(([a,b],i)=>{const s=i===end-1?11:8;rect(a-s/2,b-s/2,s,s,warm,1,paper)});
+ const pct=v=>(100*v/n).toFixed(2)+"%";
+ f("roundname",end);f("out1",pct(near));f("out2",pct(n-near));
+ f("charttext","Round "+end+" contains "+n.toLocaleString("en-US")+" times in total. Close times make up "+pct(near)+" and separated times "+pct(n-near)+".");
+ f("interpret",grow?"The last block alone occupies "+fraction(end,end+1)+" of the record. "+(end%2?"Close":"Separated")+" times now dominate.":"Doubling makes the leading fraction approach two thirds. Neither label has upper density one.");
+ f("next",end===14?"Return to round 2":"Next endpoint")
+}
+by("next").addEventListener("click",()=>{by("round").value=String(val("round")===14?2:val("round")+1);paintChart()});
+run();
+})();</script>
+</body>
+</html>

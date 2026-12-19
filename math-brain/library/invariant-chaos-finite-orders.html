@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invariant chaos at every finite order · Math Brain</title>
+<meta name="description" content="One dense set must work for pairs, triples and every larger finite group, including groups of points drawn from a single orbit. The paper uses simultaneous separation at prescribed time lags…">
+<link rel="canonical" href="https://yspennstate.github.io/math-brain/library/invariant-chaos-finite-orders.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Invariant chaos at every finite order">
+<meta property="og:description" content="One dense set must work for pairs, triples and every larger finite group, including groups of points drawn from a single orbit. The paper uses simultaneous separation at prescribed time lags…">
+<meta property="og:url" content="https://yspennstate.github.io/math-brain/library/invariant-chaos-finite-orders.html">
+<link rel="icon" href="/math-brain/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/math-brain/atlas.css">
+<link rel="stylesheet" href="/math-brain/library.css">
+</head>
+<body class="shelf">
+<a class="skip" href="#work">Skip to content</a>
+<header class="bar"><div class="wrap">
+<a class="brand" href="/math-brain/"><img alt="" src="/math-brain/mark.svg" width="46" height="46">Math Brain</a>
+<nav aria-label="Primary"><a href="/math-brain/library/" aria-current="page" class="active">Library</a><a href="/math-brain/">Atlas</a><a href="/math-brain/#ideas">Ideas</a><a href="/math-brain/#guides">Proof guides</a></nav>
+<div class="links"><a class="button compact" href="/math-brain/#collaborate">Collaborate</a></div>
+</div></header>
+<main id="work" class="wrap section" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumbs"><a href="/math-brain/library/">Library</a><span class="sep">/</span><a href="/math-brain/library/subjects/dynamics.html">Dynamical systems</a></nav>
+<article>
+<div class="entry-head">
+<p class="meta">AI-assisted preprint · December 2026</p>
+<h1>Invariant chaos at every finite order</h1><p class="authors">Yitzchak Shmalo</p>
+</div>
+<div class="entry-tools">
+<div class="chips"><a href="/math-brain/#topic/Distributional%20chaos" class="chip">Distributional chaos</a><a href="/math-brain/#topic/Symbolic%20dynamics" class="chip">Symbolic dynamics</a><a href="/math-brain/#topic/Mixing%20and%20entropy" class="chip">Mixing and entropy</a><a href="/math-brain/#topic/Fixed%20point%20methods" class="chip">Fixed point methods</a></div>
+<div class="actions"><a href="/math-brain/#paper/invariant-chaos-finite-orders" class="button">Interactive proof guide</a><a href="https://raw.githubusercontent.com/yspennstate/invariant-chaos-finite-orders/1381bfa95d0c3fdddfbdd8ebc040592c47b405cd/invariant.pdf" class="button primary">Read PDF</a></div>
+</div>
+
+<section class="shelf-section shelf-overview"><h2>Overview</h2><p class="paper-overview" dir="auto">One dense set must work for pairs, triples and every larger finite group, including groups of points drawn from a single orbit. The paper uses simultaneous separation at prescribed time lags to build such a set and examines what can fail under mixing alone.</p></section>
+<section class="shelf-section paper-guide">
+<h2>Can every finite group of points take turns clustering and separating?</h2>
+<p>For a pair there is only one distance. For three points a single short gap can spoil separation, while a single long gap can spoil closeness. Watch both extremes change as one point moves.</p>
+<p><a href="/math-brain/walks/invariant-chaos-finite-orders/">See two opposite events approach upper density one</a></p>
+<ol><li id="step-1"><h3>Include every shift</h3>
+<p>Forward invariance means that if x belongs to the set, every later point of its orbit belongs too. So a theorem about triples has to handle x, Tᑫx and T²ᑫx whenever they are distinct, with a scale that works for every lag q.</p>
+<div class="actions"><a href="https://raw.githubusercontent.com/yspennstate/invariant-chaos-finite-orders/1381bfa95d0c3fdddfbdd8ebc040592c47b405cd/invariant.pdf#page=1">What invariance costs · PDF p. 1</a> <a href="/math-brain/#paper/invariant-chaos-finite-orders?step=1">Interactive step 1</a>
+</div>
+</li>
+<li id="step-2"><h3>Take both extremes</h3>
+<p>Follow a tuple in time. Closeness means that its largest pairwise distance is small. Separation means that its smallest distance exceeds one positive scale fixed for the entire order. These tests behave differently as soon as there are three points.</p>
+<div class="actions"><a href="https://raw.githubusercontent.com/yspennstate/invariant-chaos-finite-orders/1381bfa95d0c3fdddfbdd8ebc040592c47b405cd/invariant.pdf#page=2">Definition (1) · PDF p. 2</a> <a href="/math-brain/#paper/invariant-chaos-finite-orders?step=2">Interactive step 2</a>
+</div>
+</li>
+<li id="step-3"><h3>Change the endpoint</h3>
+<p>Each of the two events must have upper density one. They may use different sequences of endpoints. Alternating blocks illustrate how this works. Adding a block m times as long as the whole past gives its event a share of at least m/(m + 1).</p>
+<div class="actions"><a href="https://raw.githubusercontent.com/yspennstate/invariant-chaos-finite-orders/1381bfa95d0c3fdddfbdd8ebc040592c47b405cd/invariant.pdf#page=2">Upper density · PDF p. 2</a> <a href="/math-brain/#paper/invariant-chaos-finite-orders?step=3">Interactive step 3</a>
+</div>
+</li>
+<li id="step-4"><h3>Separate the lags</h3>
+<p>The proof needs separation along long intervals. Its construction uses sparse visits to two separated targets and two coprime spacings to handle different residues of the lags. The fixed point also makes it possible to impose common close behavior.</p>
+<div class="actions"><a href="https://raw.githubusercontent.com/yspennstate/invariant-chaos-finite-orders/1381bfa95d0c3fdddfbdd8ebc040592c47b405cd/invariant.pdf#page=4">Figure 1 and the two criteria · PDF p. 4</a> <a href="/math-brain/#paper/invariant-chaos-finite-orders?step=4">Interactive step 4</a>
+</div>
+</li>
+<li id="step-5"><h3>Test the hypothesis</h3>
+<p>The paper constructs mixing systems that lose the uniform separation property at higher orders. For instance, when r = 2 in Theorem 2.2, an infinite invariant set cannot have the asserted uniform scrambling scale at order three.</p>
+<div class="actions"><a href="https://raw.githubusercontent.com/yspennstate/invariant-chaos-finite-orders/1381bfa95d0c3fdddfbdd8ebc040592c47b405cd/invariant.pdf#page=3">Theorem 2.2 · PDF p. 3</a> <a href="/math-brain/#paper/invariant-chaos-finite-orders?step=5">Interactive step 5</a>
+</div>
+</li></ol>
+<h3><a href="https://raw.githubusercontent.com/yspennstate/invariant-chaos-finite-orders/1381bfa95d0c3fdddfbdd8ebc040592c47b405cd/invariant.pdf#page=3">Theorem 2.1 · One invariant set for all finite orders</a></h3><p>Let T be a continuous map on a compact metric space with at least two points and a fixed point. If T is exact, or surjective with specification, the paper constructs a dense forward-invariant set that is distributionally scrambled for every finite order k ≥ 2.</p><p>Exactness means that each nonempty open set eventually maps onto the whole space. The separation scale may depend on k. Under a Lipschitz assumption the theorem also gives a polynomial choice of that scale.</p>
+<p class="scope">The three points show what to measure at one instant. They do not realize a chaotic orbit. The second example isolates the count of times and leaves the orbit construction to the paper.</p>
+</section>
+<section class="shelf-section editions">
+<h2>Sources and versions</h2>
+<div class="actions"><a href="https://github.com/yspennstate/invariant-chaos-finite-orders/blob/1381bfa95d0c3fdddfbdd8ebc040592c47b405cd/invariant.pdf">GitHub preprint</a></div>
+
+
+</section>
+<section class="shelf-section"><div class="heading-row"><h2>Connected papers</h2><a href="/math-brain/#connect?from=invariant-chaos-finite-orders" class="button compact">Find a path</a></div>
+<ul class="shelf-list related-list">
+<li><div><a href="/math-brain/library/tracking-costs-distributional-chaos.html">The cost of tracking in distributionally chaotic sets</a><p>Shared topic · Distributional chaos · Symbolic dynamics · Mixing and entropy</p></div></li>
+<li><div><a href="/math-brain/library/distinct-windows-prescribed-distances.html">Distinct windows at prescribed distances</a><p>Shared topic · Symbolic dynamics · Mixing and entropy</p></div></li>
+<li><div><a href="/math-brain/library/1706.08960.html">Combinatorial approach to detection of fixed points, periodic orbits, and symbolic dynamics</a><p>Shared topic · Symbolic dynamics · Fixed point methods</p></div></li>
+<li><div><a href="/math-brain/library/dense-chaos.html">Dense simultaneous distributional chaos and infinite entropy in the full space of non-autonomous interval systems</a><p>Shared topic · Distributional chaos</p></div></li>
+<li><div><a href="/math-brain/library/z25178049.html">Independent windows at zero entropy and the rate of exponential mixing</a><p>Shared topic · Mixing and entropy</p></div></li>
+<li><div><a href="/math-brain/library/z25164252.html">Periodic collisions of quadratic cellular automata over finite fields</a><p>Shared topic · Symbolic dynamics</p></div></li></ul>
+</section>
+<p class="shelf-note">Connections follow shared topics. Open the source record to check the exact version before citing it.</p>
+</article>
+</main>
+<footer class="wrap"><a class="brand" href="/math-brain/"><img alt="" src="/math-brain/mark.svg" width="30" height="30">Math Brain</a>
+<a href="/math-brain/library/">Paper library</a><a href="/">Yitzchak Shmalo</a><a href="/research.html">Academic bibliography</a>
+<a href="https://github.com/yspennstate">GitHub</a><a href="/math-brain/#about">About the atlas</a></footer>
+</body>
+</html>

@@ -32,7 +32,7 @@ const hasMaterial=(p,type)=>{
   if(type==='overview')return Boolean(p.abstract);
   if(type==='project')return Boolean(p.code||projectLinks(p.abstract).length);
   if(type==='code')return Boolean(p.code);
-  if(type==='git')return Boolean(p.records?.some(r=>r.files.some(f=>f.github)));
+  if(type==='git')return Boolean(p.preprint?.startsWith('https://github.com/')||p.records?.some(r=>r.files.some(f=>f.github)));
   if(type==='saved')return inBook(p);
   return true;
 };
@@ -447,9 +447,9 @@ function about() {
   setPage('About',box(`<h1>About the atlas</h1>
     <p class="lead">An interactive companion to the mathematical research of <a href="../">Yitzchak Shmalo</a> and his coauthors.</p>
     <div class="prose"><h2>What’s here</h2>
-    <p>This edition brings together the <a href="../research.html">academic bibliography</a> and ${db.n} open Zenodo records. Identical normalized titles appear together with their separate source links. A title can have several versions and supplementary files. The archive year describes the record and may differ from the year a paper first appeared.</p>
+    <p>This edition brings together the <a href="../research.html">academic bibliography</a>, selected public preprints and ${db.n} open Zenodo records. Identical normalized titles appear together with their separate source links. A title can have several versions and supplementary files. The archive year describes the record and may differ from the year a paper first appeared.</p>
     <p>Entries include preprints and a dissertation. Their presence here does not imply peer review or independent verification. Read the linked edition for exact hypotheses, proofs and corrections. The guides distinguish a paper’s claims from examples written to explain them.</p>
-    <p>Where available, author abstracts come from the linked public edition. The <a href="https://support.datacite.org/docs/rest-api">DataCite public index</a> supplies DOI metadata. Each imported abstract identifies its source. Text labeled “Overview” comes from the academic bibliography.</p>
+    <p>Where available, author abstracts come from the linked public edition. The <a href="https://support.datacite.org/docs/rest-api">DataCite public index</a> supplies DOI metadata. Each imported abstract identifies its source. An “Overview” is a short introduction from the academic bibliography or an editorial summary of a public preprint.</p>
     <h2>Following a connection</h2>
     <p>Each title has a primary research area and one or more editorial topics. A path through the atlas follows these topics. It does not establish a citation, implication or proof dependency. A guide describes stronger relationships individually and gives the relevant source pages.</p>
     <p>The <a href="#ideas">network of ideas</a> has a separate set of illustrated definitions, worked examples and side-by-side comparisons. Every card links to a proof guide and its source page. Its export includes both ends of each link and the reason for the comparison.</p>

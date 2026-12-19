@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-C1a/NGcDUZth8mHYE/GhJfHdn/fgXKe6q4u3iPvlE7Y='; style-src 'sha256-MM77NbtB7zImWw2Wwskii8mut/JcXphJVRDfaqqHVtQ='; object-src 'none'; base-uri 'none'; connect-src 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'">
+<link rel="canonical" href="https://yspennstate.github.io/math-brain/walks/distinct-windows-prescribed-distances/">
+<title>Distinct windows at prescribed distances · Math Brain</title>
+<meta name="description" content="How many symbols do you need to tell two places apart when their distance comes from a list?">
+<style>*{box-sizing:border-box}
+:root{--ink:#152e34;--muted:#496268;--paper:#fbfaf5;--wash:#eeeee6;--line:#cad4ce;--green:#006350;--warm:#993e1e;--cold:#224e89;--serif:Georgia,"Times New Roman",serif;--sans:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.56 var(--sans);text-rendering:optimizeLegibility}
+a{color:var(--green);text-decoration-thickness:.07em;text-underline-offset:.23em}a:hover{text-decoration-thickness:.14em}
+:focus-visible{outline:3px solid var(--cold);outline-offset:4px;border-radius:.1em}
+a,button,input,select,summary{touch-action:manipulation}
+.skip{position:fixed;top:-12rem;left:1rem;z-index:100;background:white;padding:.6rem 1rem}.skip:focus{top:1rem}
+header,main,footer{width:min(1180px,92%);margin:auto}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem;padding:1.35rem 0;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:.62rem;font:600 1.22rem var(--serif)}
+header nav{display:flex;flex-wrap:wrap;column-gap:1.2rem;font-size:.91rem}
+.eyebrow{font:650 .78rem/1.4 var(--sans);letter-spacing:.115em;text-transform:uppercase;color:var(--green);margin:0 0 .8rem}
+.hero{padding:clamp(2.2rem,5vw,4.7rem) 0 1.9rem;display:grid;grid-template-columns:1fr minmax(13rem,26%);gap:1.65rem;align-items:end}
+h1,h2,h3,figure,p{margin:0}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.09;text-wrap:balance}
+h1{font-size:clamp(2.18rem,4.55vw,4.25rem);letter-spacing:-.038em;max-width:22ch}
+.question{margin-top:1rem;font:clamp(1.2rem,1.9vw,1.55rem)/1.37 var(--serif);max-width:50ch;color:var(--muted)}
+.meta{font-size:.9rem;max-width:36ch;color:var(--muted)}.meta a{display:block;width:fit-content;font-weight:650;margin-top:.65rem}
+.bridge{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:1.4rem 0;gap:1.8rem;border-block:1px solid var(--line)}
+.bridge a{position:relative;display:block;padding:.3rem .5rem .3rem 0;text-decoration:none;color:inherit}
+.bridge a:not(:last-child):after{content:"→";position:absolute;right:-1rem;top:1.4rem;color:var(--green);font-size:1.4rem}
+.bridge b{font:650 .77rem var(--sans);letter-spacing:.07em;color:var(--green)}
+.bridge strong{font:600 1.18rem var(--serif);display:block;margin:.3rem 0}.bridge a:hover strong{text-decoration:underline;text-underline-offset:.2em}
+.bridge span{font-size:.93rem;color:var(--muted);line-height:1.46;display:block}
+.read{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.16fr);gap:clamp(1.8rem,5vw,5rem);padding:2.5rem 0}
+article{min-width:0}article section{padding:1.7rem 0;border-top:1px solid var(--line)}article section:first-child{border:0;padding-top:.25rem}
+h2{font-size:clamp(1.75rem,2.6vw,2.3rem);letter-spacing:-.025em;margin-bottom:.85rem}
+h3{font-size:1.33rem;letter-spacing:-.01em}
+article p{max-width:60ch}p+p{margin-top:.77rem}
+.equation{font:1.23rem/1.45 var(--serif);padding:.76rem 1rem;background:var(--wash);margin:1rem 0;border-left:3px solid var(--green);overflow-wrap:anywhere}
+.ref{display:inline-block;font-size:.87rem;margin-top:.85rem;font-weight:600}
+details{border-top:1px solid var(--line);margin-top:1.15rem}summary{padding:1rem .1rem .5rem;cursor:pointer;color:var(--green);font-weight:600}details p{font-size:.96rem}
+.panel{min-width:0;align-self:start;padding:clamp(1rem,2.4vw,1.85rem);background:#fff;border:1px solid var(--line);border-top:4px solid var(--green);box-shadow:0 5px 25px #223a3807}
+@media(min-width:951px) and (min-height:870px){.panel{position:sticky;top:1rem}}
+.panel h2{font-size:1.7rem}.panel p,.panel label,.panel button,.panel select,figcaption{font: .935rem/1.5 var(--sans)}
+.panel p{color:var(--muted)}.controls{display:flex;flex-wrap:wrap;align-items:flex-end;gap:.85rem 1rem;margin:1rem 0}
+.controls label{flex:1 1 9rem;min-width:0;font-weight:600}.controls label>span{font-weight:600;color:var(--green);float:right}
+input,select,button{accent-color:var(--green);cursor:pointer}
+button,select{background:white;color:var(--green);border:1px solid var(--green);border-radius:.23rem;min-height:2.65rem;padding:.44rem .8rem}
+button:hover,button[aria-pressed=true]{background:var(--green);color:white}
+input[type=range]{display:block;width:100%;margin:.32rem 0 0;height:2rem}
+select{width:100%;display:block;margin-top:.3rem}
+figure{background:var(--paper);padding:.68rem .65rem .9rem;border-block:1px solid var(--line);margin:.3rem 0 1rem}
+figure svg{width:100%;display:block;height:auto}svg text{font-family:var(--sans);font-variant-numeric:tabular-nums}
+figcaption{padding:.4rem .24rem 0;color:var(--muted);font-size:.855rem}
+.measure{display:flex;flex-wrap:wrap;gap:.8rem 1.5rem;justify-content:space-between;margin:.8rem 0}
+.measure div{flex:1 1 8rem;font:500 .86rem var(--sans);color:var(--muted)}
+.measure strong{display:block;color:var(--ink);font:1.71rem/1.4 var(--serif);font-variant-numeric:tabular-nums}
+.note{border-left:3px solid var(--warm);padding-left:.85rem;font-size:.93rem;color:var(--muted)}
+.tag{font:600 .81rem var(--sans);color:var(--warm);display:inline-block;padding-bottom:.2rem}
+#connections{border-block:1px solid var(--line);padding:2rem 0;display:grid;grid-template-columns:1fr 1fr;gap:2rem}#connections h2{grid-column:1/-1;margin:0}#connections p{font-size:.96rem;margin-top:.5rem}
+footer{font-size:.84rem;color:var(--muted);padding:1.35rem 0 3rem;overflow-wrap:anywhere}
+footer details{margin-top:1rem}footer summary{padding:.75rem 0}
+code{font-size:.83rem}
+sup,sub{font-size:.72em;line-height:0}section{scroll-margin-top:1rem}
+@media(max-width:950px){.read{grid-template-columns:1fr}.panel{grid-row:1}article p{max-width:78ch}.hero{grid-template-columns:1fr}.meta{max-width:none}.meta a{display:inline-block;margin:.6rem 1.25rem 0 0}}
+@media(max-width:675px){body{font-size:16px}.bridge,#connections{grid-template-columns:1fr;gap:1rem}.bridge a{padding:0 1.1rem 0 2.1rem}.bridge b{position:absolute;left:0;top:.32rem}.bridge strong{margin:.08rem 0 .28rem}.bridge a:not(:last-child):after{content:"↓";right:auto;left:.25rem;top:1.55rem}.hero{gap:1.1rem}.read{padding:1.65rem 0 1rem}.measure strong{font-size:1.45rem}header nav{column-gap:.7rem}.controls{gap:.6rem}.controls label{flex:1 1 8.6rem}figure{padding:.25rem 0 .7rem;margin-inline:-.46rem}.panel p,.panel label,.panel button,.panel select{font-size:.94rem}}
+@media print{.skip,.controls,header nav{display:none}.hero,.read,.bridge,#connections{display:block}.panel{position:static;box-shadow:none;margin-bottom:1rem}.panel,figure,details,section{break-inside:avoid}details:not([open])>*{display:block}body{font-size:11pt;background:white}h1{font-size:27pt}.bridge a{padding:.2rem 0}.bridge a:after{display:none}svg{max-height:17rem}a{color:inherit}.ref{margin:.15rem 0}.read{padding:1rem 0}}</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the paper guide</a>
+<header>
+<a class="brand" href="../../"><svg xmlns="http://www.w3.org/2000/svg" width="36" height="33" viewBox="0 0 36 33" aria-hidden="true"><path d="M5 23L13 6 26 8 31 24 15 27 5 23M13 6L15 27 26 8" fill="none" stroke="#006350" stroke-width="1.7"/><g fill="#006350"><circle cx="5" cy="23" r="3.5"/><circle cx="13" cy="6" r="4"/><circle cx="26" cy="8" r="3"/><circle cx="31" cy="24" r="3.5"/></g><circle cx="15" cy="27" r="4.5" fill="#993e1e"/></svg>Math Brain</a>
+<nav aria-label="Guide"><a href="../../#paper/distinct-windows-prescribed-distances">Proof guide</a><a href="#model">Explore</a><a href="#idea0">Argument</a><a href="#connections">Related work</a><a href="#source">Source</a></nav>
+</header>
+<main id="content">
+<div class="hero"><div><p class="eyebrow">Combinatorics on words &nbsp; / &nbsp; Paper guide</p>
+<h1>Distinct windows at prescribed distances</h1><p class="question">How many symbols do you need to tell two places apart when their distance comes from a list?</p></div>
+<div class="meta">Yitzchak Shmalo · December 2026<br>AI-assisted preprint · 31 pages<a href="https://raw.githubusercontent.com/yspennstate/distinct-windows-prescribed-distances/e02571514835f94b08c178eb154a4e3a38ca1ef9/windows.pdf#page=1">Open the paper ↗</a><a href="https://github.com/yspennstate/distinct-windows-prescribed-distances/tree/e02571514835f94b08c178eb154a4e3a38ca1ef9">View this edition on GitHub ↗</a></div></div>
+<nav class="bridge" aria-label="Three steps through the argument"><a href="#idea0"><b>01</b><strong>Wrap a word into a loop</strong><span>Read across the seam at the end of the word.</span></a><a href="#idea1"><b>02</b><strong>Count the possibilities</strong><span>The hard list contains consecutive distances.</span></a><a href="#idea2"><b>03</b><strong>Vary the lap length</strong><span>Escape the repeated matches at multiples of one period.</span></a></nav>
+<div class="read">
+<article aria-label="Explanation">
+<section id="idea0"><p class="eyebrow">Step 01</p><h2>Wrap a word into a loop</h2><p>Read the binary word <b>00010111</b> over and over. The three symbols starting at position 6 are 110. The last zero comes from the next lap.</p><p>There are eight starting positions. Their three-symbol windows run through all eight binary triples once. Windows two places apart are always different. So are windows a million and one places apart. Windows eight places apart always match.</p><details><summary>What happens to the large distance?</summary><p>On this loop only the remainder after division by eight matters. A shift of 1,000,001 places has the same effect as a shift of one. The shortcut works because this word repeats every eight symbols.</p></details><a class="ref" href="https://raw.githubusercontent.com/yspennstate/distinct-windows-prescribed-distances/e02571514835f94b08c178eb154a4e3a38ca1ef9/windows.pdf#page=1">Read page 1 of the paper ↗</a></section><section id="idea1"><p class="eyebrow">Step 02</p><h2>Count the possibilities</h2><p>Require a mismatch at distances 1 through <i>M</i>. Any two of the first <i>M</i> + 1 positions differ by a distance on the list. So every one of those positions needs its own window.</p><p>In a full binary shift there are only 2<sup>L</sup> possible windows of length <i>L</i>. With seven forbidden distances we need at least three symbols. Our loop attains that bound.</p><div class="equation">2<sup>L</sup> ≥ M + 1</div><details><summary>What changes with a restricted alphabet?</summary><p>When some words are forbidden, count only legal windows. In a mixing shift of finite type their number grows like exp(<i>hL</i>) up to constant factors. Here <i>h</i> is the topological entropy. That gives the leading term log(<i>M</i>)/<i>h</i>.</p></details><a class="ref" href="https://raw.githubusercontent.com/yspennstate/distinct-windows-prescribed-distances/e02571514835f94b08c178eb154a4e3a38ca1ef9/windows.pdf#page=2">Read page 2 of the paper ↗</a></section><section id="idea2"><p class="eyebrow">Step 03</p><h2>Vary the lap length</h2><p>Every single fixed loop has a weakness. Choose its period as one of the distances and all its windows collide. Theorem 2.1 instead starts with the list of distances and constructs a sequence for that list.</p><p>A marker on the tour can take a little more or a little less time. Each window still tells you where you are on the tour. Equal windows could occur only near whole multiples of an average lap length. The construction picks an average that avoids all the listed distances.</p><p>In a mixing shift of finite type with positive entropy <i>h</i>, the worst required length over lists of size <i>M</i> differs from log(<i>M</i>)/<i>h</i> by at most a constant depending on the shift.</p><details><summary>How does a distant collision get ruled out?</summary><p>Rounding the target start of each lap keeps the total timing error bounded, even after many laps. A collision at distance <i>d</i> would imply |<i>d</i> − <i>rβ</i>| ≤ 4<i>p</i> for some positive integer <i>r</i>. Here β is the average lap length and <i>p</i> is a fixed timing increment. See Section 2.1 for the exclusion argument.</p></details><a class="ref" href="https://raw.githubusercontent.com/yspennstate/distinct-windows-prescribed-distances/e02571514835f94b08c178eb154a4e3a38ca1ef9/windows.pdf#page=3">Read page 3 of the paper ↗</a></section>
+<section><p class="eyebrow">Scope</p><h2>One loop and a general result</h2><p class="note">The display checks a single eight-symbol loop. A collision rules out this loop at the chosen settings. A different loop can still work. The theorem allows the sequence to depend on the whole list, and also gives a lower bound for the entropy of the permitted sequences.</p></section>
+</article>
+<aside class="panel" id="model" aria-labelledby="modeltitle">
+<p class="eyebrow">Interactive example</p><h2 id="modeltitle">Look for a repeated window</h2>
+<p>Pick the length and the distance. Each row compares one window with the window that starts d positions later on the loop.</p>
+<form id="form"><div class="controls"><label>Window length<select id="len"><option value="1">1 symbol</option><option value="2">2 symbols</option><option value="3" selected>3 symbols</option><option value="4">4 symbols</option></select></label><label>Distance d<select id="gap"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>1000000</option><option>1000001</option></select></label></div></form>
+<p id="fallback">At length three and distance two all eight pairs differ. At distance eight all eight pairs match, regardless of length.</p>
+<figure><svg id="viz" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="charttext" viewBox="0 0 448 358"></svg><figcaption id="charttext">Eight cyclic windows at the selected positions, with each comparison marked equal or different.</figcaption></figure>
+<div aria-live="polite" aria-atomic="true">
+<div class="measure"><div>Equal pairs<strong id="out1"></strong></div><div>Distinct windows<strong id="out2"></strong></div></div>
+<p id="interpret"></p></div>
+<div class="controls"><button id="reset" type="button">Reset example</button><button type="button" id="period">Choose d = 8</button><button type="button" id="far">Try d = 1,000,001</button></div>
+<details><summary>How the example works</summary><p>Positions are numbered 0 through 7. To read symbol j, take the remainder of j divided by eight. The first count is the number of positions where all L symbols match the window d positions ahead. The second counts different windows among the eight possible starts.</p><a class="ref" href="https://raw.githubusercontent.com/yspennstate/distinct-windows-prescribed-distances/e02571514835f94b08c178eb154a4e3a38ca1ef9/windows.pdf#page=2">Check the argument on page 2 ↗</a></details>
+</aside>
+</div>
+<section id="connections"><h2>Read alongside</h2><div><h3><a href="../tracking-costs-distributional-chaos/">The cost of tracking in distributionally chaotic sets</a></h3><a class="ref" href="https://raw.githubusercontent.com/yspennstate/tracking-costs-distributional-chaos/530bcab7748bc5314d02d4b829c7e51bb976fb1e/tracking.pdf#page=3">PDF p. 3 ↗</a><p>The tracking theorem asks similarly how many symbols are enough for simultaneous separation, this time for a tuple of different sequences.</p></div><div><h3><a href="../invariant-chaos-finite-orders/">Invariant chaos at every finite order</a></h3><a class="ref" href="https://raw.githubusercontent.com/yspennstate/invariant-chaos-finite-orders/1381bfa95d0c3fdddfbdd8ebc040592c47b405cd/invariant.pdf#page=2">PDF p. 2 ↗</a><p>An invariant set must also contain the shifts of its own points. A pair of those shifts tests two windows of the same sequence.</p></div></section>
+</main>
+<footer id="source">
+<p><a href="../../library/distinct-windows-prescribed-distances.html">Paper and editions</a> · <a href="../../#guides">More guides</a> · <a href="../../#ideas">Network of ideas</a></p>
+<p>This guide explains a research preprint. Its examples are independent illustrations. The author’s PDF is unchanged. The controls run on this device.</p>
+<details><summary>Source and edition</summary>
+<p><a href="https://github.com/yspennstate/distinct-windows-prescribed-distances/tree/e02571514835f94b08c178eb154a4e3a38ca1ef9">Distinct windows at prescribed distances</a> · Yitzchak Shmalo, December 2026. Page references use the PDF page count. If the browser downloads the file, open the indicated page in a PDF reader.</p>
+<p>Git revision <code>e02571514835f94b08c178eb154a4e3a38ca1ef9</code><br>File <code>windows.pdf</code><br>SHA-256 <code>74eea46a55461ebff67f1fec97431d7fb8d195752e577a112062470bb9b5087f</code></p>
+</details>
+</footer>
+<script>"use strict";
+(function(){
+const by=id=>document.getElementById(id);
+const f=(id,value)=>{by(id).textContent=String(value)};
+const val=id=>Number(by(id).value);
+const ns="http://www.w3.org/2000/svg";
+const ink="#152e34", green="#006350",warm="#993e1e",cold="#224e89",muted="#496268",paper="#fbfaf5",guide="#cad4ce",pale="#d2e8db";
+function put(tag,props,txt){
+ const n=document.createElementNS(ns,tag);
+ for(const [k,v] of Object.entries(props))n.setAttribute(k,String(v));
+ if(txt!==undefined)n.textContent=String(txt);
+ by("viz").appendChild(n);
+ return n
+}
+function clear(){by("viz").replaceChildren()}
+function label(x,y,t,anchor="start",size=15,color=ink,bold=500){
+ return put("text",{x,y,"text-anchor":anchor,"font-size":size,"font-weight":bold,fill:color},t)
+}
+function line(x1,y1,x2,y2,stroke=guide,w=1,d="none"){
+ return put("line",{x1,y1,x2,y2,stroke,"stroke-width":w,"stroke-dasharray":d,"stroke-linecap":"round"})
+}
+function rect(x,y,width,height,fill,r=3,stroke="none"){return put("rect",{x,y,width,height,fill,rx:r,stroke})}
+function dot(cx,cy,r,fill,stroke="none"){return put("circle",{cx,cy,r,fill,stroke})}
+function curve(points,stroke=green,w=2.4){return put("polyline",{points:points.map(a=>a.join(",")).join(" "),fill:"none",stroke,"stroke-width":w,"stroke-linejoin":"round"})}
+function gcd(a,b){while(b){let c=a%b;a=b;b=c}return a}
+function fraction(a,b){let v=gcd(Math.abs(a),b);return String(a/v)+(b===v?"":"/"+b/v)}
+function addOptions(id,opts){
+ for(const [k,v]of opts){
+ const op=document.createElement("option");op.value=String(k);op.textContent=v;by(id).appendChild(op)
+ }
+}
+function paintChart(){
+ clear();
+ render();
+ by("viz").setAttribute("aria-label",by("charttext").textContent)
+}
+function run(){
+ by("form").addEventListener("submit",e=>e.preventDefault());
+ by("form").addEventListener("input",paintChart);
+ by("form").addEventListener("change",paintChart);
+ by("reset").addEventListener("click",()=>{by("form").reset();paintChart()});
+ paintChart();
+ by("fallback").hidden=true
+}
+function render(){
+ const l=val("len"),d=val("gap"),word="00010111",all=new Set(),hits=[];
+ const windowAt=i=>Array.from({length:l},(_,r)=>word[(i+r)%8]).join("");
+ label(224,20,"Loop   0 0 0 1 0 1 1 1", "middle",17,ink,700);
+ label(24,52,"Start","start",14,muted);
+ label(132,52,"Here","middle",14,muted);
+ label(278,52,"d later","middle",14,muted);
+ label(392,52,"Result","middle",14,muted);
+ for(let i=0;i<8;i++){
+   const a=windowAt(i),b=windowAt(i+d),same=a===b,y=77+i*35;
+   all.add(a);
+   if(same)hits.push(i);
+   if(same)rect(7,y-17,432,31,"#fae8dc",5);
+   label(40,y+5,i,"middle",15,ink,600);
+   [a,b].forEach((s,k)=>Array.from(s).forEach((bit,j)=>{
+     const x=132+k*146+(j-(l-1)/2)*26;
+     rect(x-11,y-13,22,24,bit==="1"?ink:pale,3);
+     label(x,y+5,bit,"middle",15,bit==="1"?paper:ink,700)
+   }));
+   label(392,y+5,same?"Equal":"Differ","middle",14,same?warm:green,650)
+ }
+ f("out1",hits.length+" of 8");f("out2",all.size+" of 8");
+ f("interpret",hits.length===8?"The distance is a whole number of laps. Every starting position gives a match.":hits.length===0?"This loop avoids a match at every start for this distance.":"A match at even one start breaks the requirement. Try a longer window.");
+ f("charttext","Distance "+d+" advances "+d%8+" places around the loop. "+(hits.length?"Matches at positions "+hits.join(", ")+".":"No matching pair."))
+}
+by("period").addEventListener("click",()=>{by("gap").value="8";paintChart()});
+by("far").addEventListener("click",()=>{by("gap").value="1000001";paintChart()});
+run();
+})();</script>
+</body>
+</html>

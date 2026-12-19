@@ -273,7 +273,148 @@ function slabPaint(opts,thumb=false){
   return [svg(art,`Among twenty equally weighted points, ${small} lie in the inner strip and ${big} in the wider strip, including the first ${small}.`,210),summary,detail];
 }
 
+// A two-label channel. At zero noise the output labels are recoverable.
+function mixturePaint({first,second,noise},thumb=false){
+  const change=x=>noise+(100-2*noise)*x/100;
+  const u=change(first),v=change(second);
+  const before=Math.abs(first-second),after=round(Math.abs(u-v),3);
+  const pct=x=>round(x,2)+'%';
+  const bar=(y,x,label)=>{
+    const w=2.55*x;
+    return txt(11,y+16,label,'#324967',13,'start')+
+      `<rect x="69" y="${y}" width="255" height="22" fill="#e0d3fa"/><rect x="69" y="${y}" width="${w}" height="22" fill="${blue}"/>`+
+      txt(392,y+16,pct(x),'#1b3e77',14,'end');
+  };
+  let art=bar(30,first,'First')+bar(60,second,'Second')+bar(145,u,'First')+bar(175,v,'Second');
+  art+=txt(69,17,'Chance of choosing A','#253c62',15,'start')+
+    txt(69,132,'Chance of observing A','#253c62',15,'start');
+  for(const [y,a,b] of [[89,first,second],[204,u,v]]){
+    const x=69+2.55*a,z=69+2.55*b;
+    art+=path(`M${x},${y}v7H${z}v-7`,rose,2.5);
+  }
+  const details=noise===0?'The output reports the bag without error. Observing A recovers exactly the weight placed on A.':noise===50?'At a fair coin flip the output is independent of the original bag. The two observed laws agree.':`Each label flips with probability ${pct(noise)}. The gap is multiplied by 1 − 2 × ${round(noise/100)} = ${round(1-2*noise/100)}. No event on the output can restore the lost gap.`;
+  const label=`Bag A has probabilities ${pct(first)} and ${pct(second)}. After symmetric noise these become ${pct(u)} and ${pct(v)}. The brackets mark their differences.`;
+  return [svg(art,label,222),`Total variation   ${round(before/100,4)} → ${round(after/100,4)}`,details];
+}
+
+// A de Bruijn cycle of order four. The same loop can handle many distances
+// but every fixed loop has an obstruction at a whole period.
+export function wordSample({length,gap,start}){
+  const w='0000100110101111';
+  const read=i=>seq(length,j=>w[(i+j)%16]).join('');
+  const windows=seq(16,i=>read(i));
+  const matches=windows.reduce((a,b,i)=>a+(b===read(i+gap)),0);
+  return {w,here:read(start),there:read(start+gap),matches,kinds:new Set(windows).size};
+}
+function wordPaint(options,thumb=false){
+  const {w,here,there,matches,kinds}=wordSample(options);
+  const {start,gap,length}=options;
+  const end=(start+gap)%16,cx=thumb?199:121,cy=thumb?83:117,R=thumb?67:91;
+  const loc=i=>[round(cx+R*Math.sin(i*Math.PI/8)),round(cy-R*Math.cos(i*Math.PI/8))];
+  let art=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="#fff" fill-opacity=".65" stroke="#adbfd8" stroke-width="2"/>`;
+  if(start!==end)art+=line(...loc(start),...loc(end),rose,1.8,'4 4');
+  for(let i=0;i<16;i++){
+    const [x,y]=loc(i);
+    const left=(i-start+16)%16<length,right=(i-end+16)%16<length;
+    if(i===start||i===end)art+=`<circle cx="${x}" cy="${y}" r="${thumb?12:16}" fill="none" stroke="#222b47" stroke-width="1.7"/>`;
+    art+=dot(x,y,thumb?10:13,left&&right?purple:left?blue:right?teal:'#e2eaf8')+
+      txt(x,y+5,w[i],left||right?'white':'#273952',thumb?12:15);
+  }
+  if(!thumb){
+    art+=txt(250,42,'At '+start,blue,15,'start')+txt(250,68,here,'#172849',23,'start')+
+      txt(250,108,'At '+end,'#006657',15,'start')+txt(250,134,there,'#172849',23,'start')+
+      txt(250,174,here===there?'Equal':'Different',here===there?'#af2855':'#006657',17,'start')+
+      txt(250,204,'Violet = shared','#6941bc',13,'start');
+  }
+  const desc=`Read clockwise. Starting at ${start} gives ${here}. Advancing by ${gap} lands at ${end}, giving ${there}.`;
+  return [svg(art,desc,thumb?166:237),`${matches} of 16 starting positions match`,
+    `There are ${kinds} distinct windows of length ${length}. ${gap%16===0?'A whole lap returns every position to itself. A longer window cannot help on this loop.':matches===0?'Every pair of windows at this distance differs. Now try one complete lap.':'One matching pair is enough to rule this loop out for the requested distance. Try four symbols.'}`];
+}
+
+function tuplePaint({outer,middle,cut},thumb=false){
+  const b=outer*middle/100,c=outer,lo=Math.min(b,c-b);
+  const allClose=c<cut,allFar=lo>cut;
+  const s=x=>round(x/100,4),x=a=>30+3.4*a;
+  const ink='#20355f',labels=['A–B','B–C','A–C'];
+  let art=line(x(0),29,x(100),29,'#899bb5',1.4);
+  const colors=[blue,purple,teal];
+  [0,b,c].forEach((v,i)=>{
+    art+=dot(x(v),29,9,colors[i]);
+  });
+  art+=txt(30,57,'A = 0',ink,13,'start')+txt(200,57,'B = '+s(b),ink,13)+txt(370,57,'C = '+s(c),ink,13,'end');
+  const y=thumb?80:92,spacing=thumb?32:39;
+  for(const [i,d] of [b,c-b,c].entries()){
+    art+=txt(8,y+i*spacing+5,labels[i],ink,14,'start')+line(56,y+i*spacing,315,y+i*spacing,'#d9e2ef',11)+
+      line(56,y+i*spacing,56+2.59*d,y+i*spacing,colors[i],11)+txt(392,y+i*spacing+5,s(d),ink,14,'end');
+  }
+  const q=56+cut*2.59;
+  art+=line(q,y-15,q,y+spacing*2+15,rose,2.3,'5 3');
+  if(!thumb)art+=txt(Math.max(q,65),y+spacing*2+35,'Scale '+s(cut),'#af2855',14);
+  const desc=`Three points on a line have pairwise distances ${s(b)}, ${s(c-b)} and ${s(c)}. All three must be compared to ${s(cut)}.`;
+  return [svg(art,desc,thumb?166:220),`Min ${s(lo)}   ·   Max ${s(c)}`,
+    (allClose?'All three distances fall below the scale. The tuple is close.':allFar?'Even the smallest distance exceeds the scale. The tuple is separated.':'The three points meet neither strict test at this scale. A single short gap can spoil separation.')+' The paper allows different scales for closeness and separation. Here we compare both at one instant.'];
+}
+
+const fraction=(u,v)=>{
+  let a=Math.abs(u),b=v;
+  while(b)[a,b]=[b,a%b];
+  return v===a?String(u/a):u/a+'/'+v/a;
+};
+const baseLabel=v=>fraction(v,30);
+const alphaLabel=v=>fraction(v,60);
+export function digitCosts(t){
+  const b=t/30;
+  const unpaired=(b-1)/(2*b),paired=unpaired/3,opt=(b-1)*(2*b-5)/(6*b*(2*b-1));
+  const exact=fraction((t-30)*(2*t-150),6*t*(2*t-30));
+  return {unpaired,paired,opt,exact};
+}
+function digitsPaint({base},thumb=false){
+  const {unpaired,paired,opt,exact}=digitCosts(base);
+  const colors=[purple,blue,teal];
+  const names=['All identical','Flip one row','Least deviation'];
+  const h=thumb?164:228,bottom=h-37,top=25;
+  const y=v=>bottom-(bottom-top)*v/.5;
+  let art='';
+  for(const x of [0,.25,.5]){
+    art+=line(46,y(x),386,y(x),'#c6d3e5')+txt(36,y(x)+4,x,'#536885',13,'end');
+  }
+  for(const [i,v] of [unpaired,paired,opt].entries()){
+    const x=99+i*113;
+    art+=`<rect x="${x-35}" y="${y(v)}" rx="2" width="70" height="${bottom-y(v)}" fill="${colors[i]}"/>`+
+      txt(x,y(v)-8,round(v,5),'#20355f',14)+txt(x,bottom+23,names[i],'#20355f',13);
+  }
+  const desc=`Expected deviation at base ${baseLabel(base)}. Three identical rows give ${round(unpaired,5)}. Pairing by reflection gives ${round(paired,5)}. The paper gives ${exact} as the minimum.`;
+  return [svg(art,desc,h),`Least mean deviation   ${exact} ≈ ${round(opt,5)}`,
+    `Three identical rows leave the deviation of one row. Flip every bit of the second row and the first two sum to 1. That divides the deviation by 3. The paper’s construction coordinates all three for a further reduction of about ${round(100*(1-opt/paired),1)}%. All three bars use the average, with target ½.`];
+}
+
+export function trackValues(order,exponent){
+  const p=order*exponent;
+  return {p,exact:fraction(p,60),terms:seq(15,j=>(1+j)**(-p/60))};
+}
+function trackPaint({order,exponent},thumb=false){
+  const {p,exact,terms}=trackValues(order,exponent),h=thumb?167:238;
+  const X=j=>41+j*23.8,Y=v=>h-44-(h-71)*v;
+  const curveFor=a=>seq(15,j=>(j?'L':'M')+X(j)+','+Y(a[j])).join('');
+  let art='';
+  for(const y of [0,.5,1])art+=line(38,Y(y),385,Y(y),'#c6d3e5')+txt(30,Y(y)+4,y,'#485f80',13,'end');
+  for(const j of [0,3,6,9,12,14])art+=txt(X(j),Y(0)+19,j,'#485f80',13);
+  const harmonic=seq(15,j=>1/(j+1));
+  art+=path(curveFor(harmonic),rose,2.5)+path(curveFor(terms),blue,2);
+  terms.forEach((v,i)=>{art+=dot(X(i),Y(v),4.4,blue)});
+  art+=txt(105,15,'Harmonic','#aa2751',14,'start')+txt(225,15,'Test terms',blue,14,'start')+txt(205,h-4,'Index j','#485f80',13);
+  const desc=`The first fifteen test terms have exponent ${exact}. At j = 14 the term is ${terms[14].toPrecision(3)} against 1/15 for the harmonic series.`;
+  return [svg(art,desc,h),`αk = ${exact}  ·  ${p<=60?'Diverges':'Converges'}`,
+    `${p===60?'The curves coincide. At equality the harmonic sum diverges.':p<60?'Each term after the first exceeds the corresponding harmonic term. The sum diverges.':'A power greater than one gives a convergent series by the integral test. The red curve is a visual reference.'} The tracking criterion uses the whole infinite series. With ${order} copies the critical exponent α is 1/${order}.`];
+}
+
 export function figure(k){
+  if(k==='mixture')return mixturePaint({first:85,second:20,noise:30},true)[0];
+  if(k==='words')return wordPaint({length:4,gap:7,start:14},true)[0];
+  if(k==='tuple')return tuplePaint({outer:96,middle:46,cut:35},true)[0];
+  if(k==='digits')return digitsPaint({base:90},true)[0];
+  if(k==='tracking')return trackPaint({order:2,exponent:12},true)[0];
+
   if(k==='slab')return slabPaint({angle:28,offset:-4,width:42},true)[0];
   if(k==='henon')return henonPaint({a:1.25,w:.04,n:12},true)[0];
   if(k==='planar')return planarPaint({n:4,i:9,j:3},true)[0];
@@ -284,6 +425,11 @@ export function figure(k){
   return blocks(96,72,25,true);
 }
 const models={
+  mixture:{title:'Can you recover the label?',controls:[['first','First chance of A (%)',0,100,1,75],['second','Second chance of A (%)',0,100,1,25],['noise','Label flip rate (%)',0,50,1,0]],paint:mixturePaint},
+  words:{title:'Read a sixteen-symbol loop',controls:[['length','Window length',1,6,1,4],['gap','Distance',1,32,1,7],['start','Starting position',0,15,1,14]],paint:wordPaint},
+  tuple:{title:'Check all three distances',controls:[['outer','Span AC (%)',5,100,1,90],['middle','B along AC (%)',5,95,1,10],['cut','Comparison scale (%)',1,100,1,25]],paint:tuplePaint},
+  digits:{title:'Three ways to coordinate the rows',controls:[['base','Base b',80,180,1,90,baseLabel]],paint:digitsPaint},
+  tracking:{title:'Compare with the harmonic series',controls:[['order','Number of copies',2,6,1,2],['exponent','Decay exponent α',1,60,1,30,alphaLabel]],paint:trackPaint},
   slab:{title:'Double the width of a strip',controls:[['angle','Normal angle (°)',0,180,1,0],['offset','Offset',-90,90,1,0],['width','Starting width',2,100,2,40]],paint:slabPaint},
   henon:{title:'Where does the seventh iterate return?',controls:[['a','Parameter a',1.2,1.3,.005,1.25],['w','Half-width',.002,.2,.002,.04],['n','Cells per side',4,40,1,16]],paint:henonPaint},
   planar:{title:'Multiply two planar diagrams',controls:[['n','Strands',2,6,1,4],['i','Lower diagram',1,14,1,9],['j','Upper diagram',1,14,1,3]],paint:planarPaint,
@@ -315,6 +461,11 @@ const models={
   }}
 };
 const sampleSets={
+  mixture:[["Exact labels",[75,25,0]],["One flip in four",[75,25,25]],["Pure noise",[75,25,50]]],
+  words:[["Short windows",[2,1,0]],["Four symbols",[4,7,14]],["Whole lap",[4,16,3]]],
+  tuple:[["All close",[18,50,25]],["One close pair",[90,10,25]],["Separated",[90,50,25]]],
+  digits:[["Lower endpoint",[80]],["Cantor law",[90]],["Base four",[120]]],
+  tracking:[["Pairs",[2,30]],["Triples",[3,30]],["Triple threshold",[3,20]]],
   slab:[["Just short",[0,0,40]],["Wider strip",[0,0,80]],["Tilt the strip",[20,18,22]]],
   henon:[["Coarse grid",[1.25,0.04,8]],["Zoom in",[1.25,0.012,28]],["Change a",[1.225,0.072,21]]],
   planar:[["Square U₁",[2,2,2]],["Three loops",[6,111,111]],["Identity",[4,1,5]]],
@@ -345,7 +496,10 @@ export function experiment(k,el,{preset='',updated=()=>{}}={}){
     const vals={};
     for(const [key,input] of Object.entries(fields)){
       vals[key]=Number(input.value);
-      $('#value-'+key,el).textContent=String(vals[key]);
+      const formatter=m.controls.find(t=>t[0]===key)[6];
+      const caption=formatter?formatter(vals[key]):String(vals[key]);
+      $('#value-'+key,el).textContent=caption;
+      if(formatter)input.setAttribute('aria-valuetext',caption);
     }
     const [art,value,desc]=m.paint(vals);
     const state=m.controls.map(([key])=>vals[key]);

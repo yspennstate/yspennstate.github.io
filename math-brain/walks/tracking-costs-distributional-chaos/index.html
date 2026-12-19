@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Wiu1njWFvAWV6/dihezbFQQfz/6a+PFP53LKRI0WtG4='; style-src 'sha256-MM77NbtB7zImWw2Wwskii8mut/JcXphJVRDfaqqHVtQ='; object-src 'none'; base-uri 'none'; connect-src 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'">
+<link rel="canonical" href="https://yspennstate.github.io/math-brain/walks/tracking-costs-distributional-chaos/">
+<title>The cost of tracking in distributionally chaotic sets · Math Brain</title>
+<meta name="description" content="Can you copy any sequence with ever fewer errors while forcing every group of copies to agree and separate again and again?">
+<style>*{box-sizing:border-box}
+:root{--ink:#152e34;--muted:#496268;--paper:#fbfaf5;--wash:#eeeee6;--line:#cad4ce;--green:#006350;--warm:#993e1e;--cold:#224e89;--serif:Georgia,"Times New Roman",serif;--sans:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.56 var(--sans);text-rendering:optimizeLegibility}
+a{color:var(--green);text-decoration-thickness:.07em;text-underline-offset:.23em}a:hover{text-decoration-thickness:.14em}
+:focus-visible{outline:3px solid var(--cold);outline-offset:4px;border-radius:.1em}
+a,button,input,select,summary{touch-action:manipulation}
+.skip{position:fixed;top:-12rem;left:1rem;z-index:100;background:white;padding:.6rem 1rem}.skip:focus{top:1rem}
+header,main,footer{width:min(1180px,92%);margin:auto}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem;padding:1.35rem 0;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:.62rem;font:600 1.22rem var(--serif)}
+header nav{display:flex;flex-wrap:wrap;column-gap:1.2rem;font-size:.91rem}
+.eyebrow{font:650 .78rem/1.4 var(--sans);letter-spacing:.115em;text-transform:uppercase;color:var(--green);margin:0 0 .8rem}
+.hero{padding:clamp(2.2rem,5vw,4.7rem) 0 1.9rem;display:grid;grid-template-columns:1fr minmax(13rem,26%);gap:1.65rem;align-items:end}
+h1,h2,h3,figure,p{margin:0}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.09;text-wrap:balance}
+h1{font-size:clamp(2.18rem,4.55vw,4.25rem);letter-spacing:-.038em;max-width:22ch}
+.question{margin-top:1rem;font:clamp(1.2rem,1.9vw,1.55rem)/1.37 var(--serif);max-width:50ch;color:var(--muted)}
+.meta{font-size:.9rem;max-width:36ch;color:var(--muted)}.meta a{display:block;width:fit-content;font-weight:650;margin-top:.65rem}
+.bridge{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:1.4rem 0;gap:1.8rem;border-block:1px solid var(--line)}
+.bridge a{position:relative;display:block;padding:.3rem .5rem .3rem 0;text-decoration:none;color:inherit}
+.bridge a:not(:last-child):after{content:"→";position:absolute;right:-1rem;top:1.4rem;color:var(--green);font-size:1.4rem}
+.bridge b{font:650 .77rem var(--sans);letter-spacing:.07em;color:var(--green)}
+.bridge strong{font:600 1.18rem var(--serif);display:block;margin:.3rem 0}.bridge a:hover strong{text-decoration:underline;text-underline-offset:.2em}
+.bridge span{font-size:.93rem;color:var(--muted);line-height:1.46;display:block}
+.read{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.16fr);gap:clamp(1.8rem,5vw,5rem);padding:2.5rem 0}
+article{min-width:0}article section{padding:1.7rem 0;border-top:1px solid var(--line)}article section:first-child{border:0;padding-top:.25rem}
+h2{font-size:clamp(1.75rem,2.6vw,2.3rem);letter-spacing:-.025em;margin-bottom:.85rem}
+h3{font-size:1.33rem;letter-spacing:-.01em}
+article p{max-width:60ch}p+p{margin-top:.77rem}
+.equation{font:1.23rem/1.45 var(--serif);padding:.76rem 1rem;background:var(--wash);margin:1rem 0;border-left:3px solid var(--green);overflow-wrap:anywhere}
+.ref{display:inline-block;font-size:.87rem;margin-top:.85rem;font-weight:600}
+details{border-top:1px solid var(--line);margin-top:1.15rem}summary{padding:1rem .1rem .5rem;cursor:pointer;color:var(--green);font-weight:600}details p{font-size:.96rem}
+.panel{min-width:0;align-self:start;padding:clamp(1rem,2.4vw,1.85rem);background:#fff;border:1px solid var(--line);border-top:4px solid var(--green);box-shadow:0 5px 25px #223a3807}
+@media(min-width:951px) and (min-height:870px){.panel{position:sticky;top:1rem}}
+.panel h2{font-size:1.7rem}.panel p,.panel label,.panel button,.panel select,figcaption{font: .935rem/1.5 var(--sans)}
+.panel p{color:var(--muted)}.controls{display:flex;flex-wrap:wrap;align-items:flex-end;gap:.85rem 1rem;margin:1rem 0}
+.controls label{flex:1 1 9rem;min-width:0;font-weight:600}.controls label>span{font-weight:600;color:var(--green);float:right}
+input,select,button{accent-color:var(--green);cursor:pointer}
+button,select{background:white;color:var(--green);border:1px solid var(--green);border-radius:.23rem;min-height:2.65rem;padding:.44rem .8rem}
+button:hover,button[aria-pressed=true]{background:var(--green);color:white}
+input[type=range]{display:block;width:100%;margin:.32rem 0 0;height:2rem}
+select{width:100%;display:block;margin-top:.3rem}
+figure{background:var(--paper);padding:.68rem .65rem .9rem;border-block:1px solid var(--line);margin:.3rem 0 1rem}
+figure svg{width:100%;display:block;height:auto}svg text{font-family:var(--sans);font-variant-numeric:tabular-nums}
+figcaption{padding:.4rem .24rem 0;color:var(--muted);font-size:.855rem}
+.measure{display:flex;flex-wrap:wrap;gap:.8rem 1.5rem;justify-content:space-between;margin:.8rem 0}
+.measure div{flex:1 1 8rem;font:500 .86rem var(--sans);color:var(--muted)}
+.measure strong{display:block;color:var(--ink);font:1.71rem/1.4 var(--serif);font-variant-numeric:tabular-nums}
+.note{border-left:3px solid var(--warm);padding-left:.85rem;font-size:.93rem;color:var(--muted)}
+.tag{font:600 .81rem var(--sans);color:var(--warm);display:inline-block;padding-bottom:.2rem}
+#connections{border-block:1px solid var(--line);padding:2rem 0;display:grid;grid-template-columns:1fr 1fr;gap:2rem}#connections h2{grid-column:1/-1;margin:0}#connections p{font-size:.96rem;margin-top:.5rem}
+footer{font-size:.84rem;color:var(--muted);padding:1.35rem 0 3rem;overflow-wrap:anywhere}
+footer details{margin-top:1rem}footer summary{padding:.75rem 0}
+code{font-size:.83rem}
+sup,sub{font-size:.72em;line-height:0}section{scroll-margin-top:1rem}
+@media(max-width:950px){.read{grid-template-columns:1fr}.panel{grid-row:1}article p{max-width:78ch}.hero{grid-template-columns:1fr}.meta{max-width:none}.meta a{display:inline-block;margin:.6rem 1.25rem 0 0}}
+@media(max-width:675px){body{font-size:16px}.bridge,#connections{grid-template-columns:1fr;gap:1rem}.bridge a{padding:0 1.1rem 0 2.1rem}.bridge b{position:absolute;left:0;top:.32rem}.bridge strong{margin:.08rem 0 .28rem}.bridge a:not(:last-child):after{content:"↓";right:auto;left:.25rem;top:1.55rem}.hero{gap:1.1rem}.read{padding:1.65rem 0 1rem}.measure strong{font-size:1.45rem}header nav{column-gap:.7rem}.controls{gap:.6rem}.controls label{flex:1 1 8.6rem}figure{padding:.25rem 0 .7rem;margin-inline:-.46rem}.panel p,.panel label,.panel button,.panel select{font-size:.94rem}}
+@media print{.skip,.controls,header nav{display:none}.hero,.read,.bridge,#connections{display:block}.panel{position:static;box-shadow:none;margin-bottom:1rem}.panel,figure,details,section{break-inside:avoid}details:not([open])>*{display:block}body{font-size:11pt;background:white}h1{font-size:27pt}.bridge a{padding:.2rem 0}.bridge a:after{display:none}svg{max-height:17rem}a{color:inherit}.ref{margin:.15rem 0}.read{padding:1rem 0}}</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the paper guide</a>
+<header>
+<a class="brand" href="../../"><svg xmlns="http://www.w3.org/2000/svg" width="36" height="33" viewBox="0 0 36 33" aria-hidden="true"><path d="M5 23L13 6 26 8 31 24 15 27 5 23M13 6L15 27 26 8" fill="none" stroke="#006350" stroke-width="1.7"/><g fill="#006350"><circle cx="5" cy="23" r="3.5"/><circle cx="13" cy="6" r="4"/><circle cx="26" cy="8" r="3"/><circle cx="31" cy="24" r="3.5"/></g><circle cx="15" cy="27" r="4.5" fill="#993e1e"/></svg>Math Brain</a>
+<nav aria-label="Guide"><a href="../../#paper/tracking-costs-distributional-chaos">Proof guide</a><a href="#model">Explore</a><a href="#idea0">Argument</a><a href="#connections">Related work</a><a href="#source">Source</a></nav>
+</header>
+<main id="content">
+<div class="hero"><div><p class="eyebrow">Dynamics and probability &nbsp; / &nbsp; Paper guide</p>
+<h1>The cost of tracking in distributionally chaotic sets</h1><p class="question">Can you copy any sequence with ever fewer errors while forcing every group of copies to agree and separate again and again?</p></div>
+<div class="meta">Yitzchak Shmalo · December 2026<br>AI-assisted preprint · 37 pages<a href="https://raw.githubusercontent.com/yspennstate/tracking-costs-distributional-chaos/530bcab7748bc5314d02d4b829c7e51bb976fb1e/tracking.pdf#page=1">Open the paper ↗</a><a href="https://github.com/yspennstate/tracking-costs-distributional-chaos/tree/530bcab7748bc5314d02d4b829c7e51bb976fb1e">View this edition on GitHub ↗</a></div></div>
+<nav class="bridge" aria-label="Three steps through the argument"><a href="#idea0"><b>01</b><strong>Set the clock</strong><span>Mark the moments when the observation budget doubles.</span></a><a href="#idea1"><b>02</b><strong>Charge for simultaneous errors</strong><span>Look at the cost of coordinating k copies.</span></a><a href="#idea2"><b>03</b><strong>Find the threshold</strong><span>Compare the error exponent with 1/k.</span></a></nav>
+<div class="read">
+<article aria-label="Explanation">
+<section id="idea0"><p class="eyebrow">Step 01</p><h2>Set the clock</h2><p>Start with a long string of symbols allowed by a mixing shift of finite type with positive entropy. A window is a stretch of consecutive symbols. Ask for two kinds of prefixes of the observation record.</p><p>Along one sequence of prefixes the copies agree in almost every window of a prescribed length. Along another, their windows are pairwise different at almost every observation. You can ask for agreement separately for every window length.</p><p>In ordinary time we observe positions 0, 1, 2, … . The observation with index 2<sup>j</sup> lands at position 2<sup>j</sup> − 1.</p><details><summary>Why can both proportions approach one?</summary><p>Each condition uses its own sequence of endpoints. A new block that dwarfs the entire past can bring one proportion close to one. A still longer block of the other kind can reverse that proportion.</p></details><a class="ref" href="https://raw.githubusercontent.com/yspennstate/tracking-costs-distributional-chaos/530bcab7748bc5314d02d4b829c7e51bb976fb1e/tracking.pdf#page=2">Read page 2 of the paper ↗</a></section><section id="idea1"><p class="eyebrow">Step 02</p><h2>Charge for simultaneous errors</h2><p>The copying rule draws one random bit stream per input. For each fixed input its chance of changing symbol <i>t</i> is eventually at most <i>e</i><sub>t</sub>. The bound decreases to zero.</p><p>Take <i>k</i> independent copies. A long episode of near agreement typically requires each to spend some of its error allowance. Independence across the copies accounts for the power <i>k</i> in the test.</p><div class="equation">∑<sub>j ≥ 0</sub> (e<sub>2<sup>j</sup> − 1</sub>)<sup>k</sup></div><p>Theorem 3.1 says the construction in ordinary time exists exactly when this series diverges.</p><details><summary>Where does independence enter?</summary><p>The necessity proof chooses independent samples of an input–output pair. It does not assume independence between successive errors within one output. The converse builds a single map that works for every tuple of distinct outputs, including exceptional choices of the random bits.</p></details><a class="ref" href="https://raw.githubusercontent.com/yspennstate/tracking-costs-distributional-chaos/530bcab7748bc5314d02d4b829c7e51bb976fb1e/tracking.pdf#page=3">Read page 3 of the paper ↗</a></section><section id="idea2"><p class="eyebrow">Step 03</p><h2>Find the threshold</h2><p>Try the decreasing allowance</p><div class="equation">e<sub>t</sub> = (1 + log<sub>2</sub>(t + 1))<sup>−α</sup>, &nbsp; α &gt; 0.</div><p>At position 2<sup>j</sup> − 1 the summand is exactly (1 + <i>j</i>)<sup>−αk</sup>. The resulting series diverges when α<i>k</i> ≤ 1. Equality gives the harmonic series.</p><p>With α = 1/2, pairs can meet the requirement. Triples cannot. Increasing α tightens the demand on the copy.</p><details><summary>A proof by grouping</summary><p>Set <i>p</i> = α<i>k</i>. Group integers <i>n</i> from 2<sup>r</sup> through 2<sup>r+1</sup> − 1. The block sum of <i>n</i><sup>−p</sup> lies between 2<sup>−p</sup>2<sup>r(1−p)</sup> and 2<sup>r(1−p)</sup>. When <i>p</i> &gt; 1 the upper bounds form a summable geometric series. Otherwise the lower bounds stay away from zero.</p></details><a class="ref" href="https://raw.githubusercontent.com/yspennstate/tracking-costs-distributional-chaos/530bcab7748bc5314d02d4b829c7e51bb976fb1e/tracking.pdf#page=4">Read page 4 of the paper ↗</a></section>
+<section><p class="eyebrow">Scope</p><h2>A special clock</h2><p class="note">This example uses every observation and a linear budget for missed observations. Changing the schedule or the budget changes the sampling times in the series. The paper also treats countably many tests with one common embedding.</p></section>
+</article>
+<aside class="panel" id="model" aria-labelledby="modeltitle">
+<p class="eyebrow">Interactive example</p><h2 id="modeltitle">Can the copies stay close?</h2>
+<p>Choose the order k and the exponent α. Each bar adds a block of terms. Watch the blocks grow, flatten or shrink as you cross the threshold.</p>
+<form id="form"><div class="controls"><label>Number of copies<select id="order"><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="6">6</option></select></label><label>Exponent α <span id="exp"></span><input id="alpha" type="range" min="1" max="12" step="1" value="6"></label></div></form>
+<p id="fallback">For k = 2 and α = 1/2 the blocks tend to log 2. Their sum diverges. Increasing the order to three makes their sum finite.</p>
+<figure><svg id="viz" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="charttext" viewBox="0 0 448 255"></svg><figcaption id="charttext">Sums of successive groups of terms from the tracking test.</figcaption></figure>
+<div aria-live="polite" aria-atomic="true">
+<div class="measure"><div>Power αk<strong id="out1"></strong></div><div>Tracking test<strong id="out2"></strong></div></div>
+<p id="interpret"></p></div>
+<div class="controls"><button id="reset" type="button">Reset example</button><button type="button" id="threshold">Set α to 1/k</button></div>
+<details><summary>How the example works</summary><p>Bar r adds n to the power −αk for n from 2ʳ to 2ʳ⁺¹ − 1. Here n equals j + 1 in the paper’s series. The vertical scale fits all ten bars and changes with the controls. The decision uses the exact comparison αk ≤ 1. A chart of ten bars alone cannot decide convergence.</p><a class="ref" href="https://raw.githubusercontent.com/yspennstate/tracking-costs-distributional-chaos/530bcab7748bc5314d02d4b829c7e51bb976fb1e/tracking.pdf#page=3">Check the argument on page 3 ↗</a></details>
+</aside>
+</div>
+<section id="connections"><h2>Read alongside</h2><div><h3><a href="../invariant-chaos-finite-orders/">Invariant chaos at every finite order</a></h3><a class="ref" href="https://raw.githubusercontent.com/yspennstate/invariant-chaos-finite-orders/1381bfa95d0c3fdddfbdd8ebc040592c47b405cd/invariant.pdf#page=2">PDF p. 2 ↗</a><p>See how different sequences of endpoints make agreement and separation both reach upper density one. Invariance adds another constraint on the chosen points.</p></div><div><h3><a href="../distinct-windows-prescribed-distances/">Distinct windows at prescribed distances</a></h3><a class="ref" href="https://raw.githubusercontent.com/yspennstate/distinct-windows-prescribed-distances/e02571514835f94b08c178eb154a4e3a38ca1ef9/windows.pdf#page=2">PDF p. 2 ↗</a><p>The tracking theorem asks how many symbols make different copies distinguishable. The window paper looks at repeated windows in one word at specified offsets.</p></div></section>
+</main>
+<footer id="source">
+<p><a href="../../library/tracking-costs-distributional-chaos.html">Paper and editions</a> · <a href="../../#guides">More guides</a> · <a href="../../#ideas">Network of ideas</a></p>
+<p>This guide explains a research preprint. Its examples are independent illustrations. The author’s PDF is unchanged. The controls run on this device.</p>
+<details><summary>Source and edition</summary>
+<p><a href="https://github.com/yspennstate/tracking-costs-distributional-chaos/tree/530bcab7748bc5314d02d4b829c7e51bb976fb1e">The cost of tracking in distributionally chaotic sets</a> · Yitzchak Shmalo, December 2026. Page references use the PDF page count. If the browser downloads the file, open the indicated page in a PDF reader.</p>
+<p>Git revision <code>530bcab7748bc5314d02d4b829c7e51bb976fb1e</code><br>File <code>tracking.pdf</code><br>SHA-256 <code>9ab30e2f50d46bc8970e31086ad63469010c0fa65839a08a44624ed902e697cd</code></p>
+</details>
+</footer>
+<script>"use strict";
+(function(){
+const by=id=>document.getElementById(id);
+const f=(id,value)=>{by(id).textContent=String(value)};
+const val=id=>Number(by(id).value);
+const ns="http://www.w3.org/2000/svg";
+const ink="#152e34", green="#006350",warm="#993e1e",cold="#224e89",muted="#496268",paper="#fbfaf5",guide="#cad4ce",pale="#d2e8db";
+function put(tag,props,txt){
+ const n=document.createElementNS(ns,tag);
+ for(const [k,v] of Object.entries(props))n.setAttribute(k,String(v));
+ if(txt!==undefined)n.textContent=String(txt);
+ by("viz").appendChild(n);
+ return n
+}
+function clear(){by("viz").replaceChildren()}
+function label(x,y,t,anchor="start",size=15,color=ink,bold=500){
+ return put("text",{x,y,"text-anchor":anchor,"font-size":size,"font-weight":bold,fill:color},t)
+}
+function line(x1,y1,x2,y2,stroke=guide,w=1,d="none"){
+ return put("line",{x1,y1,x2,y2,stroke,"stroke-width":w,"stroke-dasharray":d,"stroke-linecap":"round"})
+}
+function rect(x,y,width,height,fill,r=3,stroke="none"){return put("rect",{x,y,width,height,fill,rx:r,stroke})}
+function dot(cx,cy,r,fill,stroke="none"){return put("circle",{cx,cy,r,fill,stroke})}
+function curve(points,stroke=green,w=2.4){return put("polyline",{points:points.map(a=>a.join(",")).join(" "),fill:"none",stroke,"stroke-width":w,"stroke-linejoin":"round"})}
+function gcd(a,b){while(b){let c=a%b;a=b;b=c}return a}
+function fraction(a,b){let v=gcd(Math.abs(a),b);return String(a/v)+(b===v?"":"/"+b/v)}
+function addOptions(id,opts){
+ for(const [k,v]of opts){
+ const op=document.createElement("option");op.value=String(k);op.textContent=v;by(id).appendChild(op)
+ }
+}
+function paintChart(){
+ clear();
+ render();
+ by("viz").setAttribute("aria-label",by("charttext").textContent)
+}
+function run(){
+ by("form").addEventListener("submit",e=>e.preventDefault());
+ by("form").addEventListener("input",paintChart);
+ by("form").addEventListener("change",paintChart);
+ by("reset").addEventListener("click",()=>{by("form").reset();paintChart()});
+ paintChart();
+ by("fallback").hidden=true
+}
+function render(){
+ const a=val("alpha"),k=val("order"),power=a*k,p=power/12;
+ const ok=power<=12,data=[];
+ for(let r=0;r<=9;r++){
+   let sum=0;
+   for(let n=2**r;n<2**(r+1);n++)sum+=n**(-p);
+   data.push(sum)
+ }
+ const m=Math.max(...data),col=ok?(power===12?cold:green):warm;
+ label(9,22,"Sum of each group", "start",16,ink,650);
+ label(438,22,"p = "+fraction(power,12),"end",15,col,700);
+ for(let j=0;j<=2;j++){
+    const y=196-j*73;
+    line(53,y,439,y);
+    label(47,y+5,(m*j/2).toFixed(m<10?2:1),"end",13,muted)
+ }
+ data.forEach((v,i)=>{
+    const x=63+i*38,h=146*v/m;
+    rect(x,196-h,26,h,col,Math.min(2,h/2));
+    label(x+13,216,i,"middle",14,muted)
+ });
+ label(248,244,"Group r", "middle",14,ink,600);
+ f("exp",fraction(a,12));
+ by("alpha").setAttribute("aria-valuetext",fraction(a,12));
+ f("out1",fraction(power,12));f("out2",ok?"Possible":"Impossible");
+ f("interpret",power===12?"At equality the block sums approach log 2. The harmonic series diverges.":ok?"Each new group eventually costs more. There is enough allowance for the construction.":"The groups have a summable upper bound. The allowance shrinks too quickly for this order.");
+ f("charttext","For "+k+" copies and α = "+fraction(a,12)+", the sum in group 0 is 1. Group 9 contributes "+data[9].toPrecision(4)+". The scale reaches "+m.toPrecision(4)+".")
+}
+by("threshold").addEventListener("click",()=>{by("alpha").value=String(12/val("order"));paintChart()});
+run();
+})();</script>
+</body>
+</html>

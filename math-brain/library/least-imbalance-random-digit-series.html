@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Least imbalance for random digit series · Math Brain</title>
+<meta name="description" content="How close to a constant can an average stay when each random variable must retain its own distribution? For three fair digit series, the preprint gives a formula for the smallest mean…">
+<link rel="canonical" href="https://yspennstate.github.io/math-brain/library/least-imbalance-random-digit-series.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Least imbalance for random digit series">
+<meta property="og:description" content="How close to a constant can an average stay when each random variable must retain its own distribution? For three fair digit series, the preprint gives a formula for the smallest mean…">
+<meta property="og:url" content="https://yspennstate.github.io/math-brain/library/least-imbalance-random-digit-series.html">
+<link rel="icon" href="/math-brain/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/math-brain/atlas.css">
+<link rel="stylesheet" href="/math-brain/library.css">
+</head>
+<body class="shelf">
+<a class="skip" href="#work">Skip to content</a>
+<header class="bar"><div class="wrap">
+<a class="brand" href="/math-brain/"><img alt="" src="/math-brain/mark.svg" width="46" height="46">Math Brain</a>
+<nav aria-label="Primary"><a href="/math-brain/library/" aria-current="page" class="active">Library</a><a href="/math-brain/">Atlas</a><a href="/math-brain/#ideas">Ideas</a><a href="/math-brain/#guides">Proof guides</a></nav>
+<div class="links"><a class="button compact" href="/math-brain/#collaborate">Collaborate</a></div>
+</div></header>
+<main id="work" class="wrap section" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumbs"><a href="/math-brain/library/">Library</a><span class="sep">/</span><a href="/math-brain/library/subjects/probability.html">Probability</a></nav>
+<article>
+<div class="entry-head">
+<p class="meta">AI-assisted preprint pending human review · December 2026</p>
+<h1>Least imbalance for random digit series</h1><p class="authors">Yitzchak Shmalo</p>
+</div>
+<div class="entry-tools">
+<div class="chips"><a href="/math-brain/#topic/Mixability" class="chip">Mixability</a><a href="/math-brain/#topic/Dependence" class="chip">Dependence</a><a href="/math-brain/#topic/Bernoulli%20convolutions" class="chip">Bernoulli convolutions</a><a href="/math-brain/#topic/Cantor%20sets" class="chip">Cantor sets</a></div>
+<div class="actions"><a href="/math-brain/#paper/least-imbalance-random-digit-series" class="button">Interactive proof guide</a><a href="https://raw.githubusercontent.com/yspennstate/least-imbalance-random-digit-series/9ac7542d4a91fb2837130433ee45ee407405eff6/imbalance.pdf" class="button primary">Read PDF</a></div>
+</div>
+
+<section class="shelf-section shelf-overview"><h2>Overview</h2><p class="paper-overview" dir="auto">How close to a constant can an average stay when each random variable must retain its own distribution? For three fair digit series, the preprint gives a formula for the smallest mean absolute deviation over a range of bases. A finite list of weighted digit patterns supplies a certificate.</p></section>
+<section class="shelf-section paper-guide">
+<h2>How far must the average of three Cantor variables wander from one half?</h2>
+<p>Pair a number with its reflection about ½. Their sum is exactly 1. Adding a third row changes the problem, because there is no partner left for it. The preprint asks how well all three rows can cooperate.</p>
+<p><a href="/math-brain/walks/least-imbalance-random-digit-series/">Inspect the twenty weighted triples in the certificate</a></p>
+<ol><li id="step-1"><h3>Keep the row laws</h3>
+<p>A fair bit in position j contributes either 0 or (b − 1)/bʲ. The bits within each row are independent. Across rows you can choose any dependence that preserves those laws. The objective is the expected absolute distance of their average from ½.</p>
+<div class="actions"><a href="https://raw.githubusercontent.com/yspennstate/least-imbalance-random-digit-series/9ac7542d4a91fb2837130433ee45ee407405eff6/imbalance.pdf#page=1">Equation (1) · PDF p. 1</a> <a href="/math-brain/#paper/least-imbalance-random-digit-series?step=1">Interactive step 1</a>
+</div>
+</li>
+<li id="step-2"><h3>Try one reflected pair</h3>
+<p>Flipping every bit gives a variable with the same law and value 1 − X. That pair sums to one. A third variable Y leaves a deviation |Y − ½|/3. At base three its expectation is 1/9, because conditioning on the first digit gives means 1/6 and 5/6 on opposite sides of ½.</p>
+<div class="actions"><a href="https://raw.githubusercontent.com/yspennstate/least-imbalance-random-digit-series/9ac7542d4a91fb2837130433ee45ee407405eff6/imbalance.pdf#page=2">Reflection and the target value · PDF p. 2</a> <a href="/math-brain/#paper/least-imbalance-random-digit-series?step=2">Interactive step 2</a>
+</div>
+</li>
+<li id="step-3"><h3>Split by the first bit</h3>
+<p>The lower bound uses the number of ones in the first column. The next digits can help most when low tail values follow high first columns. Sorting tails by their ranks gives a bound on how much compensation any coupling can achieve.</p>
+<div class="actions"><a href="https://raw.githubusercontent.com/yspennstate/least-imbalance-random-digit-series/9ac7542d4a91fb2837130433ee45ee407405eff6/imbalance.pdf#page=4">Proof of Proposition 2.2 · PDF p. 4</a> <a href="/math-brain/#paper/least-imbalance-random-digit-series?step=3">Interactive step 3</a>
+</div>
+</li>
+<li id="step-4"><h3>Coordinate the tails</h3>
+<p>In the high case, two rows start with 1. The sum is [2(b − 1) + T₁ + T₂ + T₃]/b, with each rescaled tail between 0 and 1. To keep this sum at least 3/2 the tails must total at least (4 − b)/2. Reflect the high case to get the low case.</p>
+<div class="actions"><a href="https://raw.githubusercontent.com/yspennstate/least-imbalance-random-digit-series/9ac7542d4a91fb2837130433ee45ee407405eff6/imbalance.pdf#page=7">Condition (15) · PDF p. 7</a> <a href="/math-brain/#paper/least-imbalance-random-digit-series?step=4">Interactive step 4</a>
+</div>
+</li>
+<li id="step-5"><h3>Check the finite list</h3>
+<p>The paper lists twenty triples with integer weights totaling 32. Each entry fixes five bits of a rank. These prefixes suffice to bound the tails from below, since later digits contribute nonnegative amounts. At b = 8/3 and above, a polynomial inequality checks the required bound for every triple.</p>
+<div class="actions"><a href="https://raw.githubusercontent.com/yspennstate/least-imbalance-random-digit-series/9ac7542d4a91fb2837130433ee45ee407405eff6/imbalance.pdf#page=10">Proposition 4.2 · PDF p. 10</a> <a href="/math-brain/#paper/least-imbalance-random-digit-series?step=5">Interactive step 5</a>
+</div>
+</li></ol>
+<h3><a href="https://raw.githubusercontent.com/yspennstate/least-imbalance-random-digit-series/9ac7542d4a91fb2837130433ee45ee407405eff6/imbalance.pdf#page=10">Proposition 4.2 · Three fair digit series</a></h3><p>For b ≥ 8/3 the preprint gives the least expected absolute deviation of the average as (b − 1)(2b − 5) / [6b(2b − 1)]. The corresponding value for the sum is three times as large.</p><p>At b = 3, the claimed minimum is 1/45 for the average, compared with 1/9 for the reflected pair and remaining row. The proposition extends equation (5) on page 2 down to base 8/3.</p>
+<p class="scope">This AI-assisted preprint is pending human review. The examples compare three fair rows within the stated range. They do not establish optimality or address other digit biases.</p>
+</section>
+<section class="shelf-section editions">
+<h2>Sources and versions</h2>
+<div class="actions"><a href="https://github.com/yspennstate/least-imbalance-random-digit-series/blob/9ac7542d4a91fb2837130433ee45ee407405eff6/imbalance.pdf">GitHub preprint</a></div>
+
+
+</section>
+<section class="shelf-section"><div class="heading-row"><h2>Connected papers</h2><a href="/math-brain/#connect?from=least-imbalance-random-digit-series" class="button compact">Find a path</a></div>
+<ul class="shelf-list related-list">
+<li><div><a href="/math-brain/library/cantor-families-variation.html">Continuity in variation and Cantor families of measures</a><p>Shared topic · Dependence · Cantor sets</p></div></li>
+<li><div><a href="/math-brain/library/z25234321.html">Absolute continuity of Bernoulli convolutions and pointwise limits for prefix counts</a><p>Shared topic · Bernoulli convolutions</p></div></li>
+<li><div><a href="/math-brain/library/z25164661.html">A continuum-wise hyperbolic homeomorphism with a Cantor set of fixed points</a><p>Shared topic · Cantor sets</p></div></li>
+<li><div><a href="/math-brain/library/z24147448.html">The binary and ternary harmonic measures of the Cantor set are mutually singular</a><p>Shared topic · Cantor sets</p></div></li>
+<li><div><a href="/math-brain/library/tracking-costs-distributional-chaos.html">The cost of tracking in distributionally chaotic sets</a><p>Shared topic · Dependence</p></div></li>
+<li><div><a href="/math-brain/library/z24987587.html">A binary stationary process that is rho-mixing and bilaterally deterministic</a><p>Shared topic · Dependence</p></div></li></ul>
+</section>
+<p class="shelf-note">Connections follow shared topics. Open the source record to check the exact version before citing it.</p>
+</article>
+</main>
+<footer class="wrap"><a class="brand" href="/math-brain/"><img alt="" src="/math-brain/mark.svg" width="30" height="30">Math Brain</a>
+<a href="/math-brain/library/">Paper library</a><a href="/">Yitzchak Shmalo</a><a href="/research.html">Academic bibliography</a>
+<a href="https://github.com/yspennstate">GitHub</a><a href="/math-brain/#about">About the atlas</a></footer>
+</body>
+</html>

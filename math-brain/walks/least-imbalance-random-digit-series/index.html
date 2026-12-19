@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-y3NCDh4PzYu5oRkg+QX+a9+Bi5cq3czOdWpWChWKd1I='; style-src 'sha256-MM77NbtB7zImWw2Wwskii8mut/JcXphJVRDfaqqHVtQ='; object-src 'none'; base-uri 'none'; connect-src 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'">
+<link rel="canonical" href="https://yspennstate.github.io/math-brain/walks/least-imbalance-random-digit-series/">
+<title>Least imbalance for random digit series · Math Brain</title>
+<meta name="description" content="How close can three random numbers stay to an average of one half if you get to choose how they depend on each other?">
+<style>*{box-sizing:border-box}
+:root{--ink:#152e34;--muted:#496268;--paper:#fbfaf5;--wash:#eeeee6;--line:#cad4ce;--green:#006350;--warm:#993e1e;--cold:#224e89;--serif:Georgia,"Times New Roman",serif;--sans:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.56 var(--sans);text-rendering:optimizeLegibility}
+a{color:var(--green);text-decoration-thickness:.07em;text-underline-offset:.23em}a:hover{text-decoration-thickness:.14em}
+:focus-visible{outline:3px solid var(--cold);outline-offset:4px;border-radius:.1em}
+a,button,input,select,summary{touch-action:manipulation}
+.skip{position:fixed;top:-12rem;left:1rem;z-index:100;background:white;padding:.6rem 1rem}.skip:focus{top:1rem}
+header,main,footer{width:min(1180px,92%);margin:auto}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem;padding:1.35rem 0;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:.62rem;font:600 1.22rem var(--serif)}
+header nav{display:flex;flex-wrap:wrap;column-gap:1.2rem;font-size:.91rem}
+.eyebrow{font:650 .78rem/1.4 var(--sans);letter-spacing:.115em;text-transform:uppercase;color:var(--green);margin:0 0 .8rem}
+.hero{padding:clamp(2.2rem,5vw,4.7rem) 0 1.9rem;display:grid;grid-template-columns:1fr minmax(13rem,26%);gap:1.65rem;align-items:end}
+h1,h2,h3,figure,p{margin:0}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.09;text-wrap:balance}
+h1{font-size:clamp(2.18rem,4.55vw,4.25rem);letter-spacing:-.038em;max-width:22ch}
+.question{margin-top:1rem;font:clamp(1.2rem,1.9vw,1.55rem)/1.37 var(--serif);max-width:50ch;color:var(--muted)}
+.meta{font-size:.9rem;max-width:36ch;color:var(--muted)}.meta a{display:block;width:fit-content;font-weight:650;margin-top:.65rem}
+.bridge{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:1.4rem 0;gap:1.8rem;border-block:1px solid var(--line)}
+.bridge a{position:relative;display:block;padding:.3rem .5rem .3rem 0;text-decoration:none;color:inherit}
+.bridge a:not(:last-child):after{content:"→";position:absolute;right:-1rem;top:1.4rem;color:var(--green);font-size:1.4rem}
+.bridge b{font:650 .77rem var(--sans);letter-spacing:.07em;color:var(--green)}
+.bridge strong{font:600 1.18rem var(--serif);display:block;margin:.3rem 0}.bridge a:hover strong{text-decoration:underline;text-underline-offset:.2em}
+.bridge span{font-size:.93rem;color:var(--muted);line-height:1.46;display:block}
+.read{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.16fr);gap:clamp(1.8rem,5vw,5rem);padding:2.5rem 0}
+article{min-width:0}article section{padding:1.7rem 0;border-top:1px solid var(--line)}article section:first-child{border:0;padding-top:.25rem}
+h2{font-size:clamp(1.75rem,2.6vw,2.3rem);letter-spacing:-.025em;margin-bottom:.85rem}
+h3{font-size:1.33rem;letter-spacing:-.01em}
+article p{max-width:60ch}p+p{margin-top:.77rem}
+.equation{font:1.23rem/1.45 var(--serif);padding:.76rem 1rem;background:var(--wash);margin:1rem 0;border-left:3px solid var(--green);overflow-wrap:anywhere}
+.ref{display:inline-block;font-size:.87rem;margin-top:.85rem;font-weight:600}
+details{border-top:1px solid var(--line);margin-top:1.15rem}summary{padding:1rem .1rem .5rem;cursor:pointer;color:var(--green);font-weight:600}details p{font-size:.96rem}
+.panel{min-width:0;align-self:start;padding:clamp(1rem,2.4vw,1.85rem);background:#fff;border:1px solid var(--line);border-top:4px solid var(--green);box-shadow:0 5px 25px #223a3807}
+@media(min-width:951px) and (min-height:870px){.panel{position:sticky;top:1rem}}
+.panel h2{font-size:1.7rem}.panel p,.panel label,.panel button,.panel select,figcaption{font: .935rem/1.5 var(--sans)}
+.panel p{color:var(--muted)}.controls{display:flex;flex-wrap:wrap;align-items:flex-end;gap:.85rem 1rem;margin:1rem 0}
+.controls label{flex:1 1 9rem;min-width:0;font-weight:600}.controls label>span{font-weight:600;color:var(--green);float:right}
+input,select,button{accent-color:var(--green);cursor:pointer}
+button,select{background:white;color:var(--green);border:1px solid var(--green);border-radius:.23rem;min-height:2.65rem;padding:.44rem .8rem}
+button:hover,button[aria-pressed=true]{background:var(--green);color:white}
+input[type=range]{display:block;width:100%;margin:.32rem 0 0;height:2rem}
+select{width:100%;display:block;margin-top:.3rem}
+figure{background:var(--paper);padding:.68rem .65rem .9rem;border-block:1px solid var(--line);margin:.3rem 0 1rem}
+figure svg{width:100%;display:block;height:auto}svg text{font-family:var(--sans);font-variant-numeric:tabular-nums}
+figcaption{padding:.4rem .24rem 0;color:var(--muted);font-size:.855rem}
+.measure{display:flex;flex-wrap:wrap;gap:.8rem 1.5rem;justify-content:space-between;margin:.8rem 0}
+.measure div{flex:1 1 8rem;font:500 .86rem var(--sans);color:var(--muted)}
+.measure strong{display:block;color:var(--ink);font:1.71rem/1.4 var(--serif);font-variant-numeric:tabular-nums}
+.note{border-left:3px solid var(--warm);padding-left:.85rem;font-size:.93rem;color:var(--muted)}
+.tag{font:600 .81rem var(--sans);color:var(--warm);display:inline-block;padding-bottom:.2rem}
+#connections{border-block:1px solid var(--line);padding:2rem 0;display:grid;grid-template-columns:1fr 1fr;gap:2rem}#connections h2{grid-column:1/-1;margin:0}#connections p{font-size:.96rem;margin-top:.5rem}
+footer{font-size:.84rem;color:var(--muted);padding:1.35rem 0 3rem;overflow-wrap:anywhere}
+footer details{margin-top:1rem}footer summary{padding:.75rem 0}
+code{font-size:.83rem}
+sup,sub{font-size:.72em;line-height:0}section{scroll-margin-top:1rem}
+@media(max-width:950px){.read{grid-template-columns:1fr}.panel{grid-row:1}article p{max-width:78ch}.hero{grid-template-columns:1fr}.meta{max-width:none}.meta a{display:inline-block;margin:.6rem 1.25rem 0 0}}
+@media(max-width:675px){body{font-size:16px}.bridge,#connections{grid-template-columns:1fr;gap:1rem}.bridge a{padding:0 1.1rem 0 2.1rem}.bridge b{position:absolute;left:0;top:.32rem}.bridge strong{margin:.08rem 0 .28rem}.bridge a:not(:last-child):after{content:"↓";right:auto;left:.25rem;top:1.55rem}.hero{gap:1.1rem}.read{padding:1.65rem 0 1rem}.measure strong{font-size:1.45rem}header nav{column-gap:.7rem}.controls{gap:.6rem}.controls label{flex:1 1 8.6rem}figure{padding:.25rem 0 .7rem;margin-inline:-.46rem}.panel p,.panel label,.panel button,.panel select{font-size:.94rem}}
+@media print{.skip,.controls,header nav{display:none}.hero,.read,.bridge,#connections{display:block}.panel{position:static;box-shadow:none;margin-bottom:1rem}.panel,figure,details,section{break-inside:avoid}details:not([open])>*{display:block}body{font-size:11pt;background:white}h1{font-size:27pt}.bridge a{padding:.2rem 0}.bridge a:after{display:none}svg{max-height:17rem}a{color:inherit}.ref{margin:.15rem 0}.read{padding:1rem 0}}</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the paper guide</a>
+<header>
+<a class="brand" href="../../"><svg xmlns="http://www.w3.org/2000/svg" width="36" height="33" viewBox="0 0 36 33" aria-hidden="true"><path d="M5 23L13 6 26 8 31 24 15 27 5 23M13 6L15 27 26 8" fill="none" stroke="#006350" stroke-width="1.7"/><g fill="#006350"><circle cx="5" cy="23" r="3.5"/><circle cx="13" cy="6" r="4"/><circle cx="26" cy="8" r="3"/><circle cx="31" cy="24" r="3.5"/></g><circle cx="15" cy="27" r="4.5" fill="#993e1e"/></svg>Math Brain</a>
+<nav aria-label="Guide"><a href="../../#paper/least-imbalance-random-digit-series">Proof guide</a><a href="#model">Explore</a><a href="#idea0">Argument</a><a href="#connections">Related work</a><a href="#source">Source</a></nav>
+</header>
+<main id="content">
+<div class="hero"><div><p class="eyebrow">Probability and coupling &nbsp; / &nbsp; Paper guide</p>
+<h1>Least imbalance for random digit series</h1><p class="question">How close can three random numbers stay to an average of one half if you get to choose how they depend on each other?</p></div>
+<div class="meta">Yitzchak Shmalo · December 2026<br>AI-assisted preprint pending human review · 20 pages<a href="https://raw.githubusercontent.com/yspennstate/least-imbalance-random-digit-series/9ac7542d4a91fb2837130433ee45ee407405eff6/imbalance.pdf#page=1">Open the paper ↗</a><a href="https://github.com/yspennstate/least-imbalance-random-digit-series/tree/9ac7542d4a91fb2837130433ee45ee407405eff6">View this edition on GitHub ↗</a></div></div>
+<nav class="bridge" aria-label="Three steps through the argument"><a href="#idea0"><b>01</b><strong>Choose the dependence</strong><span>Keep each row’s law fixed. Only the links between rows can change.</span></a><a href="#idea1"><b>02</b><strong>Split at the first digit</strong><span>A large first column should be followed by small tails.</span></a><a href="#idea2"><b>03</b><strong>Check twenty triples</strong><span>Five digits per tail certify the correct side of the target.</span></a></nav>
+<div class="read">
+<article aria-label="Explanation">
+<section id="idea0"><p class="eyebrow">Step 01</p><h2>Choose the dependence</h2><p>Write each observation as an infinite row of independent fair bits. A 1 in column <i>j</i> contributes (b − 1)b<sup>−j</sup>. At base three the row gives a random point in the Cantor set.</p><p>You may coordinate the rows. With two copies, flip every bit in the second row. The two numbers add to one every time. A third row spoils this easy pairing.</p><div class="equation">D<sub>3</sub> = min E |(X<sub>1</sub> + X<sub>2</sub> + X<sub>3</sub>)/3 − 1/2|</div><details><summary>Why can’t the three rows balance at base three?</summary><p>Theorem 1.1 treats even biased bits. When 2 ≤ n ≤ b, there is a constant sum exactly when <i>np</i> is an integer. For three fair copies at b = 3 the target count of ones is 3/2. For b below three this particular theorem stops applying at n = 3.</p></details><a class="ref" href="https://raw.githubusercontent.com/yspennstate/least-imbalance-random-digit-series/9ac7542d4a91fb2837130433ee45ee407405eff6/imbalance.pdf#page=1">Read page 1 of the paper ↗</a></section><section id="idea1"><p class="eyebrow">Step 02</p><h2>Split at the first digit</h2><p>In the high case two rows start with a 1. Call the remaining numbers T<sub>1</sub>, T<sub>2</sub>, T<sub>3</sub>, each rescaled back to the unit interval. The sum of the original rows then equals [2(b − 1) + ΣT<sub>i</sub>]/b.</p><p>The high case must remain on the high side of 3/2. This requires ΣT<sub>i</sub> ≥ (4 − b)/2. Reflect all bits to obtain the low case. Tail ranks control the individual distributions in both cases.</p><details><summary>Why split ranks differently?</summary><p>Given a high column, a row beginning with one receives a rank uniform on [0, 2/3]. A row beginning with zero receives one on [0, 1/3]. Swapping the first two positions randomly and then reflecting the entire construction supplies the complementary ranks. Randomizing which row starts with zero restores the symmetry of the three rows.</p></details><a class="ref" href="https://raw.githubusercontent.com/yspennstate/least-imbalance-random-digit-series/9ac7542d4a91fb2837130433ee45ee407405eff6/imbalance.pdf#page=7">Read page 7 of the paper ↗</a></section><section id="idea2"><p class="eyebrow">Step 03</p><h2>Check twenty triples</h2><p>Proposition 4.2 gives a weighted list of twenty triples. Each integer specifies a five-bit prefix of a tail rank. Every later bit makes a nonnegative contribution, so these five digits alone can certify the lower bound.</p><div class="equation">D<sub>3</sub> = (b − 1)(2b − 5) / [6b(2b − 1)]</div><p>For b ≥ 8/3 the construction attains the paper’s lower bound. Set b = 3 to obtain 1/45 for the average. The deviation of the <em>sum</em> is three times as large, 1/15.</p><details><summary>How do twenty checks cover every real base in this range?</summary><p>After the denominator is cleared, the inequality for each triple is polynomial in b. The paper expands at b = 8/3 and checks that every coefficient is positive. The entire half-line follows. The slider samples only a short part of that half-line.</p></details><a class="ref" href="https://raw.githubusercontent.com/yspennstate/least-imbalance-random-digit-series/9ac7542d4a91fb2837130433ee45ee407405eff6/imbalance.pdf#page=10">Read page 10 of the paper ↗</a></section>
+<section><p class="eyebrow">Scope</p><h2>Where the formula applies</h2><p class="note">This calculation concerns three fair rows. It makes no prediction below b = 8/3. With biased digits or another number of rows, the optimal coupling can be different.</p></section>
+</article>
+<aside class="panel" id="model" aria-labelledby="modeltitle">
+<p class="eyebrow">Interactive example</p><h2 id="modeltitle">Build a tail certificate</h2>
+<p>Move the base or choose a row of the certificate. A filled square contributes one bit. Watch the lower bound from all three tails cross the required level.</p>
+<form id="form"><div class="controls"><label>Base b <span id="bval"></span><input id="b" type="range" min="80" max="150" value="90" step="1"></label><label>Triple and weight<select id="triple"></select></label></div></form>
+<p id="fallback">At base 3 the optimal deviation of the average is 1/45. At base 8/3 it is 5/624.</p>
+<figure><svg id="viz" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="charttext" viewBox="0 0 448 243"></svg><figcaption id="charttext">Five binary places from three rows and the combined lower bound.</figcaption></figure>
+<div aria-live="polite" aria-atomic="true">
+<div class="measure"><div>Least deviation D₃<strong id="out1"></strong></div><div>Margin above threshold<strong id="out2"></strong></div></div>
+<p id="interpret"></p></div>
+<div class="controls"><button id="reset" type="button">Reset example</button><button id="tight" type="button">Find the tightest triple</button></div>
+<details><summary>How the example works</summary><p>The base moves in steps of 1/30. Write each rank interval index as five bits, leading zeroes included. Add the weighted digits with weights (b − 1)/bʲ across all three rows. Subtract (4 − b)/2 for the margin. The list has total weight 32. This margin belongs to a proof inequality. It differs from the optimal mean deviation.</p><a class="ref" href="https://raw.githubusercontent.com/yspennstate/least-imbalance-random-digit-series/9ac7542d4a91fb2837130433ee45ee407405eff6/imbalance.pdf#page=10">Check the argument on page 10 ↗</a></details>
+</aside>
+</div>
+<section id="connections"><h2>Read alongside</h2><div><h3><a href="../cantor-families-variation/">Continuity in variation and Cantor families of measures</a></h3><a class="ref" href="https://raw.githubusercontent.com/yspennstate/cantor-families-variation/24b9d3c274c24b6972ad488f9d0ffd5e5e6a8347/cantor.pdf#page=4">PDF p. 4 ↗</a><p>Both papers preserve distributions by coordinating how mass is split. Compare the disjoint supports of measures there with the ranks of dependent rows here.</p></div><div><h3><a href="../distinct-windows-prescribed-distances/">Distinct windows at prescribed distances</a></h3><a class="ref" href="https://raw.githubusercontent.com/yspennstate/distinct-windows-prescribed-distances/e02571514835f94b08c178eb154a4e3a38ca1ef9/windows.pdf#page=2">PDF p. 2 ↗</a><p>The triple test uses a five-bit prefix to certify an inequality. The window paper asks how many symbols it takes to distinguish two starting points.</p></div></section>
+</main>
+<footer id="source">
+<p><a href="../../library/least-imbalance-random-digit-series.html">Paper and editions</a> · <a href="../../#guides">More guides</a> · <a href="../../#ideas">Network of ideas</a></p>
+<p>This guide explains a research preprint. Its examples are independent illustrations. The author’s PDF is unchanged. The controls run on this device.</p>
+<details><summary>Source and edition</summary>
+<p><a href="https://github.com/yspennstate/least-imbalance-random-digit-series/tree/9ac7542d4a91fb2837130433ee45ee407405eff6">Least imbalance for random digit series</a> · Yitzchak Shmalo, December 2026. Page references use the PDF page count. If the browser downloads the file, open the indicated page in a PDF reader.</p>
+<p>Git revision <code>9ac7542d4a91fb2837130433ee45ee407405eff6</code><br>File <code>imbalance.pdf</code><br>SHA-256 <code>6602c3e237ab25ec7b4bb29481e09436cc448420057f10f562fed7ce2f5762f9</code></p>
+</details>
+</footer>
+<script>"use strict";
+(function(){
+const by=id=>document.getElementById(id);
+const f=(id,value)=>{by(id).textContent=String(value)};
+const val=id=>Number(by(id).value);
+const ns="http://www.w3.org/2000/svg";
+const ink="#152e34", green="#006350",warm="#993e1e",cold="#224e89",muted="#496268",paper="#fbfaf5",guide="#cad4ce",pale="#d2e8db";
+function put(tag,props,txt){
+ const n=document.createElementNS(ns,tag);
+ for(const [k,v] of Object.entries(props))n.setAttribute(k,String(v));
+ if(txt!==undefined)n.textContent=String(txt);
+ by("viz").appendChild(n);
+ return n
+}
+function clear(){by("viz").replaceChildren()}
+function label(x,y,t,anchor="start",size=15,color=ink,bold=500){
+ return put("text",{x,y,"text-anchor":anchor,"font-size":size,"font-weight":bold,fill:color},t)
+}
+function line(x1,y1,x2,y2,stroke=guide,w=1,d="none"){
+ return put("line",{x1,y1,x2,y2,stroke,"stroke-width":w,"stroke-dasharray":d,"stroke-linecap":"round"})
+}
+function rect(x,y,width,height,fill,r=3,stroke="none"){return put("rect",{x,y,width,height,fill,rx:r,stroke})}
+function dot(cx,cy,r,fill,stroke="none"){return put("circle",{cx,cy,r,fill,stroke})}
+function curve(points,stroke=green,w=2.4){return put("polyline",{points:points.map(a=>a.join(",")).join(" "),fill:"none",stroke,"stroke-width":w,"stroke-linejoin":"round"})}
+function gcd(a,b){while(b){let c=a%b;a=b;b=c}return a}
+function fraction(a,b){let v=gcd(Math.abs(a),b);return String(a/v)+(b===v?"":"/"+b/v)}
+function addOptions(id,opts){
+ for(const [k,v]of opts){
+ const op=document.createElement("option");op.value=String(k);op.textContent=v;by(id).appendChild(op)
+ }
+}
+function paintChart(){
+ clear();
+ render();
+ by("viz").setAttribute("aria-label",by("charttext").textContent)
+}
+function run(){
+ by("form").addEventListener("submit",e=>e.preventDefault());
+ by("form").addEventListener("input",paintChart);
+ by("form").addEventListener("change",paintChart);
+ by("reset").addEventListener("click",()=>{by("form").reset();paintChart()});
+ paintChart();
+ by("fallback").hidden=true
+}
+const triples=[[0,18,2,2],[0,19,1,1],[1,17,4,2],[1,19,2,1],[2,20,0,2],[2,20,1,1],[3,16,3,3],[4,17,4,1],[4,18,0,1],[4,19,5,1],[5,12,9,2],[5,13,9,1],[6,15,8,3],[7,10,10,2],[7,21,1,1],[8,12,6,1],[8,13,5,2],[9,14,7,3],[10,11,6,1],[11,11,6,1]];
+addOptions("triple",triples.map((v,i)=>[i,v.slice(0,3).join(" · ")+"   ("+v[3]+"/32)"]));
+const bits=n=>n.toString(2).padStart(5,"0").split("").map(Number);
+function tail(n,b){return bits(n).reduce((s,k,j)=>s+(b-1)*k/b**(j+1),0)}
+function cost(row,b){return row.slice(0,3).reduce((s,n)=>s+tail(n,b),0)}
+by("tight").addEventListener("click",()=>{
+ const b=val("b")/30;
+ const vals=triples.map(t=>cost(t,b));
+ by("triple").value=String(vals.indexOf(Math.min(...vals)));
+ paintChart()
+});
+function render(){
+ const z=val("b"), b=z/30, row=triples[val("triple")],t=(4-b)/2, bound=cost(row,b);
+ f("bval",fraction(z,30));
+ label(16,21,"Index","start",14,muted);
+ label(180,21,"Tail prefix","middle",14,muted);
+ label(425,21,"Contribution","end",14,muted);
+ row.slice(0,3).forEach((n,k)=>{
+  const y=50+39*k;
+  label(36,y+5,n,"middle",17,ink,600);
+  bits(n).forEach((bit,j)=>{
+   const x=87+j*46;
+   rect(x-18,y-15,36,30,bit?green:"#e5ebe4",4);
+   label(x,y+6,bit,"middle",17,bit?"white":muted,650)
+  });
+  label(425,y+5,tail(n,b).toFixed(5),"end",16)
+ });
+ line(17,157,430,157);
+ const lo=Math.min(0,t)-.02,hi=Math.max(1.08,bound+.08);
+ const x=v=>29+388*(v-lo)/(hi-lo);
+ line(x(lo),193,x(hi),193,guide,4);
+ line(x(0),193,x(bound),193,green,9);
+ dot(x(bound),193,6,green,paper);
+ line(x(t),177,x(t),208,warm,3);
+ label(Math.max(82,Math.min(350,x(t))),230,"Required "+t.toFixed(4),"middle",15,warm,650);
+ f("out1",fraction((z-30)*(2*z-150),6*z*(2*z-30)));
+ f("out2",(bound-t).toFixed(6));
+ f("charttext","The three prefixes contribute at least "+bound.toFixed(6)+" together. The copper mark is the required sum "+t.toFixed(6)+".");
+ f("interpret","This triple has probability "+fraction(row[3],32)+" in the high column. "+(t<=0?"At this base even a zero tail meets the sign condition.":"Its five known digits suffice, whatever the later digits are."))
+}
+run();
+})();</script>
+</body>
+</html>
