@@ -4,6 +4,22 @@ import { ideaHref, stepIdeas } from './ideas.js';
 
 // Page numbers refer to the edition linked by the guide. Archive references pin a record.
 export const guides={
+  '2210.08415':{
+    rank:97.5,lab:'slab',title:'Can lower loss mean fewer correct answers?',kind:'Learning theory',
+    question:'What can keep a classifier accurate while its loss decreases?',
+    insight:'For four binary examples, let every correct-class margin start at 0.2. Change three margins to 2 and one to −0.2. The mean log loss falls from about 0.60 to 0.29, yet accuracy falls from 100% to 75%. The paper looks for conditions that prevent large drops after a strong start.',
+    steps:[
+      ['Measure the margin','Subtract the largest competing score from the score of the correct class. A positive gap counts as correct. In the binary example above, a gap m gives loss log(1 + exp(−m)). Improving several already positive gaps can compensate for moving another through zero.',5,'Definition 1.1'],
+      ['Cut a slab','Pick a unit normal u and a center s. The points with |(x − s) · u| ≤ w/2 form a slab of width w. In the plane this is the strip between two parallel lines. The blue strip in the example has this width. The green extension doubles it.',12,'Definition 3.1'],
+      ['Compare masses','A truncation clips the slab to an allowed region. As width grows by a factor κ, the mass must reach at least the smaller of δ and (1 + σ) times its previous value. The condition covers a prescribed family and range of scales. In this example all points have equal weight and the full strip grows by κ = 2. Set the starting width to 40 and then to 80.',13,'Definitions 3.2–3.3'],
+      ['Use the starting margin','At the starting time most data must have a sufficiently large positive gap, and the theorem also excludes a far negative tail. The required margin, width scales and network constants are linked by inequalities. A high count of correct labels by itself leaves their distances from zero unknown.',16,'Theorem 3.6, conditions (17)–(18)'],
+      ['Group small margins','Under the hypotheses of the proof, the mass near the decision boundary is constrained by how the mass grows across widths. Work backward from the bound on points below the target margin. Each available growth step gives a tighter bound in the thinner interval. Group the remaining gaps in bands whose endpoints grow by κ.',42,'Section 6.2, interval estimates'],
+      ['Pay for each error','For each band, multiply its mass bound by an upper bound on loss there. Add the contributions. Training loss stays below this starting loss. Each error costs at least log 2, so an upper bound on loss gives a lower bound on accuracy. The floor is informative when C₂ is small.',43,'Section 6.2, loss estimate (53)']
+    ],
+    theorem:['Theorem 3.6 · Stability of training accuracy','Assume the specified uniform doubling condition on the data and the network, scale and starting-margin hypotheses of Theorem 3.6. For almost every network in the stated class, at all later training times the loss is at most log(2) C₂ and accuracy is at least 1 − C₂.','An incorrectly classified point has a competing score at least as large as the correct score. The probability assigned to the correct label is at most one half, so its cross-entropy costs at least log(2). A uniform loss bound therefore limits the total weight of errors.',16],
+    limit:'The 20 points illustrate a single test of the mass inequality. The example does not verify the uniform condition over a family of truncated slabs or train a network. The accuracy guarantee concerns the training set and permits fluctuations above a floor.',
+    next:['2310.03165','Compare this condition on training data with a spectral model for the weights inside a network.']
+  },
   '1706.08960':{
     rank:95,lab:'henon',title:'A return hidden in a grid',kind:'Topological dynamics',
     question:'How can a few signs tell us where an orbit comes back?',
@@ -164,7 +180,7 @@ export function guideView(g,p){
     </div>
   </div>`;
 }
-export function bindGuide(p,g,{step=0,result=false,changed=()=>{}}={}){
+export function bindGuide(p,g,{step=0,result=false,changed=()=>{},preset='',updated=()=>{}}={}){
   const proof=$('.theorem');
   let pos=step;
   function select(i,show=false,fromButton=false){
@@ -195,5 +211,5 @@ export function bindGuide(p,g,{step=0,result=false,changed=()=>{}}={}){
   proof.ontoggle=()=>{if(proof.isConnected)changed(pos,proof.open);};
   $$('.step-map button').forEach(b=>b.onclick=()=>select(+b.dataset.step));
   select(step,result);
-  experiment(g.lab,$('.lab'));
+  experiment(g.lab,$('.lab'),{preset,updated});
 }

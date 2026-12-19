@@ -11,6 +11,71 @@ const svg=(msg,content)=>`<svg viewBox="0 0 336 194" role="img" aria-label="${es
 const seq=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
 export function ideaFigure(name){
   switch(name){
+  case 'window':
+    return svg('The square maps to a rectangle twice as wide and half as high. Its two ends pass the exit faces.',
+      rect(106,31,124,124,'#e6effe',b,0)+rect(44,62,248,62,'#cef1e8',t,0)+line(106,30,106,156,b,2,'4 3')+line(230,30,230,156,b,2,'4 3')+
+      line(44,62,44,124,v,5)+line(292,62,292,124,v,5)+point(168,93,t)+label(168,20,'Target square',b)+label(168,175,'Image of the square',t)+label(44,145,'−2',v)+label(292,145,'2',v));
+  case 'cancel':
+    return svg('Adjacent rectangles traverse their shared side in opposite directions.',
+      rect(46,28,122,118,'#e9eeff',b,0)+rect(168,28,122,118,'#e3f4f3',t,0)+
+      path('M159 128V48M153 56L159 46L165 56',b,2.8)+path('M177 48V128M171 120L177 130L183 120',t,2.8)+
+      label(98,96,'+1',b,22)+label(238,96,'−1',t,22)+label(168,172,'Shared edge · sum 0'));
+  case 'return':
+    return svg('Seven locations at times 0 to 6 show the letters A B C A B C A. A three-cycle repeats twice.',
+      path('M36 80 Q102 8 168 80 Q234 8 300 80',v,2.1)+line(36,96,300,96,g)+
+      seq(7,i=>point(i*44+36,96,[b,t,v][i%3],15,w)+label(i*44+36,101,'ABC'[i%3],[b,t,v][i%3],15)+label(i*44+36,137,i))+
+      label(102,37,'3 steps',v)+label(234,37,'3 steps',v)+label(168,169,'Time'));
+  case 'pair':
+    return svg('Clockwise boundary points 1, 2, 3 and 4. Adjacent pairs fit. Alternating diagonals cross.',
+      seq(2,i=>{
+        const x=86+164*i;
+        return point(x,87,g,56,w)+
+        (i?line(x-39,48,x+39,126,rose,3)+line(x+39,48,x-39,126,rose,3):
+           line(x-39,48,x+39,48,t,3)+line(x+39,126,x-39,126,t,3))+
+        [[-39,48,1],[39,48,2],[39,126,3],[-39,126,4]].map(([u,y,l])=>point(x+u,y,b)+label(x+u+(u<0?-14:14),y+(y<90?-5:14),l)).join('')+
+        label(x,172,i?'Crossing':'Allowed',i?rose:t);
+      }));
+  case 'cat':
+    return svg('The first point can pair with 2, 4 or 6, leaving two, one or two completions.',
+      seq(3,i=>{
+        const cx=62+106*i,cy=86;
+        const p=j=>[cx+41*Math.cos(Math.PI*(j-1)/3),cy+41*Math.sin(Math.PI*(j-1)/3)];
+        return point(cx,cy,g,41,'#f7faff')+line(...p(0),...p(2*i+1),t,3)+
+          seq(6,j=>point(...p(j),!j||j===2*i+1?t:b,4))+
+          label(cx,24,'Pair 1 and '+(2*i+2),s,13)+label(cx,154,['1 × 2','1 × 1','2 × 1'][i],b,17);
+      })+label(168,182,'2 + 1 + 2 = 5',s,15));
+  case 'scalar-loop':
+    return svg('The two inner arcs of the stacked diagrams form a loop. The outside arcs survive with coefficient d.',
+      rect(39,24,106,144,w,g,0)+line(39,96,145,96,g,1.5,'4 4')+
+      path('M60 24Q92 82 124 24 M60 168Q92 110 124 168',b,3)+
+      path('M60 96Q92 37 124 96 Q92 155 60 96Z','#ac6010',3,'#fff1d4')+
+      label(92,102,'1 loop','#894c06',14)+label(190,102,'= d ×',s,20)+
+      rect(229,60,84,72,w,g,0)+path('M246 60Q271 114 296 60 M246 132Q271 78 296 132',b,3));
+  case 'margin':
+    return svg('The correct class has score 3. A competing score rises from 2 to 3.5, changing the margin from 1 to negative 0.5.',
+      label(35,28,'First scores',s,14,'start')+rect(35,39,162,15,b)+rect(35,61,108,15,t)+
+      label(208,52,'3',b,15,'start')+label(154,74,'2',t,15,'start')+label(269,65,'+1',b,18)+
+      label(35,108,'Later scores',s,14,'start')+rect(35,119,162,15,b)+rect(35,141,189,15,rose)+
+      label(208,132,'3',b,15,'start')+label(234,154,'3.5',rose,14,'start')+label(287,142,'−0.5',rose,18)+
+      line(197,33,197,168,g,1.3,'4 3'));
+  case 'slab':
+    return svg('The strip between −1 and 1 covers three projected points. The strip between −2 and 2 captures a fourth.',
+      rect(88,18,208,130,'#def6ee',t,0)+rect(140,18,104,130,'#e6ecff',b,0)+
+      line(19,148,316,148,s,1.6)+
+      [[-3,73],[-1,45],[0,97],[.5,60],[2,113]].map(([q,y])=>{
+        const x=192+52*q,c=Math.abs(q)>2?s:Math.abs(q)>1?t:b;
+        return line(x,y,x,148,c,1.3,'3 3')+point(x,y,c)+label(x,169,q,c,13);
+      }).join('')+label(88,169,'−2',t,13)+label(244,169,'1',b,13));
+  case 'grow':
+    return svg('Three horizontal bars show 5, 7 and 8 of 20 points. Only the last two are compared with the target of 7.5.',
+      seq(3,j=>{const wj=[5,7,8][j];return label(22,60+45*j,wj,[b,rose,t][j],17)+seq(20,i=>rect(42+i*13.8,45+45*j,10,18,i<wj?[b,rose,t][j]:'#e0e8f4','none',2))})+
+      line(143.8,76,143.8,168,'#904800',2.5,'4 3')+label(144,24,'Target · 7½ points','#904800',15)+label(168,184,'Same 20 points · wider strip',s,13));
+  case 'errors':
+    return svg('A loss budget of one tenth of log 2 allows at most one tenth of the mass to be misclassified.',
+      label(168,36,'Mean loss ≤ 0.1 × log 2',s,17)+
+      seq(10,x=>seq(4,y=>rect(35+x*27,56+y*18,20,11,x===9?'#f5cdd7':'#c7eee4',x===9?rose:t,2)))+
+      label(141,148,'At least 90%',t,15)+label(290,148,'≤ 10%',rose,14)+
+      label(141,168,'correct',t,14)+label(290,168,'errors',rose,14));
   case 'triangle':
     return svg('The point on edge AB may inherit either of its two endpoint labels.',
       path('M49 137 L287 137 L168 35 Z',g,2,'#edf3ff')+line(49,137,287,137,b,4)+

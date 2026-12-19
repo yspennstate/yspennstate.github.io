@@ -4,6 +4,9 @@ import { ideas, connections, byIdea, ideaHref, nearby } from './ideas.js';
 import { ideaFigure } from './idea-figures.js';
 
 const sheets={
+  "1706.08960":["Periodic returns","#005d77","#e0f6fc",209,566],
+  "2109.03306":["Planar diagrams","#8646ab","#f8edff",592,566],
+  "2210.08415":["Training accuracy","#a9354a","#feeced",991,566],
   '1708.07175':['Labeling a polytope','#2757c5','#eaf0ff',132,46],
   '1811.08454':['Fixed points','#754ac0','#f1eaff',132,502],
   'z25408391':['Dynamics','#007b71','#e2f5ef',603,46],
@@ -34,8 +37,8 @@ export function ideaDoc(){
     links:connections.map(e=>({...e,url:home+hrefForBridge(e)}))
   };
 }
-const positions={"face-label":[132,101,142],"affine-map":[340,101,172],"cover-number":[132,197,176],"degree":[340,197,138],"direction-label":[132,335,174],"correspondence":[340,335,154],"separation":[132,437,170],"upper-semicontinuity":[340,437,201],"cocycle":[603,102,156],"transfer":[510,217,164],"periodic-data":[707,217,148],"jump":[603,337,186],"gram":[928,101,219],"mp-edge":[1090,181,144],"fit":[936,245,197],"singular-value":[912,352,166],"rank-split":[1086,407,174],"parameter-count":[902,460,183]};
-const bends={"face-label/direction-label":[[28,101],[28,335]],"affine-map/direction-label":[[235,151],[235,257]],"upper-semicontinuity/jump":[[457,437],[536,393]],"singular-value/gram":[[800,317],[800,130]],"fit/rank-split":[[1086,286]],"mp-edge/parameter-count":[[1187,181],[1187,466],[1050,486]],"rank-split/transfer":[[719,407],[524,402],[464,343],[471,271]],"correspondence/separation":[[245,390]]};
+const positions={"face-label":[132,101,142],"affine-map":[340,101,172],"cover-number":[132,197,176],"degree":[340,197,138],"direction-label":[132,335,174],"correspondence":[340,335,154],"separation":[132,437,170],"upper-semicontinuity":[340,437,201],"cocycle":[603,102,156],"transfer":[510,217,164],"periodic-data":[707,217,148],"jump":[603,337,186],"gram":[928,101,219],"mp-edge":[1090,181,144],"fit":[936,245,197],"singular-value":[912,352,166],"rank-split":[1086,407,174],"parameter-count":[902,460,183],"window":[139,643,171],"index":[139,747,187],"return-time":[343,643,192],"pairing":[591,643,150],"catalan":[517,747,170],"loop-factor":[704,747,155],"margin":[898,643,199],"slab":[1091,643,136],"mass-growth":[1080,747,193],"loss-bound":[885,747,175]};
+const bends={"face-label/direction-label":[[28,101],[28,335]],"affine-map/direction-label":[[235,151],[235,257]],"upper-semicontinuity/jump":[[457,437],[536,393]],"singular-value/gram":[[800,317],[800,130]],"fit/rank-split":[[1086,286]],"mp-edge/parameter-count":[[1187,181],[1187,466],[1050,486]],"rank-split/transfer":[[719,407],[524,402],[464,343],[471,271]],"correspondence/separation":[[245,390]],"index/degree":[[26,747],[26,273],[340,273]],"direction-label/index":[[38,387],[38,699]],"return-time/periodic-data":[[572,495],[720,474]],"loop-factor/rank-split":[[755,531],[983,502],[1060,463]],"catalan/cover-number":[[421,794],[13,794],[13,197]]};
 function graphLink(e){
   const [x1,y1]=positions[e.from],[x2,y2]=positions[e.to];
   const via=bends[e.from+'/'+e.to]||[];
@@ -59,7 +62,7 @@ function graphNode(d){
 }
 function plot(force){
   return `<div class="idea-plot ${force?'requested':''}"><div class="plane">
-    <svg viewBox="0 0 1200 540" role="group" aria-label="Network of ideas. Choose a name to read a card, or a line to compare two ideas.">
+    <svg viewBox="0 0 1200 818" role="group" aria-label="Network of ideas. Choose a name to read a card, or a line to compare two ideas.">
       ${connections.filter(e=>positions[e.from]&&positions[e.to]).map(graphLink).join('')}
       ${Object.values(sheets).map(([label,color,,x,y])=>`<text class="idea-legend" x="${x}" y="${y}" fill="${color}" text-anchor="middle">${esc(label)}</text>`).join('')}
       ${ideas.filter(d=>positions[d.id]).map(graphNode).join('')}

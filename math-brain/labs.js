@@ -221,7 +221,60 @@ function planarPaint({n,i,j},thumb=false){
   return [svg(art,sentence,thumb?169:254),summary,detail];
 }
 
+// Twenty equal masses. Closed, concentric bands are measured in the same coordinates.
+const samples=[
+  [-85,72],[-81,-2],[-70,-24],[-61,31],[-60,-66],[-52,-7],[-49,61],
+  [-43,5],[-31,-57],[-7,46],[-5,-25],[0,7],[4,-58],[9,67],
+  [37,-28],[47,-16],[58,59],[66,29],[70,-54],[85,13]
+];
+export function slabSample({angle,offset,width}){
+  const a=angle*Math.PI/180,u=Math.cos(a),v=Math.sin(a);
+  const dist=([x,y])=>x*u+y*v-offset;
+  const eps=1e-9;
+  const region=samples.map(p=>Math.abs(dist(p))<=width/2+eps?2:Math.abs(dist(p))<=width+eps?1:0);
+  const small=region.filter(q=>q===2).length,big=region.filter(q=>q>0).length;
+  const threshold=Math.min(.6*samples.length,1.5*small);
+  // Clip the drawing to a fixed frame so a rotated slab remains visible.
+  const band=h=>{
+    let poly=[[-99,-88],[99,-88],[99,88],[-99,88]];
+    for(const sign of [-1,1]){
+      const dst=p=>sign*dist(p)-h;
+      const result=[];
+      for(const [j,p] of poly.entries()){
+        const q=poly[(j+1)%poly.length],dp=dst(p),dq=dst(q);
+        if(dp<=0)result.push(p);
+        if((dp<=0)!==(dq<=0)){
+          const t=dp/(dp-dq);
+          result.push([p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t]);
+        }
+      }
+      poly=result;
+    }
+    return poly;
+  };
+  return {small,big,threshold,region,inner:band(width/2),outer:band(width)};
+}
+function slabPaint(opts,thumb=false){
+  const {small,big,threshold,region,inner,outer}=slabSample(opts);
+  const x0=thumb?200:122,y0=105;
+  const screen=([x,y])=>[round(x+x0),round(y0-y)];
+  const drawSlabPolygon=(poly,fill,stroke)=>`<polygon points="${poly.map(p=>screen(p).join(',')).join(' ')}" fill="${fill}" stroke="${stroke}" stroke-width="1.3"/>`;
+  const base=`<rect x="${x0-99}" y="${y0-88}" width="198" height="176" fill="#fff" stroke="#bacbe3"/>`;
+  const ink=['#8797b2',teal,blue];
+  let art=base+drawSlabPolygon(outer,'#d6f4ec','#42a492')+drawSlabPolygon(inner,'#dbe6ff','#6187eb');
+  samples.forEach((p,k)=>{art+=dot(...screen(p),5.6,ink[region[k]]);});
+  if(!thumb){
+    art+=txt(245,40,'Original strip',blue,14,'start')+txt(244,65,small+' of 20',blue,20,'start');
+    art+=txt(245,97,'Twice as wide','#007769',14,'start')+txt(244,122,big+' of 20','#007769',20,'start');
+    art+=txt(245,154,'Minimum needed','#47556c',14,'start')+txt(244,179,Math.ceil(threshold)+' of 20','#263751',20,'start');
+  }
+  const fits=big>=threshold,summary=`${big} ${fits?'≥':'<'} ${threshold}   ·   ${small===0?'Empty inner strip':fits?'Condition met here':'Condition fails here'}`;
+  const detail=`The wider strip keeps the ${small} blue points and gains ${big-small} in green. For δ = 0.6 and σ = 0.5 we need at least min(12, 1.5 × ${small}) = ${threshold} points. ${small===0?'With no points inside, the lower bound is zero. Move the strip over a cluster.':fits?'Try a different position or angle. A single successful comparison cannot establish uniformity.':'This position and scale fail the inequality for the chosen constants. Another choice of constants or scales can change the conclusion.'}`;
+  return [svg(art,`Among twenty equally weighted points, ${small} lie in the inner strip and ${big} in the wider strip, including the first ${small}.`,210),summary,detail];
+}
+
 export function figure(k){
+  if(k==='slab')return slabPaint({angle:28,offset:-4,width:42},true)[0];
   if(k==='henon')return henonPaint({a:1.25,w:.04,n:12},true)[0];
   if(k==='planar')return planarPaint({n:4,i:9,j:3},true)[0];
   if(k==='jumps')return jumps(.9,1.5,true);
@@ -231,6 +284,7 @@ export function figure(k){
   return blocks(96,72,25,true);
 }
 const models={
+  slab:{title:'Double the width of a strip',controls:[['angle','Normal angle (°)',0,180,1,0],['offset','Offset',-90,90,1,0],['width','Starting width',2,100,2,40]],paint:slabPaint},
   henon:{title:'Where does the seventh iterate return?',controls:[['a','Parameter a',1.2,1.3,.005,1.25],['w','Half-width',.002,.2,.002,.04],['n','Cells per side',4,40,1,16]],paint:henonPaint},
   planar:{title:'Multiply two planar diagrams',controls:[['n','Strands',2,6,1,4],['i','Lower diagram',1,14,1,9],['j','Upper diagram',1,14,1,3]],paint:planarPaint,
     limits:f=>{const count=diagrams(+f.n.value).length;
@@ -260,32 +314,69 @@ const models={
       `${now===old?'Equal storage.':`The split uses ${ratio}% ${now<old?'fewer':'more'} entries.`} The largest integer rank giving a strict saving is ${Math.ceil(old/(m+n))-1}. The block colors are illustrative.`];
   }}
 };
-export function experiment(k,el){
+const sampleSets={
+  slab:[["Just short",[0,0,40]],["Wider strip",[0,0,80]],["Tilt the strip",[20,18,22]]],
+  henon:[["Coarse grid",[1.25,0.04,8]],["Zoom in",[1.25,0.012,28]],["Change a",[1.225,0.072,21]]],
+  planar:[["Square U₁",[2,2,2]],["Three loops",[6,111,111]],["Identity",[4,1,5]]],
+  jumps:[["Equal parameters",[0,1]],["Unequal targets",[-0.55,1]],["Singular ratio",[0.35,0]]],
+  polygon:[["Triangle",[3,2]],["Hexagon",[6,3]],["Twelve sides",[12,12]]],
+  spectra:[["Narrow band",[0.05,1]],["Near square",[0.95,1]],["Twice the variance",[0.95,2]]],
+  fixed:[["One fixed point",[0,0.5]],["Inside the band",[0.5,0.35]],["Outside the band",[0.5,0.15]]],
+  svd:[["Fewer entries",[100,100,20]],["Break even",[100,100,50]],["More entries",[100,100,75]]]
+};
+export function experiment(k,el,{preset='',updated=()=>{}}={}){
   const m=models[k];
   el.innerHTML=`<div class="heading-row"><h3>${m.title}</h3>
     <button type="button" class="quiet" data-reset>${icon('reset',16)}Reset</button></div>
+    <div class="sample-sets" aria-label="Worked examples" role="group">${(sampleSets[k]||[]).map(([name],i)=>`<button type="button" data-preset="${i}" aria-pressed="false">${esc(name)}</button>`).join('')}</div>
     <div class="plot"></div>
     <div class="controls">${m.controls.map(([key,label,min,max,step,val])=>`<label><span>${label}</span>
-      <output id="value-${key}">${val}</output><input type="range" data-control="${key}" min="${min}" max="${max}" step="${step}" value="${val}" aria-label="${label}"></label>`).join('')}</div>
-    <div class="readout" role="status"></div>`;
+      <output id="value-${key}" for="control-${key}">${val}</output><input id="control-${key}" type="range" data-control="${key}" min="${min}" max="${max}" step="${step}" value="${val}" aria-label="${label}"></label>`).join('')}</div>
+    <div class="readout" role="status"></div>
+    <button type="button" class="text-btn sample-link" data-act="copy">${icon('link',16)}Copy example link</button>`;
   const fields=Object.fromEntries($$('[data-control]',el).map(x=>[x.dataset.control,x]));
-  function update(){
+  function constrain(){
     if(k==='polygon')fields.k.max=fields.n.value;
     if(k==='svd')fields.r.max=Math.min(+fields.m.value,+fields.n.value);
     m.limits?.(fields);
+  }
+  function update(commit=true){
+    constrain();
     const vals={};
     for(const [key,input] of Object.entries(fields)){
       vals[key]=Number(input.value);
       $('#value-'+key,el).textContent=String(vals[key]);
     }
     const [art,value,desc]=m.paint(vals);
+    const state=m.controls.map(([key])=>vals[key]);
     $('.plot',el).innerHTML=art;
     $('.readout',el).innerHTML=`<strong>${esc(value)}</strong><p>${esc(desc)}</p>`;
+    for(const b of shortcuts)b.setAttribute('aria-pressed',String(sampleSets[k][+b.dataset.preset][1].every((v,i)=>v===state[i])));
+    if(commit)updated(state.every((v,i)=>v===m.controls[i][5])?'':state.join(','));
   }
-  el.oninput=update;
+  const shortcuts=$$('[data-preset]',el);
+  for(const b of shortcuts)b.onclick=()=>{
+    const next=sampleSets[k][+b.dataset.preset][1];
+    for(const [i,[key]] of m.controls.entries()){
+      constrain();
+      fields[key].value=String(next[i]);
+    }
+    update();
+  };
+  el.oninput=()=>update(false);
+  el.onchange=()=>update(true);
   $('[data-reset]',el).onclick=()=>{
     for(const [key,,,max,,val] of m.controls){fields[key].max=max;fields[key].value=val;}
     update();
   };
+  // Restore parent sliders first. A later bound can depend on an earlier value.
+  const initial=preset.split(',');
+  if(initial.length===m.controls.length&&initial.every(t=>/^-?\d{1,4}(?:\.\d{1,8})?$/.test(t))){
+    for(const [i,[key,,min,,step]] of m.controls.entries()){
+      constrain();
+      const field=fields[key],num=Number(initial[i]);
+      if(num>=min&&num<=Number(field.max)&&Math.abs(Math.round((num-min)/step)-(num-min)/step)<1e-7)field.value=String(num);
+    }
+  }
   update();
 }

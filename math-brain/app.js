@@ -215,12 +215,14 @@ function bindReader(p,opts) {
   let pane=tabs.some(b=>b.dataset.pane===opts.get('pane'))?opts.get('pane'):def;
   let step=g?Math.max(0,Math.min(g.steps.length-1,(parseInt(opts.get('step'),10)||1)-1)):0;
   let result=!!g&&opts.get('result')==='1',external=false,last='',activeHash=location.hash;
+  let sample=g?(opts.get('example')||'').slice(0,128):'';
   const atPage=()=>g?(result?g.theorem[3]:g.steps[step][2]):1;
   function href() {
     const params=new URLSearchParams();
     if(pane!==def)params.set('pane',pane);
     if(g&&(step||opts.has('step')))params.set('step',step+1);
     if(result)params.set('result',1);
+    if(g&&sample)params.set('example',sample);
     return paperHref(p)+(params.size?'?'+params:'');
   }
   function sync(){
@@ -268,11 +270,11 @@ function bindReader(p,opts) {
   }
   tabs.forEach(b=>b.onclick=()=>show(b.dataset.pane));
   bindNotes(p);
-  if(g)bindGuide(p,g,{step,result,changed:(i,shown)=>{
+  if(g)bindGuide(p,g,{step,result,preset:sample,updated:value=>{sample=value;sync();},changed:(i,shown)=>{
     step=i;result=shown;sync();open();
   }});
   show(pane,false);
-  if(opts.has('step')||opts.has('pane')||result){
+  if(opts.has('step')||opts.has('pane')||result||sample){
     requestAnimationFrame(()=>{if(host.isConnected)host.scrollIntoView({block:'start'});});
   }
 }

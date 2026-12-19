@@ -30,11 +30,47 @@
 </div>
 <div class="entry-tools">
 <div class="chips"><a href="/math-brain/#topic/Neural%20networks" class="chip">Neural networks</a></div>
-<div class="actions"><a href="/math-brain/#paper/2210.08415" class="button">Open reader</a><a href="https://yspennstate.github.io/papers/2210.08415.pdf" class="button primary">Read PDF</a></div>
+<div class="actions"><a href="/math-brain/#paper/2210.08415" class="button">Interactive proof guide</a><a href="https://yspennstate.github.io/papers/2210.08415.pdf" class="button primary">Read PDF</a></div>
 </div>
 
 <section class="shelf-section shelf-overview"><h2>Overview</h2><p class="paper-overview" dir="auto">We study the stability of accuracy during the training of deep neural networks (DNNs). In this context, the training of a DNN is performed via the minimization of a cross-entropy loss function, and the performance metric is accuracy (the proportion of objects that are classified correctly). While training results in a decrease of loss, the accuracy does not necessarily increase during the process and may sometimes even decrease. The goal of achieving stability of accuracy is to ensure that if accuracy is high at some initial time, it remains high throughout training. A recent result by Berlyand, Jabin, and Safsten introduces a doubling condition on the training data, which ensures the stability of accuracy during training for DNNs using the absolute value activation function. For training data in R^n, this doubling condition is formulated using slabs in R^n and depends on the choice of the slabs. The goal of this paper is twofold. First, to make the doubling condition uniform, that is, independent of the choice of slabs. This leads to sufficient conditions for stability in terms of training data only. In other words, for a training set T that satisfies the uniform doubling condition, there exists a family of DNNs such that a DNN from this family with high accuracy on the training set at some training time t_0 will have high accuracy for all time t &gt; t_0. Moreover, establishing uniformity is necessary for the numerical implementation of the doubling condition. We demonstrate how to numerically implement a simplified version of this uniform doubling condition on a dataset and apply it to achieve stability of accuracy using a few model examples. The second goal is to extend the original stability results from the absolute value activation function to a broader class of piecewise linear activation functions with finitely many critical points, such as the popular Leaky ReLU.</p></section>
+<section class="shelf-section paper-guide">
+<h2>What can keep a classifier accurate while its loss decreases?</h2>
+<p>For four binary examples, let every correct-class margin start at 0.2. Change three margins to 2 and one to −0.2. The mean log loss falls from about 0.60 to 0.29, yet accuracy falls from 100% to 75%. The paper looks for conditions that prevent large drops after a strong start.</p>
 
+<ol><li id="step-1"><h3>Measure the margin</h3>
+<p>Subtract the largest competing score from the score of the correct class. A positive gap counts as correct. In the binary example above, a gap m gives loss log(1 + exp(−m)). Improving several already positive gaps can compensate for moving another through zero.</p>
+<div class="actions"><a href="https://yspennstate.github.io/papers/2210.08415.pdf#page=5">Definition 1.1 · PDF p. 5</a> <a href="/math-brain/#paper/2210.08415?step=1">Interactive step 1</a>
+<a href="/math-brain/#idea/margin" class="chip">Classification margin</a></div>
+</li>
+<li id="step-2"><h3>Cut a slab</h3>
+<p>Pick a unit normal u and a center s. The points with |(x − s) · u| ≤ w/2 form a slab of width w. In the plane this is the strip between two parallel lines. The blue strip in the example has this width. The green extension doubles it.</p>
+<div class="actions"><a href="https://yspennstate.github.io/papers/2210.08415.pdf#page=12">Definition 3.1 · PDF p. 12</a> <a href="/math-brain/#paper/2210.08415?step=2">Interactive step 2</a>
+<a href="/math-brain/#idea/slab" class="chip">Slab mass</a></div>
+</li>
+<li id="step-3"><h3>Compare masses</h3>
+<p>A truncation clips the slab to an allowed region. As width grows by a factor κ, the mass must reach at least the smaller of δ and (1 + σ) times its previous value. The condition covers a prescribed family and range of scales. In this example all points have equal weight and the full strip grows by κ = 2. Set the starting width to 40 and then to 80.</p>
+<div class="actions"><a href="https://yspennstate.github.io/papers/2210.08415.pdf#page=13">Definitions 3.2–3.3 · PDF p. 13</a> <a href="/math-brain/#paper/2210.08415?step=3">Interactive step 3</a>
+<a href="/math-brain/#idea/mass-growth" class="chip">Growth across scales</a></div>
+</li>
+<li id="step-4"><h3>Use the starting margin</h3>
+<p>At the starting time most data must have a sufficiently large positive gap, and the theorem also excludes a far negative tail. The required margin, width scales and network constants are linked by inequalities. A high count of correct labels by itself leaves their distances from zero unknown.</p>
+<div class="actions"><a href="https://yspennstate.github.io/papers/2210.08415.pdf#page=16">Theorem 3.6, conditions (17)–(18) · PDF p. 16</a> <a href="/math-brain/#paper/2210.08415?step=4">Interactive step 4</a>
+</div>
+</li>
+<li id="step-5"><h3>Group small margins</h3>
+<p>Under the hypotheses of the proof, the mass near the decision boundary is constrained by how the mass grows across widths. Work backward from the bound on points below the target margin. Each available growth step gives a tighter bound in the thinner interval. Group the remaining gaps in bands whose endpoints grow by κ.</p>
+<div class="actions"><a href="https://yspennstate.github.io/papers/2210.08415.pdf#page=42">Section 6.2, interval estimates · PDF p. 42</a> <a href="/math-brain/#paper/2210.08415?step=5">Interactive step 5</a>
+</div>
+</li>
+<li id="step-6"><h3>Pay for each error</h3>
+<p>For each band, multiply its mass bound by an upper bound on loss there. Add the contributions. Training loss stays below this starting loss. Each error costs at least log 2, so an upper bound on loss gives a lower bound on accuracy. The floor is informative when C₂ is small.</p>
+<div class="actions"><a href="https://yspennstate.github.io/papers/2210.08415.pdf#page=43">Section 6.2, loss estimate (53) · PDF p. 43</a> <a href="/math-brain/#paper/2210.08415?step=6">Interactive step 6</a>
+<a href="/math-brain/#idea/loss-bound" class="chip">From loss to errors</a></div>
+</li></ol>
+<h3><a href="https://yspennstate.github.io/papers/2210.08415.pdf#page=16">Theorem 3.6 · Stability of training accuracy</a></h3><p>Assume the specified uniform doubling condition on the data and the network, scale and starting-margin hypotheses of Theorem 3.6. For almost every network in the stated class, at all later training times the loss is at most log(2) C₂ and accuracy is at least 1 − C₂.</p><p>An incorrectly classified point has a competing score at least as large as the correct score. The probability assigned to the correct label is at most one half, so its cross-entropy costs at least log(2). A uniform loss bound therefore limits the total weight of errors.</p>
+<p class="scope">The 20 points illustrate a single test of the mass inequality. The example does not verify the uniform condition over a family of truncated slabs or train a network. The accuracy guarantee concerns the training set and permits fluctuations above a floor.</p>
+</section>
 <section class="shelf-section editions">
 <h2>Sources and versions</h2>
 <div class="actions"><a href="https://yspennstate.github.io/papers/2210.08415.pdf">Academic site PDF</a><a href="https://arxiv.org/abs/2210.08415">arXiv 2210.08415</a><a href="https://doi.org/10.1007/s10472-023-09919-1">DOI 10.1007/s10472-023-09919-1</a></div>
