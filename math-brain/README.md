@@ -20,6 +20,7 @@ The long guides have numbered figures, cited pages and links to individual secti
 
 - [A cycle in disguise](https://yspennstate.github.io/math-brain/walks/arc-transitive-graphs-that-mimic-the-cycle/) follows a random walk through a ring of copies.
 - [How steep is a narrow cap?](https://yspennstate.github.io/math-brain/walks/law-of-robustness/) traces a fixed-width bound for two-layer neural networks from an individual crease to a uniform probability estimate.
+- [Which weights can a network lose?](https://yspennstate.github.io/math-brain/walks/pruning-by-random-matrix-theory/) uses 30 diagrams to follow the two pruning theorems, derive the exact penalty change and examine five reported ImageNet comparisons.
 
 ## Solve an example
 
@@ -43,6 +44,8 @@ Use the [paper index](https://yspennstate.github.io/math-brain/#papers) to searc
 - `build-library.mjs` exports `buildPages(catalog)`, a pure page generator for the paper library and sitemap. Call it once in a fresh module context. Its result maps relative paths to complete HTML or XML strings. Readers can open the generated pages without JavaScript.
 
 ## Research desk
+
+[Bring a problem to Math Brain](https://yspennstate.github.io/math-brain/walks/work-with-the-brain/) explains how to write a first request, what an invitation covers and how the project treats private material and credit. The desk can be used without requesting a collaboration.
 
 [Bring a question](https://yspennstate.github.io/math-brain/workbench/) or [start with an exact step](https://yspennstate.github.io/math-brain/workbench/#paper/2607.07778?step=3). Each brief can include eight papers. The browser generates a JSON file to reopen, Markdown, plain text or a printable copy. The editor requests the public catalogue and runs without site analytics, uploads or automatic mail. It uses the local notebook only to show a list of saved titles. Personal notes stay out of the brief. The editor has no automatic draft storage. Save a copy before leaving.
 

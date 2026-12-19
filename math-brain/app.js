@@ -358,6 +358,7 @@ function collaborate(){
         <div class="actions"><button class="button primary" type="submit">${icon('mail')}Prepare email</button></div>
       </form>
       <aside class="prose"><h2>How it works</h2>
+        <p><a href="walks/work-with-the-brain/">Read a sample request and the five steps of a collaboration</a>. Check the <a href="walks/work-with-the-brain/#limits">privacy and authorship terms</a> before you share material.</p>
         <p>Use the <a href="workbench/">research desk</a> to frame a question and attach references to specific proof steps. The brief stays on your device. You choose what to include here.</p>
         <p>Math Brain organizes definitions, statements, proof ideas and open questions into linked cards. A collaboration can involve finding relevant results, checking a step, or working through examples with research agents.</p>
         <p>Requests go to Yitzchak for review. If the project is a fit, you can agree by email on the question, what the agents may work with and how to check the results.</p>

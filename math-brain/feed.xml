@@ -2,11 +2,20 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
   <title>Math Brain · Updates to the research atlas</title>
   <id>https://yspennstate.github.io/math-brain/feed.xml</id>
-  <updated>2026-12-19T15:02:12.000Z</updated>
+  <updated>2026-12-19T15:29:02.000Z</updated>
   <link rel="self" type="application/atom+xml" href="https://yspennstate.github.io/math-brain/feed.xml"/>
   <link href="https://yspennstate.github.io/math-brain/updates.html"/>
   <icon>https://yspennstate.github.io/math-brain/mark.svg</icon>
   <author><name>Math Brain</name><uri>https://yspennstate.github.io/math-brain/</uri></author>
+  <entry>
+    <id>https://yspennstate.github.io/math-brain/updates.html#pruning-in-thirty-figures</id>
+    <title>Which weights can a network lose?</title>
+    <updated>2026-12-19T15:29:02.000Z</updated>
+    <category term="Proof guide"/>
+    <link href="https://yspennstate.github.io/math-brain/updates.html#pruning-in-thirty-figures"/>
+    <summary>Follow two theorems through 30 illustrations. Test a rank cut, compare predictions, count the stored entries and check five ImageNet measurements. Researchers can also use the new sample request to turn a question into a brief.</summary>
+    <content type="html">&lt;p&gt;Follow two theorems through 30 illustrations. Test a rank cut, compare predictions, count the stored entries and check five ImageNet measurements. Researchers can also use the new sample request to turn a question into a brief.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://yspennstate.github.io/math-brain/walks/pruning-by-random-matrix-theory/#theorem&quot;&gt;The two theorems&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://yspennstate.github.io/math-brain/walks/pruning-by-random-matrix-theory/#penalty&quot;&gt;Penalty calculation&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://yspennstate.github.io/math-brain/walks/work-with-the-brain/&quot;&gt;Bring a problem&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
   <entry>
     <id>https://yspennstate.github.io/math-brain/updates.html#learning-in-forty-five-questions</id>
     <title>Machine learning in 45 questions</title>

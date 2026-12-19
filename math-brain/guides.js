@@ -164,6 +164,8 @@ export const guides={
   "2503.01922":{
     "rank": 97.7,
     "lab": "penalty",
+    "walk": "walks/pruning-by-random-matrix-theory/",
+    "walkLabel": "Follow both theorem statements, the loss calculations and the reported results",
     "title": "What changes when you remove a layer’s noise?",
     "kind": "Machine learning",
     "question": "If you take a matrix apart, how much can the loss fall when you discard one piece?",
