@@ -421,3 +421,50 @@ figure .paper-page{margin-left:.44em}
  .places,.places .paper-page{font-size:8pt;color:#000}
  .paper .places a{display:inline}
 }
+
+/* Compare the same time and the same questions in the benchmark. */
+.score-grid{display:table;width:100%;table-layout:fixed;border-collapse:collapse;margin:1.2em 0;font:500 15px/1.35 var(--ui);font-variant-numeric:tabular-nums}
+.score-grid caption{font-size:14px;line-height:1.5;text-align:left;padding-bottom:10px;color:var(--hint)}
+.score-grid th,.score-grid td{border-bottom:1px solid var(--line);text-align:right;padding:9px 7px;vertical-align:middle}
+.score-grid th:first-child{text-align:left;width:39%;font-weight:570}
+.clock-grid th:last-child{width:13%}
+.score-grid thead th{border-top:1px solid var(--line);background:var(--soft);font-weight:680;font-size:14px}
+.score-grid .selected{background:var(--pale);box-shadow:inset 3px 0 var(--blue)}
+.score-grid td:last-child{color:var(--hint)}
+.score-grid td b{color:var(--ink);display:inline-block;text-align:right;min-width:2.35em;font-weight:640}
+.meter-track{display:inline-block;vertical-align:middle;width:calc(100% - 3.2em);margin:0 .55em 0 0;background:#e5ebf3;height:10px;border-radius:3px;overflow:hidden}
+.meter-track span{display:block;height:100%;background:#6d84ac;border-radius:3px}
+.selected .meter-track span,.token-grid span span{background:var(--blue)}
+.token-grid .meter-track{display:block;width:100%;margin:0 0 .32em;height:7px}
+.trace-pick{background:none;border:0;border-radius:3px;text-align:left;font:inherit;color:var(--deep);padding:3px 0;min-height:32px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.trace-pick[aria-pressed="true"]{background:transparent;font-weight:690}
+.inspect-grade{margin:24px 0 16px;min-width:0}
+.inspect-grade label{display:block;color:var(--ink);font-size:15px;font-weight:650;margin:0 0 6px}
+.inspect-grade select{background:white;width:100%;max-width:100%;font-size:16px;min-height:44px;border:1px solid #9aaec6;border-radius:8px;padding:6px 9px;color:var(--ink)}
+#staircase{margin:16px 0;min-width:0;padding:0 4px}
+#staircase svg{display:block;width:100%;height:auto}
+.trace-key{color:var(--ink);font:630 14px/1.4 var(--ui);margin:16px 0 5px}
+.trace-times{position:relative;height:17px;font:530 12px/1 var(--ui);color:var(--hint)}
+.trace-times span{position:absolute;transform:translateX(-50%)}
+.snapshot{display:block;font-size:14px;width:fit-content;padding:9px 0 5px}
+.inspect-grade .readout:focus{outline:2px solid var(--blue);outline-offset:3px}
+.unpack{border-top:1px solid var(--line);padding:13px 0 14px}
+.unpack summary{font-weight:630;color:var(--deep);line-height:1.35;padding:5px 0}
+.unpack[open] summary{margin-bottom:.75em}
+.unpack p:last-child{margin-bottom:4px}
+@media(max-width:620px){
+ .score-grid{font-size:14px}
+ .score-grid th,.score-grid td{padding:7px 5px}
+ .clock-grid th:last-child{width:19%}
+ .clock-grid th:first-child{width:47%}
+ .meter-track{display:block;width:100%;margin-bottom:4px;height:7px}
+ .trace-pick{line-height:1.3}
+ .experiment .lab-range:has(#clock){display:block}
+ .experiment .lab-range:has(#clock) output{display:block;font-size:17px;margin-bottom:6px}
+ .trace-times{font-size:11px}
+}
+@media(forced-colors:active){
+ .meter-track{border:1px solid CanvasText}
+ .meter-track span{background:Highlight;forced-color-adjust:none}
+ .selected .trace-pick{outline:2px solid Highlight}
+}

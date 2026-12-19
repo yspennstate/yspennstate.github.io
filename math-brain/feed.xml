@@ -2,11 +2,20 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
   <title>Math Brain · Updates to the research atlas</title>
   <id>https://yspennstate.github.io/math-brain/feed.xml</id>
-  <updated>2026-12-19T18:37:07.000Z</updated>
+  <updated>2026-12-19T18:47:18.000Z</updated>
   <link rel="self" type="application/atom+xml" href="https://yspennstate.github.io/math-brain/feed.xml"/>
   <link href="https://yspennstate.github.io/math-brain/updates.html"/>
   <icon>https://yspennstate.github.io/math-brain/mark.svg</icon>
   <author><name>Math Brain</name><uri>https://yspennstate.github.io/math-brain/</uri></author>
+  <entry>
+    <id>https://yspennstate.github.io/math-brain/updates.html#comparison-clock</id>
+    <title>What changes in the last 1.725 seconds?</title>
+    <updated>2026-12-19T18:47:18.000Z</updated>
+    <category term="Interactive paper"/>
+    <link href="https://yspennstate.github.io/math-brain/updates.html#comparison-clock"/>
+    <summary>Watch eleven runs solve the same questions against one clock. Step through the grades to see how a rounded time changes one score. Then fix the work instead and compare the recorded tokens for each of the first 333 questions.</summary>
+    <content type="html">&lt;p&gt;Watch eleven runs solve the same questions against one clock. Step through the grades to see how a rounded time changes one score. Then fix the work instead and compare the recorded tokens for each of the first 333 questions.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://yspennstate.github.io/math-brain/articles/hunt-model-comparison/#try&quot;&gt;Replay the grades&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://yspennstate.github.io/math-brain/articles/hunt-model-comparison/#shared-steps&quot;&gt;Compare equal work&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://yspennstate.github.io/math-brain/articles/hunt-model-comparison/&quot;&gt;Read the paper&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
   <entry>
     <id>https://yspennstate.github.io/math-brain/updates.html#continuous-reader</id>
     <title>Follow a proof across page breaks</title>
