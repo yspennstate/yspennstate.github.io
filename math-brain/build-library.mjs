@@ -1,3 +1,4 @@
+import { resultHead } from './results.js';
 import { firstReading } from './first-reading.js';
 import { bibliography } from './citations.js';
 import {typeset} from './notation.js';
@@ -118,7 +119,7 @@ ${g.walk?`<p>${link('/math-brain/'+g.walk,g.walkLabel)}</p>`:''}
 ${terms.map(d=>link('/math-brain/'+ideaHref(d.id),d.title,'chip')).join(' ')}</div>
 </li>`;
 }).join('\n')}</ol>
-<h3>${link(pdf+'#page='+g.theorem[3],g.theorem[0])}</h3><p>${esc(g.theorem[1])}</p><p>${esc(g.theorem[2])}</p>
+<h3>${link(pdf+'#page='+g.theorem[3],g.theorem[0])}</h3><p><strong>${esc(g.theorem[1])}</strong></p><p>${esc(g.theorem[2])}</p>
 <p class="scope">${esc(g.limit)}</p>
 </section>`;
 }
@@ -134,6 +135,7 @@ function paperPage(p){
 <p class="meta">${esc(p.venue||(p.yearType?'Archive record':'Research'))}${p.venue?.includes(String(p.year))?'':' · '+esc(p.year)}</p>
 <h1>${typeset(title,equations)}</h1><p class="authors">${esc(p.authors)}</p>
 </div>
+${resultHead(p,g,true)}
 <div class="entry-tools">
 <div class="chips">${p.topics.map(t=>link('/math-brain/'+topicHref(t),t,'chip')).join('')}</div>
 <div class="actions">${link('/math-brain/'+paperHref(p),g?'Interactive proof guide':'Paper overview','button')}${link(url(pdfLink(p)),'Read PDF','button')}${link('/math-brain/read/'+paperHref(p),'Read interactively','button primary')}</div>

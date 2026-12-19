@@ -28,6 +28,25 @@
 <p class="meta">Research · 2023</p>
 <h1>Deep learning weight pruning with RMT-SVD: increasing accuracy and reducing overfitting</h1><p class="authors">Yitzchak Shmalo, Jonathan Jenkins, Oleksii Krupchytskyi</p>
 </div>
+<section class="finding" aria-labelledby="key-result">
+    <div class="finding-copy">
+      <p class="finding-kicker">Worked consequence<span aria-hidden="true"></span>Worked consequence</p>
+      <h2 id="key-result">Splitting a dense layer into two smaller layers saves storage only below a specific rank.</h2>
+      <p class="in-words">Keep the input and output sizes fixed. As the intermediate rank grows, so does the number of entries in the two factors. Counting them gives a break-even point before any model is trained.</p>
+    </div>
+    <aside class="finding-side" aria-label="Explore this result">
+      <a href="/math-brain/read/#paper/2303.08986?page=11"><b>Read the original</b><span>Interactive PDF · p. 11</span></a>
+      <a href="/math-brain/#paper/2303.08986?step=1"><b>Follow the argument</b><span>4 steps with source links</span></a>
+      <a href="/math-brain/#paper/2303.08986?lab=1"><b>Try the example</b><span>Change the inputs</span></a>
+
+    </aside>
+    <div class="finding-formal">
+      <h3>Worked consequence · Counting entries</h3>
+      <p class="result-text"><strong>Two dense factors of shapes m × r and r × n store fewer entries than the original m × n matrix exactly when r(m + n) &lt; mn.</strong></p><p>For a 100 × 100 matrix, rank 50 ties the original size. Rank 49 saves 200 entries. Rank 51 needs 200 more. This is a dimensional calculation from the factorization, independent of the training data.</p>
+      <div class="formal-links"><a href="https://yspennstate.github.io/papers/2303.08986.pdf#page=11">Check the PDF · p. 11 ↗</a>
+        <a href="/math-brain/#paper/2303.08986?pane=study&amp;result=1">Compare with the paper</a></div>
+    </div>
+  </section>
 <div class="entry-tools">
 <div class="chips"><a href="/math-brain/#topic/Neural%20pruning" class="chip">Neural pruning</a><a href="/math-brain/#topic/Singular%20values" class="chip">Singular values</a><a href="/math-brain/#topic/Spectral%20pruning" class="chip">Spectral pruning</a></div>
 <div class="actions"><a href="/math-brain/#paper/2303.08986" class="button">Interactive proof guide</a><a href="https://yspennstate.github.io/papers/2303.08986.pdf" class="button">Read PDF</a><a href="/math-brain/read/#paper/2303.08986" class="button primary">Read interactively</a></div>
@@ -71,7 +90,7 @@
 <div class="actions"><a href="https://yspennstate.github.io/papers/2303.08986.pdf#page=14">Section 4.4 · PDF p. 14</a> <a href="/math-brain/#paper/2303.08986?step=4">Interactive step 4</a>
 <a href="/math-brain/#idea/parameter-count" class="chip">Storage threshold</a></div>
 </li></ol>
-<h3><a href="https://yspennstate.github.io/papers/2303.08986.pdf#page=11">Worked consequence · Counting entries</a></h3><p>Two dense factors of shapes m × r and r × n store fewer entries than the original m × n matrix exactly when r(m + n) &lt; mn.</p><p>For a 100 × 100 matrix, rank 50 ties the original size. Rank 49 saves 200 entries. Rank 51 needs 200 more. This is a dimensional calculation from the factorization, independent of the training data.</p>
+<h3><a href="https://yspennstate.github.io/papers/2303.08986.pdf#page=11">Worked consequence · Counting entries</a></h3><p><strong>Two dense factors of shapes m × r and r × n store fewer entries than the original m × n matrix exactly when r(m + n) &lt; mn.</strong></p><p>For a 100 × 100 matrix, rank 50 ties the original size. Rank 49 saves 200 entries. Rank 51 needs 200 more. This is a dimensional calculation from the factorization, independent of the training data.</p>
 <p class="scope">This count excludes biases, metadata and the optimizer state. It tells you nothing about classification accuracy, runtime overhead or the cost of computing the factorization.</p>
 </section>
 <section class="shelf-section editions">

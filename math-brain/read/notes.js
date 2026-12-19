@@ -23,7 +23,8 @@ function detail(s,label){
   const parts=[];
   if(n===s.page)parts.push(`<section class="entry">
     ${start(label&&normal(name).startsWith(label+' ')?'Selected result · guide':'From the guide to this page')}
-    <h3>${esc(name)}</h3><p>${esc(statement)}</p><p>${esc(after)}</p>
+    <h3>${esc(name)}</h3><p class="read-statement"><strong>${esc(statement)}</strong></p><p>${p.id==='2607.07778'?`<strong>${esc(after)}</strong>`:esc(after)}</p>
+    ${links([href(main(p,'?lab=1'),'Adjust the example'),g.walk?href('../'+g.walk,'Illustrated guide'):''])}
     ${links([href(main(p,'?result=1'),'Try the guide'),href('../workbench/'+paperHref(p)+'?result=1','Ask about this result')])}</section>`);
   for(const [index,[title,explain,pn,ref]] of g.steps.entries()){
     if(pn!==s.page)continue;

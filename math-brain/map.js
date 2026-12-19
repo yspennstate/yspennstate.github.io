@@ -134,10 +134,12 @@ export function atlasPage(section) {
       <div class="intro">
         <a class="atlas-updates" href="updates.html"><span aria-hidden="true"></span>What’s new in the atlas <span aria-hidden="true">→</span></a>
         <h1>Research atlas</h1>
-        <p>Explore <b>${db.papers.length} papers</b> by <a href="../">Yitzchak Shmalo</a> and the ideas that connect them.</p>
+        <p>Explore <b>${db.papers.length} papers</b> by <a href="../">Yitzchak Shmalo</a> and collaborators. Pick a dot to open a paper or search by title, topic or formula.</p>
         <div class="ahead">${searchBox('','search','Search papers or topics')}
           <div class="results" hidden></div>
         </div>
+        <a class="start-example" href="#paper/z23329729">${icon('sliders',18)}Try a random walk on a ring →</a>
+        <p>See the result, change the graph, then follow the proof.</p>
       </div>
       <div class="legend">
         <div class="legend-head"><h2>Research areas</h2><button class="reset-filter text-btn" hidden>Show all</button></div>

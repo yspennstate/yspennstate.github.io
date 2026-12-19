@@ -207,3 +207,8 @@ dialog input{margin-top:12px}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 @media print{.mast,.paper-bar,footer,#aside,#progress,.edition,#transcript,#notice,.textLayer,#sheet>.label,.selected-line{display:none!important}#spread{display:block}#paper{padding:0}#stage{max-height:none;overflow:visible;padding:0}#sheet{box-shadow:none;max-width:100%;height:auto!important}#page-column{border:0;background:#fff}}
+
+.panel .entry .read-statement{font-size:17px;line-height:1.61;color:var(--ink);overflow-wrap:anywhere}
+.panel .entry strong,.panel .entry h3,.panel .selected h2{font-weight:720}
+.panel .entry .link-row{row-gap:8px}
+.panel .entry .link-row+.link-row{margin-top:8px}

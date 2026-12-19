@@ -1,3 +1,4 @@
+import { resultHead } from './results.js';
 import { gallery, bindGallery, exercise, bindExercise } from './examples.js';
 import { firstReading, firstRead } from './first-reading.js';
 import { bibliography, referencePage, labels as citationLabels } from './citations.js';
@@ -218,6 +219,7 @@ function bindReader(p,opts) {
   const g=guides[p.id], host=$('.reader'), tabs=$$('.reader-tabs button');
   const edition=guideEdition(p),url=pdfLink(edition), pdf=$('#pdf'), def=g?'guide':'paper';
   let pane=tabs.some(b=>b.dataset.pane===opts.get('pane'))?opts.get('pane'):def;
+  let focusLab=!!g&&pane==='guide'&&opts.get('lab')==='1';
   let step=g?Math.max(0,Math.min(g.steps.length-1,(parseInt(opts.get('step'),10)||1)-1)):0;
   let result=!!g&&opts.get('result')==='1',external=false,last='',activeHash=location.hash;
   let sample=g?(opts.get('example')||'').slice(0,128):'';
@@ -225,6 +227,7 @@ function bindReader(p,opts) {
   function href() {
     const params=new URLSearchParams();
     if(pane!==def)params.set('pane',pane);
+    if(focusLab&&pane==='guide')params.set('lab','1');
     if(g&&(step||opts.has('step')))params.set('step',step+1);
     if(result)params.set('result',1);
     if(g&&sample)params.set('example',sample);
@@ -254,15 +257,15 @@ function bindReader(p,opts) {
         <div class="sheet">${icon('file',40)}</div>
         <h3>${esc(p.title)}</h3>
         <p>${f?plural(f.pages,'page')+' · Zenodo '+rec.id:'Preprint on GitHub'}</p>
-        <div class="actions">${ext(url+(g?'#page='+atPage():''),'Open PDF','button primary')}${ext(recordURL(edition),'Source record','button')}<button class="button" id="embed">Read here</button></div>
-        <p class="meta">Reading here loads a file from ${rec?'Zenodo':'GitHub'}. If your browser blocks the preview, open the PDF above.</p>
+        <div class="actions">${ext(url+(g?'#page='+atPage():''),'Open PDF','button')}<a href="read/${paperHref(p)}${g?'?page='+atPage():''}" class="button primary">Interactive reader</a>${ext(recordURL(edition),'Source record','button')}<button class="button" id="embed">Embed PDF</button></div>
+        <p class="meta">Embedding loads a file from ${f?.github?'GitHub':rec?'Zenodo':'GitHub'}. If your browser blocks the preview, open the PDF above.</p>
       </div>`;
       last='prompt-'+atPage();
       $('#embed').onclick=()=>{external=true;open();};
     }
   }
   function show(id,focus=true){
-    pane=id;
+    pane=id;if(focus)focusLab=false;
     tabs.forEach(b=>b.setAttribute('aria-pressed',String(pane===b.dataset.pane)));
     const split=pane==='study'||pane==='notes';
     host.classList.toggle('split',split);
@@ -279,11 +282,18 @@ function bindReader(p,opts) {
   tabs.forEach(b=>b.onclick=()=>show(b.dataset.pane));
   bindNotes(p);
   if(g)bindGuide(p,g,{step,result,preset:sample,updated:value=>{sample=value;sync();},changed:(i,shown)=>{
+    if(step!==i||shown)focusLab=false;
     step=i;result=shown;sync();open();
   }});
   show(pane,false);
-  if(opts.has('step')||opts.has('pane')||result||sample){
-    requestAnimationFrame(()=>{if(host.isConnected)host.scrollIntoView({block:'start'});});
+  if(focusLab||opts.has('step')||opts.has('pane')||result||sample||answer?.open){
+    requestAnimationFrame(()=>{
+      if(!host.isConnected)return;
+      const target=focusLab?$('.lab'):result&&pane==='guide'?$('.theorem'):
+        answer?.open&&!opts.has('step')&&!opts.has('pane')&&!sample?$('.first-reading'):host;
+      if(focusLab)target.focus({preventScroll:true});
+      if(target)target.scrollIntoView({block:'start'});
+    });
   }
 }
 function formatPaper(p) {
@@ -305,15 +315,23 @@ function paperPage(p,opts) {
   setPage(p.title,box(`${crumbs([['#atlas','Atlas'],['#papers','Papers'],[areaHref(p.area),db.area[p.area].name]])}
     <div class="entry-head"><div class="meta">${areaLink(p.area)} · ${esc(p.venue||((p.yearType?'Zenodo record · ':'')+p.year))}</div>
     <h1>${esc(p.title)}</h1>
-    <p class="authors">${esc(p.authors)}</p></div>
-    <div class="entry-tools"><div class="chips">${p.topics.map(chip).join('')}</div><div class="actions">
-      ${saveButton(p)}<button data-act="copy" class="button">${icon('link')}Copy link</button>
-      <a class="button" href="library/${slug(p.id)}.html">Print view</a><button class="button" id="cite">Cite</button>
-      <a class="button" id="desk-paper" href="workbench/${paperHref(p)}">Research desk</a>${ext(pdfLink(p),'Open PDF','button')}
-      <a class="button primary" id="read-interactive" href="read/${paperHref(p)}">${icon('book',18)}Read interactively</a></div></div>
+    <div class="paper-mast">
+      <div class="byline"><p class="authors">${esc(p.authors)}</p></div>
+      <div class="mast-actions"><a class="button primary" id="read-interactive" href="read/${paperHref(p)}">${icon('book',18)}Read full paper</a>
+        ${ext(pdfLink(p),'Open PDF ↗','button')}</div>
+    </div></div>
+    ${resultHead(p,guide)}
+    ${p.abstract?`<details class="abstract" ${guide?'':'open'}><summary>${p.abstractSource?'Author abstract':'Overview'}</summary><p class="paper-overview" dir="auto">${esc(p.abstract)}</p>${abstractCredit(p)}</details>`:''}
+    <div class="entry-tools"><div class="chips">${p.topics.map(chip).join('')}</div>
+      <div class="actions">
+        ${saveButton(p)}<button data-act="copy" class="button">${icon('link')}Copy link</button>
+        <button class="button" id="cite">Cite</button>
+        <a class="button" href="library/${slug(p.id)}.html">Print view</a>
+        <a class="button" id="desk-paper" href="workbench/${paperHref(p)}">Research desk</a>
+      </div>
+    </div>
     ${p.reading?`<p class="reading-link">${icon('book')} <a href="../${esc(p.reading)}">Read the illustrated companion on the academic site</a></p>`:''}
     ${firstReading(p,false,opts.get('worked')==='1')}
-    ${p.abstract?`<details class="abstract" ${guide||firstRead(p.id)?'':'open'}><summary>${p.abstractSource?'Author abstract':'Overview'}</summary><p class="paper-overview" dir="auto">${esc(p.abstract)}</p>${abstractCredit(p)}</details>`:''}
     ${reader(p)}${bibliography(p)}${linked(p)}${sourceLinks(p)}`,'paper-page'));
   formatPaper(p);
   bindReader(p,opts);
@@ -527,7 +545,7 @@ function route(){
   else if(view==='connect')connect(query(qs));
   else notFound();
   window.scrollTo(0,0);
-  main.focus({preventScroll:true});
+  if(!main.contains(document.activeElement))main.focus({preventScroll:true});
 }
 async function start(){
   const res=await fetch('./catalog.json');

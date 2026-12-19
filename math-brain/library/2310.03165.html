@@ -28,6 +28,25 @@
 <p class="meta">Journal of Machine Learning 3 (2024), no. 4, 347-412</p>
 <h1>Enhancing accuracy in deep learning using random matrix theory</h1><p class="authors">Leonid Berlyand, Etienne Sandier, Yitzchak Shmalo, Lei Zhang</p>
 </div>
+<section class="finding" aria-labelledby="key-result">
+    <div class="finding-copy">
+      <p class="finding-kicker">Reference theorem<span aria-hidden="true"></span>Theorem 4.2</p>
+      <h2 id="key-result">An independent-entry model gives a benchmark for the spectrum of a weight matrix.</h2>
+      <p class="in-words">Square the singular values and divide by the number of rows. The limiting law predicts where a large share of those normalized values should lie in the model. Trained weights can depart from this benchmark.</p>
+    </div>
+    <aside class="finding-side" aria-label="Explore this result">
+      <a href="/math-brain/read/#paper/2310.03165?page=6"><b>Read the original</b><span>Interactive PDF · p. 6</span></a>
+      <a href="/math-brain/#paper/2310.03165?step=1"><b>Follow the argument</b><span>4 steps with source links</span></a>
+      <a href="/math-brain/#paper/2310.03165?lab=1"><b>Try the example</b><span>Change the inputs</span></a>
+
+    </aside>
+    <div class="finding-formal">
+      <h3>Theorem 4.2 · Marchenko–Pastur law</h3>
+      <p class="result-text"><strong>For independent, identically distributed entries with mean zero and variance σ², the empirical eigenvalue distribution of WᵀW / N approaches the Marchenko–Pastur law as dimensions grow at a fixed positive ratio c ≤ 1.</strong></p><p>At c = 1/4 and σ² = 1 the predicted bulk runs from 1/4 to 9/4. These numbers refer to normalized eigenvalues. In singular-value units for W, take the square root after multiplying by N.</p>
+      <div class="formal-links"><a href="https://yspennstate.github.io/papers/2310.03165.pdf#page=6">Check the PDF · p. 6 ↗</a>
+        <a href="/math-brain/#paper/2310.03165?pane=study&amp;result=1">Compare with the paper</a></div>
+    </div>
+  </section>
 <div class="entry-tools">
 <div class="chips"><a href="/math-brain/#topic/Neural%20pruning" class="chip">Neural pruning</a><a href="/math-brain/#topic/Random%20matrices" class="chip">Random matrices</a><a href="/math-brain/#topic/Singular%20values" class="chip">Singular values</a><a href="/math-brain/#topic/Spectral%20pruning" class="chip">Spectral pruning</a></div>
 <div class="actions"><a href="/math-brain/#paper/2310.03165" class="button">Interactive proof guide</a><a href="https://yspennstate.github.io/papers/2310.03165.pdf" class="button">Read PDF</a><a href="/math-brain/read/#paper/2310.03165" class="button primary">Read interactively</a></div>
@@ -71,7 +90,7 @@
 <div class="actions"><a href="https://yspennstate.github.io/papers/2310.03165.pdf#page=24">Theorem 5.4 · PDF p. 24</a> <a href="/math-brain/#paper/2310.03165?step=4">Interactive step 4</a>
 </div>
 </li></ol>
-<h3><a href="https://yspennstate.github.io/papers/2310.03165.pdf#page=6">Theorem 4.2 · Marchenko–Pastur law</a></h3><p>For independent, identically distributed entries with mean zero and variance σ², the empirical eigenvalue distribution of WᵀW / N approaches the Marchenko–Pastur law as dimensions grow at a fixed positive ratio c ≤ 1.</p><p>At c = 1/4 and σ² = 1 the predicted bulk runs from 1/4 to 9/4. These numbers refer to normalized eigenvalues. In singular-value units for W, take the square root after multiplying by N.</p>
+<h3><a href="https://yspennstate.github.io/papers/2310.03165.pdf#page=6">Theorem 4.2 · Marchenko–Pastur law</a></h3><p><strong>For independent, identically distributed entries with mean zero and variance σ², the empirical eigenvalue distribution of WᵀW / N approaches the Marchenko–Pastur law as dimensions grow at a fixed positive ratio c ≤ 1.</strong></p><p>At c = 1/4 and σ² = 1 the predicted bulk runs from 1/4 to 9/4. These numbers refer to normalized eigenvalues. In singular-value units for W, take the square root after multiplying by N.</p>
 <p class="scope">A trained matrix can violate the independence model. A location inside the bulk does not certify that a direction is dispensable or that accuracy will improve.</p>
 </section>
 <section class="shelf-section editions">

@@ -28,6 +28,25 @@
 <p class="meta">Research · 2026</p>
 <h1>A law of robustness for two-layer neural networks with arbitrary weights</h1><p class="authors">Yitzchak Shmalo</p>
 </div>
+<section class="finding" aria-labelledby="key-result">
+    <div class="finding-copy">
+      <p class="finding-kicker">Main result<span aria-hidden="true"></span>Theorem 1.2</p>
+      <h2 id="key-result">Even unlimited weights cannot guarantee a smooth fit to noisy labels.</h2>
+      <p class="in-words">Fix the width of a one-hidden-layer network. For the stated input models, fitting below the noise level by a fixed margin typically forces larger slopes as the sample size grows.</p>
+    </div>
+    <aside class="finding-side" aria-label="Explore this result">
+      <a href="/math-brain/read/#paper/2607.07778?page=3"><b>Read the original</b><span>Interactive PDF · p. 3</span></a>
+      <a href="/math-brain/#paper/2607.07778?step=1"><b>Follow the argument</b><span>9 steps with source links</span></a>
+      <a href="/math-brain/#paper/2607.07778?lab=1"><b>Try the example</b><span>Change the inputs</span></a>
+      <a href="/math-brain/walks/law-of-robustness/"><b>Detailed guide</b><span>Figures and explanations</span></a>
+    </aside>
+    <div class="finding-formal">
+      <h3>Theorem 1.2 · The fixed-width law</h3>
+      <p>Take n independent identically distributed pairs with |y| ≤ 1, σ² = E Var(y | x) &gt; 0 and input x uniform on the unit sphere in dimension d ≥ 3 or Gaussian with covariance I/d. Use the sphere or the closed ball of radius 2 as the domain D, respectively. For a continuous piecewise-linear activation with K pieces put m̄ = (K − 1)m + 1. Let 0 &lt; ε ≤ σ², 0 &lt; δ &lt; 1 and n ≥ C₀ ε⁻² log(8/δ). For Gaussian inputs also require d ≥ 2 log(8n/δ).</p><p class="result-text"><strong>With probability at least 1 − δ, every width-m network with one hidden layer, arbitrary real weights, biases and optional affine term whose training mean squared error is at most σ² − ε has Lip_D(f) ≥ c₀ ε √(n / (m̄ log(C₀m̄nd/ε))). Both constants are absolute. The logarithmic loss remains.</strong></p>
+      <div class="formal-links"><a href="https://yspennstate.github.io/papers/2607.07778.pdf#page=3">Check the PDF · p. 3 ↗</a>
+        <a href="/math-brain/#paper/2607.07778?pane=study&amp;result=1">Compare with the paper</a></div>
+    </div>
+  </section>
 <div class="entry-tools">
 <div class="chips"><a href="/math-brain/#topic/Robustness" class="chip">Robustness</a></div>
 <div class="actions"><a href="/math-brain/#paper/2607.07778" class="button">Interactive proof guide</a><a href="https://yspennstate.github.io/papers/2607.07778.pdf" class="button">Read PDF</a><a href="/math-brain/read/#paper/2607.07778" class="button primary">Read interactively</a></div>
@@ -96,7 +115,7 @@
 <div class="actions"><a href="https://yspennstate.github.io/papers/2607.07778.pdf#page=4">Theorem 1.5 and Corollary 1.4 on p. 3 · PDF p. 4</a> <a href="/math-brain/#paper/2607.07778?step=9">Interactive step 9</a>
 </div>
 </li></ol>
-<h3><a href="https://yspennstate.github.io/papers/2607.07778.pdf#page=3">Theorem 1.2 · The fixed-width law</a></h3><p>Take n independent identically distributed pairs with |y| ≤ 1, σ² = E Var(y | x) &gt; 0 and one of the two input models in step 1. For a continuous piecewise-linear activation with K pieces put m̄ = (K − 1)m + 1. Let 0 &lt; ε ≤ σ², 0 &lt; δ &lt; 1 and n ≥ C₀ ε⁻² log(8/δ). For Gaussian inputs also require d ≥ 2 log(8n/δ).</p><p>With probability at least 1 − δ, every width-m network with one hidden layer, arbitrary real weights, biases and optional affine term whose training mean squared error is at most σ² − ε has Lip_D(f) ≥ c₀ ε √(n / (m̄ log(C₀m̄nd/ε))). Both constants are absolute. The logarithmic loss remains.</p>
+<h3><a href="https://yspennstate.github.io/papers/2607.07778.pdf#page=3">Theorem 1.2 · The fixed-width law</a></h3><p><strong>Take n independent identically distributed pairs with |y| ≤ 1, σ² = E Var(y | x) &gt; 0 and input x uniform on the unit sphere in dimension d ≥ 3 or Gaussian with covariance I/d. Use the sphere or the closed ball of radius 2 as the domain D, respectively. For a continuous piecewise-linear activation with K pieces put m̄ = (K − 1)m + 1. Let 0 &lt; ε ≤ σ², 0 &lt; δ &lt; 1 and n ≥ C₀ ε⁻² log(8/δ). For Gaussian inputs also require d ≥ 2 log(8n/δ).</strong></p><p>With probability at least 1 − δ, every width-m network with one hidden layer, arbitrary real weights, biases and optional affine term whose training mean squared error is at most σ² − ε has Lip_D(f) ≥ c₀ ε √(n / (m̄ log(C₀m̄nd/ε))). Both constants are absolute. The logarithmic loss remains.</p>
 <p class="scope">The picture shows one hinge α max(⟨u, x⟩ − t, 0) on a sphere, with ‖u‖ = 1. Its maximum and tangential gradient jump are exact before rounding. The theorem concerns whole networks fitted to random data. Its constants cannot be read off this picture.</p>
 </section>
 <section class="shelf-section editions">

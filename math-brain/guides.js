@@ -71,7 +71,7 @@ export const guides={
     ],
     "theorem": [
       "Theorem 1.2 · The fixed-width law",
-      "Take n independent identically distributed pairs with |y| ≤ 1, σ² = E Var(y | x) > 0 and one of the two input models in step 1. For a continuous piecewise-linear activation with K pieces put m̄ = (K − 1)m + 1. Let 0 < ε ≤ σ², 0 < δ < 1 and n ≥ C₀ ε⁻² log(8/δ). For Gaussian inputs also require d ≥ 2 log(8n/δ).",
+      "Take n independent identically distributed pairs with |y| ≤ 1, σ² = E Var(y | x) > 0 and input x uniform on the unit sphere in dimension d ≥ 3 or Gaussian with covariance I/d. Use the sphere or the closed ball of radius 2 as the domain D, respectively. For a continuous piecewise-linear activation with K pieces put m̄ = (K − 1)m + 1. Let 0 < ε ≤ σ², 0 < δ < 1 and n ≥ C₀ ε⁻² log(8/δ). For Gaussian inputs also require d ≥ 2 log(8n/δ).",
       "With probability at least 1 − δ, every width-m network with one hidden layer, arbitrary real weights, biases and optional affine term whose training mean squared error is at most σ² − ε has Lip_D(f) ≥ c₀ ε √(n / (m̄ log(C₀m̄nd/ε))). Both constants are absolute. The logarithmic loss remains.",
       3
     ],
@@ -137,7 +137,7 @@ export const guides={
     ],
     "theorem": [
       "Theorem 1.1 · Three quantities on a ring of copies",
-      "For m ≥ 4 and r ≥ 2 this graph is arc-transitive and has n = rm vertices of degree 2r. For distinct vertices the mean hitting time is j(m − j) + (r − 1)m at nonzero offset j, and rm at offset zero. The maximal mean commute is 2⌊m²/4⌋ + 2(r − 1)m, the mean hitting time is (m² − 1)/6 + (r − 1)m and the relaxation time is 1/(1 − cos(2π/m)).",
+      "Replace each of m ≥ 4 cycle positions by r ≥ 2 copies, joining all pairs in consecutive groups. This graph is arc-transitive and has n = rm vertices of degree 2r. For distinct vertices the mean hitting time is j(m − j) + (r − 1)m at nonzero offset j, and rm at offset zero. The maximal mean commute is 2⌊m²/4⌋ + 2(r − 1)m, the mean hitting time is (m² − 1)/6 + (r − 1)m and the relaxation time is 1/(1 − cos(2π/m)).",
       "As m grows with r fixed, the first and third quantities grow like n²/(2r²) and n²/(2π²r²). The maximal mean commute divided by twice the mean hitting time tends to 3/2.",
       2
     ],
@@ -432,7 +432,7 @@ export const guides={
     ],
     "theorem": [
       "Proposition 4.2 · Three fair digit series",
-      "For b ≥ 8/3 the preprint gives the least expected absolute deviation of the average as (b − 1)(2b − 5) / [6b(2b − 1)]. The corresponding value for the sum is three times as large.",
+      "For three fair digit series of base b ≥ 8/3, the least expected absolute deviation of their average from ½ is (b − 1)(2b − 5) / [6b(2b − 1)]. The corresponding value for the sum is three times as large.",
       "At b = 3, the claimed minimum is 1/45 for the average, compared with 1/9 for the reflected pair and remaining row. The proposition extends equation (5) on page 2 down to base 8/3.",
       10
     ],
@@ -563,7 +563,7 @@ export const guides={
       ['Cover the polytope','The straight-line deformation from this map to the identity keeps each boundary face in itself. The map has degree one, so it covers the polytope. A missing interior point would contradict that degree.',3,'Degree and realization'],
       ['Count the pieces','With a repeated label, an image is the convex hull of at most d points and has dimension at most d − 1. Finitely many such images cannot fill a gap in the closed union of the other images. The covering bound therefore forces at least n − d complete simplices.',4,'Theorems 2.3 and 3.1']
     ],
-    theorem:['Theorem 3.1 · Atanassov’s conjecture','Under the face and labeling conditions above, a triangulated convex d-polytope with n original vertices has at least n − d completely labeled d-simplices.','When the polytope is itself a simplex, n = d + 1 and the bound becomes one. That recovers the existence part of Sperner’s lemma. The polygon experiment realizes equality, while another triangulation can have more complete pieces.',4],
+    theorem:['Theorem 3.1 · Atanassov’s conjecture','Consider a finite face-to-face triangulation of a convex d-polytope with n vertices. Give the original vertices distinct labels and each new vertex a label of its smallest containing face. At least n − d small d-simplices carry d + 1 distinct labels.','When the polytope is itself a simplex, n = d + 1 and the bound becomes one. That recovers the existence part of Sperner’s lemma. The polygon experiment realizes equality, while another triangulation can have more complete pieces.',4],
     limit:'The example is two-dimensional. The general lower bound uses the covering-number theorem cited on page 4. Distinct labels by themselves need not give an affinely independent image in higher dimensions.',
     next:['1811.08454','See how a labeled cell helps find a fixed point when each input can have many outputs.']
   },
@@ -655,14 +655,14 @@ export function guideView(g,p){
       <div class="explanation">
         <section id="explain" aria-live="polite"></section>
         <details class="theorem"><summary>${esc(name)}${icon('down',18)}</summary>
-          <p class="statement">${esc(statement)}</p>
-          <p>${esc(explain)}</p>
+          <p class="statement"><strong>${esc(statement)}</strong></p>
+          <p>${p.id==='2607.07778'?`<strong>${esc(explain)}</strong>`:esc(explain)}</p>
           ${ref(p,n,'Read the source')}
           <p><a class="text-btn" href="workbench/${paperHref(p)}?result=1">Ask about this result</a></p>
         </details>
         <p class="scope"><strong>Scope.</strong> ${esc(g.limit)}</p>
       </div>
-      <div class="lab"></div>
+      <div class="lab" role="region" aria-label="Adjustable example" tabindex="-1"></div>
     </div>
     <div class="next-guide"><p class="meta">Continue reading</p>
       <a href="${paperHref(db.byId.get(g.next[0]))}">${esc(guides[g.next[0]].title)}</a><p>${esc(g.next[1])}</p>

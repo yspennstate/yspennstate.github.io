@@ -739,3 +739,91 @@ dialog::backdrop{background:#10244450;backdrop-filter:blur(3px)}
 }
 
 .sketch-badge{color:#026752}
+
+/* Lead the paper with a result, then the evidence and study tools. */
+.paper-page{padding-block-start:clamp(26px,3.3vw,46px)}
+.paper-page .entry-head h1,.shelf .entry-head h1{max-width:1000px;font-size:clamp(32px,3.35vw,51px);line-height:1.13;font-weight:590;letter-spacing:-.026em;text-wrap:balance}
+.paper-mast{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;justify-content:space-between;margin-top:12px}
+.paper-mast .byline{min-width:min(100%,19rem);flex:1}
+.paper-mast .authors{overflow-wrap:anywhere}
+.mast-actions{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+.mast-actions .button{font-size:15px;min-height:43px}
+.paper-page .entry-tools{margin-block:13px 25px;gap:11px 22px}
+.paper-page .entry-tools .actions{gap:6px;flex-wrap:wrap}
+.paper-page .entry-tools .button{font-size:14px;min-height:37px;padding:6px 11px}
+.finding{display:grid;grid-template-columns:minmax(0,1fr) minmax(215px,26%);gap:23px clamp(24px,4vw,70px);margin:26px 0 20px;padding:clamp(22px,2.7vw,37px);border-radius:16px;border:1px solid #cfdef2;background:linear-gradient(105deg,#f2f6fe 0%,#f5f9ff 64%,#eef7f8 100%);overflow-wrap:anywhere}
+.finding-copy{align-self:center}
+.finding .finding-kicker{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:0 0 16px;color:#234aa9;font:750 12px/1.55 var(--ui);text-transform:uppercase;letter-spacing:.105em}
+.finding-kicker span{display:inline-block;background:#426ac7;width:18px;height:2px}
+.finding-copy h2{font:680 clamp(28px,2.38vw,37px)/1.16 var(--s);letter-spacing:-.023em;text-wrap:pretty;max-width:35ch;color:#112545}
+.finding-copy .in-words{max-width:69ch;font-size:clamp(16px,1.23vw,18px);line-height:1.68;margin:13px 0 0;color:#263c5b}
+.finding-side{display:flex;flex-flow:column;align-self:center;gap:1px}
+.finding-side a{position:relative;display:block;padding:12px 23px 12px 1px;color:#123d96;border-bottom:1px solid #cddcef}
+.finding-side a:last-child{border-bottom:none}
+.finding-side a::after{content:'↗';position:absolute;inset:calc(50% - 14px) 3px auto auto;font-size:19px;line-height:1.35}
+.finding-side a:hover b{text-decoration:underline;text-underline-offset:3px}
+.finding-side a:hover{text-decoration:none}
+.finding-side a span,.finding-side a b{display:block}
+.finding-side a b{font-size:16px;font-weight:710;line-height:1.35}
+.finding-side a span{font-size:13.5px;line-height:1.45;color:#435974;margin-top:3px}
+.finding-formal{grid-column:1/-1;border-top:1px solid #c8d7eb;padding-top:22px}
+.finding-formal h3{font:740 clamp(17px,1.33vw,20px)/1.39 var(--ui);letter-spacing:-.012em;margin:0 0 9px;color:#183b78}
+.finding-formal p{max-width:80ch;line-height:1.68;font-size:16px}
+.finding-formal .result-text{font:665 clamp(20px,1.6vw,24px)/1.42 var(--s);color:#12233d;max-width:75ch}
+.finding-formal .result-text strong{font-weight:inherit}
+.finding-formal p+p{margin-block-start:11px}
+.formal-links{display:flex;flex-wrap:wrap;gap:9px 26px;margin-top:16px;font-size:14px;font-weight:650}
+.formal-links a{color:#173f9d;text-decoration:underline;text-decoration-color:#a4bce7}
+.formal-links a:hover{text-decoration-color:currentColor}
+.paper-page .abstract{margin-block:22px 13px;border-block:1px solid #d6e0ef;padding-block:16px 19px}
+.paper-page .finding+.abstract{border-top:none;margin-top:10px;padding-top:4px}
+.paper-page .abstract summary{font:680 17px/1.5 var(--ui);color:#193964}
+.paper-page .paper-overview,.shelf .shelf-overview .paper-overview{max-width:78ch;line-height:1.8;font-size:clamp(16.5px,1.2vw,18px);color:#283a52;overflow-wrap:anywhere}
+.guide .lab,.guide .theorem,.first-reading{scroll-margin-top:20px}
+.guide .step-map button[aria-pressed=true]{font-weight:680}
+.guide .explanation #explain>p:not(.meta){line-height:1.71}
+.guide .theorem summary,.guide .theorem .statement strong{font-weight:700}
+.guide .theorem .statement{overflow-wrap:anywhere}
+.intro .start-example{margin-top:16px;display:inline-flex;align-items:center;gap:10px;font-size:15px;line-height:1.4;color:#1d44a3;font-weight:660}
+.intro .start-example svg{flex:none}
+.atlas-stage .intro .start-example + p{font-size:14.5px;margin:5px 0 0;line-height:1.51;color:#485d7c}
+@media(max-width:780px){
+ .finding{grid-template-columns:1fr;gap:18px;margin-top:21px;padding:22px;border-radius:12px}
+ .finding-side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}
+ .finding-side a{padding-block:13px;border-top:1px solid #cddcef;border-bottom:none}
+ .finding-side a b{font-size:15px}
+ .finding-side a span{font-size:13px}
+ .finding-formal{padding-top:17px}
+ .finding-copy h2{max-width:none}
+ .paper-mast .byline{flex-basis:100%}
+ .finding-side+.finding-formal{margin-top:-12px}
+ .paper-page .entry-tools .button,.mast-actions .button{min-height:42px}
+ .paper-page .entry-tools .actions{gap:8px}
+ .paper-page .guide .step-map button{min-height:45px}
+}
+@media(max-width:540px){
+ .finding{padding:20px 17px;margin-inline:-5px}
+ .finding .finding-kicker{font-size:11px;letter-spacing:.075em;gap:7px;margin-bottom:12px}
+ .finding-copy h2{font-size:26px}
+ .finding-side{gap:0 12px}
+ .finding-side a{padding-right:0}
+ .finding-side a::after{display:none}
+ .finding-side a b{font-size:14.5px}
+ .finding-side a span{line-height:1.4}
+ .formal-links a{display:inline-block;padding-block:5px}
+ .mast-actions{gap:7px}
+ .mast-actions .button{font-size:14px;padding-inline:12px}
+ .paper-page .entry-head h1,.shelf .entry-head h1{font-size:31px}
+}
+@media(max-width:355px){
+ .finding-side{grid-template-columns:1fr}
+ .finding .finding-kicker span{display:none}
+}
+@media print{
+ .finding-side,.formal-links,.mast-actions,.start-example{display:none}
+ .finding{display:block;padding:12pt 0;background:none;border:0;border-top:1pt solid #222;border-bottom:1pt solid #222;border-radius:0;break-inside:auto}
+ .finding-formal{margin-top:12pt;padding-top:10pt}
+ .finding-copy h2{font-size:18pt;max-width:none}
+ .finding-formal .result-text{font-size:13pt}
+ .finding-copy .in-words,.finding-formal p{font-size:11pt;max-width:none}
+}

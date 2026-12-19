@@ -28,6 +28,25 @@
 <p class="meta">Research · 2025</p>
 <h1>Pruning deep neural networks via a combination of the Marchenko-Pastur distribution and regularization</h1><p class="authors">Leonid Berlyand, Theo Bourdais, Houman Owhadi, Yitzchak Shmalo</p>
 </div>
+<section class="finding" aria-labelledby="key-result">
+    <div class="finding-copy">
+      <p class="finding-kicker">Main result<span aria-hidden="true"></span>Theorem 4.2</p>
+      <h2 id="key-result">At a fixed training time, pruning has a loss bound that depends on how much is removed.</h2>
+      <p class="in-words">In the paper’s wide-network model, replace a layer by its retained part. The squared size of the discarded part enters the comparison below. The guarantee depends on the model and gives no fixed percentage improvement for a particular network.</p>
+    </div>
+    <aside class="finding-side" aria-label="Explore this result">
+      <a href="/math-brain/read/#paper/2503.01922?page=14"><b>Read the original</b><span>Interactive PDF · p. 14</span></a>
+      <a href="/math-brain/#paper/2503.01922?step=1"><b>Follow the argument</b><span>7 steps with source links</span></a>
+      <a href="/math-brain/#paper/2503.01922?lab=1"><b>Try the example</b><span>Change the inputs</span></a>
+      <a href="/math-brain/walks/pruning-by-random-matrix-theory/"><b>Detailed guide</b><span>Figures and explanations</span></a>
+    </aside>
+    <div class="finding-formal">
+      <h3>Theorem 4.2 · A bound at fixed training time</h3>
+      <p class="result-text"><strong>Assume conditions 1–3 of the paper and use μ &gt; 0 as in (22). Write L(W₂) and L(S₂) for the losses with the original and replaced layers. For fixed training time and every ε &gt; 0, the probability that L(S₂) &lt; (1 + ε)(L(W₂) − μ‖R₂‖²_F) tends to one as width N grows.</strong></p><p>The factor 1 + ε multiplies the entire parenthesis. This is a high-probability comparison in a limit. It gives no exact drop on a single finite network.</p>
+      <div class="formal-links"><a href="https://yspennstate.github.io/papers/2503.01922.pdf#page=14">Check the PDF · p. 14 ↗</a>
+        <a href="/math-brain/#paper/2503.01922?pane=study&amp;result=1">Compare with the paper</a></div>
+    </div>
+  </section>
 <div class="entry-tools">
 <div class="chips"><a href="/math-brain/#topic/Neural%20pruning" class="chip">Neural pruning</a><a href="/math-brain/#topic/Singular%20values" class="chip">Singular values</a><a href="/math-brain/#topic/Spectral%20pruning" class="chip">Spectral pruning</a></div>
 <div class="actions"><a href="/math-brain/#paper/2503.01922" class="button">Interactive proof guide</a><a href="https://yspennstate.github.io/papers/2503.01922.pdf" class="button">Read PDF</a><a href="/math-brain/read/#paper/2503.01922" class="button primary">Read interactively</a></div>
@@ -86,7 +105,7 @@
 <div class="actions"><a href="https://yspennstate.github.io/papers/2503.01922.pdf#page=12">Table 1 · PDF p. 12</a> <a href="/math-brain/#paper/2503.01922?step=7">Interactive step 7</a>
 </div>
 </li></ol>
-<h3><a href="https://yspennstate.github.io/papers/2503.01922.pdf#page=14">Theorem 4.2 · A bound at fixed training time</a></h3><p>Assume conditions 1–3 of the paper and use μ &gt; 0 as in (22). Write L(W₂) and L(S₂) for the losses with the original and replaced layers. For fixed training time and every ε &gt; 0, the probability that L(S₂) &lt; (1 + ε)(L(W₂) − μ‖R₂‖²_F) tends to one as width N grows.</p><p>The factor 1 + ε multiplies the entire parenthesis. This is a high-probability comparison in a limit. It gives no exact drop on a single finite network.</p>
+<h3><a href="https://yspennstate.github.io/papers/2503.01922.pdf#page=14">Theorem 4.2 · A bound at fixed training time</a></h3><p><strong>Assume conditions 1–3 of the paper and use μ &gt; 0 as in (22). Write L(W₂) and L(S₂) for the losses with the original and replaced layers. For fixed training time and every ε &gt; 0, the probability that L(S₂) &lt; (1 + ε)(L(W₂) − μ‖R₂‖²_F) tends to one as width N grows.</strong></p><p>The factor 1 + ε multiplies the entire parenthesis. This is a high-probability comparison in a limit. It gives no exact drop on a single finite network.</p>
 <p class="scope">The picture uses two diagonal entries as coordinates. It measures μ‖W‖²_F before and after replacing W by S. It does not fit a noise distribution, train a model or compute cross-entropy. The μ = 0 preset sits outside the hypothesis of equation (22).</p>
 </section>
 <section class="shelf-section editions">

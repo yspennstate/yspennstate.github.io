@@ -28,6 +28,25 @@
 <p class="meta">Annals of Mathematics and Artificial Intelligence 92 (2024), 439-483</p>
 <h1>Stability of accuracy for the training of DNNs via the uniform doubling condition</h1><p class="authors">Yitzchak Shmalo</p>
 </div>
+<section class="finding" aria-labelledby="key-result">
+    <div class="finding-copy">
+      <p class="finding-kicker">Featured result<span aria-hidden="true"></span>Theorem 3.6</p>
+      <h2 id="key-result">A good margin can protect training accuracy at every later time.</h2>
+      <p class="in-words">The data must satisfy a geometric condition that controls how mass grows when a thin region expands. Under the other assumptions of the theorem, the starting margin then gives a floor on training accuracy.</p>
+    </div>
+    <aside class="finding-side" aria-label="Explore this result">
+      <a href="/math-brain/read/#paper/2210.08415?page=16"><b>Read the original</b><span>Interactive PDF · p. 16</span></a>
+      <a href="/math-brain/#paper/2210.08415?step=1"><b>Follow the argument</b><span>6 steps with source links</span></a>
+      <a href="/math-brain/#paper/2210.08415?lab=1"><b>Try the example</b><span>Change the inputs</span></a>
+
+    </aside>
+    <div class="finding-formal">
+      <h3>Theorem 3.6 · Stability of training accuracy</h3>
+      <p class="result-text"><strong>Assume the specified uniform doubling condition on the data and the network, scale and starting-margin hypotheses of Theorem 3.6. For almost every network in the stated class, at all later training times the loss is at most log(2) C₂ and accuracy is at least 1 − C₂.</strong></p><p>An incorrectly classified point has a competing score at least as large as the correct score. The probability assigned to the correct label is at most one half, so its cross-entropy costs at least log(2). A uniform loss bound therefore limits the total weight of errors.</p>
+      <div class="formal-links"><a href="https://yspennstate.github.io/papers/2210.08415.pdf#page=16">Check the PDF · p. 16 ↗</a>
+        <a href="/math-brain/#paper/2210.08415?pane=study&amp;result=1">Compare with the paper</a></div>
+    </div>
+  </section>
 <div class="entry-tools">
 <div class="chips"><a href="/math-brain/#topic/Neural%20networks" class="chip">Neural networks</a></div>
 <div class="actions"><a href="/math-brain/#paper/2210.08415" class="button">Interactive proof guide</a><a href="https://yspennstate.github.io/papers/2210.08415.pdf" class="button">Read PDF</a><a href="/math-brain/read/#paper/2210.08415" class="button primary">Read interactively</a></div>
@@ -81,7 +100,7 @@
 <div class="actions"><a href="https://yspennstate.github.io/papers/2210.08415.pdf#page=43">Section 6.2, loss estimate (53) · PDF p. 43</a> <a href="/math-brain/#paper/2210.08415?step=6">Interactive step 6</a>
 <a href="/math-brain/#idea/loss-bound" class="chip">From loss to errors</a></div>
 </li></ol>
-<h3><a href="https://yspennstate.github.io/papers/2210.08415.pdf#page=16">Theorem 3.6 · Stability of training accuracy</a></h3><p>Assume the specified uniform doubling condition on the data and the network, scale and starting-margin hypotheses of Theorem 3.6. For almost every network in the stated class, at all later training times the loss is at most log(2) C₂ and accuracy is at least 1 − C₂.</p><p>An incorrectly classified point has a competing score at least as large as the correct score. The probability assigned to the correct label is at most one half, so its cross-entropy costs at least log(2). A uniform loss bound therefore limits the total weight of errors.</p>
+<h3><a href="https://yspennstate.github.io/papers/2210.08415.pdf#page=16">Theorem 3.6 · Stability of training accuracy</a></h3><p><strong>Assume the specified uniform doubling condition on the data and the network, scale and starting-margin hypotheses of Theorem 3.6. For almost every network in the stated class, at all later training times the loss is at most log(2) C₂ and accuracy is at least 1 − C₂.</strong></p><p>An incorrectly classified point has a competing score at least as large as the correct score. The probability assigned to the correct label is at most one half, so its cross-entropy costs at least log(2). A uniform loss bound therefore limits the total weight of errors.</p>
 <p class="scope">The 20 points illustrate a single test of the mass inequality. The example does not verify the uniform condition over a family of truncated slabs or train a network. The accuracy guarantee concerns the training set and permits fluctuations above a floor.</p>
 </section>
 <section class="shelf-section editions">
