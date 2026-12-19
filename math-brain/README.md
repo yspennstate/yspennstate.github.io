@@ -42,6 +42,12 @@ Use the [paper index](https://yspennstate.github.io/math-brain/#papers) to searc
 - `notation.js` matches delimited formulas to `equations.js`, a local dictionary of MathML built with [KaTeX](https://katex.org/). Readers do not load an external math service.
 - `build-library.mjs` exports `buildPages(catalog)`, a pure page generator for the paper library and sitemap. Call it once in a fresh module context. Its result maps relative paths to complete HTML or XML strings. Readers can open the generated pages without JavaScript.
 
+## Research desk
+
+[Bring a question](https://yspennstate.github.io/math-brain/workbench/) or [start with an exact step](https://yspennstate.github.io/math-brain/workbench/#paper/2607.07778?step=3). Each brief can include eight papers. The browser generates a JSON file to reopen, Markdown, plain text or a printable copy. The editor requests the public catalogue and runs without site analytics, uploads or automatic mail. It uses the local notebook only to show a list of saved titles. Personal notes stay out of the brief. The editor has no automatic draft storage. Save a copy before leaving.
+
+`workbench/brief.js` checks imported files against the current edition name, source URL, page and step label. If a citation has changed, preserve the JSON and check the text against the relevant edition. A matching label does not establish that a theorem is correct or unchanged.
+
 ## Following the work
 
 The [illustrated change history](https://yspennstate.github.io/math-brain/updates.html) includes direct links to each example, guide or map. Subscribe with the [Atom feed](https://yspennstate.github.io/math-brain/feed.xml). Release times use UTC. The original papers keep their own dates and versions.

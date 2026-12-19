@@ -308,7 +308,8 @@ function paperPage(p,opts) {
     <p class="authors">${esc(p.authors)}</p></div>
     <div class="entry-tools"><div class="chips">${p.topics.map(chip).join('')}</div><div class="actions">
       ${saveButton(p)}<button data-act="copy" class="button">${icon('link')}Copy link</button>
-      <a class="button" href="library/${slug(p.id)}.html">Print view</a><button class="button" id="cite">Cite</button>${ext(pdfLink(p),'Open PDF','button primary')}</div></div>
+      <a class="button" href="library/${slug(p.id)}.html">Print view</a><button class="button" id="cite">Cite</button>
+      <a class="button" id="desk-paper" href="workbench/${paperHref(p)}">Research desk</a>${ext(pdfLink(p),'Open PDF','button primary')}</div></div>
     ${p.reading?`<p class="reading-link">${icon('book')} <a href="../${esc(p.reading)}">Read the illustrated companion on the academic site</a></p>`:''}
     ${firstReading(p,false,opts.get('worked')==='1')}
     ${p.abstract?`<details class="abstract" ${guide||firstRead(p.id)?'':'open'}><summary>${p.abstractSource?'Author abstract':'Overview'}</summary><p class="paper-overview" dir="auto">${esc(p.abstract)}</p>${abstractCredit(p)}</details>`:''}
@@ -330,6 +331,7 @@ function notebook(){
   </article>`).join('');
   setPage('Notebook',box(`<div class="heading-row"><h1>Notebook</h1>${list.length?`<button class="button" id="export-notes">${icon('download')}Export notes</button>`:''}</div>
     <p class="lead">Saved papers and notes live in this browser. Export them before clearing site data or switching devices.</p>
+    <p><a href="workbench/#saved" class="text-btn">Use saved papers at the research desk</a> · Only the papers you select go into a brief.</p>
     ${content||empty('Your notebook is empty',`<p>Save a paper or add a note while you read.</p><a class="button primary" href="#papers">Browse papers</a>`)}`,'library notebook'));
   $('#export-notes')?.addEventListener('click',()=>{
     const content=list.map(p=>`## ${p.title}\n\n${p.authors} · ${p.year}\n\n${home}${paperHref(p)}\n\n${entry(p).text||''}\n`).join('\n');
@@ -356,6 +358,7 @@ function collaborate(){
         <div class="actions"><button class="button primary" type="submit">${icon('mail')}Prepare email</button></div>
       </form>
       <aside class="prose"><h2>How it works</h2>
+        <p>Use the <a href="workbench/">research desk</a> to frame a question and attach references to specific proof steps. The brief stays on your device. You choose what to include here.</p>
         <p>Math Brain organizes definitions, statements, proof ideas and open questions into linked cards. A collaboration can involve finding relevant results, checking a step, or working through examples with research agents.</p>
         <p>Requests go to Yitzchak for review. If the project is a fit, you can agree by email on the question, what the agents may work with and how to check the results.</p>
         <p>Include only material you can share. This form prepares a draft on your device. You choose whether to send it from your mail app.</p>

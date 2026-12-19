@@ -169,6 +169,7 @@ export function atlasPage(section) {
     <a href="#ideas">${icon('link',18)}Ideas and comparisons</a>
     <a href="#examples">${icon('file',18)}Illustrated examples</a>
     <a href="library/">${icon('book',18)}Printable library</a>
+    <a href="workbench/">${icon('note',18)}Research desk</a>
   </nav>${section}`;
 }
 export function graphDoc(){

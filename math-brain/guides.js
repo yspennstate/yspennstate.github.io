@@ -655,6 +655,7 @@ export function guideView(g,p){
           <p class="statement">${esc(statement)}</p>
           <p>${esc(explain)}</p>
           ${ref(p,n,'Read the source')}
+          <p><a class="text-btn" href="workbench/${paperHref(p)}?result=1">Ask about this result</a></p>
         </details>
         <p class="scope"><strong>Scope.</strong> ${esc(g.limit)}</p>
       </div>
@@ -680,6 +681,7 @@ export function bindGuide(p,g,{step=0,result=false,changed=()=>{},preset='',upda
         <button class="button compact" data-prev ${i===0?'disabled':''}>Previous</button>
         <button class="button compact primary" data-next>${i===g.steps.length-1?'View result':'Next step'}</button>
         <button class="quiet" data-act="copy">${icon('link',16)}Copy step</button>
+        <a class="text-btn" href="workbench/${paperHref(p)}?step=${i+1}">Ask about this step</a>
       </div>`;
     proof.open=show;
     changed(pos,show);
