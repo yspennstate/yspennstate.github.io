@@ -183,3 +183,246 @@ if(typeof ResizeObserver==="function")new ResizeObserver(plotSeries).observe(cha
 else window.addEventListener("resize",plotSeries);
 
 })();
+
+"use strict";
+(()=>{
+const $ = id=>document.getElementById(id);
+const nodes = selector=>Array.from(document.querySelectorAll(selector));
+const write = (id,text)=>{$(id).textContent=text;};
+const make = (tag,cls,text)=>{
+  const v=document.createElement(tag);
+  if(cls)v.className=cls;
+  if(text!==undefined)v.textContent=text;
+  return v;
+};
+const button = (label,cls)=>{
+  const v=make("button",cls,label);
+  v.type="button";
+  return v;
+};
+const NS="http://www.w3.org/2000/svg";
+function part(elem,width,height,fill){
+  const r=document.createElementNS(NS,"rect");
+  r.setAttribute("x","0"); r.setAttribute("y","0");
+  r.setAttribute("width",width); r.setAttribute("height",height);
+  r.setAttribute("rx","3");r.setAttribute("fill",fill);elem.append(r);
+  return r;
+}
+const range=Array.from({length:8},(_,i)=>i);
+const sizes=range.map(i=>[1,2,4].filter(j=>!!(j&i)).length);
+const fmt=x=>Math.abs(x)<1e-10?"0":Number(x.toFixed(5)).toString();
+const gcd=(a,b)=>b===0?a:gcd(b,a%b);
+const fract=(v,d=1)=>{
+  const k=gcd(Math.abs(v),d);
+  return (v<0?"−":"")+(Math.abs(v)/k)+(d===k?"":"/"+(d/k));
+};
+const sign=x=>x>0?"+1":"−1";
+const xyz=x=>[1,2,4].map(k=>x&k?1:-1);
+const setname=s=>s?"{"+[1,2,4].map((b,i)=>s&b?i+1:null).filter(Boolean).join(", ")+"}":"∅";
+const characters=range.map(s=>range.map(x=>(sizes[s&(~x)]%2)?-1:1));
+const order=[0,1,2,4,3,5,6,7];
+const examples={
+  majority:{label:"Majority",hint:"The sign chosen by at least two inputs.",value:x=>sizes[x]>=2?1:-1},
+  all:{label:"All positive",hint:"Only the row with three positive inputs returns +1.",value:x=>x===7?1:-1},
+  first:{label:"First input",hint:"The output always follows x₁.",value:x=>xyz(x)[0]},
+  pair:{label:"Pair product",hint:"The output is x₁x₂. Flipping every input leaves it unchanged.",value:x=>characters[3][x]},
+  parity:{label:"Triple product",hint:"Flipping every input reverses the sign.",value:x=>characters[7][x]}
+};
+let preset="majority",values=range.map(examples.majority.value),selected=1;
+const buttons=[],bars=[],choices=[];
+for(const x of range){
+  const row=make("div","truth-row");
+  const coordinates=xyz(x);
+  for(const t of coordinates)row.append(make("span","",sign(t)));
+  const control=button("","bit-choice");
+  control.addEventListener("click",()=>{
+    values[x]*=-1;
+    preset=Object.keys(examples).find(k=>values.every((v,i)=>v===examples[k].value(i)))||"custom";
+    render();
+  });
+  row.append(control);$("truthbox").append(row);buttons[x]=control;
+}
+for(const s of order){
+  const row=make("div","weight-row");
+  const graphic=document.createElementNS(NS,"svg");
+  graphic.setAttribute("viewBox","0 0 160 9");
+  graphic.setAttribute("preserveAspectRatio","none");
+  graphic.setAttribute("aria-hidden","true");
+  part(graphic,160,9,"#e4eeec");
+  const rect=part(graphic,0,9,s?"#007466":"#a84b21");
+  const label=make("span","mass");
+  row.append(make("span","",setname(s)),graphic,label);
+  $("barbox").append(row);
+  bars[s]={label,rect};
+  if(s){
+    const control=button(setname(s),"");
+    control.addEventListener("click",()=>{selected=s;render();});
+    $("sets").append(control);
+    choices[s]=control;
+  }
+}
+for(const b of nodes("#presets button")){
+  b.addEventListener("click",()=>{preset=b.dataset.preset;values=range.map(examples[preset].value);render();});
+}
+function render(){
+  const f=characters.map(row=>row.reduce((t,a,i)=>t+a*values[i],0));
+  const p=f.map(v=>v*v);
+  const U=range.map(s=>p.reduce((v,b,t)=>v+((s&t)===s?b:0),0));
+  let entropy=0,influence=0,degree=0;
+  for(const x of range){
+    const label=sign(values[x]);
+    buttons[x].textContent=label;
+    buttons[x].setAttribute("aria-label","Inputs "+xyz(x).map(sign).join(", ")+". Output "+label+". Activate to reverse the output.");
+    buttons[x].setAttribute("aria-pressed",String(values[x]>0));
+    bars[x].rect.setAttribute("width",String(p[x]*2.5));
+    bars[x].label.textContent=fract(p[x],64);
+    if(p[x]){
+      entropy+=p[x]*Math.log2(64/p[x])/64;
+      influence+=p[x]*sizes[x]/64;
+      degree=Math.max(degree,sizes[x]);
+    }
+  }
+  nodes("#presets button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.preset===preset)));
+  const title=examples[preset]||{label:"Your function",hint:"Choose a preset to restore its eight outputs."};
+  nodes("[data-current]").forEach(v=>{v.textContent=title.label;});
+  write("function-note",title.hint);
+  write("h-value",fmt(entropy));write("i-value",fmt(influence));write("d-value",degree);
+  write("r-value",influence?fmt(entropy/influence):"Undefined");
+  for(const s of order.slice(1))choices[s].setAttribute("aria-pressed",String(s===selected));
+  const count=1<<sizes[selected];
+  const derivative=$("derivatives");derivative.replaceChildren();
+  let second=0;
+  for(const base of range){
+    if(base&selected)continue;
+    const a=range.filter(t=>(t&selected)===t).reduce((v,t)=>v+characters[selected][base|t]*values[base|t],0);
+    second+=a*a;
+    const box=make("div","der-cell");
+    const desc=xyz(base).map((t,i)=>(selected&(1<<i))?"":"x"+"₁₂₃"[i]+"="+sign(t)).filter(Boolean).join(", ");
+    box.append(make("span","",desc||"No fixed inputs"),make("strong","",fract(a,count)));
+    derivative.append(box);
+  }
+  if(second*8!==U[selected]*count)throw Error("Derivative and Fourier weights disagree");
+  write("coef",fract(f[selected],8));write("umean",fract(U[selected],64));write("delta",fract(2,count));
+  const lhs=U[selected]*count,rhs=16*Math.abs(f[selected]);
+  write("inequality","For S = "+setname(selected)+", the mean square is "+fract(U[selected],64)+
+    ". Grid spacing times the absolute coefficient is "+fract(2*Math.abs(f[selected]),8*count)+
+    (lhs===rhs?". Here the bound is exact.":". Here the inequality is strict."));
+  const group=$("level-rows");group.replaceChildren();
+  let actual=0,upper=0;
+  for(let k=1;k<=3;k++){
+    let W=0,X=0,a=0;
+    for(const s of range){
+      if(sizes[s]!==k)continue;
+      W+=p[s];X+=U[s];
+      if(p[s]>0)a+=p[s]*Math.log2(U[s]/p[s])/64;
+    }
+    const b=W?W*Math.log2(X/W)/64:0;
+    actual+=a;upper+=b;
+    const row=make("div","level-line");
+    row.append(make("strong","","Level "+k));
+    for(const [name,num] of [["Weight W",fract(W,64)],["Sum X",fract(X,64)],["Exact",fmt(a)],["Bound",fmt(b)]]){
+      const pair=make("div","");
+      pair.append(make("small","",name),make("span","",num));row.append(pair);
+    }
+    group.append(row);
+  }
+  write("actual-total",fmt(actual));write("bound-total",fmt(upper));write("gap-total",fmt(upper-actual));
+  write("level-text",Math.abs(upper-actual)<1e-10?
+    "The grouping is exact for this function. Try changing one output in the first example.":
+    "The estimate increased by "+fmt(upper-actual)+" bits. Compare the exact and bound columns to locate the increase.");
+}
+render();
+const list=$("contents");
+const mobile=window.matchMedia("(max-width: 1020px)");
+function setLayout(){list.open=!mobile.matches;}
+setLayout();mobile.addEventListener("change",setLayout);
+const anchors=nodes("#contents nav a");
+const targets=anchors.map(b=>$(b.hash.slice(1)));
+anchors.forEach(b=>b.addEventListener("click",()=>{if(mobile.matches)list.open=false;}));
+let ticking=false;
+function update(){
+  const limit=document.documentElement.scrollHeight-window.innerHeight;
+  $("progressmeter").setAttribute("width",String(Math.max(0,Math.min(1000,1000*window.scrollY/Math.max(1,limit)))));
+  let idx=0;
+  targets.forEach((t,i)=>{if(t.getBoundingClientRect().top<=145)idx=i;});
+  anchors.forEach((b,i)=>{
+    if(i===idx)b.setAttribute("aria-current","location");
+    else b.removeAttribute("aria-current");
+  });
+  ticking=false;
+}
+const mathNodes=Array.from($("paper").querySelectorAll("math"));
+const originalRows=mathNodes.map(node=>node.firstElementChild.firstElementChild);
+const breaks={
+  3:[11],13:[13],22:[16],24:[19],25:[11],26:[4,23],48:[14],50:[11,25],
+  60:[7],62:[3],74:[12],76:[6],77:[16],80:[7],84:[26],93:[9],94:[13],
+  106:[7],117:[8],124:[21],130:[12],131:[5],139:[4,19,29],149:[5],
+  160:[17],161:[10],164:[8,19],170:[6],187:[10],194:[8],208:[9,19],
+  209:[1],218:[19],309:[2]
+};
+function divided(row,cuts){
+  const mk=type=>document.createElementNS("http://www.w3.org/1998/Math/MathML",type);
+  const table=mk("mtable");
+  const original=Array.from(row.children);
+  const limits=[0,...cuts,original.length];
+  for(let i=1;i<limits.length;i++){
+    const tr=mk("mtr"),cell=mk("mtd"),group=mk("mrow");
+    const chunk=original.slice(limits[i-1],limits[i]);
+    if(!chunk.length)return row;
+    for(const child of chunk){
+      if(!group.children.length&&child.localName==="mspace")continue;
+      group.append(child.cloneNode(true));
+    }
+    cell.append(group);tr.append(cell);table.append(tr);
+  }
+  return table;
+}
+function fitMath(){
+  document.documentElement.classList.add("math-ready");
+  const views=Object.keys(breaks).map(Number);
+  function restore(i){
+    const m=mathNodes[i],g=originalRows[i];
+    if(!m||g.localName!=="mrow")return;
+    if(m.firstElementChild.firstElementChild!==g)m.firstElementChild.firstElementChild.replaceWith(g);
+    m.parentElement.classList.remove("reflow","reduced","longmath");
+  }
+  views.forEach(restore);
+  const adjusted=views.filter(i=>{
+    const m=mathNodes[i],g=originalRows[i];
+    if(!m||g.localName!=="mrow")return false;
+    const box=m.parentElement;
+    const isDisplay=box.classList.contains("mathwrap");
+    const host=isDisplay?box:(box.parentElement.clientWidth?box.parentElement:box.parentElement.parentElement);
+    const available=host.clientWidth+(isDisplay?7:0);
+    return m.getBoundingClientRect().width>available-6||m.scrollWidth>available-6;
+  });
+  for(const i of adjusted){
+    const m=mathNodes[i],g=originalRows[i];
+    const node=divided(g,breaks[i]);
+    if(g!==node&&node.textContent===g.textContent){
+      g.replaceWith(node);
+      m.parentElement.classList.add("reflow");
+    }
+  }
+  const tight=adjusted.filter(i=>{
+    const box=mathNodes[i].parentElement;
+    return box.scrollWidth>box.clientWidth;
+  });
+  for(const i of tight)mathNodes[i].parentElement.classList.add("reduced");
+  for(const m of mathNodes){
+    const v=m.parentElement;
+    if(!v.classList.contains("imath")||v.closest("table")||v.classList.contains("reflow"))continue;
+    v.classList.remove("longmath");
+    const avail=(v.parentElement.clientWidth||v.parentElement.parentElement.clientWidth)-2;
+    if(m.getBoundingClientRect().width>avail||m.scrollWidth>avail)v.classList.add("longmath");
+  }
+}
+
+fitMath();
+if(document.fonts)document.fonts.ready.then(()=>fitMath());
+window.addEventListener("resize",fitMath);
+function track(){if(!ticking){ticking=true;window.requestAnimationFrame(update);}}
+window.addEventListener("scroll",track,{passive:true});
+window.addEventListener("resize",track);
+update();
+})();
