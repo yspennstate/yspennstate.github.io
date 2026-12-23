@@ -18,7 +18,7 @@
 <div class="intro">
 <p class="tag">A guide to a theorem</p>
 <h1>Where does a random walk finish?</h1>
-<p class="lead">A walker moves to a random neighbor at each step until every vertex of a graph has been visited. Suppose the graph looks the same from every vertex. As the graph grows, is the vertex visited last close to a uniformly random one? Aldous and Fill asked this. The answer is no.</p>
+<p class="lead">A walker starts at a fixed vertex of a graph and moves to a random neighbor at each step until every vertex has been visited. Suppose the graph looks the same from every vertex. As the graph grows, is the vertex visited last close to a uniformly random one? Aldous and Fill asked this. The answer is no.</p>
 <p class="credit">The question and its answer are in Yitzchak Shmalo, <a href="#sources"><i>The last vertex visited by random walk on a vertex-transitive graph</i></a>.</p>
 </div>
 <nav aria-label="Three parts">
@@ -59,7 +59,7 @@
 </div>
 <p class="credit"><a href="https://zenodo.org/records/25488296/files/last-vertex-transitive-graphs.pdf#page=4">The five stages and Lemma 6 · p. 4</a> and <a href="https://zenodo.org/records/25488296/files/last-vertex-transitive-graphs.pdf#page=5">Figure 1 with Lemma 7 · p. 5</a></p>
 <details><summary>How do the stages force a gap from uniform?</summary>
-<p>Stop the walk at the end of stage 1, at time <i>τ</i>, and let <i>W</i> be the last vertex visited from then on. The walk has not touched the set <i>A</i> of vertices over <i>A</i><sub>0</sub> before <i>τ</i>. Lemma 4 then says that the chance that the true last vertex <i>V</i> is in <i>A</i> while <i>W</i> is outside <i>A</i> is at most 2<i>d</i>(<i>G</i>) (<a href="https://zenodo.org/records/25488296/files/last-vertex-transitive-graphs.pdf#page=3">p. 3</a>).</p>
+<p>Cut the walk at the time <i>τ</i> when it first reaches ±20ℓ, the end of stage 1, and let <i>W</i> be the last vertex visited from then on. The walk has not touched the set <i>A</i> of vertices over <i>A</i><sub>0</sub> before <i>τ</i>. Lemma 4 then says that the chance that the true last vertex <i>V</i> is in <i>A</i> while <i>W</i> is outside <i>A</i> is at most 2<i>d</i>(<i>G</i>) (<a href="https://zenodo.org/records/25488296/files/last-vertex-transitive-graphs.pdf#page=3">p. 3</a>).</p>
 <p>When the five stages happen and the right positions are filled or left unfilled, <i>V</i> is in <i>A</i> and <i>W</i> is not. The paper takes at least 4<i>N</i> visits per position in the covering stages and at most <i>N</i>/2 visits to <i>a</i> in stage 3. This has probability at least <i>δ</i>/2 for large <i>ℓ</i>, so <i>d</i>(<i>G</i>) ≥ <i>δ</i>/4 (<a href="https://zenodo.org/records/25488296/files/last-vertex-transitive-graphs.pdf#page=5">pp. 5</a> to <a href="https://zenodo.org/records/25488296/files/last-vertex-transitive-graphs.pdf#page=6">6</a>).</p></details></div>
 <div class="interact"><h3>The cycle, stage by stage</h3><figure>
 <svg id="ring" viewBox="0 0 420 380" role="img" aria-labelledby="ringTitle ringDesc"><title id="ringTitle">The cycle with the current stage marked</title><desc id="ringDesc">Position 0 is at the top and positions increase clockwise. The arc from 45 to 55 is at the bottom.</desc>
@@ -73,7 +73,7 @@
 <circle id="to" r="8" fill="#99421e" stroke="#fff" stroke-width="2"/>
 <text x="210" y="182" text-anchor="middle" font-size="24" id="stageName"></text>
 <text x="210" y="206" text-anchor="middle" font-size="13">positions × ℓ, cycle of 100ℓ</text></svg>
-<figcaption>Wide pale band: the arc the walk may not leave in this stage. Dark green: the arc covered in this stage. Light green: arcs covered in earlier stages. Dashed: <i>A</i><sub>0</sub>. Open dot: start of the stage. Filled dot: its end.</figcaption></figure>
+<figcaption>Wide pale band: the arc the walk stays inside until the stage ends. Dark green: the arc covered in this stage. Light green: arcs covered in earlier stages. Dashed: <i>A</i><sub>0</sub>. Open dot: start of the stage. Filled dot: its end.</figcaption></figure>
 <p id="stageText" class="feedback" role="status"></p></div></section>
 
 <section class="split" id="bound"><div>

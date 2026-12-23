@@ -32,7 +32,7 @@
     <div class="finding-copy">
       <p class="finding-kicker">Main result<span aria-hidden="true"></span>Theorem 1</p>
       <h2 id="key-result">The last vertex visited need not be close to uniform, even on a symmetric graph.</h2>
-      <p class="in-words">Run a simple random walk until it has visited every vertex of a vertex-transitive graph. There are arbitrarily large such graphs on which the law of the final vertex stays a fixed distance from uniform, while no single vertex has probability above 2/n.</p>
+      <p class="in-words">Run a simple random walk from a fixed vertex until it has visited every vertex of a vertex-transitive graph. There are arbitrarily large such graphs on which the law of the final vertex stays at least a fixed distance from uniform, while no single vertex has probability above 2/n.</p>
     </div>
     <aside class="finding-side" aria-label="Explore this result">
       <a href="/math-brain/read/#paper/z25488296?page=2"><b>Read the original</b><span>Interactive PDF · p. 2</span></a>
@@ -63,7 +63,7 @@
 </div>
 </li>
 <li id="step-2"><h3>Cut the walk</h3>
-<p>Take a time τ before which the walk has not visited a set A, and let W be the last vertex visited from τ on. Then the chance that V is in A and W is not is at most 2d(G).</p>
+<p>Start at a fixed vertex, take an almost surely finite stopping time τ before which the walk has not visited a set A, and let W be the last vertex visited from τ on. Then the chance that V is in A and W is not is at most 2d(G).</p>
 <div class="actions"><a href="https://zenodo.org/records/25488296/files/last-vertex-transitive-graphs.pdf#page=3">Lemma 4 · PDF p. 3</a> <a href="/math-brain/#paper/z25488296?step=2">Interactive step 2</a>
 </div>
 </li>
@@ -78,7 +78,7 @@
 </div>
 </li>
 <li id="step-5"><h3>Compare the two endings</h3>
-<p>Suppose the covering stages fill every position they visit and the midpoint is left unfilled. Then V lies over the arc while the walk restarted at τ ends elsewhere. This is what Lemma 4 limits.</p>
+<p>Take a run with all five stages in which the covering stages visit every vertex over their arcs and the crossing stage misses one over the midpoint. Then V is over the small arc and W is not. Such runs have probability bounded below, so Lemma 4 bounds d(G) from below.</p>
 <div class="actions"><a href="https://zenodo.org/records/25488296/files/last-vertex-transitive-graphs.pdf#page=5">Lemma 7 · PDF p. 5</a> <a href="/math-brain/#paper/z25488296?step=5">Interactive step 5</a>
 </div>
 </li></ol>

@@ -40,7 +40,7 @@
     {inside: [5, 49], covered: [10, 45], from: 20, to: 45,
       text: 'Stage 2. From 20ℓ, without leaving (5ℓ, 49ℓ), it visits every site of [10ℓ, 45ℓ] at least hN times and then reaches 45ℓ.'},
     {inside: [40, 56], covered: null, from: 45, to: 56,
-      text: 'Stage 3. From 45ℓ it leaves (40ℓ, 56ℓ) at 56ℓ, having visited the midpoint a = 50ℓ at most κN times. It crosses the arc with too few visits to the midpoint to fill it.'},
+      text: 'Stage 3. From 45ℓ it leaves (40ℓ, 56ℓ) at 56ℓ, having visited the midpoint a = 50ℓ at most κN times. For a suitable κ, the position a then stays unfilled with probability bounded below.'},
     {inside: [51, 95], covered: [55, 90], from: 56, to: 60,
       text: 'Stage 4. From 56ℓ, without leaving (51ℓ, 95ℓ), it visits every site of [55ℓ, 90ℓ] at least hN times and then reaches 60ℓ. Everything outside the arc A₀ is now covered.'},
     {inside: [35, 70], covered: [45, 55], from: 60, to: null,

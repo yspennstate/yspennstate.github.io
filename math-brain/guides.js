@@ -615,7 +615,7 @@ export const guides={
     insight:'Not necessarily. A walk on a thickened cycle can fill everything outside one arc, cross that arc leaving its middle unfinished, and fill the rest only later.',
     steps:[
       ['Set up the distance','Let V be the last new vertex of a walk from x, and d(G) the total variation distance between the law of V and the uniform law. On the complete graph d(G) = 1/n. Aldous and Fill asked about d(G) on large vertex-transitive graphs.',1,'Equation (1.1)'],
-      ['Cut the walk','Take a time τ before which the walk has not visited a set A, and let W be the last vertex visited from τ on. Then the chance that V is in A and W is not is at most 2d(G).',3,'Lemma 4'],
+      ['Cut the walk','Start at a fixed vertex, take an almost surely finite stopping time τ before which the walk has not visited a set A, and let W be the last vertex visited from τ on. Then the chance that V is in A and W is not is at most 2d(G).',3,'Lemma 4'],
       ['Thicken a cycle','Replace every vertex of a cycle of length N by m = ⌊N/log N⌋ independent vertices and join neighboring positions completely. The position of the walk is a random walk on the cycle.',2,'Theorem 1(a)'],
       ['Run five stages','Five stages of the walk on the cycle cover every position outside an arc many times, cross the arc with few visits to its midpoint, and only then cover the arc. All five happen with probability bounded below.',4,'Lemma 6'],
       ['Compare the two endings','Take a run with all five stages in which the covering stages visit every vertex over their arcs and the crossing stage misses one over the midpoint. Then V is over the small arc and W is not. Such runs have probability bounded below, so Lemma 4 bounds d(G) from below.',5,'Lemma 7']
@@ -652,7 +652,7 @@ export const guides={
     ],
     theorem:['Theorem 1 · Fewer than linearly many colours','For every integer n ≥ 2, ((n − 1)/80)^(3/4) ≤ g(n) < 2176 n^(5/6). In particular g(n)/n tends to 0.','This disproves the conjecture, stated with a question of Conlon, that g(n) grows linearly in n.',1],
     limit:'The bound 2176 n^(5/6) is below n only when n exceeds about 10²⁰, and for small n a simple colouring with n − 4 colours is better. The order of growth of g(n) is open.',
-    next:['1708.07175','Follow another argument that decodes a small simplex from the labels on its vertices.']
+    next:['1708.07175','Follow another argument about what the labels on the corners of small simplices force.']
   }
 };
 

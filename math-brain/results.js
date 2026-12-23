@@ -90,7 +90,7 @@ export const leads={
   "z25488296": [
     "Main result",
     "The last vertex visited need not be close to uniform, even on a symmetric graph.",
-    "Run a simple random walk until it has visited every vertex of a vertex-transitive graph. There are arbitrarily large such graphs on which the law of the final vertex stays a fixed distance from uniform, while no single vertex has probability above 2/n."
+    "Run a simple random walk from a fixed vertex until it has visited every vertex of a vertex-transitive graph. There are arbitrarily large such graphs on which the law of the final vertex stays at least a fixed distance from uniform, while no single vertex has probability above 2/n."
   ],
   "z25503849": [
     "Main result",

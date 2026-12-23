@@ -554,7 +554,7 @@ function fiveStep({k},thumb=false){
   }
   const label='The orbit goes from point '+k+' to point '+next+' in both planes.';
   return [svg(art,label,thumb?182:250),'Z'+k+' → Z'+next,
-    'In the z plane each step turns by 72°, and in the w plane by 144° the other way. The dark point is the start of the step. F has the same positive value at all five points, so none lies on the table.'];
+    'In the z plane each step turns by 72°, and in the w plane by 144° the other way. The red point is the start of the step and the purple point its end. F has the same positive value at all five points, so none lies on the table.'];
 }
 function fiveStages({s},thumb=false){
   const cx=200,cy=thumb?92:127,r=thumb?66:88;
@@ -563,7 +563,7 @@ function fiveStages({s},thumb=false){
   const stages=[
     [[-20,20],[-10,10],0,20,'From 0 the walk covers [−10ℓ, 10ℓ] many times, returns to 0 and leaves at 20ℓ.'],
     [[5,49],[10,45],20,45,'From 20ℓ it covers [10ℓ, 45ℓ] many times and then reaches 45ℓ.'],
-    [[40,56],null,45,56,'From 45ℓ it goes on to 56ℓ, visiting the midpoint 50ℓ only a few times.'],
+    [[40,56],null,45,56,'From 45ℓ it goes on to 56ℓ, with few enough visits to the midpoint 50ℓ that it can be left unfilled.'],
     [[51,95],[55,90],56,60,'From 56ℓ it covers [55ℓ, 90ℓ] many times and then reaches 60ℓ.'],
     [[35,70],[45,55],60,null,'From 60ℓ it covers the arc [45ℓ, 55ℓ] many times.']
   ];
@@ -575,7 +575,7 @@ function fiveStages({s},thumb=false){
   if(to!==null)art+=dot(...at(to),6,rose);
   if(!thumb)art+=txt(cx,cy+6,'Stage '+s+' of 5','#243f65',18)+txt(cx,21,'0','#243f65',13)+txt(cx,246,'50ℓ','#243f65',13);
   const label='Stage '+s+'. '+text;
-  return [svg(art,label,thumb?182:250),'Stage '+s+' of 5',text+' Positions are on a cycle of length 100ℓ. The dark outer arc is [45ℓ, 55ℓ].'];
+  return [svg(art,label,thumb?182:250),'Stage '+s+' of 5',text+' The pale band is the arc the walk stays inside until the stage ends. Positions are on a cycle of length 100ℓ. The dark outer arc is [45ℓ, 55ℓ].'];
 }
 export function figure(k){
   if(k==='colours')return colourCount({d:7},true)[0];
