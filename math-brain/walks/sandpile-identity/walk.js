@@ -89,7 +89,7 @@
     let low = 0
     for (const x of u) low = Math.min(low, x)
     $('sideText').textContent = n
-    $('identityCaption').textContent = 'Side ' + n + ': ' + n * n + ' sites.'
+    $('identityCaption').textContent = 'Computed here by toppling on the ' + n + ' by ' + n + ' square, ' + n * n + ' sites.'
     $('identityStatus').textContent = 'Sites with 0, 1, 2, 3 grains: ' + c.join(', ') + '. The potential reaches ' + low + '.'
   }
 
