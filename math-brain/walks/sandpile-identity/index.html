@@ -18,7 +18,7 @@
 <div class="intro">
 <p class="tag">A guide to a theorem</p>
 <h1>One row and one column more.</h1>
-<p class="lead">Drop grains on an <i>n</i> by <i>n</i> board. A site with four grains or more topples and sends one to each neighbour, and grains that leave the board are lost. The identity of this sandpile group is a picture with fine structure and no known formula. The pictures for side 2<i>c</i> and side 2<i>c</i> + 1 turn out to be one picture.</p>
+<p class="lead">Drop grains on an <i>n</i> by <i>n</i> board. A site with four grains or more topples and sends one to each neighbour, and grains that leave the board are lost. The identity of this sandpile group is a picture with fine structure and no known explicit description. Dhar, Ruelle, Sen and Verma noticed, crediting Ruelle, that the picture for side 2<i>c</i> + 1 looks like the one for side 2<i>c</i> pulled apart with a cross put in. The paper proves it.</p>
 <p class="credit">The result is in Yitzchak Shmalo, <a href="#sources"><i>Odd square sandpile identities from even ones by duplicating the central cross of the potential</i></a>.</p>
 </div>
 <nav aria-label="Three parts">
@@ -31,7 +31,7 @@
 <section id="identity" class="split"><div>
 <span class="num">01 / The object</span>
 <h2>Compute the identity.</h2>
-<p>Stable configurations have 0 to 3 grains on each site. The <em>recurrent</em> ones form a group under adding grain by grain and toppling until stable. Its identity <i>e<sub>n</sub></i> is the recurrent configuration that toppling can turn back into the empty board.</p>
+<p>Stable configurations have 0 to 3 grains on each site. The <em>recurrent</em> ones form a group under adding grain by grain and toppling until stable. Its identity <i>e<sub>n</sub></i> is the recurrent configuration that changes no recurrent configuration when added to it and stabilised; it is also the only recurrent one that differs from the empty board by a combination of topplings.</p>
 <p>The page builds it from grains: put 6 on every site and topple until stable, subtract the result from 6, and topple again. The integer potential <i>u<sub>n</sub></i>, with <i>u<sub>n</sub></i> = 0 off the board and discrete Laplacian <i>e<sub>n</sub></i>, is kept along the way.</p>
 <div class="controls"><div class="flex"><label for="side">Side <i>n</i></label><output id="sideText" for="side"></output></div>
 <input id="side" type="range" min="2" max="101" step="1" value="64"></div>
@@ -61,16 +61,16 @@
 <p class="equation"><i>u</i><sub>2<i>c</i>+1</sub>(<i>i</i>, <i>j</i>) = <i>u</i><sub>2<i>c</i></sub>(φ(<i>i</i>), φ(<i>j</i>)).</p>
 <p>The arm heights follow. With <i>u</i> = <i>u</i><sub>2<i>c</i></sub> and 1 ≤ <i>x</i> ≤ <i>c</i>, put <i>A<sub>x</sub></i> = <i>u</i>(<i>x</i>, <i>c</i> − 1) − <i>u</i>(<i>x</i>, <i>c</i>) and <i>b<sub>x</sub></i> = <i>u</i>(<i>x</i> − 1, <i>c</i>) + <i>u</i>(<i>x</i> + 1, <i>c</i>) − 2<i>u</i>(<i>x</i>, <i>c</i>). The paper proves that <i>A<sub>x</sub></i> is 0, 1 or 2 and that <i>b<sub>x</sub></i> = <i>e</i><sub>2<i>c</i></sub>(<i>x</i>, <i>c</i>) − <i>A<sub>x</sub></i>. The four sites at distance <i>c</i> + 1 − <i>x</i> from the centre have height <i>b<sub>x</sub></i>.</p>
 <p class="credit"><a href="https://zenodo.org/records/25015523/files/sandpile-odd-square-identities.pdf#page=2">Theorem 1.1 and Corollaries · p. 2</a></p></div>
-<div class="interact"><h3>The number of topplings</h3><figure><canvas id="potential" width="606" height="606" role="img" aria-label="Heat map of minus the potential of the even identity"></canvas><figcaption>−<i>u</i><sub>2<i>c</i></sub>, darker where there is more toppling. The row used for the arms is marked.</figcaption></figure>
+<div class="interact"><h3>The number of topplings</h3><figure><canvas id="potential" width="606" height="606" role="img" aria-label="Heat map of minus the potential of the even identity"></canvas><figcaption>−<i>u</i><sub>2<i>c</i></sub>, the number of topplings at each site when <i>e</i><sub>2<i>c</i></sub> + <i>e</i><sub>2<i>c</i></sub> is stabilised; darker means more. The row used for the arms is marked.</figcaption></figure>
 <p class="word">A = <span id="wordA"></span></p><p class="word">b = <span id="wordB"></span></p></div></div></section>
 
 <section id="rule" class="split"><div>
 <span class="num">03 / A rule that fails</span>
 <h2>Not simply one grain less.</h2>
-<p>Dartois and Magnien observed that an arm site often carries the height of its old neighbour minus one, and conjectured a rule built on this. By Theorem 1.1 their configuration with one inserted row and column is the identity exactly when every <i>A<sub>x</sub></i> equals 1.</p>
-<p>At side 18 it is not. Two of the values are 0, the configuration has one grain too few at eight sites, and it is still recurrent, so it is a different element of the group. This is the paper's Proposition 1.4, which is computer-assisted. Among even sides up to 30 the rule fails exactly at 18, 24 and 28.</p>
+<p>Dartois and Magnien observed that an arm site seemed to carry the height of its old neighbour minus one, and conjectured a rule built on this. By Theorem 1.1 their configuration with one inserted row and column is the identity exactly when every <i>A<sub>x</sub></i> equals 1.</p>
+<p>At side 18 it is not. Two of the values are 0, the configuration has one grain too few at eight sites, and it is still recurrent, so it is a different element of the group. This is the paper's Proposition 1.4, which is computer-assisted. Among even sides up to 30 the rule fails exactly at 18, 24 and 28. By computer, sides 32 and 42 also fail (Remark 5.3).</p>
 <div class="controls"><label for="bad">Show a side where it fails</label>
-<select id="bad"><option value="9">18 (paper)</option><option value="12">24 (paper)</option><option value="14">28 (paper)</option><option value="16">32 (computed on this page)</option><option value="21">42 (computed on this page)</option></select></div>
+<select id="bad"><option value="9">18</option><option value="12">24</option><option value="14">28</option><option value="16">32</option><option value="21">42</option></select></div>
 <p class="credit"><a href="https://zenodo.org/records/25015523/files/sandpile-odd-square-identities.pdf#page=3">Proposition 1.4 · p. 3</a></p></div>
 <div class="interact"><h3>The sites where the rule is wrong</h3><figure><canvas id="failure" width="606" height="606" role="img" aria-label="The odd identity with the sites where the rule differs marked"></canvas><figcaption>The odd identity. Ringed sites are where the rule puts a different height.</figcaption></figure>
 <p id="failStatus" class="feedback" role="status"></p></div></section>
@@ -78,7 +78,7 @@
 <section id="numbers">
 <span class="num">04 / Numbers</span>
 <h2>Heights counted.</h2>
-<p class="lead">Numbers of sites of each height in <i>e</i><sub>2<i>c</i></sub> and <i>e</i><sub>2<i>c</i>+1</sub>, computed for this page. Corollary 1.3 says the odd counts are the even counts plus four times the number of arm sites of that height, plus one extra 0 at the centre.</p>
+<p class="lead">Numbers of sites of each height in <i>e</i><sub>2<i>c</i></sub> and <i>e</i><sub>2<i>c</i>+1</sub>. By Corollary 1.3 each odd count is the even count plus four times the number of <i>x</i> with <i>b<sub>x</sub></i> equal to that height, with one extra 0 at the centre.</p>
 <div class="scroll"><table><thead><tr><th scope="col">Sides</th><th scope="col">Even: 0, 1, 2, 3</th><th scope="col">Odd: 0, 1, 2, 3</th><th scope="col">Zeros in <i>A</i></th></tr></thead><tbody>
 <tr><th scope="row">8, 9</th><td>4, 8, 28, 24</td><td>5, 16, 36, 24</td><td>none</td></tr>
 <tr><th scope="row">18, 19</th><td>20, 32, 144, 128</td><td>21, 52, 160, 128</td><td>x = 1, 2</td></tr>
@@ -87,18 +87,18 @@
 <tr><th scope="row">42, 43</th><td>168, 104, 604, 888</td><td>169, 144, 648, 888</td><td>x = 1 to 4</td></tr>
 <tr><th scope="row">50, 51</th><td>252, 88, 904, 1256</td><td>253, 132, 960, 1256</td><td>none</td></tr>
 </tbody></table></div>
-<p class="credit">The identity of each side and the duplication of the potential were recomputed independently of this page for every <i>c</i> from 1 to 25. A finite computation is a check of the theorem, not its proof.</p></section>
+<p class="credit">The paper’s programs confirm the duplication for every <i>c</i> from 1 to 100 (Remark 5.3). A finite computation is a check of the theorem, not its proof.</p></section>
 
 <section id="sources"><span class="num">05 / Read the argument</span>
 <h2>What is proved, and what was known</h2>
 <p class="lead">Theorem 1.1 holds for every <i>c</i> ≥ 1 on the ordinary square lattice with grains lost at the boundary.</p>
 <dl>
-<div><dt>Seen before</dt><dd>Dhar, Ruelle, Sen and Verma, crediting J.-L. Ruelle, reported that the odd identity is the even one with a cross inserted. They stated it as an observation.</dd></div>
-<div><dt>Even sides</dt><dd>Kaiser proved that for large even sides a concentric square of side proportional to <i>n</i> has height 2. With Theorem 1.1 this gives the odd sides, apart from the centre lines.</dd></div>
-<div><dt>Method</dt><dd>Dhar's burning test, Kaiser's comparison principle and translates of the potential after subtracting a quadratic polynomial.</dd></div>
+<div><dt>Seen before</dt><dd>Dhar, Ruelle, Sen and Verma, crediting J.-L. Ruelle, reported that the odd identity is the even one with a cross inserted. They stated it as an observation. Caracciolo, Paoletti and Sportiello proved a cross relation of this kind on the directed pseudo-Manhattan lattice.</dd></div>
+<div><dt>Even sides</dt><dd>Kaiser proved that for large even sides a concentric square of side proportional to <i>n</i> has height 2. His argument together with Theorem 1.1 gives the same on large odd sides, with height 1 on the two centre lines and 0 at the centre (Corollary 1.2).</dd></div>
+<div><dt>Method</dt><dd>The burning test of Dhar and of Majumdar and Dhar, Kaiser's comparison principle and translates of the potential after subtracting a quadratic polynomial.</dd></div>
 <div><dt>Not proved</dt><dd>The shape of the arms. The theorem writes them through <i>A<sub>x</sub></i> and does not say when <i>A<sub>x</sub></i> = 1.</dd></div>
 </dl>
-<div class="note"><p><b>Proof map.</b> <a href="https://zenodo.org/records/25015523/files/sandpile-odd-square-identities.pdf#page=3">Recurrence and burning · p. 3</a>, <a href="https://zenodo.org/records/25015523/files/sandpile-odd-square-identities.pdf#page=2">statements · p. 2</a>, <a href="https://zenodo.org/records/25015523/files/sandpile-odd-square-identities.pdf#page=11">declaration · p. 11</a>.</p>
+<div class="note"><p><b>Proof map.</b> <a href="https://zenodo.org/records/25015523/files/sandpile-odd-square-identities.pdf#page=3">Recurrence and burning · p. 3</a>, <a href="https://zenodo.org/records/25015523/files/sandpile-odd-square-identities.pdf#page=2">statements · p. 2</a>, <a href="https://zenodo.org/records/25015523/files/sandpile-odd-square-identities.pdf#page=6">proof of Theorem 1.1 · p. 6</a>, <a href="https://zenodo.org/records/25015523/files/sandpile-odd-square-identities.pdf#page=11">declaration · p. 11</a>.</p>
 <p>The paper is a preprint. Its declaration on <a href="https://zenodo.org/records/25015523/files/sandpile-odd-square-identities.pdf#page=11">p. 11</a> records that AI agents developed and checked the arguments. The figures here illustrate the statements and are not part of the proof.</p></div>
 <h3>Related papers</h3>
 <ul class="related">

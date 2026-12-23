@@ -178,8 +178,17 @@
     cancelAnimationFrame(pending)
     pending = requestAnimationFrame(f)
   }
-  $('side').addEventListener('input', () => later(showIdentity))
-  $('half').addEventListener('input', () => later(showCross))
+  // Large squares take seconds, so they are computed when the slider is released.
+  $('side').addEventListener('input', () => {
+    if ($('side').value <= 64) later(showIdentity)
+    else $('sideText').textContent = $('side').value
+  })
+  $('side').addEventListener('change', () => later(showIdentity))
+  $('half').addEventListener('input', () => {
+    if ($('half').value <= 28) later(showCross)
+    else $('halfText').textContent = $('half').value
+  })
+  $('half').addEventListener('change', () => later(showCross))
   $('bad').addEventListener('change', showFailure)
   $('outline').addEventListener('click', () => {
     $('outline').setAttribute('aria-pressed', String($('outline').getAttribute('aria-pressed') !== 'true'))

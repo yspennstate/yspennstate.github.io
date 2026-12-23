@@ -615,29 +615,29 @@ export const guides={
     insight:'Its potential is the even potential with the central row and column repeated, and the heights follow from that.',
     steps:[
       ['Write the identity as a Laplacian','For each n there is a unique integer function u_n vanishing off the square with discrete Laplacian e_n, and −u_n counts the topplings when e_n + e_n is stabilized.',4,'Lemma 2.2'],
-      ['Order the even potential','Comparing translates of the potential minus a quadratic bounds the differences next to the centre lines, and gives 0 ≤ A_x ≤ 2 along the future cross.',5,'Lemma 3.1 and Corollary 3.2'],
-      ['Burn the arm word','Every nonempty set of arm positions contains one whose proposed height b_x is at least its number of neighbours in the set.',5,'Lemma 4.1'],
+      ['Order the even potential','Comparing translates of the potential minus a quadratic orders its values next to the centre lines, and gives 0 ≤ A_x ≤ 2 for the difference A_x = u_{2c}(x, c − 1) − u_{2c}(x, c) along the seam.',5,'Lemma 3.1 and Corollary 3.2'],
+      ['Burn the arm word','Every nonempty set of positions on the central row contains one whose proposed height b_x is at least its number of neighbours in the set.',5,'Lemma 4.1'],
       ['Duplicate the cross','Repeating the central row and column of the even potential produces a function whose Laplacian is stable, is 0 at the centre and takes the values b_x on the arms.',6,'Lemma 5.1'],
-      ['Check recurrence','The restriction to the cross has no forbidden subconfiguration, so by the burning test the duplicated configuration is recurrent. It is therefore the identity.',6,'Lemma 5.2 and proof of Theorem 1.1']
+      ['Check recurrence','The sites outside the cross can be burnt first, in the order in which e_{2c} burns, and the restriction to the cross has no forbidden subconfiguration. So the duplicated configuration is recurrent, and it is therefore the identity.',6,'Lemma 5.2 and proof of Theorem 1.1']
     ],
-    theorem:['Theorem 1.1 · The odd identity from the even one','Let φ(i) = i for i ≤ c, φ(c + 1) = c and φ(i) = i − 1 for i ≥ c + 2. Then u_{2c+1}(i, j) = u_{2c}(φ(i), φ(j)) for every c ≥ 1, and the heights of e_{2c+1} on the central cross are 0 at the centre and b_x on the four arms.','The relation was reported as an observation by Dhar, Ruelle, Sen and Verma, who credit Ruelle.',2],
-    limit:'The theorem writes the arm heights through the even potential. It does not describe the arms explicitly, and the simple rule of subtracting one grain fails at side 18.',
+    theorem:['Theorem 1.1 · The odd identity from the even one','Let c ≥ 1, and let φ(i) = i for i ≤ c, φ(c + 1) = c and φ(i) = i − 1 for i ≥ c + 2. Then u_{2c+1}(i, j) = u_{2c}(φ(i), φ(j)). Off the central cross the heights of e_{2c+1} are those of e_{2c}, the centre has height 0, and the four arm sites at distance c + 1 − x from the centre have height b_x = u_{2c}(x − 1, c) + u_{2c}(x + 1, c) − 2u_{2c}(x, c).','The relation was reported as an observation by Dhar, Ruelle, Sen and Verma, who credit Ruelle.',2],
+    limit:'The theorem writes the arm heights through the even potential. It does not describe the arms explicitly, and the rule of Dartois and Magnien, one grain less than the neighbouring height, fails at side 18.',
     next:['z24143547','Look at corners in sandpile aggregates grown on a background of holes.']
   },
   'z25163681':{
     rank:92.3,record:25163681,walk:'walks/tribonacci-boundary/',walkLabel:'Draw the fractal from coin flips and close in on its edge with the boundary automaton',lab:'rauzy',title:'The edge of a random fractal',kind:'Rauzy fractals',
-    question:'What is the dimension of the boundary of the Rauzy fractal when one letter of the tribonacci substitution is rewritten by a coin flip?',
+    question:'What is the dimension of the boundary of the Rauzy fractal when the tribonacci substitution may replace 2 by 13 or by 31, chosen afresh at every occurrence?',
     insight:'Compare the cells of the random fractal with the tiling given by the ordinary tribonacci substitution, and count the cells that stay on the edge.',
     steps:[
-      ['Read the fractal from a digit graph','Each subtile is the set of sums of α^j d_j along infinite paths in a graph with seven edges, so it is made of shrunken copies of subtiles.',3,'Lemma 2.1'],
-      ['Tile the plane with one marginal','When every 2 becomes 13 the subtiles tile the plane by translates of a lattice, and distinct cells of one depth inside a tile have disjoint interiors.',4,'Lemma 4.1'],
-      ['Compare fixed cells with random cells','A state records a tribonacci letter and the finite set of random cells that can still meet its cell. Offsets are integer vectors, so there are finitely many states.',5,'Section 4'],
-      ['Recognise the boundary','A state’s cell lies inside the fractal exactly when no empty state can be reached. The boundary consists of limits of paths from which an empty state stays reachable.',5,'Lemma 4.2'],
+      ['Read the fractal from a digit graph','Each subtile is the set of sums of αʲdⱼ along infinite paths in a graph with seven edges, so it is made of shrunken copies of subtiles.',3,'Lemma 2.1'],
+      ['Cover the plane with one marginal','When every 2 becomes 13, the translates of the fractal by a lattice cover the plane, and two distinct cells of one depth inside one translate have disjoint interiors.',4,'Lemma 4.1'],
+      ['Compare fixed cells with random cells','A state records a tribonacci letter and the set of random cells that can still meet its cell. The offsets between cells are integer vectors in a bounded box, so there are finitely many states.',5,'Section 4'],
+      ['Recognise the boundary','A state’s cell lies inside the fractal exactly when no empty state can be reached from it. The boundary consists of the limits of paths from the starting states along which every state has a nonempty set and can still reach an empty one.',5,'Lemma 4.2'],
       ['Count paths and spread a measure','The reduced automaton has one cyclic component, with 29 states and Perron root ψ. Counting paths gives the upper bound and a measure on the component gives the lower bound.',6,'Proof of Theorem 1.1']
     ],
     theorem:['Theorem 1.1 · The boundary dimension','For 1 → {12}, 2 → {13, 31}, 3 → {1} the boundary of the Rauzy fractal has Hausdorff dimension 2 log ψ / log λ ≈ 1.2545420790, with λ the tribonacci number and ψ the real root of x³ − x² − 1.','The proof is computer-assisted, in exact integer and rational arithmetic. It answers a question of Gohlke, Mitchell, Rust and Samuel for this substitution.',2],
-    limit:'One substitution is treated. The 29 states come from a computation and are not interpreted, and the two-word rewriting of the letter 1 is left open.',
-    next:['z25164659','Look at the measure that lives on the same fractal.']
+    limit:'One substitution is treated. The 29 states come from a computation and are not interpreted, and the boundary dimension for the random tribonacci substitution 1 → {12, 21}, 2 → {13}, 3 → {1} is left open.',
+    next:['z25164659','See how smooth the Rauzy measure is for the random tribonacci substitution, a relative of this one.']
   },
   'z25157917':{
     rank:92.2,record:25157917,walk:'walks/dyadic-passage/',walkLabel:'Sample a random fractal, trace its best directed path and watch the score grow level by level',lab:'passage',title:'The richest path through a random fractal',kind:'Fractal percolation',

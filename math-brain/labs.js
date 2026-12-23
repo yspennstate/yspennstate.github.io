@@ -604,7 +604,7 @@ function rauzyLab({k,seed},thumb=false){
   const letters=thumb?1400:k*100;
   let word=[0];
   while(word.length<letters){const next=[];for(const a of word){if(a===0)next.push(0,1);else if(a===2)next.push(0);else if(coin())next.push(0,2);else next.push(2,0);}word=next;}
-  const colours=['#006e61','#d9772e','#4b63b8'],s=thumb?58:74,h=thumb?182:230;
+  const colours=['#006e61','#d9772e','#4b63b8'],s=thumb?58:74,h=thumb?182:245;
   const count=[0,0,0];let art='';
   for(let n=0;n<letters;n++){
     const re=count[0]+(ax-1)*count[1]+ax*lambda*count[2],im=ay*count[1]-ay*lambda*count[2];

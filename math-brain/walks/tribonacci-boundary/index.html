@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>The edge of a random fractal · The random tribonacci Rauzy fractal</title>
+<title>The edge of a random fractal · A random tribonacci Rauzy fractal</title>
 <meta name="description" content="Draw the Rauzy fractal of a random substitution from seeded coin flips, rebuild its boundary automaton in the browser, and see the dimension 2 log ψ / log λ of the boundary.">
 <link rel="canonical" href="https://yspennstate.github.io/math-brain/walks/tribonacci-boundary/">
 <link rel="icon" href="../../mark.svg" type="image/svg+xml">
@@ -18,12 +18,12 @@
 <div class="intro">
 <p class="tag">A guide to a theorem</p>
 <h1>The edge of a random fractal.</h1>
-<p class="lead">Start with the letter 1 and keep rewriting: 1 becomes 12, 3 becomes 1, and each 2 becomes 13 or 31, decided separately every time. Count the letters as you read along such a word and project the counts into a plane. Taken over every possible choice, the points fill out a region with a ragged edge. The paper computes the Hausdorff dimension of that edge: 2 log <i>ψ</i> / log <i>λ</i> ≈ 1.2545420790.</p>
+<p class="lead">Start with the letter 1 and keep rewriting: 1 becomes 12, 3 becomes 1, and each 2 becomes 13 or 31, decided separately every time. Count the letters as you read along such a word and project the counts into a plane. Taken over every possible choice, the points fill out a region with a ragged edge. The paper computes the Hausdorff dimension of that edge: 2 log <i>ψ</i> / log <i>λ</i> ≈ 1.2545420790, where <i>λ</i> is the tribonacci number and <i>ψ</i> the real root of <i>x</i><sup>3</sup> − <i>x</i><sup>2</sup> − 1.</p>
 <p class="credit">The result is in Yitzchak Shmalo, <a href="#sources"><i>The boundary of a random tribonacci Rauzy fractal</i></a>.</p>
 </div>
 <nav aria-label="Three parts">
 <a href="#word"><svg viewBox="0 0 58 48" aria-hidden="true"><g fill="#006e61"><circle cx="18" cy="16" r="7"/><circle cx="35" cy="30" r="7"/></g><g fill="#d9772e"><circle cx="37" cy="13" r="5"/><circle cx="17" cy="35" r="5"/></g></svg><span><b>1 · Toss coins</b><small>Points from one word.</small></span></a>
-<a href="#boundary"><svg viewBox="0 0 58 48" aria-hidden="true"><path d="M10 26c-2-12 9-20 17-17 5 2 3 7 9 8s13 5 9 14-13 5-17 11-14 2-12-5-6-4-6-11z" fill="none" stroke="#99421e" stroke-width="3" stroke-dasharray="4 3"/></svg><span><b>2 · The boundary</b><small>Cells at any depth.</small></span></a>
+<a href="#boundary"><svg viewBox="0 0 58 48" aria-hidden="true"><path d="M10 26c-2-12 9-20 17-17 5 2 3 7 9 8s13 5 9 14-13 5-17 11-14 2-12-5-6-4-6-11z" fill="none" stroke="#99421e" stroke-width="3" stroke-dasharray="4 3"/></svg><span><b>2 · The boundary</b><small>Cells up to depth 18.</small></span></a>
 <a href="#count"><svg viewBox="0 0 58 48" aria-hidden="true"><g fill="#006e61"><rect x="9" y="30" width="8" height="10"/><rect x="21" y="23" width="8" height="17"/><rect x="33" y="14" width="8" height="26"/><rect x="45" y="4" width="8" height="36"/></g></svg><span><b>3 · The count</b><small>Where the number comes from.</small></span></a>
 </nav>
 <noscript>The text and page links are available here. The pictures are computed by JavaScript.</noscript>
@@ -39,25 +39,25 @@
 <ul class="legend" aria-label="Colour key"><li><i class="k1"></i>next letter 1</li><li><i class="k2"></i>2</li><li><i class="k3"></i>3</li></ul>
 <p class="credit"><a href="https://zenodo.org/records/25163681/files/boundary-random-tribonacci-rauzy-fractal.pdf#page=2">Setting · p. 2</a></p></div>
 <div class="interact"><h3>One realisation</h3><figure><canvas id="wordCanvas" width="680" height="457" role="img" aria-label="Projected letter counts of one word, coloured by the next letter"></canvas>
-<figcaption>Computed in your browser from one seeded word: the points <i>L</i>(counts of the first <i>n</i> letters), for <i>n</i> up to the length chosen.</figcaption></figure>
+<figcaption>Computed in your browser from one word: the points <i>L</i>(counts of the first <i>n</i> letters), for <i>n</i> up to the length chosen.</figcaption></figure>
 <p class="word">word = <span id="wordStart"></span>…</p>
 <p id="wordStatus" class="feedback" role="status"></p></div></section>
 
 <section id="boundary">
 <span class="num">02 / The theorem</span>
 <h2>Close in on the edge.</h2>
-<p class="lead">Theorem 1.1: the boundary of R has Hausdorff dimension 2 log <i>ψ</i> / log <i>λ</i> ≈ 1.2545420790, where <i>ψ</i> ≈ 1.4655712319 is the real root of <i>x</i><sup>3</sup> − <i>x</i><sup>2</sup> − 1. The boundary of the ordinary tribonacci Rauzy fractal, where every 2 becomes 13, has dimension about 1.0933.</p>
+<p class="lead">Theorem 1.1: the boundary of R has Hausdorff dimension 2 log <i>ψ</i> / log <i>λ</i> ≈ 1.2545420790, where <i>ψ</i> ≈ 1.4655712319 is the real root of <i>x</i><sup>3</sup> − <i>x</i><sup>2</sup> − 1. The boundary of the ordinary tribonacci Rauzy fractal, where every 2 becomes 13, has dimension about 1.0933 (Ito and Kimura).</p>
 <div class="interact wide">
 <div class="controls"><div class="flex"><label for="depth">Depth</label><output id="depthText" for="depth"></output></div>
 <input id="depth" type="range" min="2" max="18" step="1" value="9"></div>
 <figure class="big"><canvas id="boundaryCanvas" width="680" height="457" role="img" aria-label="Cells that cover the boundary of the random fractal at the chosen depth"></canvas>
-<figcaption>Computed in your browser. Pale: points of R from all digit paths of length 15. Dark: the cells of the chosen depth that the boundary automaton keeps; every boundary point lies in one of them.</figcaption></figure>
+<figcaption>Computed in your browser. Pale: points of R from all digit paths of length 15. Dark: the cells of the tribonacci substitution at the chosen depth that the boundary automaton keeps; every boundary point of R lies in one of them.</figcaption></figure>
 <p><label><input type="checkbox" id="points" checked> Show the two points of Theorem 1.2</label></p>
 <p id="boundaryStatus" class="feedback" role="status">Building the automaton.</p>
 </div>
 <div class="split below"><div>
-<h3>Two coin choices reach the edge</h3>
-<p>Choosing 13 every time gives the tribonacci substitution, and choosing 31 every time gives another deterministic one. Both have Rauzy fractals inside R. Theorem 1.2 says each of them touches the boundary of R: the point <i>p</i><sub>13</sub> = <i>α</i><sup>2</sup>/(1 − <i>α</i><sup>3</sup>) belongs to the first and <i>p</i><sub>31</sub> = <i>α</i><sup>−1</sup> − 1 to the second, and both are boundary points of R.</p>
+<h3>Both fixed choices reach the edge</h3>
+<p>Choosing 13 every time gives the tribonacci substitution, and choosing 31 every time gives another deterministic one. Both have Rauzy fractals inside R. Gohlke, Mitchell, Rust and Samuel remarked that both seem to reach the boundary of R, and Theorem 1.2 confirms it: the point <i>p</i><sub>13</sub> = <i>α</i><sup>2</sup>/(1 − <i>α</i><sup>3</sup>) belongs to the first and <i>p</i><sub>31</sub> = <i>α</i><sup>−1</sup> − 1 to the second, and both are boundary points of R.</p>
 <p class="credit"><a href="https://zenodo.org/records/25163681/files/boundary-random-tribonacci-rauzy-fractal.pdf#page=2">Theorems 1.1 and 1.2 · p. 2</a></p></div>
 <div><h3>The pieces</h3>
 <p>R is a union of three subtiles, one for each next letter, and each subtile is made of shrunken copies of subtiles: <i>U<sub>a</sub></i> = ⋃ (<i>d</i> + <i>α</i> <i>U<sub>b</sub></i>) over seven edges with digits 0, 1 and <i>α</i><sup>−1</sup>. A cell of depth <i>n</i> is a copy shrunk by |<i>α</i>|<sup><i>n</i></sup> = <i>λ</i><sup>−<i>n</i>/2</sup>. For the random substitution the copies overlap, which is why counting them does not give the dimension directly.</p>
@@ -67,7 +67,7 @@
 <span class="num">03 / The count</span>
 <h2>Forty-two states, then one component of twenty-nine.</h2>
 <p class="lead">The tribonacci fractal, where every 2 becomes 13, tiles the plane. The paper compares its cells with the cells of the random fractal: a state records a tribonacci cell and every random cell of the same size that can still meet it. A cell lies inside R exactly when no run of children ends in an empty list.</p>
-<p>This page builds the same automaton with floating point numbers when it loads and gets the counts of the paper's exact computation.</p>
+<p>Rebuilt in floating point, the automaton has the same counts as in the paper’s exact computation.</p>
 <p id="counts" class="feedback">Building the automaton.</p>
 <p id="root"></p>
 <p>The characteristic polynomial of that component is <i>x</i><sup>17</sup>(<i>x</i><sup>3</sup> − <i>x</i><sup>2</sup> − 1)<i>Q</i>(<i>x</i>) with a polynomial <i>Q</i> whose largest real root is 1, so its Perron root is <i>ψ</i>. A count of paths gives the upper bound on the dimension, and a measure spread along the component gives the lower bound.</p>
@@ -79,9 +79,9 @@
 <p class="lead">Theorems 1.1 and 1.2 concern the substitution 1 → {12}, 2 → {13, 31}, 3 → {1}. Both proofs are computer-assisted, with exact integer and rational arithmetic in programs distributed with the paper.</p>
 <dl>
 <div><dt>The question</dt><dd>Gohlke, Mitchell, Rust and Samuel, <i>Rauzy fractals of random substitutions</i>, Question 8.3.</dd></div>
-<div><dt>The method</dt><dd>Boundary graphs, going back to Ito and Kimura's treatment of the tribonacci substitution, set up here against a tiling by the deterministic marginal.</dd></div>
+<div><dt>The method</dt><dd>Boundary graphs, going back to Ito and Kimura’s treatment of the tribonacci substitution and developed by Feng, Furukado and Ito, Sirvent, and Siegel and Thuswaldner, set up here against a tiling by the deterministic marginal.</dd></div>
 <div><dt>Not explained</dt><dd>Why the supergolden ratio appears. The 29 states come out of a computation and are not interpreted.</dd></div>
-<div><dt>Open</dt><dd>The boundary dimension for the random tribonacci substitution 1 → {12, 21}, and whether R is connected or a topological disc.</dd></div>
+<div><dt>Open</dt><dd>The boundary dimension for the random tribonacci substitution 1 → {12, 21}, 2 → {13}, 3 → {1}, and whether the fractal R of this paper is connected or a topological disc (a case of Question 8.4 of Gohlke, Mitchell, Rust and Samuel).</dd></div>
 </dl>
 <div class="note"><p><b>About the pictures.</b> They are computed in floating point and drawn with finitely many points. They show the objects in the theorems and are not part of the proofs.</p>
 <p>The paper is a preprint. Its declaration on <a href="https://zenodo.org/records/25163681/files/boundary-random-tribonacci-rauzy-fractal.pdf#page=7">p. 7</a> records how AI systems were used.</p></div>
