@@ -28,14 +28,63 @@
 <p class="meta">Archive record · 2026</p>
 <h1>The last vertex visited by random walk on a vertex-transitive graph</h1><p class="authors">Yitzchak Shmalo</p>
 </div>
-
+<section class="finding" aria-labelledby="key-result">
+    <div class="finding-copy">
+      <p class="finding-kicker">Main result<span aria-hidden="true"></span>Theorem 1</p>
+      <h2 id="key-result">The last vertex visited need not be close to uniform, even on a symmetric graph.</h2>
+      <p class="in-words">Run a simple random walk until it has visited every vertex of a vertex-transitive graph. There are arbitrarily large such graphs on which the law of the final vertex stays a fixed distance from uniform, while no single vertex has probability above 2/n.</p>
+    </div>
+    <aside class="finding-side" aria-label="Explore this result">
+      <a href="/math-brain/read/#paper/z25488296?page=2"><b>Read the original</b><span>Interactive PDF · p. 2</span></a>
+      <a href="/math-brain/#paper/z25488296?step=1"><b>Follow the argument</b><span>5 steps with source links</span></a>
+      <a href="/math-brain/#paper/z25488296?lab=1"><b>Try the example</b><span>Change the inputs</span></a>
+      <a href="/math-brain/walks/last-vertex/"><b>Detailed guide</b><span>Figures and explanations</span></a>
+    </aside>
+    <div class="finding-formal">
+      <h3>Theorem 1 · The last vertex need not be uniform</h3>
+      <p class="result-text"><strong>There are a constant η &gt; 0 and a sequence of finite connected simple vertex-transitive graphs, with the number of vertices tending to infinity, such that d(G) ≥ η for every graph. They can be chosen as thickened cycles, or all of one degree.</strong></p><p>Some set of vertices holds the last vertex with a probability that stays away from its share of the graph, so the starting vertex still matters at the end of the cover.</p>
+      <div class="formal-links"><a href="https://zenodo.org/records/25488296/files/last-vertex-transitive-graphs.pdf#page=2">Check the PDF · p. 2 ↗</a>
+        <a href="/math-brain/#paper/z25488296?pane=study&amp;result=1">Compare with the paper</a></div>
+    </div>
+  </section>
 <div class="entry-tools">
 <div class="chips"><a href="/math-brain/#topic/Random%20walks" class="chip">Random walks</a><a href="/math-brain/#topic/Markov%20chains" class="chip">Markov chains</a></div>
-<div class="actions"><a href="/math-brain/#paper/z25488296" class="button">Paper overview</a><a href="https://zenodo.org/records/25488296/files/last-vertex-transitive-graphs.pdf" class="button">Read PDF</a><a href="/math-brain/read/#paper/z25488296" class="button primary">Read interactively</a></div>
+<div class="actions"><a href="/math-brain/#paper/z25488296" class="button">Interactive proof guide</a><a href="https://zenodo.org/records/25488296/files/last-vertex-transitive-graphs.pdf" class="button">Read PDF</a><a href="/math-brain/read/#paper/z25488296" class="button primary">Read interactively</a><a href="/math-brain/results/#find?paper=z25488296" class="button">Results and proof steps</a></div>
 </div>
 
 <section class="shelf-section shelf-overview"><h2>Author abstract</h2><p class="paper-overview" dir="auto">Aldous and Fill asked whether, along every sequence of vertex-transitive graphs whose order tends to infinity, the last vertex visited by random walk is asymptotically uniform in total variation. For a walk with a fixed starting vertex the answer is no. We give a sequence of growing degree, obtained from cycles by replacing vertices with independent sets, and a sequence of fixed degree, obtained from cycles and transitive expanders, along which the distance to the uniform law stays bounded below. In the other direction, on every vertex-transitive graph with n vertices each vertex is last with probability at most 2/n, and the distance to uniform is at most the square root of t_rel/(2n), where t_rel is the relaxation time of the lazy walk. For graphs of fixed degree and diameter D this gives uniformity from every starting vertex when D² = o(n), while in the fixed-degree counterexamples D² has order n log n.</p><p class="abstract-credit"><span>Abstract by Yitzchak Shmalo</span> · <a href="https://zenodo.org/records/25488296">Zenodo 25488296</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Public record. </p></section>
-
+<section class="shelf-section paper-guide">
+<h2>On a large symmetric graph, is the last vertex visited close to a uniformly random one?</h2>
+<p>Not necessarily. A walk on a thickened cycle can fill everything outside one arc, cross that arc leaving its middle unfinished, and fill the rest only later.</p>
+<p><a href="/math-brain/walks/last-vertex/">Work a small case and step through the five moves of the walk</a></p>
+<ol><li id="step-1"><h3>Set up the distance</h3>
+<p>Let V be the last new vertex of a walk from x, and d(G) the total variation distance between the law of V and the uniform law. On the complete graph d(G) = 1/n. Aldous and Fill asked about d(G) on large vertex-transitive graphs.</p>
+<div class="actions"><a href="https://zenodo.org/records/25488296/files/last-vertex-transitive-graphs.pdf#page=1">Equation (1.1) · PDF p. 1</a> <a href="/math-brain/#paper/z25488296?step=1">Interactive step 1</a>
+</div>
+</li>
+<li id="step-2"><h3>Cut the walk</h3>
+<p>Take a time τ before which the walk has not visited a set A, and let W be the last vertex visited from τ on. Then the chance that V is in A and W is not is at most 2d(G).</p>
+<div class="actions"><a href="https://zenodo.org/records/25488296/files/last-vertex-transitive-graphs.pdf#page=3">Lemma 4 · PDF p. 3</a> <a href="/math-brain/#paper/z25488296?step=2">Interactive step 2</a>
+</div>
+</li>
+<li id="step-3"><h3>Thicken a cycle</h3>
+<p>Replace every vertex of a cycle of length N by m = ⌊N/log N⌋ independent vertices and join neighboring positions completely. The position of the walk is a random walk on the cycle.</p>
+<div class="actions"><a href="https://zenodo.org/records/25488296/files/last-vertex-transitive-graphs.pdf#page=2">Theorem 1(a) · PDF p. 2</a> <a href="/math-brain/#paper/z25488296?step=3">Interactive step 3</a>
+</div>
+</li>
+<li id="step-4"><h3>Run five stages</h3>
+<p>Five stages of the walk on the cycle cover every position outside an arc many times, cross the arc with few visits to its midpoint, and only then cover the arc. All five happen with probability bounded below.</p>
+<div class="actions"><a href="https://zenodo.org/records/25488296/files/last-vertex-transitive-graphs.pdf#page=4">Lemma 6 · PDF p. 4</a> <a href="/math-brain/#paper/z25488296?step=4">Interactive step 4</a>
+</div>
+</li>
+<li id="step-5"><h3>Compare the two endings</h3>
+<p>Suppose the covering stages fill every position they visit and the midpoint is left unfilled. Then V lies over the arc while the walk restarted at τ ends elsewhere. This is what Lemma 4 limits.</p>
+<div class="actions"><a href="https://zenodo.org/records/25488296/files/last-vertex-transitive-graphs.pdf#page=5">Lemma 7 · PDF p. 5</a> <a href="/math-brain/#paper/z25488296?step=5">Interactive step 5</a>
+</div>
+</li></ol>
+<h3><a href="https://zenodo.org/records/25488296/files/last-vertex-transitive-graphs.pdf#page=2">Theorem 1 · The last vertex need not be uniform</a></h3><p><strong>There are a constant η &gt; 0 and a sequence of finite connected simple vertex-transitive graphs, with the number of vertices tending to infinity, such that d(G) ≥ η for every graph. They can be chosen as thickened cycles, or all of one degree.</strong></p><p>Some set of vertices holds the last vertex with a probability that stays away from its share of the graph, so the starting vertex still matters at the end of the cover.</p>
+<p class="scope">The paper does not compute η. For graphs of fixed degree the last vertex is uniform in the limit when D² = o(n), and there are examples with D² of order n log n where it is not. The range between is open.</p>
+</section>
 <section class="shelf-section editions">
 <h2>Sources and versions</h2>
 

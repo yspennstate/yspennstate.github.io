@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Where does a random walk finish? · The last vertex on a vertex-transitive graph</title>
+<meta name="description" content="On a symmetric graph, is the last vertex a random walk visits close to uniformly random? A worked example, two interactive figures and page links to a proof that it need not be.">
+<link rel="canonical" href="https://yspennstate.github.io/math-brain/walks/last-vertex/">
+<link rel="icon" href="../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="walk.css">
+<script defer src="walk.js"></script>
+</head>
+<body>
+<header><div><a class="mark" href="../../#paper/z25488296"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="#006e61" stroke-width="2"><circle cx="16" cy="16" r="11"/></g><g fill="#99421e"><circle cx="16" cy="5" r="3"/><circle cx="27" cy="16" r="3"/><circle cx="16" cy="27" r="3"/><circle cx="5" cy="16" r="3"/></g></svg>Math Brain · Probability</a><a href="https://doi.org/10.5281/zenodo.25488296">Read the paper</a></div></header>
+<main>
+<div class="intro">
+<p class="tag">A guide to a theorem</p>
+<h1>Where does a random walk finish?</h1>
+<p class="lead">A walker moves to a random neighbor at each step until every vertex of a graph has been visited. Suppose the graph looks the same from every vertex. As the graph grows, is the vertex visited last close to a uniformly random one? Aldous and Fill asked this. The answer is no.</p>
+<p class="credit">The question and its answer are in Yitzchak Shmalo, <a href="#sources"><i>The last vertex visited by random walk on a vertex-transitive graph</i></a>.</p>
+</div>
+<nav aria-label="Three parts">
+<a href="#complete"><svg viewBox="0 0 58 48" aria-hidden="true"><g fill="none" stroke="#006e61" stroke-width="1.6"><path d="M29 6 49 20 41 43H17L9 20ZM29 6 41 43 9 20H49L17 43Z"/></g></svg><span><b>1 · A small case</b><small>The complete graph.</small></span></a>
+<a href="#stages"><svg viewBox="0 0 58 48" aria-hidden="true"><circle cx="29" cy="24" r="17" fill="none" stroke="#99421e" stroke-width="2"/><path d="M41 36A17 17 0 0 1 17 36" fill="none" stroke="#99421e" stroke-width="6"/></svg><span><b>2 · Five moves</b><small>A walk that leaves one arc unfinished.</small></span></a>
+<a href="#bound"><svg viewBox="0 0 58 48" aria-hidden="true"><path d="M8 40H50M14 40V16M24 40V26M34 40V24M44 40V28" fill="none" stroke="#006e61" stroke-width="3"/></svg><span><b>3 · What still holds</b><small>No vertex is last too often.</small></span></a>
+</nav>
+<noscript>The text and page links are available here. The figures need JavaScript.</noscript>
+
+<section id="complete" class="split"><div>
+<span class="num">01 / Worked example</span>
+<h2>Start on a complete graph.</h2>
+<p>Join every pair of <i>n</i> vertices and start the walk at one of them, <i>x</i>. The start is visited at time zero, so it is never last. The other <i>n</i> − 1 vertices are alike, so each is last with probability 1/(<i>n</i> − 1).</p>
+<p>Compare this with the uniform law, which gives 1/<i>n</i> to every vertex. The total variation distance <i>d</i>(<i>G</i>) is half the sum of the gaps. Here it is exactly 1/<i>n</i>, and it goes to zero.</p>
+<div class="controls"><div class="flex"><label for="kn">Number of vertices <i>n</i></label><output id="knText" for="kn"></output></div>
+<input id="kn" type="range" min="3" max="12" step="1" value="6"></div>
+<p class="credit"><a href="https://zenodo.org/records/25488296/files/last-vertex-transitive-graphs.pdf#page=1">The question and this example · p. 1</a></p>
+<details><summary>Why is the starting law uninteresting?</summary>
+<p>If the start itself is chosen uniformly, the symmetry of the graph makes the last vertex exactly uniform. The question is about a fixed start. On a vertex-transitive graph the distance <i>d</i>(<i>G</i>) does not depend on which start is chosen.</p>
+<p>The paper recalls a theorem of Lovász and Winkler: the cycle and the complete graph are the only graphs on which the last vertex is exactly uniform over the vertices other than the start, for every start (<a href="https://zenodo.org/records/25488296/files/last-vertex-transitive-graphs.pdf#page=2">p. 2</a>).</p></details></div>
+<div class="interact"><h3>Who is last?</h3><figure>
+<svg id="knFigure" viewBox="0 0 420 200" role="img" aria-labelledby="knTitle knDesc"><title id="knTitle">Chance of being last for each vertex</title><desc id="knDesc">One bar per vertex. The start has no bar. The others are equal. A dashed line marks the uniform value.</desc><g id="knBars"></g></svg>
+<figcaption>Vertex 0 is the start. The dashed line is the uniform value 1/<i>n</i>.</figcaption></figure>
+<p id="knStatus" class="feedback" role="status"></p></div></section>
+
+<section class="split" id="stages"><div>
+<span class="num">02 / The graphs and the walk</span>
+<h2>Thicken a long cycle.</h2>
+<p>Take a cycle of length <i>N</i>, a multiple of 100. Put <i>m</i> = ⌊<i>N</i>/log <i>N</i>⌋ separate copies at each position and join all copies at neighboring positions. The walk's position on the cycle is an ordinary random walk on the cycle, and at each step it picks a fresh copy uniformly at random.</p>
+<p>A position is <em>filled</em> when all its copies have been visited. The proof finds a way for the walk to fill every position outside an arc <i>A</i><sub>0</sub>, leave one position of that arc unfilled for a while, and only later fill the rest.</p>
+<p>Write <i>N</i> = 100<i>ℓ</i>. The arc is <i>A</i><sub>0</sub> = [45<i>ℓ</i>, 55<i>ℓ</i>] with midpoint <i>a</i> = 50<i>ℓ</i>. Choose a stage to see where the walk may go and what it covers. Positions below are in units of <i>ℓ</i>.</p>
+<div class="shelf" role="group" aria-label="Stages of the walk">
+<button type="button" data-stage="0" aria-pressed="true">Stage 1</button>
+<button type="button" data-stage="1" aria-pressed="false">Stage 2</button>
+<button type="button" data-stage="2" aria-pressed="false">Stage 3</button>
+<button type="button" data-stage="3" aria-pressed="false">Stage 4</button>
+<button type="button" data-stage="4" aria-pressed="false">Stage 5</button>
+</div>
+<p class="credit"><a href="https://zenodo.org/records/25488296/files/last-vertex-transitive-graphs.pdf#page=4">The five stages and Lemma 6 · p. 4</a> and <a href="https://zenodo.org/records/25488296/files/last-vertex-transitive-graphs.pdf#page=5">Figure 1 with Lemma 7 · p. 5</a></p>
+<details><summary>How do the stages force a gap from uniform?</summary>
+<p>Stop the walk at the end of stage 1, at time <i>τ</i>, and let <i>W</i> be the last vertex visited from then on. The walk has not touched the set <i>A</i> of vertices over <i>A</i><sub>0</sub> before <i>τ</i>. Lemma 4 then says that the chance that the true last vertex <i>V</i> is in <i>A</i> while <i>W</i> is outside <i>A</i> is at most 2<i>d</i>(<i>G</i>) (<a href="https://zenodo.org/records/25488296/files/last-vertex-transitive-graphs.pdf#page=3">p. 3</a>).</p>
+<p>When the five stages happen and the right positions are filled or left unfilled, <i>V</i> is in <i>A</i> and <i>W</i> is not. The paper takes at least 4<i>N</i> visits per position in the covering stages and at most <i>N</i>/2 visits to <i>a</i> in stage 3. This has probability at least <i>δ</i>/2 for large <i>ℓ</i>, so <i>d</i>(<i>G</i>) ≥ <i>δ</i>/4 (<a href="https://zenodo.org/records/25488296/files/last-vertex-transitive-graphs.pdf#page=5">pp. 5</a> to <a href="https://zenodo.org/records/25488296/files/last-vertex-transitive-graphs.pdf#page=6">6</a>).</p></details></div>
+<div class="interact"><h3>The cycle, stage by stage</h3><figure>
+<svg id="ring" viewBox="0 0 420 380" role="img" aria-labelledby="ringTitle ringDesc"><title id="ringTitle">The cycle with the current stage marked</title><desc id="ringDesc">Position 0 is at the top and positions increase clockwise. The arc from 45 to 55 is at the bottom.</desc>
+<circle cx="210" cy="190" r="120" fill="none" stroke="#9fb9b0" stroke-width="3"/>
+<path id="inside" fill="none" stroke="#ecd9c9" stroke-width="26"/>
+<path id="done" fill="none" stroke="#a9cfc4" stroke-width="10"/>
+<path id="covered" fill="none" stroke="#006e61" stroke-width="12"/>
+<path id="arcA" fill="none" stroke="#162f31" stroke-width="3" stroke-dasharray="5 4"/>
+<g id="ticks"></g>
+<circle id="from" r="8" fill="#fff" stroke="#162f31" stroke-width="3"/>
+<circle id="to" r="8" fill="#99421e" stroke="#fff" stroke-width="2"/>
+<text x="210" y="182" text-anchor="middle" font-size="24" id="stageName"></text>
+<text x="210" y="206" text-anchor="middle" font-size="13">positions × ℓ, cycle of 100ℓ</text></svg>
+<figcaption>Wide pale band: the arc the walk may not leave in this stage. Dark green: the arc covered in this stage. Light green: arcs covered in earlier stages. Dashed: <i>A</i><sub>0</sub>. Open dot: start of the stage. Filled dot: its end.</figcaption></figure>
+<p id="stageText" class="feedback" role="status"></p></div></section>
+
+<section class="split" id="bound"><div>
+<span class="num">03 / What still holds</span>
+<h2>No vertex is last too often.</h2>
+<p>For every finite connected simple vertex-transitive graph with <i>n</i> ≥ 2 vertices, each vertex is last with probability at most 2/<i>n</i>. The distance from uniform is at most the smallest of 1/2, 2<i>t</i><sub>mix</sub>/<i>n</i> and √(<i>t</i><sub>rel</sub>/(2<i>n</i>)), where the times are those of the lazy walk (Theorem 2, <a href="https://zenodo.org/records/25488296/files/last-vertex-transitive-graphs.pdf#page=2">p. 2</a>).</p>
+<p>If the degree is <i>d</i> and the diameter is <i>D</i>, this gives <i>d</i>(<i>G</i>) ≤ <i>D</i>√(<i>d</i>/<i>n</i>). So for graphs of fixed degree with <i>D</i><sup>2</sup> much smaller than <i>n</i>, the last vertex is asymptotically uniform (Corollary 3).</p>
+<p>The second construction in Theorem 1 keeps the degree fixed by using expander graphs in place of the independent copies. There <i>D</i><sup>2</sup>/(<i>n</i> log <i>n</i>) tends to 1/8. For fixed degree, what happens when <i>D</i><sup>2</sup> lies between the orders <i>n</i> and <i>n</i> log <i>n</i> is left open (<a href="https://zenodo.org/records/25488296/files/last-vertex-transitive-graphs.pdf#page=3">p. 3</a>).</p>
+<p class="credit"><a href="https://zenodo.org/records/25488296/files/last-vertex-transitive-graphs.pdf#page=8">Proof of Theorem 2 · p. 8</a> and <a href="https://zenodo.org/records/25488296/files/last-vertex-transitive-graphs.pdf#page=9">open problems · p. 9</a></p></div>
+<div class="interact"><h3>The two regimes for fixed degree</h3>
+<div class="scroll"><table><caption>Size of the squared diameter D² against the number of vertices n</caption><thead><tr><th scope="col">D² of order</th><th scope="col">Last vertex</th></tr></thead>
+<tbody><tr><th scope="row">smaller than n</th><td>uniform in the limit</td></tr><tr><th scope="row">between n and n log n</th><td>open</td></tr><tr><th scope="row">n log n</th><td>can stay away from uniform</td></tr></tbody></table></div></div></section>
+
+<section id="sources"><span class="num">04 / Read the argument</span>
+<h2>What is proved, and where</h2>
+<p class="lead">Theorem 1 gives graphs on which the distance from uniform stays above a fixed positive number. The paper does not compute that number.</p>
+<dl>
+<div><dt>Vertex-transitive</dt><dd>For any two vertices some symmetry of the graph carries one to the other.</dd></div>
+<div><dt>Total variation distance</dt><dd>Half the sum, over all vertices, of the gaps between two probability laws.</dd></div>
+<div><dt>Cover time</dt><dd>The time at which the walk has visited every vertex. The last vertex is the one visited at that moment.</dd></div>
+<div><dt>Stopping time</dt><dd>A time that can be recognized when it happens, without looking ahead.</dd></div>
+</dl>
+<div class="note"><p><b>Proof map.</b> <a href="https://zenodo.org/records/25488296/files/last-vertex-transitive-graphs.pdf#page=2">Theorems 1 and 2 · p. 2</a>, <a href="https://zenodo.org/records/25488296/files/last-vertex-transitive-graphs.pdf#page=3">the cut lemma · p. 3</a>, <a href="https://zenodo.org/records/25488296/files/last-vertex-transitive-graphs.pdf#page=4">the walk on the cycle · p. 4</a>, <a href="https://zenodo.org/records/25488296/files/last-vertex-transitive-graphs.pdf#page=5">independent copies · p. 5</a>, <a href="https://zenodo.org/records/25488296/files/last-vertex-transitive-graphs.pdf#page=6">the fixed-degree construction · p. 6</a>, <a href="https://zenodo.org/records/25488296/files/last-vertex-transitive-graphs.pdf#page=12">table of notation · p. 12</a>.</p>
+<p>The paper is a preprint. Its declaration on <a href="https://zenodo.org/records/25488296/files/last-vertex-transitive-graphs.pdf#page=10">p. 10</a> records that AI agents developed and checked the arguments. The figures here illustrate the construction and are not part of the proof.</p></div>
+<h3>Related papers</h3>
+<ul class="related">
+<li><a href="../../#paper/z23329729">Arc-transitive graphs that mimic the cycle</a>, which studies the same kind of thickened cycle with a fixed group size and finds that a walk around it is still slow.</li>
+<li><a href="../../#paper/z24981112">The complete graph minimizes the stationary cover time among large connected graphs</a>, on another question of Aldous and Fill about covering by a random walk.</li>
+</ul>
+<p class="credit">Yitzchak Shmalo, <i>The last vertex visited by random walk on a vertex-transitive graph</i> (2026). <a href="https://doi.org/10.5281/zenodo.25488296">Record and citation</a> · <a href="https://zenodo.org/records/25488296/files/last-vertex-transitive-graphs.pdf">PDF, 14 pages</a>.</p>
+</section></main>
+<footer><div><span class="small"><a href="../../#paper/z25488296">Back to the proof guide</a> · <a href="../../#guides">More guides</a></span><a href="#complete">Start again</a></div></footer>
+</body></html>

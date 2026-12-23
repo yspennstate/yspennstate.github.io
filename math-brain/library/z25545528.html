@@ -28,14 +28,63 @@
 <p class="meta">Archive record · 2026</p>
 <h1>Edge-colourings of complete graphs without two disjoint colour-isomorphic triangles</h1><p class="authors">Yitzchak Shmalo</p>
 </div>
-
+<section class="finding" aria-labelledby="key-result">
+    <div class="finding-copy">
+      <p class="finding-kicker">Main result<span aria-hidden="true"></span>Theorem 1</p>
+      <h2 id="key-result">Fewer than linearly many colours keep disjoint triangles from matching.</h2>
+      <p class="in-words">Colour the edges of a complete graph so that two triangles with no common vertex never carry the same three colours. On n vertices this can be done with fewer than 2176 n^(5/6) colours, and at least ((n − 1)/80)^(3/4) are needed.</p>
+    </div>
+    <aside class="finding-side" aria-label="Explore this result">
+      <a href="/math-brain/read/#paper/z25545528?page=1"><b>Read the original</b><span>Interactive PDF · p. 1</span></a>
+      <a href="/math-brain/#paper/z25545528?step=1"><b>Follow the argument</b><span>5 steps with source links</span></a>
+      <a href="/math-brain/#paper/z25545528?lab=1"><b>Try the example</b><span>Change the inputs</span></a>
+      <a href="/math-brain/walks/edge-colourings/"><b>Detailed guide</b><span>Figures and explanations</span></a>
+    </aside>
+    <div class="finding-formal">
+      <h3>Theorem 1 · Fewer than linearly many colours</h3>
+      <p class="result-text"><strong>For every integer n ≥ 2, ((n − 1)/80)^(3/4) ≤ g(n) &lt; 2176 n^(5/6). In particular g(n)/n tends to 0.</strong></p><p>This disproves the conjecture, stated with a question of Conlon, that g(n) grows linearly in n.</p>
+      <div class="formal-links"><a href="https://zenodo.org/records/25545528/files/edge-colourings-without-disjoint-colour-isomorphic-triangles.pdf#page=1">Check the PDF · p. 1 ↗</a>
+        <a href="/math-brain/#paper/z25545528?pane=study&amp;result=1">Compare with the paper</a></div>
+    </div>
+  </section>
 <div class="entry-tools">
 <div class="chips"><a href="/math-brain/#topic/Graph%20coloring" class="chip">Graph coloring</a><a href="/math-brain/#topic/Extremal%20combinatorics" class="chip">Extremal combinatorics</a></div>
-<div class="actions"><a href="/math-brain/#paper/z25545528" class="button">Paper overview</a><a href="https://zenodo.org/records/25545528/files/edge-colourings-without-disjoint-colour-isomorphic-triangles.pdf" class="button">Read PDF</a><a href="/math-brain/read/#paper/z25545528" class="button primary">Read interactively</a></div>
+<div class="actions"><a href="/math-brain/#paper/z25545528" class="button">Interactive proof guide</a><a href="https://zenodo.org/records/25545528/files/edge-colourings-without-disjoint-colour-isomorphic-triangles.pdf" class="button">Read PDF</a><a href="/math-brain/read/#paper/z25545528" class="button primary">Read interactively</a><a href="/math-brain/results/#find?paper=z25545528" class="button">Results and proof steps</a></div>
 </div>
 
 <section class="shelf-section shelf-overview"><h2>Author abstract</h2><p class="paper-overview" dir="auto">Let g(n) be the smallest number of colours in an edge-colouring of the complete graph K_n in which no two vertex-disjoint triangles carry the same multiset of colours. The colouring is not required to be proper. We construct such colourings with fewer than 2176 n^(5/6) colours, which disproves the conjecture, stated with a question of Conlon, that g(n) grows linearly in n. In these colourings all triangles with a given multiset of colours have a common vertex. In the other direction we show that g(n)≥((n-1)/80)^(3/4).</p><p class="abstract-credit"><span>Abstract by Yitzchak Shmalo</span> · <a href="https://zenodo.org/records/25545528">Zenodo 25545528</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Public record. </p></section>
-
+<section class="shelf-section paper-guide">
+<h2>How few colours can the edges of a complete graph have if no two disjoint triangles carry the same three colours?</h2>
+<p>Make the colours say enough about one vertex that any triangle with the same three colours must contain it.</p>
+<p><a href="/math-brain/walks/edge-colourings/">Choose a triangle on 64 vertices and recover a vertex from its three colours</a></p>
+<ol><li id="step-1"><h3>State the rule</h3>
+<p>An edge-colouring is admissible when no two vertex-disjoint triangles have the same multiset of colours, and g(n) is the least number of colours in such a colouring of the complete graph on n vertices. The colouring need not be proper.</p>
+<div class="actions"><a href="https://zenodo.org/records/25545528/files/edge-colourings-without-disjoint-colour-isomorphic-triangles.pdf#page=1">Theorem 1 · PDF p. 1</a> <a href="/math-brain/#paper/z25545528?step=1">Interactive step 1</a>
+</div>
+</li>
+<li id="step-2"><h3>Make groups and labels</h3>
+<p>For q a power of two, take q² groups of q⁴ labels. Each group carries a line over a field with 8q elements and each label an affine function over a field with q² elements. Edges inside and between groups record different things.</p>
+<div class="actions"><a href="https://zenodo.org/records/25545528/files/edge-colourings-without-disjoint-colour-isomorphic-triangles.pdf#page=3">Section 2 · PDF p. 3</a> <a href="/math-brain/#paper/z25545528?step=2">Interactive step 2</a>
+</div>
+</li>
+<li id="step-3"><h3>Read one or three groups</h3>
+<p>Three inside colours give two points of the line of the group, which names the group, and the smallest label. Three colours between groups name the three groups and two values of the affine function of one vertex.</p>
+<div class="actions"><a href="https://zenodo.org/records/25545528/files/edge-colourings-without-disjoint-colour-isomorphic-triangles.pdf#page=4">Proposition 2 · PDF p. 4</a> <a href="/math-brain/#paper/z25545528?step=3">Interactive step 3</a>
+</div>
+</li>
+<li id="step-4"><h3>Read two groups</h3>
+<p>There is one inside colour and two between. The point at which the line is evaluated was chosen so that a single bit tells which group holds two of the vertices.</p>
+<div class="actions"><a href="https://zenodo.org/records/25545528/files/edge-colourings-without-disjoint-colour-isomorphic-triangles.pdf#page=4">Proposition 2 · PDF p. 4</a> <a href="/math-brain/#paper/z25545528?step=4">Interactive step 4</a>
+</div>
+</li>
+<li id="step-5"><h3>Count the colours</h3>
+<p>At most 68q⁵ colours are used on q⁶ vertices. Taking q the least power of two with q⁶ ≥ n gives g(n) &lt; 2176 n^(5/6).</p>
+<div class="actions"><a href="https://zenodo.org/records/25545528/files/edge-colourings-without-disjoint-colour-isomorphic-triangles.pdf#page=5">Upper bound · PDF p. 5</a> <a href="/math-brain/#paper/z25545528?step=5">Interactive step 5</a>
+</div>
+</li></ol>
+<h3><a href="https://zenodo.org/records/25545528/files/edge-colourings-without-disjoint-colour-isomorphic-triangles.pdf#page=1">Theorem 1 · Fewer than linearly many colours</a></h3><p><strong>For every integer n ≥ 2, ((n − 1)/80)^(3/4) ≤ g(n) &lt; 2176 n^(5/6). In particular g(n)/n tends to 0.</strong></p><p>This disproves the conjecture, stated with a question of Conlon, that g(n) grows linearly in n.</p>
+<p class="scope">The bound 2176 n^(5/6) is below n only when n exceeds about 10²⁰, and for small n a simple colouring with n − 4 colours is better. The order of growth of g(n) is open.</p>
+</section>
 <section class="shelf-section editions">
 <h2>Sources and versions</h2>
 

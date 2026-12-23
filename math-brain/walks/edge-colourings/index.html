@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>No two disjoint triangles alike · Edge-colourings of complete graphs</title>
+<meta name="description" content="How few colours can the edges of a complete graph have if no two disjoint triangles carry the same three colours? A working small case of the construction, with page links to the proof.">
+<link rel="canonical" href="https://yspennstate.github.io/math-brain/walks/edge-colourings/">
+<link rel="icon" href="../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="walk.css">
+<script defer src="walk.js"></script>
+</head>
+<body>
+<header><div><a class="mark" href="../../#paper/z25545528"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 4 15 17H2Z" fill="none" stroke="#006e61" stroke-width="2"/><path d="M23 15 30 28H17Z" fill="none" stroke="#99421e" stroke-width="2"/></svg>Math Brain · Graphs</a><a href="https://doi.org/10.5281/zenodo.25545528">Read the paper</a></div></header>
+<main>
+<div class="intro">
+<p class="tag">A guide to a theorem</p>
+<h1>No two disjoint triangles alike.</h1>
+<p class="lead">Colour every edge of the complete graph on <i>n</i> vertices. Two triangles that share no vertex must never carry the same three colours, counted with repeats. How few colours are enough?</p>
+<p class="credit">Yitzchak Shmalo shows that far fewer than <i>n</i> suffice for large <i>n</i>, in <a href="#sources"><i>Edge-colourings of complete graphs without two disjoint colour-isomorphic triangles</i></a>.</p>
+</div>
+<nav aria-label="Three parts">
+<a href="#question"><svg viewBox="0 0 58 48" aria-hidden="true"><path d="M14 8 26 30H2Z" fill="none" stroke="#006e61" stroke-width="2"/><path d="M42 18 54 40H30Z" fill="none" stroke="#99421e" stroke-width="2"/></svg><span><b>1 · The rule</b><small>And an easy colouring.</small></span></a>
+<a href="#try"><svg viewBox="0 0 58 48" aria-hidden="true"><g fill="none" stroke="#99421e" stroke-width="2"><circle cx="17" cy="14" r="10"/><circle cx="41" cy="14" r="10"/><circle cx="17" cy="35" r="10"/><circle cx="41" cy="35" r="10"/></g></svg><span><b>2 · Decode a triangle</b><small>Three colours name a vertex.</small></span></a>
+<a href="#bounds"><svg viewBox="0 0 58 48" aria-hidden="true"><path d="M6 42 52 8M6 42C22 30 36 24 52 20" fill="none" stroke="#006e61" stroke-width="2.2"/></svg><span><b>3 · How many colours</b><small>Both directions.</small></span></a>
+</nav>
+<noscript>The text and page links are available here. The interactive example needs JavaScript.</noscript>
+
+<section id="question" class="split"><div>
+<span class="num">01 / The rule</span>
+<h2>Start with an easy colouring.</h2>
+<p>Call a colouring <em>admissible</em> when it obeys the rule, and let <i>g</i>(<i>n</i>) be the smallest number of colours in an admissible one. Edges at a common vertex may share a colour.</p>
+<p>Put the vertices in a row. Give each of the first <i>n</i> − 5 vertices its own colour, and use it on all edges from that vertex to later ones. Use one more colour on the edges among the last five. For <i>n</i> ≥ 5 this is admissible and uses <i>n</i> − 4 colours: the repeated colour of a triangle names its first vertex.</p>
+<p>Conlon asked for an estimate of <i>g</i>(<i>n</i>), and it had been conjectured to grow linearly in <i>n</i>.</p>
+<p class="credit"><a href="https://zenodo.org/records/25545528/files/edge-colourings-without-disjoint-colour-isomorphic-triangles.pdf#page=1">The question · p. 1</a> and <a href="https://zenodo.org/records/25545528/files/edge-colourings-without-disjoint-colour-isomorphic-triangles.pdf#page=2">the easy colouring · p. 2</a></p></div>
+<div class="interact"><h3>A stronger property</h3>
+<p>The paper's colouring does more than the rule asks. All triangles with the same three colours have a common vertex, so no two of them can be disjoint.</p>
+<p>That is what the example below shows: from the three colours alone you can name one vertex of the triangle.</p></div></section>
+
+<section class="split" id="try"><div>
+<span class="num">02 / The smallest case</span>
+<h2>Sixty-four vertices in four groups.</h2>
+<p>The construction has a parameter <i>q</i>, a power of two. It has <i>q</i>² groups of <i>q</i>⁴ vertices. Take <i>q</i> = 2: four groups <i>i</i> = 0 to 3, each with labels <i>x</i> = 0 to 15.</p>
+<p>A group number splits as <i>i</i> = 2<i>a</i> + <i>b</i>, and <i>b</i> is its slope. The group carries the line <i>H</i>(<i>t</i>) = <i>a</i> + <i>tb</i> over the field with 16 elements. A label stands for an affine function <i>P</i> on the field with 4 elements.</p>
+<p>An edge between groups <i>i</i> &lt; <i>j</i> records <i>i</i> + <i>j</i>, the lower slope, one bit of <i>a<sub>j</sub></i> when the slopes differ, and one value <i>P</i><sub><i>x</i></sub>(θ<sub><i>j</i></sub>) of the lower vertex. An edge inside a group records the smaller label, a point <i>t</i> and the value <i>H</i>(<i>t</i>).</p>
+<p>Choose three vertices, or load one of the cases from the proof.</p>
+<div class="shelf" role="group" aria-label="Example triangles">
+<button type="button" data-example="0">One group</button>
+<button type="button" data-example="1">Two groups, lower one repeated</button>
+<button type="button" data-example="2">Two groups, upper one repeated</button>
+<button type="button" data-example="3">Three groups</button>
+</div>
+<div class="pick"><span>Vertex</span><span>Group</span><span>Label</span></div>
+<div class="pick"><span id="v0">First</span><select id="g0" aria-label="Group of the first vertex"></select><select id="x0" aria-label="Label of the first vertex"></select></div>
+<div class="pick"><span>Second</span><select id="g1" aria-label="Group of the second vertex"></select><select id="x1" aria-label="Label of the second vertex"></select></div>
+<div class="pick"><span>Third</span><select id="g2" aria-label="Group of the third vertex"></select><select id="x2" aria-label="Label of the third vertex"></select></div>
+<p class="credit"><a href="https://zenodo.org/records/25545528/files/edge-colourings-without-disjoint-colour-isomorphic-triangles.pdf#page=3">The colouring · pp. 3</a> to <a href="https://zenodo.org/records/25545528/files/edge-colourings-without-disjoint-colour-isomorphic-triangles.pdf#page=4">4</a>, <a href="https://zenodo.org/records/25545528/files/edge-colourings-without-disjoint-colour-isomorphic-triangles.pdf#page=4">Proposition 2 · p. 4</a></p>
+<details><summary>Why does q = 2 save no colours?</summary>
+<p>The bound on the number of colours is 68<i>q</i><sup>5</sup>. At <i>q</i> = 2 that is 2176, more than the 2016 edges of the graph on 64 vertices. This case shows how a vertex is recovered, not how colours are saved.</p></details></div>
+<div class="interact"><h3>Read the colours</h3><figure>
+<svg id="groups" viewBox="0 0 420 300" role="img" aria-labelledby="groupsTitle groupsDesc"><title id="groupsTitle">The triangle in the four groups</title><desc id="groupsDesc">Four boxes for the groups. Vertices of the triangle are placed in their groups. Solid edges lie inside a group and dashed edges join two groups. A ring marks the vertex recovered from the colours.</desc><g id="art"></g></svg>
+<figcaption>Solid: an edge inside a group. Dashed: an edge between groups. The ringed vertex is the one recovered from the colours.</figcaption></figure>
+<ul id="colours" class="colours"></ul>
+<p id="decode" class="feedback" role="status"></p></div></section>
+
+<section class="split" id="bounds"><div>
+<span class="num">03 / Count</span>
+<h2>Fewer than linear, more than the square root.</h2>
+<p>Theorem 1 states that for every <i>n</i> ≥ 2</p>
+<p class="equation">((<i>n</i> − 1)/80)<sup>3/4</sup> ≤ <i>g</i>(<i>n</i>) &lt; 2176 <i>n</i><sup>5/6</sup>.</p>
+<p>So <i>g</i>(<i>n</i>)/<i>n</i> tends to 0, which disproves linear growth. The constants are large: 2176 <i>n</i><sup>5/6</sup> drops below <i>n</i> only when <i>n</i> exceeds 2176<sup>6</sup>, about 1.06 × 10<sup>20</sup>. The construction itself beats <i>n</i> colours earlier, for instance at <i>n</i> = 2<sup>42</sup>. For small <i>n</i> the easy colouring is better.</p>
+<p>The lower bound picks one triangle for every set of three colours in use and counts the triangles that meet their chosen one.</p>
+<p>The exponents 3/4 and 5/6 do not meet. The order of growth of <i>g</i>(<i>n</i>) is open.</p>
+<p class="credit"><a href="https://zenodo.org/records/25545528/files/edge-colourings-without-disjoint-colour-isomorphic-triangles.pdf#page=5">Upper bound and lower bound · pp. 5</a> to <a href="https://zenodo.org/records/25545528/files/edge-colourings-without-disjoint-colour-isomorphic-triangles.pdf#page=6">6</a>, <a href="https://zenodo.org/records/25545528/files/edge-colourings-without-disjoint-colour-isomorphic-triangles.pdf#page=7">open problems · p. 7</a></p></div>
+<div class="interact"><h3>The construction's own count</h3>
+<div class="scroll"><table><caption>Vertices q⁶ against the bound 68q⁵ on the number of colours</caption><thead><tr><th scope="col">q</th><th scope="col">Vertices</th><th scope="col">Colour bound</th><th scope="col">Fewer than n?</th></tr></thead>
+<tbody><tr><th scope="row">2</th><td>64</td><td>2,176</td><td>no</td></tr>
+<tr><th scope="row">8</th><td>262,144</td><td>2,228,224</td><td>no</td></tr>
+<tr><th scope="row">64</th><td>6.9 × 10¹⁰</td><td>7.3 × 10¹⁰</td><td>no</td></tr>
+<tr><th scope="row">128</th><td>4.4 × 10¹²</td><td>2.3 × 10¹²</td><td>yes</td></tr></tbody></table></div>
+<p>Each time <i>q</i> doubles, the number of vertices grows 64 times and the colour bound 32 times.</p></div></section>
+
+<section id="sources"><span class="num">04 / Read the argument</span>
+<h2>Where each part is proved</h2>
+<p class="lead">To prove the upper bound it is enough to show that the three colours of a triangle determine one of its vertices. The proof treats triangles lying in one, two or three groups.</p>
+<dl>
+<div><dt>Colour-isomorphic</dt><dd>Two triangles whose edges carry the same multiset of three colours.</dd></div>
+<div><dt>Admissible</dt><dd>An edge-colouring with no two vertex-disjoint colour-isomorphic triangles.</dd></div>
+<div><dt>Proper</dt><dd>Edges at a common vertex always differ. The question does not ask for this, and these colourings are not proper.</dd></div>
+<div><dt class="symbol">g(n)</dt><dd>The smallest number of colours in an admissible colouring on n vertices.</dd></div>
+</dl>
+<div class="note"><p><b>Proof map.</b> <a href="https://zenodo.org/records/25545528/files/edge-colourings-without-disjoint-colour-isomorphic-triangles.pdf#page=1">Theorem 1 · p. 1</a>, <a href="https://zenodo.org/records/25545528/files/edge-colourings-without-disjoint-colour-isomorphic-triangles.pdf#page=4">one, two and three groups · p. 4</a>, <a href="https://zenodo.org/records/25545528/files/edge-colourings-without-disjoint-colour-isomorphic-triangles.pdf#page=5">the colour count · p. 5</a>, <a href="https://zenodo.org/records/25545528/files/edge-colourings-without-disjoint-colour-isomorphic-triangles.pdf#page=6">the lower bound · p. 6</a>, <a href="https://zenodo.org/records/25545528/files/edge-colourings-without-disjoint-colour-isomorphic-triangles.pdf#page=10">table of notation · p. 10</a>.</p>
+<p>The paper is a preprint. Its declaration on <a href="https://zenodo.org/records/25545528/files/edge-colourings-without-disjoint-colour-isomorphic-triangles.pdf#page=8">p. 8</a> records that AI agents developed and checked the argument and that no proof assistant was used. The example here is one small case and is not part of the proof.</p></div>
+<h3>Related papers</h3>
+<ul class="related">
+<li><a href="../../#paper/z24645933">Rectangle-free matrices with fifty rows</a>, an extremal problem where finite planes also appear.</li>
+<li><a href="../../#paper/z25523259">Degree constraints and color gaps in bipartite graphs of maximum degree eight</a>, on edge colourings with restrictions at each vertex.</li>
+</ul>
+<p class="credit">Yitzchak Shmalo, <i>Edge-colourings of complete graphs without two disjoint colour-isomorphic triangles</i> (2026). <a href="https://doi.org/10.5281/zenodo.25545528">Record and citation</a> · <a href="https://zenodo.org/records/25545528/files/edge-colourings-without-disjoint-colour-isomorphic-triangles.pdf">PDF, 11 pages</a>.</p>
+</section></main>
+<footer><div><span class="small"><a href="../../#paper/z25545528">Back to the proof guide</a> · <a href="../../#guides">More guides</a></span><a href="#question">Start again</a></div></footer>
+</body></html>

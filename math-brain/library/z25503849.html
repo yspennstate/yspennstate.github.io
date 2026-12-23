@@ -28,14 +28,63 @@
 <p class="meta">Archive record · 2026</p>
 <h1>A regular five-cycle on a smooth cubic outer contact billiard table</h1><p class="authors">Yitzchak Shmalo</p>
 </div>
-
+<section class="finding" aria-labelledby="key-result">
+    <div class="finding-copy">
+      <p class="finding-kicker">Main result<span aria-hidden="true"></span>Theorem 1</p>
+      <h2 id="key-result">A smooth cubic table has a regular outer contact billiard orbit of period five.</h2>
+      <p class="in-words">An outer contact billiard moves a point of projective space along a line through the table, using the symplectic form to choose the line. The cubic and the five vertices are given explicitly, and every step is locally smooth.</p>
+    </div>
+    <aside class="finding-side" aria-label="Explore this result">
+      <a href="/math-brain/read/#paper/z25503849?page=2"><b>Read the original</b><span>Interactive PDF · p. 2</span></a>
+      <a href="/math-brain/#paper/z25503849?step=1"><b>Follow the argument</b><span>5 steps with source links</span></a>
+      <a href="/math-brain/#paper/z25503849?lab=1"><b>Try the example</b><span>Change the inputs</span></a>
+      <a href="/math-brain/walks/five-cycle/"><b>Detailed guide</b><span>Figures and explanations</span></a>
+    </aside>
+    <div class="finding-formal">
+      <h3>Theorem 1 · A regular five-cycle</h3>
+      <p class="result-text"><strong>An explicit real homogeneous cubic in four variables has a smooth zero set in CP³, and its real zero set has an outer contact billiard orbit of least period five. The vertices are pairwise distinct, noncollinear and strictly off the table, and each step lies on the graph of a smooth local diffeomorphism contained in the correspondence.</strong></p><p>The orbit is written down explicitly, so it can be checked point by point.</p>
+      <div class="formal-links"><a href="https://zenodo.org/records/25503849/files/a-regular-five-cycle-on-a-smooth-cubic-outer-contact-billiard-table.pdf#page=2">Check the PDF · p. 2 ↗</a>
+        <a href="/math-brain/#paper/z25503849?pane=study&amp;result=1">Compare with the paper</a></div>
+    </div>
+  </section>
 <div class="entry-tools">
 <div class="chips"><a href="/math-brain/#topic/Billiards" class="chip">Billiards</a><a href="/math-brain/#topic/Symplectic%20geometry" class="chip">Symplectic geometry</a></div>
-<div class="actions"><a href="/math-brain/#paper/z25503849" class="button">Paper overview</a><a href="https://zenodo.org/records/25503849/files/a-regular-five-cycle-on-a-smooth-cubic-outer-contact-billiard-table.pdf" class="button">Read PDF</a><a href="/math-brain/read/#paper/z25503849" class="button primary">Read interactively</a></div>
+<div class="actions"><a href="/math-brain/#paper/z25503849" class="button">Interactive proof guide</a><a href="https://zenodo.org/records/25503849/files/a-regular-five-cycle-on-a-smooth-cubic-outer-contact-billiard-table.pdf" class="button">Read PDF</a><a href="/math-brain/read/#paper/z25503849" class="button primary">Read interactively</a><a href="/math-brain/results/#find?paper=z25503849" class="button">Results and proof steps</a></div>
 </div>
 
 <section class="shelf-section shelf-overview"><h2>Author abstract</h2><p class="paper-overview" dir="auto">We construct an explicit real homogeneous cubic polynomial in four variables whose projective zero set in CP^3 is smooth and whose real locus in RP^3 admits a noncollinear outer contact billiard orbit of least period five with all five vertices strictly off the table. Every directed step of the five-cycle lies on the graph of a smooth local diffeomorphism contained in the harmonic outer contact billiard correspondence of Chávez Cáliz and Jackman.</p><p class="abstract-credit"><span>Abstract by Yitzchak Shmalo</span> · <a href="https://zenodo.org/records/25503849">Zenodo 25503849</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Public record. Typesetting adjusted for this page.</p></section>
-
+<section class="shelf-section paper-guide">
+<h2>Is there a smooth cubic table with a regular outer contact billiard orbit of period five?</h2>
+<p>A rotation of two complex planes preserves both the cubic and the symplectic form. At one step length it carries one end of a reflection to the other, so repeating it gives the orbit.</p>
+<p><a href="/math-brain/walks/five-cycle/">Turn the two coordinate planes and test the step length that closes the orbit</a></p>
+<ol><li id="step-1"><h3>Define one step</h3>
+<p>At a table point q whose symplectic pole q* differs from q, two distinct points of the line through q and q* are related when q, q* and the two points have cross ratio −1.</p>
+<div class="actions"><a href="https://zenodo.org/records/25503849/files/a-regular-five-cycle-on-a-smooth-cubic-outer-contact-billiard-table.pdf#page=1">The correspondence · PDF p. 1</a> <a href="/math-brain/#paper/z25503849?step=1">Interactive step 1</a>
+</div>
+</li>
+<li id="step-2"><h3>Choose the cubic</h3>
+<p>With z = x + iy and w = u + iv, take F = Re(z²w − w² z̄) and the form dx ∧ dy + b du ∧ dv with b = √5 − 2. The complex zero set of F in projective space is smooth.</p>
+<div class="actions"><a href="https://zenodo.org/records/25503849/files/a-regular-five-cycle-on-a-smooth-cubic-outer-contact-billiard-table.pdf#page=2">Section 2 · PDF p. 2</a> <a href="/math-brain/#paper/z25503849?step=2">Interactive step 2</a>
+</div>
+</li>
+<li id="step-3"><h3>Turn both planes</h3>
+<p>The map A(z, w) = (exp(iθ)z, exp(−2iθ)w) with θ = 2π/5 preserves F and the form, and its fifth power is the identity.</p>
+<div class="actions"><a href="https://zenodo.org/records/25503849/files/a-regular-five-cycle-on-a-smooth-cubic-outer-contact-billiard-table.pdf#page=3">Section 3 · PDF p. 3</a> <a href="/math-brain/#paper/z25503849?step=3">Interactive step 3</a>
+</div>
+</li>
+<li id="step-4"><h3>Close the orbit</h3>
+<p>At the table point (1, 0, 1, 0) the step with t = tan(θ/2) has ends p− and p+ with A p− = p+. The five points obtained by applying A repeatedly are distinct, not on one line, and off the table.</p>
+<div class="actions"><a href="https://zenodo.org/records/25503849/files/a-regular-five-cycle-on-a-smooth-cubic-outer-contact-billiard-table.pdf#page=3">Section 3 · PDF p. 3</a> <a href="/math-brain/#paper/z25503849?step=4">Interactive step 4</a>
+</div>
+</li>
+<li id="step-5"><h3>Check each step is smooth</h3>
+<p>Varying the table point and the line parameter gives maps to the two ends with nonzero derivative determinant, so every step is a local diffeomorphism.</p>
+<div class="actions"><a href="https://zenodo.org/records/25503849/files/a-regular-five-cycle-on-a-smooth-cubic-outer-contact-billiard-table.pdf#page=4">Section 4 · PDF p. 4</a> <a href="/math-brain/#paper/z25503849?step=5">Interactive step 5</a>
+</div>
+</li></ol>
+<h3><a href="https://zenodo.org/records/25503849/files/a-regular-five-cycle-on-a-smooth-cubic-outer-contact-billiard-table.pdf#page=2">Theorem 1 · A regular five-cycle</a></h3><p><strong>An explicit real homogeneous cubic in four variables has a smooth zero set in CP³, and its real zero set has an outer contact billiard orbit of least period five. The vertices are pairwise distinct, noncollinear and strictly off the table, and each step lies on the graph of a smooth local diffeomorphism contained in the correspondence.</strong></p><p>The orbit is written down explicitly, so it can be checked point by point.</p>
+<p class="scope">The symplectic poles used at the five steps lie on the table. Whether a smooth cubic has a regular five-cycle with every pole off the table, and which other periods occur, is left open.</p>
+</section>
 <section class="shelf-section editions">
 <h2>Sources and versions</h2>
 

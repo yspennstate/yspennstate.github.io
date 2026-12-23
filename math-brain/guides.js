@@ -608,6 +608,51 @@ export const guides={
     theorem:['Worked consequence · Counting entries','Two dense factors of shapes m × r and r × n store fewer entries than the original m × n matrix exactly when r(m + n) < mn.','For a 100 × 100 matrix, rank 50 ties the original size. Rank 49 saves 200 entries. Rank 51 needs 200 more. This is a dimensional calculation from the factorization, independent of the training data.',11],
     limit:'This count excludes biases, metadata and the optimizer state. It tells you nothing about classification accuracy, runtime overhead or the cost of computing the factorization.',
     next:['2310.03165','Explore how the edge of a reference spectrum can inform a choice of directions.']
+  },
+  'z25488296':{
+    rank:92,record:25488296,walk:'walks/last-vertex/',walkLabel:'Work a small case and step through the five moves of the walk',lab:'lastvertex',title:'Where does a random walk finish?',kind:'Random walks',
+    question:'On a large symmetric graph, is the last vertex visited close to a uniformly random one?',
+    insight:'Not necessarily. A walk on a thickened cycle can fill everything outside one arc, cross that arc leaving its middle unfinished, and fill the rest only later.',
+    steps:[
+      ['Set up the distance','Let V be the last new vertex of a walk from x, and d(G) the total variation distance between the law of V and the uniform law. On the complete graph d(G) = 1/n. Aldous and Fill asked about d(G) on large vertex-transitive graphs.',1,'Equation (1.1)'],
+      ['Cut the walk','Take a time τ before which the walk has not visited a set A, and let W be the last vertex visited from τ on. Then the chance that V is in A and W is not is at most 2d(G).',3,'Lemma 4'],
+      ['Thicken a cycle','Replace every vertex of a cycle of length N by m = ⌊N/log N⌋ independent vertices and join neighboring positions completely. The position of the walk is a random walk on the cycle.',2,'Theorem 1(a)'],
+      ['Run five stages','Five stages of the walk on the cycle cover every position outside an arc many times, cross the arc with few visits to its midpoint, and only then cover the arc. All five happen with probability bounded below.',4,'Lemma 6'],
+      ['Compare the two endings','Take a run with all five stages in which the covering stages visit every vertex over their arcs and the crossing stage misses one over the midpoint. Then V is over the small arc and W is not. Such runs have probability bounded below, so Lemma 4 bounds d(G) from below.',5,'Lemma 7']
+    ],
+    theorem:['Theorem 1 · The last vertex need not be uniform','There are a constant η > 0 and a sequence of finite connected simple vertex-transitive graphs, with the number of vertices tending to infinity, such that d(G) ≥ η for every graph. They can be chosen as thickened cycles, or all of one degree.','Some set of vertices holds the last vertex with a probability that stays away from its share of the graph, so the starting vertex still matters at the end of the cover.',2],
+    limit:'The paper does not compute η. For graphs of fixed degree the last vertex is uniform in the limit when D² = o(n), and there are examples with D² of order n log n where it is not. The range between is open.',
+    next:['z23329729','Meet the same kind of thickened cycle, and ask how long it takes to find one particular copy.']
+  },
+  'z25503849':{
+    rank:91.5,record:25503849,walk:'walks/five-cycle/',walkLabel:'Turn the two coordinate planes and test the step length that closes the orbit',lab:'fivecycle',title:'Five steps around a cubic table',kind:'Billiards',
+    question:'Is there a smooth cubic table with a regular outer contact billiard orbit of period five?',
+    insight:'A rotation of two complex planes preserves both the cubic and the symplectic form. At one step length it carries one end of a reflection to the other, so repeating it gives the orbit.',
+    steps:[
+      ['Define one step','At a table point q whose symplectic pole q* differs from q, two distinct points of the line through q and q* are related when q, q* and the two points have cross ratio −1.',1,'The correspondence'],
+      ['Choose the cubic','With z = x + iy and w = u + iv, take F = Re(z²w − w² z̄) and the form dx ∧ dy + b du ∧ dv with b = √5 − 2. The complex zero set of F in projective space is smooth.',2,'Section 2'],
+      ['Turn both planes','The map A(z, w) = (exp(iθ)z, exp(−2iθ)w) with θ = 2π/5 preserves F and the form, and its fifth power is the identity.',3,'Section 3'],
+      ['Close the orbit','At the table point (1, 0, 1, 0) the step with t = tan(θ/2) has ends p− and p+ with A p− = p+. The five points obtained by applying A repeatedly are distinct, not on one line, and off the table.',3,'Section 3'],
+      ['Check each step is smooth','Varying the table point and the line parameter gives maps to the two ends with nonzero derivative determinant, so every step is a local diffeomorphism.',4,'Section 4']
+    ],
+    theorem:['Theorem 1 · A regular five-cycle','An explicit real homogeneous cubic in four variables has a smooth zero set in CP³, and its real zero set has an outer contact billiard orbit of least period five. The vertices are pairwise distinct, noncollinear and strictly off the table, and each step lies on the graph of a smooth local diffeomorphism contained in the correspondence.','The orbit is written down explicitly, so it can be checked point by point.',2],
+    limit:'The symplectic poles used at the five steps lie on the table. Whether a smooth cubic has a regular five-cycle with every pole off the table, and which other periods occur, is left open.',
+    next:['z25408391','Follow a different question about periodic orbits and what their return data determine.']
+  },
+  'z25545528':{
+    rank:91,record:25545528,walk:'walks/edge-colourings/',walkLabel:'Choose a triangle on 64 vertices and recover a vertex from its three colours',lab:'colours',title:'No two disjoint triangles alike',kind:'Graph colouring',
+    question:'How few colours can the edges of a complete graph have if no two disjoint triangles carry the same three colours?',
+    insight:'Make the colours say enough about one vertex that any triangle with the same three colours must contain it.',
+    steps:[
+      ['State the rule','An edge-colouring is admissible when no two vertex-disjoint triangles have the same multiset of colours, and g(n) is the least number of colours in such a colouring of the complete graph on n vertices. The colouring need not be proper.',1,'Theorem 1'],
+      ['Make groups and labels','For q a power of two, take q² groups of q⁴ labels. Each group carries a line over a field with 8q elements and each label an affine function over a field with q² elements. Edges inside and between groups record different things.',3,'Section 2'],
+      ['Read one or three groups','Three inside colours give two points of the line of the group, which names the group, and the smallest label. Three colours between groups name the three groups and two values of the affine function of one vertex.',4,'Proposition 2'],
+      ['Read two groups','There is one inside colour and two between. The point at which the line is evaluated was chosen so that a single bit tells which group holds two of the vertices.',4,'Proposition 2'],
+      ['Count the colours','At most 68q⁵ colours are used on q⁶ vertices. Taking q the least power of two with q⁶ ≥ n gives g(n) < 2176 n^(5/6).',5,'Upper bound']
+    ],
+    theorem:['Theorem 1 · Fewer than linearly many colours','For every integer n ≥ 2, ((n − 1)/80)^(3/4) ≤ g(n) < 2176 n^(5/6). In particular g(n)/n tends to 0.','This disproves the conjecture, stated with a question of Conlon, that g(n) grows linearly in n.',1],
+    limit:'The bound 2176 n^(5/6) is below n only when n exceeds about 10²⁰, and for small n a simple colouring with n − 4 colours is better. The order of growth of g(n) is open.',
+    next:['1708.07175','Follow another argument that decodes a small simplex from the labels on its vertices.']
   }
 };
 

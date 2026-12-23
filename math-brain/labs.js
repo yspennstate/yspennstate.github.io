@@ -522,7 +522,65 @@ function capLab({offset:t,coefficient:a},thumb=false){
   const note=t===0?'A plane through the center gives the largest possible cap in this example. Both quantities equal the coefficient.':t>=.94?'Near the pole the peak falls faster than the jump. The blue patch can be thinner than one pixel.':'Raise the cut toward the top. The peak shrinks in proportion to the cap height, and the jump in proportion to its radius.';
   return [svg(body,label,thumb?182:250),'Peak '+fmt(h)+' · Jump '+fmt(jump),note+' Peak = α(1 − t). Jump = α√(1 − t²).'];
 }
+function colourCount({d},thumb=false){
+  const q=2**d,vertices=6*d,bound=5*d+Math.log2(68),top=6*12;
+  const big=x=>{if(d<=4)return Math.round(2**x).toLocaleString('en');const [m,e]=(2**x).toExponential(1).split('e+');return 'about '+m+' × 10'+[...e].map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]).join('');};
+  const wins=bound<vertices,w=300;
+  let art='';
+  [['Vertices q⁶',vertices,blue],['Colour bound 68q⁵',bound,wins?teal:rose]].forEach(([name,value,c],i)=>{
+    const y=(thumb?64:78)+i*(thumb?62:82);
+    art+=txt(50,y-20,name,c,15,'start')+line(50,y,350,y,'#dde7f5',14)+line(50,y,50+w*value/top,y,c,14);
+  });
+  if(!thumb)art+=txt(200,232,'Bar length is proportional to the number of binary digits.','#243f65',12);
+  const label='With q = '+q+' there are 2 to the power '+vertices+' vertices and the colour bound is '+(wins?'smaller':'larger')+'.';
+  return [svg(art,label,thumb?182:250),'q = '+q+' · '+big(vertices)+' vertices',
+    'The construction uses at most 68q⁵ colours, here '+big(bound)+'. '+(wins?'That is fewer than the number of vertices.':'That is more than the number of vertices, so this size saves nothing. The first q that does is 128.')];
+}
+function fiveStep({k},thumb=false){
+  const th=2*Math.PI/5,r=thumb?58:74,cy=thumb?92:122,next=(k+1)%5;
+  const at=(half,i)=>{
+    const a=half?th-2*i*th:i*th-th/2;
+    return [round(105+190*half+r*Math.cos(a),2),round(cy-r*Math.sin(a),2)];
+  };
+  let art='';
+  for(const half of [0,1]){
+    for(const i of [0,1,2,3,4])art+=line(...at(half,i),...at(half,(i+1)%5),'#a9bfd8',1.4);
+    art+=line(...at(half,k),...at(half,next),rose,3.4);
+    for(const i of [0,1,2,3,4])art+=dot(...at(half,i),5,i===k?rose:i===next?purple:blue);
+    if(!thumb){
+      art+=txt(105+190*half,26,half?'w plane':'z plane','#243f65',15);
+      for(const i of [0,1,2,3,4]){const [x,y]=at(half,i);art+=txt(105+190*half+1.22*(x-105-190*half),cy+1.22*(y-cy)+5,String(i),'#243f65',13);}
+    }
+  }
+  const label='The orbit goes from point '+k+' to point '+next+' in both planes.';
+  return [svg(art,label,thumb?182:250),'Z'+k+' → Z'+next,
+    'In the z plane each step turns by 72°, and in the w plane by 144° the other way. The dark point is the start of the step. F has the same positive value at all five points, so none lies on the table.'];
+}
+function fiveStages({s},thumb=false){
+  const cx=200,cy=thumb?92:127,r=thumb?66:88;
+  const at=(p,rad=r)=>{const a=p/100*2*Math.PI;return [round(cx+rad*Math.sin(a),2),round(cy-rad*Math.cos(a),2)];};
+  const arc=([a,b],rad=r)=>'M'+at(a,rad)+'A'+rad+' '+rad+' 0 '+(b-a>50?1:0)+' 1 '+at(b,rad);
+  const stages=[
+    [[-20,20],[-10,10],0,20,'From 0 the walk covers [−10ℓ, 10ℓ] many times, returns to 0 and leaves at 20ℓ.'],
+    [[5,49],[10,45],20,45,'From 20ℓ it covers [10ℓ, 45ℓ] many times and then reaches 45ℓ.'],
+    [[40,56],null,45,56,'From 45ℓ it goes on to 56ℓ, visiting the midpoint 50ℓ only a few times.'],
+    [[51,95],[55,90],56,60,'From 56ℓ it covers [55ℓ, 90ℓ] many times and then reaches 60ℓ.'],
+    [[35,70],[45,55],60,null,'From 60ℓ it covers the arc [45ℓ, 55ℓ] many times.']
+  ];
+  const [inside,covered,from,to,text]=stages[s-1];
+  let art=path(arc([0,50])+arc([50,100]),'#c4d3e6',2)+path(arc(inside),'#f1dbe4',18);
+  for(const [,c] of stages.slice(0,s-1))if(c)art+=path(arc(c),'#a9d8cf',7);
+  if(covered)art+=path(arc(covered),teal,8);
+  art+=path(arc([45,55],r+15),'#243f65',3)+dot(...at(from),6,'#243f65');
+  if(to!==null)art+=dot(...at(to),6,rose);
+  if(!thumb)art+=txt(cx,cy+6,'Stage '+s+' of 5','#243f65',18)+txt(cx,21,'0','#243f65',13)+txt(cx,246,'50ℓ','#243f65',13);
+  const label='Stage '+s+'. '+text;
+  return [svg(art,label,thumb?182:250),'Stage '+s+' of 5',text+' Positions are on a cycle of length 100ℓ. The dark outer arc is [45ℓ, 55ℓ].'];
+}
 export function figure(k){
+  if(k==='colours')return colourCount({d:7},true)[0];
+  if(k==='fivecycle')return fiveStep({k:0},true)[0];
+  if(k==='lastvertex')return fiveStages({s:3},true)[0];
   if(k==='capjump')return capLab({offset:.6,coefficient:5},true)[0];
   if(k==='ringwalk')return ringLab({positions:8,copies:3,offset:3},true)[0];
   if(k==='entropy')return entropy(.334,true);
@@ -543,6 +601,9 @@ export function figure(k){
   return blocks(96,72,25,true);
 }
 const models={
+  lastvertex:{title:'Step through the walk',controls:[['s','Stage',1,5,1,1]],paint:fiveStages},
+  fivecycle:{title:'Follow the five steps',controls:[['k','Step from point k',0,4,1,0]],paint:fiveStep},
+  colours:{title:'When are the colours fewer than the vertices?',controls:[['d','Exponent d, with q = 2 to the power d',1,12,1,3]],paint:colourCount},
   capjump:{title:'Measure a single crease',controls:[['offset','Distance from the center · t',0,.99,.01,.6],['coefficient','Hinge coefficient · α',1,50,1,5]],paint:capLab},
   ringwalk:{title:'Find one particular copy',controls:[['positions','Positions around the ring',5,16,1,8],['copies','Copies at each position',2,4,1,2],['offset','Target offset · 0 selects a twin',0,8,1,4]],limits:f=>{const far=Math.floor(Number(f.positions.value)/2);f.offset.max=String(far);if(Number(f.offset.value)>far)f.offset.value=String(far);},paint:ringLab},
   entropy:{title:'Find the best degree-two estimate',controls:[['t','Multiplier t',.15,.75,.0001,.22]],paint:({t})=>{
@@ -587,6 +648,9 @@ const models={
   }}
 };
 const sampleSets={
+  lastvertex:[['First sweep',[1]],['Cross the arc',[3]],['Cover the arc',[5]]],
+  fivecycle:[['First step',[0]],['Third step',[2]],['Closing step',[4]]],
+  colours:[['Sixty-four vertices',[1]],['Just short',[6]],['Fewer colours than vertices',[7]]],
   capjump:[['Equator',[0,5]],['Small cap',[.96,25]],['Near the pole',[.99,50]]],
   ringwalk:[['Neighbor',[8,2,1]],['Same position',[8,2,0]],['Across the ring',[12,3,6]]],
   entropy:[["Level 1 dominates",[.22]],["Near the crossing",[.334]],["Level 2 dominates",[.6]]],

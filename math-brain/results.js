@@ -86,6 +86,21 @@ export const leads={
     "Worked consequence",
     "Splitting a dense layer into two smaller layers saves storage only below a specific rank.",
     "Keep the input and output sizes fixed. As the intermediate rank grows, so does the number of entries in the two factors. Counting them gives a break-even point before any model is trained."
+  ],
+  "z25488296": [
+    "Main result",
+    "The last vertex visited need not be close to uniform, even on a symmetric graph.",
+    "Run a simple random walk until it has visited every vertex of a vertex-transitive graph. There are arbitrarily large such graphs on which the law of the final vertex stays a fixed distance from uniform, while no single vertex has probability above 2/n."
+  ],
+  "z25503849": [
+    "Main result",
+    "A smooth cubic table has a regular outer contact billiard orbit of period five.",
+    "An outer contact billiard moves a point of projective space along a line through the table, using the symplectic form to choose the line. The cubic and the five vertices are given explicitly, and every step is locally smooth."
+  ],
+  "z25545528": [
+    "Main result",
+    "Fewer than linearly many colours keep disjoint triangles from matching.",
+    "Colour the edges of a complete graph so that two triangles with no common vertex never carry the same three colours. On n vertices this can be done with fewer than 2176 n^(5/6) colours, and at least ((n − 1)/80)^(3/4) are needed."
   ]
 };
 
