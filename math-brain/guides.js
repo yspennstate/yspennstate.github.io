@@ -624,6 +624,21 @@ export const guides={
     limit:'The theorem writes the arm heights through the even potential. It does not describe the arms explicitly, and the simple rule of subtracting one grain fails at side 18.',
     next:['z24143547','Look at corners in sandpile aggregates grown on a background of holes.']
   },
+  'z25163681':{
+    rank:92.3,record:25163681,walk:'walks/tribonacci-boundary/',walkLabel:'Draw the fractal from coin flips and close in on its edge with the boundary automaton',lab:'rauzy',title:'The edge of a random fractal',kind:'Rauzy fractals',
+    question:'What is the dimension of the boundary of the Rauzy fractal when one letter of the tribonacci substitution is rewritten by a coin flip?',
+    insight:'Compare the cells of the random fractal with the tiling given by the ordinary tribonacci substitution, and count the cells that stay on the edge.',
+    steps:[
+      ['Read the fractal from a digit graph','Each subtile is the set of sums of α^j d_j along infinite paths in a graph with seven edges, so it is made of shrunken copies of subtiles.',3,'Lemma 2.1'],
+      ['Tile the plane with one marginal','When every 2 becomes 13 the subtiles tile the plane by translates of a lattice, and distinct cells of one depth inside a tile have disjoint interiors.',4,'Lemma 4.1'],
+      ['Compare fixed cells with random cells','A state records a tribonacci letter and the finite set of random cells that can still meet its cell. Offsets are integer vectors, so there are finitely many states.',5,'Section 4'],
+      ['Recognise the boundary','A state’s cell lies inside the fractal exactly when no empty state can be reached. The boundary consists of limits of paths from which an empty state stays reachable.',5,'Lemma 4.2'],
+      ['Count paths and spread a measure','The reduced automaton has one cyclic component, with 29 states and Perron root ψ. Counting paths gives the upper bound and a measure on the component gives the lower bound.',6,'Proof of Theorem 1.1']
+    ],
+    theorem:['Theorem 1.1 · The boundary dimension','For 1 → {12}, 2 → {13, 31}, 3 → {1} the boundary of the Rauzy fractal has Hausdorff dimension 2 log ψ / log λ ≈ 1.2545420790, with λ the tribonacci number and ψ the real root of x³ − x² − 1.','The proof is computer-assisted, in exact integer and rational arithmetic. It answers a question of Gohlke, Mitchell, Rust and Samuel for this substitution.',2],
+    limit:'One substitution is treated. The 29 states come from a computation and are not interpreted, and the two-word rewriting of the letter 1 is left open.',
+    next:['z25164659','Look at the measure that lives on the same fractal.']
+  },
   'z25488296':{
     rank:92,record:25488296,walk:'walks/last-vertex/',walkLabel:'Work a small case and step through the five moves of the walk',lab:'lastvertex',title:'Where does a random walk finish?',kind:'Random walks',
     question:'On a large symmetric graph, is the last vertex visited close to a uniformly random one?',

@@ -596,7 +596,27 @@ function sandpileLab({c},thumb=false){
   return [svg(art,label,thumb?182:240),'Sides '+2*c+' and '+(2*c+1),
     'Both squares are computed by toppling. Sites with 0, 1, 2, 3 grains: '+counts[0]+' for side '+2*c+', and '+counts[1]+' for side '+(2*c+1)+'. The right square is the left one with a cross inserted.'];
 }
+function rauzyLab({k,seed},thumb=false){
+  let lambda=1.8;for(let i=0;i<30;i++)lambda-=(lambda**3-lambda**2-lambda-1)/(3*lambda**2-2*lambda-1);
+  const ax=(1-lambda)/2,ay=Math.sqrt(1/lambda-ax*ax);
+  let state=seed>>>0;
+  const coin=()=>{state=(state+0x6D2B79F5)>>>0;let t=Math.imul(state^(state>>>15),state|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)<2147483648;};
+  const letters=thumb?1400:k*100;
+  let word=[0];
+  while(word.length<letters){const next=[];for(const a of word){if(a===0)next.push(0,1);else if(a===2)next.push(0);else if(coin())next.push(0,2);else next.push(2,0);}word=next;}
+  const colours=['#006e61','#d9772e','#4b63b8'],s=thumb?58:74,h=thumb?182:230;
+  const count=[0,0,0];let art='';
+  for(let n=0;n<letters;n++){
+    const re=count[0]+(ax-1)*count[1]+ax*lambda*count[2],im=ay*count[1]-ay*lambda*count[2];
+    art+=`<rect x="${round((re+2.3)*s+(thumb?45:30),1)}" y="${round((2.05-im)*s+(thumb?0:4),1)}" width="1.8" height="1.8" fill="${colours[word[n]]}"/>`;
+    count[word[n]]++;
+  }
+  const label='Projected letter counts of one random word, coloured by the next letter.';
+  return [svg(art,label,h),letters.toLocaleString('en')+' letters, seed '+seed,
+    'One word, with each 2 rewritten as 13 or 31 by a seeded coin. A point is the projected letter counts of a prefix, coloured by the letter that follows.'];
+}
 export function figure(k){
+  if(k==='rauzy')return rauzyLab({k:14,seed:1},true)[0];
   if(k==='sandpile')return sandpileLab({c:8},true)[0];
   if(k==='colours')return colourCount({d:7},true)[0];
   if(k==='fivecycle')return fiveStep({k:0},true)[0];
@@ -621,6 +641,7 @@ export function figure(k){
   return blocks(96,72,25,true);
 }
 const models={
+  rauzy:{title:'Points of a random Rauzy fractal',controls:[['k','Letters, in hundreds',2,60,2,30],['seed','Seed of the coin',1,12,1,1]],paint:rauzyLab},
   sandpile:{title:'Insert a cross into the identity',controls:[['c','Half side c',1,10,1,5]],paint:sandpileLab},
   lastvertex:{title:'Step through the walk',controls:[['s','Stage',1,5,1,1]],paint:fiveStages},
   fivecycle:{title:'Follow the five steps',controls:[['k','Step from point k',0,4,1,0]],paint:fiveStep},
@@ -669,6 +690,7 @@ const models={
   }}
 };
 const sampleSets={
+  rauzy:[['Short word',[6,1]],['Longer word',[60,1]],['Another toss',[60,2]]],
   sandpile:[['Smallest',[1]],['Sides 8 and 9',[4]],['Sides 18 and 19',[9]]],
   lastvertex:[['First sweep',[1]],['Cross the arc',[3]],['Cover the arc',[5]]],
   fivecycle:[['First step',[0]],['Third step',[2]],['Closing step',[4]]],

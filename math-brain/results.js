@@ -88,6 +88,7 @@ export const leads={
     "Keep the input and output sizes fixed. As the intermediate rank grows, so does the number of entries in the two factors. Counting them gives a break-even point before any model is trained."
   ],
   "z25015523": ["Main result","For every c ≥ 1, the potential of the sandpile identity on the square of side 2c + 1 is the potential for side 2c with the central row and column repeated.","So the odd identity is the even one cut into quarters and pulled apart, with a cross of heights read off the even potential and 0 at the centre."],
+  "z25163681": ["Main result","The boundary of the Rauzy fractal of 1 → {12}, 2 → {13, 31}, 3 → {1} has Hausdorff dimension 2 log ψ / log λ ≈ 1.2545420790.","Here λ is the tribonacci number and ψ the real root of x³ − x² − 1. The boundary of the ordinary tribonacci fractal has dimension about 1.0933."],
   "z25488296": [
     "Main result",
     "The last vertex visited need not be close to uniform, even on a symmetric graph.",
