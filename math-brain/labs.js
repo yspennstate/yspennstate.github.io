@@ -577,7 +577,27 @@ function fiveStages({s},thumb=false){
   const label='Stage '+s+'. '+text;
   return [svg(art,label,thumb?182:250),'Stage '+s+' of 5',text+' The pale band is the arc the walk stays inside until the stage ends. Positions are on a cycle of length 100ℓ. The dark outer arc is [45ℓ, 55ℓ].'];
 }
+function sandpileIdentity(n){
+  const stab=h=>{const v=new Int32Array(n*n);for(let again=true;again;){again=false;for(let k=0;k<n*n;k++){const t=h[k]>>2;if(t<=0)continue;again=true;v[k]+=t;h[k]-=4*t;if(k>=n)h[k-n]+=t;if(k<n*n-n)h[k+n]+=t;if(k%n>0)h[k-1]+=t;if(k%n<n-1)h[k+1]+=t;}}return v;};
+  const a=new Int32Array(n*n).fill(6);stab(a);const e=a.map(x=>6-x);stab(e);return e;
+}
+function sandpileLab({c},thumb=false){
+  const colours=['#1d2b3a','#d9772e','#efe6cf','#12796a'];
+  const side=thumb?150:184,y0=thumb?16:20;
+  let art='';
+  const counts=[];
+  for(const [half,n] of [[0,2*c],[1,2*c+1]]){
+    const e=sandpileIdentity(n),s=side/n,x0=(thumb?40:8)+half*(thumb?170:200);
+    for(let k=0;k<n*n;k++)art+=`<rect x="${round(x0+(k%n)*s,2)}" y="${round(y0+Math.floor(k/n)*s,2)}" width="${round(s+.3,2)}" height="${round(s+.3,2)}" fill="${colours[e[k]]}"/>`;
+    if(!thumb)art+=txt(x0+side/2,y0+side+22,'side '+n,'#243f65',14);
+    counts.push([0,1,2,3].map(j=>e.filter(h=>h===j).length).join(', '));
+  }
+  const label='The sandpile identity on squares of side '+2*c+' and '+(2*c+1)+'.';
+  return [svg(art,label,thumb?182:240),'Sides '+2*c+' and '+(2*c+1),
+    'Both squares are computed by toppling. Sites with 0, 1, 2, 3 grains: '+counts[0]+' for side '+2*c+', and '+counts[1]+' for side '+(2*c+1)+'. The right square is the left one with a cross inserted.'];
+}
 export function figure(k){
+  if(k==='sandpile')return sandpileLab({c:8},true)[0];
   if(k==='colours')return colourCount({d:7},true)[0];
   if(k==='fivecycle')return fiveStep({k:0},true)[0];
   if(k==='lastvertex')return fiveStages({s:3},true)[0];
@@ -601,6 +621,7 @@ export function figure(k){
   return blocks(96,72,25,true);
 }
 const models={
+  sandpile:{title:'Insert a cross into the identity',controls:[['c','Half side c',1,10,1,5]],paint:sandpileLab},
   lastvertex:{title:'Step through the walk',controls:[['s','Stage',1,5,1,1]],paint:fiveStages},
   fivecycle:{title:'Follow the five steps',controls:[['k','Step from point k',0,4,1,0]],paint:fiveStep},
   colours:{title:'When are the colours fewer than the vertices?',controls:[['d','Exponent d, with q = 2 to the power d',1,12,1,3]],paint:colourCount},
@@ -648,6 +669,7 @@ const models={
   }}
 };
 const sampleSets={
+  sandpile:[['Smallest',[1]],['Sides 8 and 9',[4]],['Sides 18 and 19',[9]]],
   lastvertex:[['First sweep',[1]],['Cross the arc',[3]],['Cover the arc',[5]]],
   fivecycle:[['First step',[0]],['Third step',[2]],['Closing step',[4]]],
   colours:[['Sixty-four vertices',[1]],['Just short',[6]],['Fewer colours than vertices',[7]]],

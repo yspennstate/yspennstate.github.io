@@ -28,14 +28,63 @@
 <p class="meta">Archive record · 2026</p>
 <h1>Odd square sandpile identities from even ones by duplicating the central cross of the potential</h1><p class="authors">Yitzchak Shmalo</p>
 </div>
-
+<section class="finding" aria-labelledby="key-result">
+    <div class="finding-copy">
+      <p class="finding-kicker">Main result<span aria-hidden="true"></span>Theorem 1.1</p>
+      <h2 id="key-result">For every c ≥ 1, the potential of the sandpile identity on the square of side 2c + 1 is the potential for side 2c with the central row and column repeated.</h2>
+      <p class="in-words">So the odd identity is the even one cut into quarters and pulled apart, with a cross of heights read off the even potential and 0 at the centre.</p>
+    </div>
+    <aside class="finding-side" aria-label="Explore this result">
+      <a href="/math-brain/read/#paper/z25015523?page=2"><b>Read the original</b><span>Interactive PDF · p. 2</span></a>
+      <a href="/math-brain/#paper/z25015523?step=1"><b>Follow the argument</b><span>5 steps with source links</span></a>
+      <a href="/math-brain/#paper/z25015523?lab=1"><b>Try the example</b><span>Change the inputs</span></a>
+      <a href="/math-brain/walks/sandpile-identity/"><b>Detailed guide</b><span>Figures and explanations</span></a>
+    </aside>
+    <div class="finding-formal">
+      <h3>Theorem 1.1 · The odd identity from the even one</h3>
+      <p class="result-text"><strong>Let φ(i) = i for i ≤ c, φ(c + 1) = c and φ(i) = i − 1 for i ≥ c + 2. Then u_{2c+1}(i, j) = u_{2c}(φ(i), φ(j)) for every c ≥ 1, and the heights of e_{2c+1} on the central cross are 0 at the centre and b_x on the four arms.</strong></p><p>The relation was reported as an observation by Dhar, Ruelle, Sen and Verma, who credit Ruelle.</p>
+      <div class="formal-links"><a href="https://zenodo.org/records/25015523/files/sandpile-odd-square-identities.pdf#page=2">Check the PDF · p. 2 ↗</a>
+        <a href="/math-brain/#paper/z25015523?pane=study&amp;result=1">Compare with the paper</a></div>
+    </div>
+  </section>
 <div class="entry-tools">
 <div class="chips"><a href="/math-brain/#topic/Sandpiles" class="chip">Sandpiles</a></div>
-<div class="actions"><a href="/math-brain/#paper/z25015523" class="button">Paper overview</a><a href="https://zenodo.org/records/25015523/files/sandpile-odd-square-identities.pdf" class="button">Read PDF</a><a href="/math-brain/read/#paper/z25015523" class="button primary">Read interactively</a></div>
+<div class="actions"><a href="/math-brain/#paper/z25015523" class="button">Interactive proof guide</a><a href="https://zenodo.org/records/25015523/files/sandpile-odd-square-identities.pdf" class="button">Read PDF</a><a href="/math-brain/read/#paper/z25015523" class="button primary">Read interactively</a><a href="/math-brain/results/#find?paper=z25015523" class="button">Results and proof steps</a></div>
 </div>
 
 <section class="shelf-section shelf-overview"><h2>Author abstract</h2><p class="paper-overview" dir="auto">Let e_n be the identity element of the sandpile group of the n × n square grid with wired boundary, and let u_n be its integer potential: the unique integer function vanishing outside the grid with Δu_n = e_n. We prove that for every c ≥ 1 the potential u_{2c+1} is obtained from u_{2c} by duplicating its central row and its central column. Consequently e_{2c+1} consists of the four quadrants of e_{2c}, unchanged, a height 0 at the centre, and four arms whose heights are the second differences of u_{2c} along its central row. The arm height at distance c+1−x from the centre is e_{2c}(x,c) − A_x, where A_x = u_{2c}(x,c−1) − u_{2c}(x,c) ∈ {0,1,2} is the normal difference of the potential across the seam. This proves a regularity observed numerically by Dhar, Ruelle, Sen and Verma. Combined with Kaiser&#39;s recent theorem for even sides, it shows that for every large odd n the identity has height 2 on a central square of side at least a fixed multiple of n, except for a central cross of height 1 and a central height 0. The local height and pattern frequencies of consecutive even and odd squares differ by O(1/n) on every fixed convex subdomain. The arm heights are not always the neighbouring height minus one: at side 18 this rule, proposed in Conjecture 4.1 of Dartois and Magnien, gives a recurrent configuration that differs from the identity by eight grains. Among even sides up to 30 the rule fails exactly at 18, 24 and 28.</p><p class="abstract-credit"><span>Abstract by Yitzchak Shmalo</span> · <a href="https://zenodo.org/records/25015523">Zenodo 25015523</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · DataCite metadata. </p></section>
-
+<section class="shelf-section paper-guide">
+<h2>How is the identity of the sandpile group on a square of odd side related to the one on the even side below it?</h2>
+<p>Its potential is the even potential with the central row and column repeated, and the heights follow from that.</p>
+<p><a href="/math-brain/walks/sandpile-identity/">Compute the identity from grains, then pull the even square apart into the odd one</a></p>
+<ol><li id="step-1"><h3>Write the identity as a Laplacian</h3>
+<p>For each n there is a unique integer function u_n vanishing off the square with discrete Laplacian e_n, and −u_n counts the topplings when e_n + e_n is stabilized.</p>
+<div class="actions"><a href="https://zenodo.org/records/25015523/files/sandpile-odd-square-identities.pdf#page=4">Lemma 2.2 · PDF p. 4</a> <a href="/math-brain/#paper/z25015523?step=1">Interactive step 1</a>
+</div>
+</li>
+<li id="step-2"><h3>Order the even potential</h3>
+<p>Comparing translates of the potential minus a quadratic bounds the differences next to the centre lines, and gives 0 ≤ A_x ≤ 2 along the future cross.</p>
+<div class="actions"><a href="https://zenodo.org/records/25015523/files/sandpile-odd-square-identities.pdf#page=5">Lemma 3.1 and Corollary 3.2 · PDF p. 5</a> <a href="/math-brain/#paper/z25015523?step=2">Interactive step 2</a>
+</div>
+</li>
+<li id="step-3"><h3>Burn the arm word</h3>
+<p>Every nonempty set of arm positions contains one whose proposed height b_x is at least its number of neighbours in the set.</p>
+<div class="actions"><a href="https://zenodo.org/records/25015523/files/sandpile-odd-square-identities.pdf#page=5">Lemma 4.1 · PDF p. 5</a> <a href="/math-brain/#paper/z25015523?step=3">Interactive step 3</a>
+</div>
+</li>
+<li id="step-4"><h3>Duplicate the cross</h3>
+<p>Repeating the central row and column of the even potential produces a function whose Laplacian is stable, is 0 at the centre and takes the values b_x on the arms.</p>
+<div class="actions"><a href="https://zenodo.org/records/25015523/files/sandpile-odd-square-identities.pdf#page=6">Lemma 5.1 · PDF p. 6</a> <a href="/math-brain/#paper/z25015523?step=4">Interactive step 4</a>
+</div>
+</li>
+<li id="step-5"><h3>Check recurrence</h3>
+<p>The restriction to the cross has no forbidden subconfiguration, so by the burning test the duplicated configuration is recurrent. It is therefore the identity.</p>
+<div class="actions"><a href="https://zenodo.org/records/25015523/files/sandpile-odd-square-identities.pdf#page=6">Lemma 5.2 and proof of Theorem 1.1 · PDF p. 6</a> <a href="/math-brain/#paper/z25015523?step=5">Interactive step 5</a>
+</div>
+</li></ol>
+<h3><a href="https://zenodo.org/records/25015523/files/sandpile-odd-square-identities.pdf#page=2">Theorem 1.1 · The odd identity from the even one</a></h3><p><strong>Let φ(i) = i for i ≤ c, φ(c + 1) = c and φ(i) = i − 1 for i ≥ c + 2. Then u_{2c+1}(i, j) = u_{2c}(φ(i), φ(j)) for every c ≥ 1, and the heights of e_{2c+1} on the central cross are 0 at the centre and b_x on the four arms.</strong></p><p>The relation was reported as an observation by Dhar, Ruelle, Sen and Verma, who credit Ruelle.</p>
+<p class="scope">The theorem writes the arm heights through the even potential. It does not describe the arms explicitly, and the simple rule of subtracting one grain fails at side 18.</p>
+</section>
 <section class="shelf-section editions">
 <h2>Sources and versions</h2>
 

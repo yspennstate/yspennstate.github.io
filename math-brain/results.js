@@ -87,6 +87,7 @@ export const leads={
     "Splitting a dense layer into two smaller layers saves storage only below a specific rank.",
     "Keep the input and output sizes fixed. As the intermediate rank grows, so does the number of entries in the two factors. Counting them gives a break-even point before any model is trained."
   ],
+  "z25015523": ["Main result","For every c ≥ 1, the potential of the sandpile identity on the square of side 2c + 1 is the potential for side 2c with the central row and column repeated.","So the odd identity is the even one cut into quarters and pulled apart, with a cross of heights read off the even potential and 0 at the centre."],
   "z25488296": [
     "Main result",
     "The last vertex visited need not be close to uniform, even on a symmetric graph.",

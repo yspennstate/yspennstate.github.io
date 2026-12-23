@@ -609,6 +609,21 @@ export const guides={
     limit:'This count excludes biases, metadata and the optimizer state. It tells you nothing about classification accuracy, runtime overhead or the cost of computing the factorization.',
     next:['2310.03165','Explore how the edge of a reference spectrum can inform a choice of directions.']
   },
+  'z25015523':{
+    rank:92.4,record:25015523,walk:'walks/sandpile-identity/',walkLabel:'Compute the identity from grains, then pull the even square apart into the odd one',lab:'sandpile',title:'One row and one column more',kind:'Sandpiles',
+    question:'How is the identity of the sandpile group on a square of odd side related to the one on the even side below it?',
+    insight:'Its potential is the even potential with the central row and column repeated, and the heights follow from that.',
+    steps:[
+      ['Write the identity as a Laplacian','For each n there is a unique integer function u_n vanishing off the square with discrete Laplacian e_n, and −u_n counts the topplings when e_n + e_n is stabilized.',4,'Lemma 2.2'],
+      ['Order the even potential','Comparing translates of the potential minus a quadratic bounds the differences next to the centre lines, and gives 0 ≤ A_x ≤ 2 along the future cross.',5,'Lemma 3.1 and Corollary 3.2'],
+      ['Burn the arm word','Every nonempty set of arm positions contains one whose proposed height b_x is at least its number of neighbours in the set.',5,'Lemma 4.1'],
+      ['Duplicate the cross','Repeating the central row and column of the even potential produces a function whose Laplacian is stable, is 0 at the centre and takes the values b_x on the arms.',6,'Lemma 5.1'],
+      ['Check recurrence','The restriction to the cross has no forbidden subconfiguration, so by the burning test the duplicated configuration is recurrent. It is therefore the identity.',6,'Lemma 5.2 and proof of Theorem 1.1']
+    ],
+    theorem:['Theorem 1.1 · The odd identity from the even one','Let φ(i) = i for i ≤ c, φ(c + 1) = c and φ(i) = i − 1 for i ≥ c + 2. Then u_{2c+1}(i, j) = u_{2c}(φ(i), φ(j)) for every c ≥ 1, and the heights of e_{2c+1} on the central cross are 0 at the centre and b_x on the four arms.','The relation was reported as an observation by Dhar, Ruelle, Sen and Verma, who credit Ruelle.',2],
+    limit:'The theorem writes the arm heights through the even potential. It does not describe the arms explicitly, and the simple rule of subtracting one grain fails at side 18.',
+    next:['z24143547','Look at corners in sandpile aggregates grown on a background of holes.']
+  },
   'z25488296':{
     rank:92,record:25488296,walk:'walks/last-vertex/',walkLabel:'Work a small case and step through the five moves of the walk',lab:'lastvertex',title:'Where does a random walk finish?',kind:'Random walks',
     question:'On a large symmetric graph, is the last vertex visited close to a uniformly random one?',
