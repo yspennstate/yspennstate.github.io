@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>The largest Kemeny constant of a graph · Random walks</title>
+<meta name="description" content="Why the slowest graphs for a random walk look like two cliques joined by a path, with exact values computed in the browser, simulated walks, and the theorem that the largest Kemeny constant is n cubed over 54 to leading order.">
+<link rel="canonical" href="https://yspennstate.github.io/math-brain/walks/kemeny-barbell/">
+<link rel="icon" href="../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="walk.css">
+<script defer src="walk.js"></script>
+</head>
+<body>
+<header><div><a class="mark" href="../../#paper/z24338392"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#006e61" stroke-width="1.5" fill="none"><path d="M2 10L8 16L2 22ZM30 10L24 16L30 22Z"/></g><path d="M8 16H24" stroke="#99421e" stroke-width="2.5"/><g fill="#006e61"><circle cx="2" cy="10" r="2"/><circle cx="2" cy="22" r="2"/><circle cx="8" cy="16" r="2.5"/><circle cx="24" cy="16" r="2.5"/><circle cx="30" cy="10" r="2"/><circle cx="30" cy="22" r="2"/></g></svg>Math Brain · Random walks</a><a href="https://doi.org/10.5281/zenodo.24338392">Read the paper</a></div></header>
+<main>
+<div class="intro">
+<p class="tag">A guide to a theorem</p>
+<h1>The graph on which a random walk is slowest.</h1>
+<p class="lead">Put a walker on a connected graph with <i>n</i> vertices. Pick a target at random, a vertex with many neighbours being picked more often, and count the jumps until the walker reaches it. The average, called Kemeny's constant, does not depend on where the walker starts. Over all graphs it is at most <i>n</i><sup>3</sup>/54 to leading order, and two cliques joined by a long path attain this.</p>
+<p class="credit">The result is in Yitzchak Shmalo, <a href="#sources"><i>The largest Kemeny constant and the largest relaxation time of a graph</i></a>.</p>
+</div>
+<nav aria-label="Four parts">
+<a href="#barbell-part"><svg viewBox="0 0 58 48" aria-hidden="true"><g stroke="#006e61" stroke-width="2" fill="none"><path d="M6 14L16 24L6 34ZM52 14L42 24L52 34Z"/></g><path d="M16 24H42" stroke="#99421e" stroke-width="3"/></svg><span><b>1 · The barbell</b><small>Choose its shape.</small></span></a>
+<a href="#theorem-part"><svg viewBox="0 0 58 48" aria-hidden="true"><path d="M10 6C16 30 28 34 48 36" fill="none" stroke="#006e61" stroke-width="3"/><path d="M10 40H48M10 40V6" fill="none" stroke="#162f31" stroke-width="2"/></svg><span><b>2 · The theorem</b><small>One constant, 1/54.</small></span></a>
+<a href="#walk-part"><svg viewBox="0 0 58 48" aria-hidden="true"><path d="M8 38L14 34L18 40L24 36L28 24L34 14L38 8L44 12L50 8" fill="none" stroke="#99421e" stroke-width="3"/></svg><span><b>3 · The walk</b><small>Watch it wait.</small></span></a>
+<a href="#sources"><svg viewBox="0 0 58 48" aria-hidden="true"><path d="M16 8H38L44 14V40H16Z M22 20H38M22 27H38M22 34H32" fill="none" stroke="#006e61" stroke-width="2.5"/></svg><span><b>4 · Sources</b><small>What was known.</small></span></a>
+</nav>
+<noscript>The text and page links are available here. The pictures are computed by JavaScript.</noscript>
+
+<section id="barbell-part" class="split"><div>
+<span class="num">01 / The shape</span>
+<h2>Two cliques and a path.</h2>
+<p>The walk jumps to a uniformly chosen neighbour. With <i>π</i> its stationary distribution and <i>T<sub>v</sub></i> the time it reaches <i>v</i>, Kemeny's constant is <i>κ</i><sub>0</sub> = Σ<sub><i>v</i></sub> <i>π<sub>v</sub></i> E<sub><i>u</i></sub>[<i>T<sub>v</sub></i>]. The relaxation time <i>τ</i><sub>2</sub> is one over the spectral gap, and <i>τ</i><sub>2</sub> ≤ <i>κ</i><sub>0</sub>.</p>
+<p>A walker inside a large clique rarely finds the one vertex that leads out, and a long path between the cliques is slow to cross. Making the cliques larger shortens the path. Move the controls to see the trade.</p>
+<div class="controls"><div class="flex"><label for="vertices">Vertices <i>n</i></label><output id="verticesText" for="vertices"></output></div>
+<input id="vertices" type="range" min="12" max="150" step="3" value="60">
+<div class="flex"><label for="clique">Clique size <i>a</i></label><output id="cliqueText" for="clique"></output></div>
+<input id="clique" type="range" min="2" max="30" step="1" value="20"></div>
+<p class="credit"><a href="https://zenodo.org/records/24338392/files/largest-kemeny-constant.pdf#page=1">The two quantities · p. 1</a></p></div>
+<div class="interact"><h3>The barbell</h3><figure><canvas id="graph" width="640" height="230" role="img" aria-label="Two cliques joined by a path, coloured from one side to the other"></canvas>
+<figcaption>Drawn for your <i>n</i> and <i>a</i>. The colour runs from −1 on one clique to +1 on the other, the test function of Proposition 4.1.</figcaption></figure>
+<p id="shapeStatus" class="feedback" role="status"></p>
+<figure><canvas id="profile" width="640" height="384" role="img" aria-label="Kemeny constant and relaxation time divided by n cubed for every clique size"></canvas>
+<figcaption>Computed exactly for every clique size at the chosen <i>n</i>. The dotted curve <i>x</i><sup>2</sup>(1−2<i>x</i>)/2 is the large-<i>n</i> limit; its maximum is 1/54, at <i>x</i> = 1/3.</figcaption></figure></div></section>
+
+<section id="theorem-part">
+<span class="num">02 / The theorem</span>
+<h2>No graph does better, to leading order.</h2>
+<p class="lead">Theorem 1.1: every connected simple graph on <i>n</i> ≥ 2 vertices satisfies <i>τ</i><sub>2</sub> ≤ <i>κ</i><sub>0</sub> ≤ <i>n</i><sup>3</sup>/54 + (37/8) <i>n</i><sup>5/2</sup>. For <i>n</i> ≥ 6 the barbell with <i>a</i> = ⌊<i>n</i>/3⌋ has <i>τ</i><sub>2</sub> ≥ (<i>n</i>−2)(<i>n</i>−5)(<i>n</i>+3)/54.</p>
+<p>So both maxima are <i>n</i><sup>3</sup>/54 + O(<i>n</i><sup>5/2</sup>) (Corollary 1.2). Aldous and Fill had conjectured this; the statement for the relaxation time was already proved by Aksoy, Chung, Tait and Tobin.</p>
+<p class="credit"><a href="https://zenodo.org/records/24338392/files/largest-kemeny-constant.pdf#page=2">Theorem 1.1 and Corollary 1.2 · p. 2</a></p>
+<div class="interact wide"><h3>Balanced barbells approach 1/54 from above</h3>
+<figure><canvas id="limit" width="720" height="396" role="img" aria-label="Kemeny constant, relaxation time and the test function bound divided by n cubed for balanced barbells with 30 to 3000 vertices"></canvas>
+<figcaption>Computed for barbells with <i>a</i> = <i>n</i>/3 and 30 to 3000 vertices.</figcaption></figure>
+<div class="scroll"><table><caption>Values divided by <i>n</i><sup>3</sup>. The rows for 30 to 600 vertices are those of Table 1 of the paper.</caption><thead><tr><th scope="col"><i>n</i></th><th scope="col"><i>a</i></th><th scope="col">path edges</th><th scope="col">lower bound</th><th scope="col"><i>τ</i><sub>2</sub></th><th scope="col"><i>κ</i><sub>0</sub></th></tr></thead><tbody id="rows"></tbody></table></div></div>
+<div class="split below"><div>
+<h3>Where 1/54 comes from</h3>
+<p>Kemeny's constant is a sum of effective resistances weighted by degrees. In a barbell each path edge separates two sets of vertices with about <i>a</i><sup>2</sup> edge ends each, so it contributes about <i>a</i><sup>2</sup>/2. There are about <i>n</i> − 2<i>a</i> such edges, and (<i>n</i> − 2<i>a</i>) <i>a</i><sup>2</sup>/2 is largest at <i>a</i> = <i>n</i>/3.</p>
+<p class="credit"><a href="https://zenodo.org/records/24338392/files/largest-kemeny-constant.pdf#page=3">Lemma 2.1, the formulas · p. 3</a></p></div>
+<div><h3>Why no graph beats it</h3>
+<p>Collect the closed neighbourhoods of the vertices of degree at least √<i>n</i> into a set of <i>s</i> vertices. Its pieces have small diameter and every other vertex has small degree. Compare the graph with a tree: each tree edge contributes at most <i>s</i><sup>2</sup>/8 plus a smaller term, there are about <i>n</i> − <i>s</i> of them, and (<i>n</i> − <i>s</i>) <i>s</i><sup>2</sup>/8 ≤ <i>n</i><sup>3</sup>/54.</p>
+<p class="credit"><a href="https://zenodo.org/records/24338392/files/largest-kemeny-constant.pdf#page=4">Lemmas 3.2 and 3.3 · p. 4</a></p></div></div>
+<div class="interact wide"><h3>Two thousand random graphs on 30 vertices</h3>
+<figure><canvas id="random" width="720" height="324" role="img" aria-label="Histogram of the Kemeny constant of random connected graphs with the balanced barbell marked"></canvas>
+<figcaption>Computed exactly for 2,000 seeded random graphs: trees with extra edges, stringy trees, a clique with a tail, two cliques joined by a path with a few extra edges. Square-root vertical scale.</figcaption></figure>
+<p id="randomStatus" class="feedback" role="status"></p>
+<p class="credit">A sample is not a proof. The theorem leaves the exact maximiser for each <i>n</i> open.</p></div>
+<div class="interact wide"><h3>Without large cliques the constant changes</h3>
+<p>An <a href="../../#paper/z24181327">earlier paper by the same author</a> states the same bound and adds that over graphs with no clique on <i>r</i> + 1 vertices both maxima are (1 − 1/<i>r</i>) <i>n</i><sup>3</sup>/54 + O(<i>n</i><sup>5/2</sup>). For bipartite graphs this is <i>n</i><sup>3</sup>/108. The examples that reach this value replace each clique by a complete <i>r</i>-partite graph. <a href="https://zenodo.org/records/24181327/files/maximal-kemeny-constant.pdf#page=2">Theorem 1.2 there · p. 2</a></p>
+<figure><canvas id="turan" width="720" height="396" role="img" aria-label="Kemeny constant divided by n cubed for barbells with complete multipartite ends, approaching one minus one over r, divided by 54"></canvas>
+<figcaption>Computed for barbells whose two ends are complete <i>r</i>-partite graphs on <i>r</i>⌊<i>n</i>/(3<i>r</i>)⌋ vertices, 30 to 3000 vertices. Dashed lines: (1 − 1/<i>r</i>)/54 and 1/54. The wiggles come from rounding the part size to a whole number.</figcaption></figure></div></section>
+
+<section id="walk-part" class="split"><div>
+<span class="num">03 / The walk</span>
+<h2>Long stays, rare crossings.</h2>
+<p>This barbell has 30 vertices: cliques of 10 and a path of 11 edges. The first picture follows one walker. It spends long stretches in one clique, makes many short visits to the path, and only now and then gets across.</p>
+<div class="shelf"><button type="button" id="again">Another walk</button></div>
+<p>The second experiment draws a target from the stationary distribution and counts jumps until the walker hits it. Most targets are reached quickly and those in the far clique take much longer. Change the starting vertex: the average stays the same, up to sampling error.</p>
+<div class="shelf"><button type="button" id="start-a" aria-pressed="true">Start in clique A</button><button type="button" id="start-m" aria-pressed="false">Start on the path</button><button type="button" id="start-b" aria-pressed="false">Start in clique B</button></div></div>
+<div class="interact"><h3>One walk of 20,000 jumps</h3>
+<figure><canvas id="trace" width="640" height="269" role="img" aria-label="Position of a random walk on the barbell against time"></canvas>
+<figcaption>Simulated with a seeded generator, starting in clique A. Height is the position along the barbell, the shaded bands are the cliques.</figcaption></figure>
+<p id="traceStatus" class="feedback" role="status"></p>
+<h3>Hitting times of a random target</h3>
+<figure><canvas id="start" width="640" height="230" role="img" aria-label="The barbell with the starting vertex ringed"></canvas>
+<figcaption>The ring marks the starting vertex.</figcaption></figure>
+<figure><canvas id="times" width="640" height="269" role="img" aria-label="Histogram of simulated hitting times"></canvas>
+<figcaption>Simulated: 10,000 seeded walks, each run until it hits its target. The last bar collects all longer times.</figcaption></figure>
+<p id="timesStatus" class="feedback" role="status">Simulating.</p></div></section>
+
+<section id="sources"><span class="num">04 / Read the argument</span>
+<h2>What is proved, and what was known</h2>
+<p class="lead">The upper bound holds for every connected simple graph. The leading constant is sharp; the error term and the exact maximiser are open.</p>
+<dl>
+<div><dt>Problem</dt><dd>Aldous and Fill, Open Problem 6.13: the largest <i>κ</i><sub>0</sub> and <i>τ</i><sub>2</sub> are asymptotic to <i>n</i><sup>3</sup>/54.</dd></div>
+<div><dt>Barbells</dt><dd>Breen, Butler, Day, DeArmond, Lorenzen, Qian and Riesen showed that barbell-type graphs have constants of order <i>n</i><sup>3</sup>. Faught, Kempton and Knudson found that the best barbell has cliques of about <i>n</i>/3 vertices and constant <i>n</i><sup>3</sup>/54 + O(<i>n</i><sup>2</sup>).</dd></div>
+<div><dt>Relaxation time</dt><dd>Aksoy, Chung, Tait and Tobin proved the maximum is asymptotic to <i>n</i><sup>3</sup>/54.</dd></div>
+<div><dt>In this paper</dt><dd>The matching upper bound for Kemeny's constant.</dd></div>
+</dl>
+<div class="note"><p><b>About the pictures.</b> Barbell values are computed from exact formulas in floating point, random graphs by solving the linear system, and walks with pseudorandom numbers. They illustrate the statements and prove nothing about general graphs.</p>
+<p>The paper is a preprint. Its declaration on <a href="https://zenodo.org/records/24338392/files/largest-kemeny-constant.pdf#page=7">p. 7</a> records how AI systems were used.</p></div>
+<h3>Related papers</h3>
+<ul class="related">
+<li><a href="../../#paper/z24181327">The maximal Kemeny constant of an <i>n</i>-vertex graph</a>.</li>
+<li><a href="../../#paper/z24201020">The variation threshold, Kemeny's constant and stationary times of reversible Markov chains</a>.</li>
+</ul>
+<p class="credit">Yitzchak Shmalo, <i>The largest Kemeny constant and the largest relaxation time of a graph</i> (2026). <a href="https://doi.org/10.5281/zenodo.24338392">Record and citation</a> · <a href="https://zenodo.org/records/24338392/files/largest-kemeny-constant.pdf">PDF, 7 pages</a>.</p>
+</section></main>
+<footer><div><span class="small"><a href="../../#paper/z24338392">Back to the proof guide</a> · <a href="../../#guides">More guides</a></span><a href="#barbell-part">Start again</a></div></footer>
+</body></html>

@@ -654,6 +654,21 @@ export const guides={
     limit:'No closed formula for the exponent is given, and the order 2^(γn) without subexponential factors is proved only in the plane.',
     next:['z25164881','Read the planar power saving that the fourth section extends.']
   },
+  'z24338392':{
+    rank:92.1,record:24338392,walk:'walks/kemeny-barbell/',walkLabel:'Reshape the barbell, watch a walker cross it and compare it with random graphs',lab:'barbell',title:'The slowest graphs for a random walk',kind:'Random walks on graphs',
+    question:'How large can Kemeny\'s constant of a connected graph on n vertices be?',
+    insight:'Group the vertices near large degrees into s vertices; each edge of a tree comparison then costs at most about s^2/8.',
+    steps:[
+      ['Use resistances','Kemeny\'s constant is a sum over pairs of vertices of the product of their degrees times their effective resistance, divided by the total degree.',3,'Lemma 2.1'],
+      ['Group the large degrees','The closed neighbourhoods of the vertices of degree at least D form s vertices whose components have small total diameter.',3,'Lemma 3.1'],
+      ['Compare with a tree','After the components are contracted, a spanning tree bounds the constant by a sum over its edges of the degree weight on one side times that on the other.',4,'Lemma 3.2'],
+      ['Bound each edge','Every tree edge contributes at most s^2/8 plus a term of order nD, and there are about n - s edges.',4,'Lemma 3.3'],
+      ['Test the barbell','A function equal to -1 on one clique, +1 on the other and linear on the path bounds the relaxation time of the barbell from below.',5,'Proposition 4.1']
+    ],
+    theorem:['Theorem 1.1 · The largest values','Every connected simple graph on n ≥ 2 vertices has τ2 ≤ κ0 ≤ n^3/54 + (37/8) n^(5/2), and for n ≥ 6 a barbell has τ2 ≥ (n-2)(n-5)(n+3)/54.','So the maxima of both quantities are n^3/54 up to an error of order n^(5/2).',2],
+    limit:'The exact maximiser for each n is not determined, and the size of the error term is open.',
+    next:['z24201020','Read how Kemeny\'s constant compares with other times of a reversible chain.']
+  },
   'z25488296':{
     rank:92,record:25488296,walk:'walks/last-vertex/',walkLabel:'Work a small case and step through the five moves of the walk',lab:'lastvertex',title:'Where does a random walk finish?',kind:'Random walks',
     question:'On a large symmetric graph, is the last vertex visited close to a uniformly random one?',

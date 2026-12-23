@@ -632,7 +632,36 @@ function passageLab({q,seed},thumb=false){
   return [svg(art,label,h),'L = '+L+' at level '+n+', seed '+seed,
     'Each square is kept with probability '+p.toFixed(2)+' at every one of '+n+' levels. The orange path goes up or right and meets the most retained sites.'];
 }
+function barbellLab({a},thumb=false){
+  const n=30,h=thumb?182:250,cy=thumb?36:46,R=thumb?28:36;
+  const kemeny=a=>{
+    const l=n-2*a+1,g=[[a-1,a-1,2/a,0],[a-1,a-1,2/a,l]];
+    for(let i=0;i<=l;i++)g.push([1,i===0||i===l?a:2,0,i]);
+    let sum=0;
+    for(let i=0;i<g.length;i++){const [c,d,r,x]=g[i];sum+=c*(c-1)/2*d*d*(2/a);for(let j=i+1;j<g.length;j++){const [cc,dd,rr,y]=g[j];sum+=c*cc*d*dd*(r+rr+Math.abs(x-y));}}
+    return sum/(2*(a*(a-1)+l));
+  };
+  const l=n-2*a+1;
+  let art='';
+  for(const [cx,turn,colour] of [[70,0,'#1f6f63'],[330,Math.PI,'#99421e']]){
+    const p=Array.from({length:a},(_,i)=>[cx+R*Math.cos(turn+2*Math.PI*i/a),cy+R*Math.sin(turn+2*Math.PI*i/a)]);
+    for(let i=0;i<a;i++)for(let j=0;j<i;j++)art+=line(round(p[i][0],1),round(p[i][1],1),round(p[j][0],1),round(p[j][1],1),'#b9c9c4',.6);
+    for(const q of p)art+='<circle cx="'+round(q[0],1)+'" cy="'+round(q[1],1)+'" r="2.6" fill="'+colour+'"/>';
+  }
+  const from=70+R,to=330-R;
+  art+=line(from,cy,to,cy,'#99421e',1.6);
+  for(let i=1;i<l;i++)art+='<circle cx="'+round(from+(to-from)*i/l,1)+'" cy="'+cy+'" r="2.2" fill="#162f31"/>';
+  const base=h-(thumb?10:30),top=thumb?78:100,X=b=>50+(b-2)/13*300,Y=v=>base-v/.024*(base-top);
+  art+=line(50,base,350,base,'#162f31',1)+line(50,round(Y(1/54),1),350,round(Y(1/54),1),'#99421e',1,'5 4');
+  const points=Array.from({length:14},(_,i)=>[X(i+2),Y(kemeny(i+2)/27000)]);
+  art+=path(points.map((q,i)=>(i?'L':'M')+round(q[0],1)+' '+round(q[1],1)).join(''),'#1f6f63',2.5);
+  art+=dot(round(X(a),1),round(Y(kemeny(a)/27000),1),5,'#e8641e')+txt(354,round(Y(1/54)+4,1),'1/54','#99421e',11,'start');
+  if(!thumb)art+=txt(50,h-12,'clique 2','#59625e',11,'start')+txt(350,h-12,'clique 15','#59625e',11,'end');
+  return [svg(art,'A barbell graph on 30 vertices and its Kemeny constant for every clique size.',h),'Kemeny constant '+kemeny(a).toFixed(1),
+    'Two cliques of '+a+' vertices and a path of '+l+' edges. The curve is Kemeny\'s constant divided by 27000, computed exactly for each clique size.'];
+}
 export function figure(k){
+  if(k==='barbell')return barbellLab({a:10},true)[0];
   if(k==='passage')return passageLab({q:75,seed:1},true)[0];
   if(k==='rauzy')return rauzyLab({k:14,seed:1},true)[0];
   if(k==='sandpile')return sandpileLab({c:8},true)[0];
@@ -659,6 +688,7 @@ export function figure(k){
   return blocks(96,72,25,true);
 }
 const models={
+  barbell:{title:'Kemeny constant of a barbell',controls:[['a','Clique size on 30 vertices',2,15,1,10]],paint:barbellLab},
   passage:{title:'Best directed path in a random fractal',controls:[['q','Retention, in percent',40,100,5,75],['seed','Seed of the sample',1,12,1,1]],paint:passageLab},
   rauzy:{title:'Points of a random Rauzy fractal',controls:[['k','Letters, in hundreds',2,60,2,30],['seed','Seed of the coin',1,12,1,1]],paint:rauzyLab},
   sandpile:{title:'Insert a cross into the identity',controls:[['c','Half side c',1,10,1,5]],paint:sandpileLab},
@@ -709,6 +739,7 @@ const models={
   }}
 };
 const sampleSets={
+  barbell:[['Short cliques',[3]],['Best shape',[10]],['Short path',[15]]],
   passage:[['Sparse',[55,1]],['Dense',[90,1]],['Another sample',[75,2]]],
   rauzy:[['Short word',[6,1]],['Longer word',[60,1]],['Another toss',[60,2]]],
   sandpile:[['Smallest',[1]],['Sides 8 and 9',[4]],['Sides 18 and 19',[9]]],
