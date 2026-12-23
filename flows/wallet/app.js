@@ -138,6 +138,8 @@
   // never says that nothing arrived unless everything was followed
   function verdict(data, b) {
     const all = Walk.complete(data, b);
+    const pending = data.unconfirmed ? " " + many(data.unconfirmed, "transaction") + " read " +
+      (data.unconfirmed === 1 ? "is" : "are") + " not confirmed yet and may never be." : "";
     const under = " (" + NAMES[b.rule].toLowerCase() + ")";
     if (!b.traced) {
       return data.complete && !data.unread && !data.stopped
@@ -145,10 +147,11 @@
         : "No spending by wallet A was read, so nothing can be said about wallet B yet.";
     }
     if (b.reached) {
-      return (all ? "" : "At least ") + btc(b.reached) + " reached wallet B, of " + btc(b.traced) + " that wallet A spent" + under + "." +
-        (all ? "" : " Part of the money was not followed, so the true figure may be higher.");
+      return (all ? "" : "At least ") + btc(b.reached) + " reached wallet B, of " + btc(b.traced) +
+        (all ? " that wallet A spent" : " traced from wallet A") + under + "." +
+        (all ? "" : " Part of the money was not followed, so the true figure may be higher.") + pending;
     }
-    if (all) return "None of the " + btc(b.traced) + " that wallet A spent reached wallet B" + under + ". Every transaction that carried it was read.";
+    if (all) return "None of the " + btc(b.traced) + " that wallet A spent reached wallet B" + under + ". Every transaction that carried it was read." + pending;
     const open = [];
     if (b.notFollowed) open.push(btc(b.notFollowed) + " was not followed");
     if (data.unread) open.push("wallet A spent " + btc(data.unread) + " more in transactions that were not read");

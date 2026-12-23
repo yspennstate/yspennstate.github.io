@@ -22,8 +22,9 @@
       txs: new Map(),     // txid -> {tx, hop}
       outs: new Map(),    // txid -> outspends
       why: new Map(),     // txid of a spender -> why it was not read
-      problems: [], stopped: false, complete: true, unread: 0, limits: opt,
+      problems: [], stopped: false, complete: true, unread: 0, unconfirmed: 0, limits: opt,
     };
+    const spent = new Map();    // address of A -> what the explorer says it has spent
     const say = () => opt.progress && opt.progress({ read: data.txs.size, budget: opt.budget });
     const queue = [];
     const add = (tx, hop) => { data.txs.set(tx.txid, { tx, hop }); queue.push(tx.txid); say(); };
@@ -32,13 +33,12 @@
     try {
       // every transaction that spends a coin of A, oldest first
       const found = new Map();
-      let spent = 0;
       for (const a of A) {
         try {
-          spent += (await source.stats(a)).spent;
+          spent.set(a, (await source.stats(a)).spent);
           const h = await source.history(a, opt.pages);
           for (const tx of h.txs) if (tx.vin.some((v) => A.has(v.address))) found.set(tx.txid, tx);
-          if (!h.complete) problem("Only the newest part of the history of " + a + " was read.");
+          if (!h.complete) problem("Only part of the history of " + a + " was read.");
         } catch (e) {
           if (stopped(e)) throw e;
           problem("The history of " + a + " could not be read (" + e.message + ").");
@@ -49,6 +49,8 @@
         if (data.txs.size < opt.budget) add(tx, 1);
         else data.why.set(tx.txid, "budget");
       }
+      const left = [...found.keys()].filter((id) => !data.txs.has(id)).length;
+      if (left) problem(left + (left === 1 ? " spend" : " spends") + " of wallet A left out by the transaction limit.");
 
       // forward, nearest first
       for (let at = 0; at < queue.length; at++) {
@@ -82,22 +84,24 @@
           }
         }
       }
-
-      // what A spent in transactions that are not among those read
-      let seen = 0;
-      for (const { tx } of data.txs.values())
-        if (tx.confirmed) for (const v of tx.vin) if (A.has(v.address)) seen += v.value;
-      data.unread = Math.max(0, spent - seen);
     } catch (e) {
       if (!stopped(e)) throw e;
       data.stopped = true;
       data.complete = false;
     }
+    // what A spent in transactions that are not among those read, address by address
+    const seen = new Map();
+    for (const { tx } of data.txs.values()) {
+      if (!tx.confirmed) data.unconfirmed++;
+      else for (const v of tx.vin) if (A.has(v.address)) seen.set(v.address, (seen.get(v.address) || 0) + v.value);
+    }
+    for (const [a, v] of spent) data.unread += Math.max(0, v - (seen.get(a) || 0));
     return data;
   }
 
-  // The transactions read, in the form the rules take. A coin of A is flagged once, where it first
-  // leaves A; an input that no transaction read here made is an outside coin.
+  // The transactions read, in the form the rules take. Every coin A spends is A's money from then on;
+  // the part of it already traced is not counted again. An input that no transaction read here made is
+  // an outside coin.
   function graph(data) {
     const coins = [], steps = [], made = new Map(), done = new Set();
     const visit = (id) => {
@@ -105,13 +109,13 @@
       done.add(id);
       const { tx } = data.txs.get(id);
       for (const v of tx.vin) if (data.txs.has(v.txid)) visit(v.txid);
-      const inputs = [];
+      const inputs = [], claim = [];
       for (const v of tx.vin) {
         if (!v.value) continue;
         const ref = !data.B.has(v.address) && made.get(v.txid + ":" + v.vout);
-        if (ref) { inputs.push(ref.ref); continue; }
+        if (ref) { inputs.push(ref.ref); if (data.A.has(v.address)) claim.push(ref.ref); continue; }
         // money that reached B is counted on arrival, so B spending it again is outside money
-        const mine = data.A.has(v.address) && !data.txs.has(v.txid);
+        const mine = data.A.has(v.address);
         const coin = { id: "in " + v.txid + ":" + v.vout, value: v.value, flagged: mine, src: mine ? "A" : "other", address: v.address };
         coins.push(coin);
         inputs.push(coin.id);
@@ -122,7 +126,7 @@
         outputs.push(o.value);
         made.set(id + ":" + vout, { ref: id + "." + outputs.length, txid: id, vout, address: o.address, type: o.type, value: o.value });
       });
-      steps.push({ type: "tx", id, inputs, outputs, allFee: !outputs.length });
+      steps.push({ type: "tx", id, inputs, claim, outputs, allFee: !outputs.length });
     };
     for (const id of data.txs.keys()) visit(id);
     return { coins, steps, outputs: new Map([...made.values()].map((m) => [m.ref, m])) };
@@ -135,7 +139,7 @@
     const flagged = (parcel) => T.flaggedValue(parcel, result);
     const b = {
       rule, result, graph: g, flagged,
-      traced: sum(g.coins.filter((c) => c.flagged).map((c) => c.value)),
+      traced: sum(g.coins.filter((c) => c.flagged).map((c) => c.value)) + sum(result.steps.map((s) => s.claimed || 0)),
       reached: 0, back: 0, elsewhere: 0, burned: 0, fees: sum(result.pending.map(flagged)),
       left: {}, arrivals: [], places: new Map(),
     };
@@ -175,11 +179,15 @@
       const hops = [{ txid: end.txid, address: end.address, value: end.value, carried: end.v }];
       for (let id = end.txid; ;) {
         let best = null, most = 0;
-        for (const ref of steps.get(id).inputs) {
-          const v = b.flagged(b.result.outputs.get(ref));
-          if (v > most) { best = ref; most = v; }
+        const step = steps.get(id);
+        let score = 0;
+        for (const ref of step.inputs) {
+          const p = b.result.outputs.get(ref);
+          const v = step.claim.includes(ref) ? p.value : b.flagged(p);
+          if (v > score) { best = ref; score = v; most = b.flagged(p); }
         }
         if (!best) return { from: "", hops };
+        if (step.claim.includes(best) && !most) return { from: b.graph.outputs.get(best).address, hops };
         if (coins.has(best)) return { from: coins.get(best).address, hops };
         const out = b.graph.outputs.get(best);
         hops.unshift({ txid: out.txid, address: out.address, value: out.value, carried: most });
@@ -204,7 +212,7 @@
       depth.set(s.id, d);
     }
     const carry = new Set();
-    for (const s of b.graph.steps) if (s.inputs.some((ref) => b.flagged(b.result.outputs.get(ref)) > 0)) carry.add(s.id);
+    for (const s of b.graph.steps) if (s.claim.length || s.inputs.some((ref) => b.flagged(b.result.outputs.get(ref)) > 0)) carry.add(s.id);
     const grouped = carry.size > (limit || 40);
     const name = (id) => (grouped ? "step " + depth.get(id) : id);
     const last = 1 + Math.max(0, ...[...carry].map((id) => depth.get(id)));
@@ -232,6 +240,12 @@
         const v = b.flagged(b.result.outputs.get(ref));
         if (coins.has(ref)) { flow("A", name(s.id), v); start.value += v; start.made += v; }
         else flow(name(b.graph.outputs.get(ref).txid), name(s.id), v);
+        if (s.claim.includes(ref)) {
+          const more = b.result.outputs.get(ref).value - v;
+          flow("A", name(s.id), more);
+          start.value += more;
+          start.made += more;
+        }
       }
     }
     for (const [ref, place] of b.places) {

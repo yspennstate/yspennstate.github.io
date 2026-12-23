@@ -73,16 +73,25 @@
         const a = await request("/address/" + address);
         return { spent: a.chain_stats.spent_txo_sum };
       },
-      // newest first, 25 confirmed transactions to a page; only those that spend from the address are kept
+      // newest first; only those that spend from the address are kept. The first list holds at most 50
+      // unconfirmed ones, and on mempool.space at most 50 in all, so a short confirmed part of a full
+      // list proves nothing. Later pages hold 25 confirmed.
       async history(address, pages) {
         const txs = [];
-        let path = "/address/" + address + "/txs";
+        const base = "/address/" + address + "/txs";
+        let path = base, capped = false;
         for (let page = 0; page < pages; page++) {
-          const list = await request(path);
+          let list;
+          try { list = await request(path); }
+          catch (e) {
+            if (!page || e.name === "AbortError") throw e;
+            return { txs, complete: false };            // keep the pages already read
+          }
           for (const t of list.filter(spendsFrom(address))) txs.push(trim(t));
           const confirmed = list.filter((t) => t.status.confirmed);
-          if (confirmed.length < 25) return { txs, complete: true };
-          path = "/address/" + address + "/txs/chain/" + confirmed[confirmed.length - 1].txid;
+          if (!page) capped = list.length - confirmed.length >= 50;
+          if (confirmed.length < 25 && (page || list.length < 50)) return { txs, complete: !capped };
+          path = base + "/chain" + (confirmed.length ? "/" + confirmed[confirmed.length - 1].txid : "");
         }
         return { txs, complete: false };
       },

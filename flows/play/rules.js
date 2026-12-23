@@ -215,10 +215,15 @@
       }
       names.add(step.id);
       const fee = inValue - outValue;
-      const tainted = ins.some((p) => p.tainted);
+      // step.claim: inputs that become the flagged source "A" whatever they carried before
+      const claim = new Set(step.claim || []);
+      const runsOf = ins.map((p, k) => (claim.has(step.inputs[k]) ? [{ src: "A", v: p.value }] : p.runs));
+      rec.claimed = sum(ins.map((p, k) => (claim.has(step.inputs[k])
+        ? p.value - sum(p.runs.filter((r) => flaggedIds.has(r.src) || r.src === "tainted").map((r) => r.v)) : 0)));
+      const tainted = claim.size > 0 || ins.some((p) => p.tainted);
       let parts;
       if (poison) parts = step.outputs.concat(fee).map((v) => whole(v, tainted));
-      else parts = split(ins.flatMap((p) => p.runs), step.outputs.concat(fee), flaggedIds);
+      else parts = split(runsOf.flat(), step.outputs.concat(fee), flaggedIds);
 
       step.inputs.forEach((ref) => live.delete(ref));
       const made = step.outputs.map((value, i) => ({ value, tainted, runs: parts[i] }));
