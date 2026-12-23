@@ -41,8 +41,8 @@ export const guides={
       [
         "Cover the narrow caps",
         "A large coefficient can sit on a small cap. Put γ = √(1 − t). A unit with Lipschitz jump at most 2L contributes at most 2Lγ in absolute value. Omit caps whose total size fits the error allowance, then group the others by scale and approximate them on finer grids. The paper bounds the number of grid choices without a bound on the original weights.",
-        22,
-        "Proposition 4.1, proof on pp. 22–23"
+        21,
+        "Proposition 4.1, proof on pp. 21–23"
       ],
       [
         "Extract the noise",
@@ -53,7 +53,7 @@ export const guides={
       [
         "Transfer the fit",
         "Use a finite set of Lipschitz functions within ε/32 of the candidates in the uniform norm. Project Gaussian inputs onto the ball and clip outputs to [−1, 1]. With high probability the projection leaves the sample unchanged. Clipping cannot increase squared error against a label in that interval. The approximating function keeps a gain of at least ε/2.",
-        15,
+        14,
         "Proof of Theorem 1.2, steps 1 and 2"
       ],
       [
@@ -500,8 +500,8 @@ export const guides={
       ['Cut a slab','Pick a unit normal u and a center s. The points with |(x − s) · u| ≤ w/2 form a slab of width w. In the plane this is the strip between two parallel lines. The blue strip in the example has this width. The green extension doubles it.',12,'Definition 3.1'],
       ['Compare masses','A truncation clips the slab to an allowed region. As width grows by a factor κ, the mass must reach at least the smaller of δ and (1 + σ) times its previous value. The condition covers a prescribed family and range of scales. In this example all points have equal weight and the full strip grows by κ = 2. Set the starting width to 40 and then to 80.',13,'Definitions 3.2–3.3'],
       ['Use the starting margin','At the starting time most data must have a sufficiently large positive gap, and the theorem also excludes a far negative tail. The required margin, width scales and network constants are linked by inequalities. A high count of correct labels by itself leaves their distances from zero unknown.',16,'Theorem 3.6, conditions (17)–(18)'],
-      ['Group small margins','Under the hypotheses of the proof, the mass near the decision boundary is constrained by how the mass grows across widths. Work backward from the bound on points below the target margin. Each available growth step gives a tighter bound in the thinner interval. Group the remaining gaps in bands whose endpoints grow by κ.',42,'Section 6.2, interval estimates'],
-      ['Pay for each error','For each band, multiply its mass bound by an upper bound on loss there. Add the contributions. Training loss stays below this starting loss. Each error costs at least log 2, so an upper bound on loss gives a lower bound on accuracy. The floor is informative when C₂ is small.',43,'Section 6.2, loss estimate (53)']
+      ['Group small margins','Under the hypotheses of the proof, the mass near the decision boundary is constrained by how the mass grows across widths. Work backward from the bound on points below the target margin. Each available growth step gives a tighter bound in the thinner interval. Group the remaining gaps in bands whose endpoints grow by κ.',42,'Section 6, interval estimates'],
+      ['Pay for each error','For each band, multiply its mass bound by an upper bound on loss there. Add the contributions. Training loss stays below this starting loss. Each error costs at least log 2, so an upper bound on loss gives a lower bound on accuracy. The floor is informative when C₂ is small.',43,'Section 6, loss estimate (53)']
     ],
     theorem:['Theorem 3.6 · Stability of training accuracy','Assume the specified uniform doubling condition on the data and the network, scale and starting-margin hypotheses of Theorem 3.6. For almost every network in the stated class, at all later training times the loss is at most log(2) C₂ and accuracy is at least 1 − C₂.','An incorrectly classified point has a competing score at least as large as the correct score. The probability assigned to the correct label is at most one half, so its cross-entropy costs at least log(2). A uniform loss bound therefore limits the total weight of errors.',16],
     limit:'The 20 points illustrate a single test of the mass inequality. The example does not verify the uniform condition over a family of truncated slabs or train a network. The accuracy guarantee concerns the training set and permits fluctuations above a floor.',
@@ -639,7 +639,7 @@ export function guideEdition(p){
   if(!pin)return p;
   const r=p.records?.find(r=>String(r.id)===String(pin));
   if(!r)throw Error('Missing guide edition '+pin);
-  return {...p,pdf:null,records:[r]};
+  return {...p,pdf:null,preprint:null,records:[r]};
 }
 const ref=(p,page,label)=>ext(pdfLink(guideEdition(p))+'#page='+page,icon('file',15)+' '+esc(label)+' · PDF p. '+page,'ref')+
   `<p><a class="text-btn" href="read/${paperHref(p)}?page=${page}${p.preprintEdition===2?'&amp;edition=github-2':''}">${icon('book',15)}Read page ${page} with notes</a></p>`;

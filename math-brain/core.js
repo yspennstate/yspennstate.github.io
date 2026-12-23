@@ -69,12 +69,13 @@ export const repoLink = (repo,commit,path) => 'https://github.com/yspennstate/'+
 export const recordURL = p => p.records?.length ? zenURL(p.records[0]) : p.preprint || p.pdf;
 export function pdfLink(p) {
   if(p.pdf)return p.pdf;
+  // A GitHub preprint stays the reading copy when a record is added: guide page numbers refer to it.
+  if(p.preprint)return p.preprint.replace('github.com/','raw.githubusercontent.com/').replace('/blob/','/');
   const r=p.records?.[0];
   if(r){
     const file=r.files.find(f=>!/supplement/i.test(f.name))||r.files[0];
     if(file) return pdfURL(r,file);
   }
-  return p.preprint?.replace('github.com/','raw.githubusercontent.com/').replace('/blob/','/');
 }
 export function hits(query,papers=db.papers,scope='all') {
   return searchPapers(query,papers,scope);

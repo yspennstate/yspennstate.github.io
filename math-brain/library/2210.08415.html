@@ -92,12 +92,12 @@
 </li>
 <li id="step-5"><h3>Group small margins</h3>
 <p>Under the hypotheses of the proof, the mass near the decision boundary is constrained by how the mass grows across widths. Work backward from the bound on points below the target margin. Each available growth step gives a tighter bound in the thinner interval. Group the remaining gaps in bands whose endpoints grow by κ.</p>
-<div class="actions"><a href="https://yspennstate.github.io/papers/2210.08415.pdf#page=42">Section 6.2, interval estimates · PDF p. 42</a> <a href="/math-brain/#paper/2210.08415?step=5">Interactive step 5</a>
+<div class="actions"><a href="https://yspennstate.github.io/papers/2210.08415.pdf#page=42">Section 6, interval estimates · PDF p. 42</a> <a href="/math-brain/#paper/2210.08415?step=5">Interactive step 5</a>
 </div>
 </li>
 <li id="step-6"><h3>Pay for each error</h3>
 <p>For each band, multiply its mass bound by an upper bound on loss there. Add the contributions. Training loss stays below this starting loss. Each error costs at least log 2, so an upper bound on loss gives a lower bound on accuracy. The floor is informative when C₂ is small.</p>
-<div class="actions"><a href="https://yspennstate.github.io/papers/2210.08415.pdf#page=43">Section 6.2, loss estimate (53) · PDF p. 43</a> <a href="/math-brain/#paper/2210.08415?step=6">Interactive step 6</a>
+<div class="actions"><a href="https://yspennstate.github.io/papers/2210.08415.pdf#page=43">Section 6, loss estimate (53) · PDF p. 43</a> <a href="/math-brain/#paper/2210.08415?step=6">Interactive step 6</a>
 <a href="/math-brain/#idea/loss-bound" class="chip">From loss to errors</a></div>
 </li></ol>
 <h3><a href="https://yspennstate.github.io/papers/2210.08415.pdf#page=16">Theorem 3.6 · Stability of training accuracy</a></h3><p><strong>Assume the specified uniform doubling condition on the data and the network, scale and starting-margin hypotheses of Theorem 3.6. For almost every network in the stated class, at all later training times the loss is at most log(2) C₂ and accuracy is at least 1 − C₂.</strong></p><p>An incorrectly classified point has a competing score at least as large as the correct score. The probability assigned to the correct label is at most one half, so its cross-entropy costs at least log(2). A uniform loss bound therefore limits the total weight of errors.</p>
@@ -118,12 +118,12 @@
   <div><h3>Cites</h3><ul><li><a href="/math-brain/library/2303.08986.html">Deep learning weight pruning with RMT-SVD: increasing accuracy and reducing overfitting</a> <a class="evidence" href="https://yspennstate.github.io/papers/2210.08415.pdf#page=50" target="_blank" rel="noopener noreferrer" aria-label="Open reference [19] on PDF page 50 of Stability of accuracy for the training of DNNs via the uniform doubling condition">[19] · p. 50 ↗</a></li><li><a href="/math-brain/library/2310.03165.html">Enhancing accuracy in deep learning using random matrix theory</a> <a class="evidence" href="https://yspennstate.github.io/papers/2210.08415.pdf#page=50" target="_blank" rel="noopener noreferrer" aria-label="Open reference [18] on PDF page 50 of Stability of accuracy for the training of DNNs via the uniform doubling condition">[18] · p. 50 ↗</a></li></ul></div><div><h3>Cited by</h3><ul><li><a href="/math-brain/library/dissertation.html">Applications of random matrix theory to deep learning</a> <a class="evidence" href="https://yspennstate.github.io/papers/shmalo_dissertation_2025.pdf#page=69" target="_blank" rel="noopener noreferrer" aria-label="Open reference [53] on PDF page 69 of Applications of random matrix theory to deep learning">[53] · p. 69 ↗</a></li></ul></div></section>
 <section class="shelf-section"><div class="heading-row"><h2>Connected papers</h2><a href="/math-brain/#connect?from=2210.08415" class="button compact">Find a path</a></div>
 <ul class="shelf-list related-list">
+<li><div><a href="/math-brain/library/z25537918.html">Monotone gap parametrization and an exact normal-Hessian test for coplanar stationary points of a width-three Gaussian ReLU network</a><p>Shared topic · Neural networks</p></div></li>
+<li><div><a href="/math-brain/library/z25500719.html">Strict saddles of the equilibrated energy of three-layer linear predictive coding networks</a><p>Shared topic · Neural networks</p></div></li>
 <li><div><a href="/math-brain/library/z25159512.html">Positive-loss empirical local minima for planar ReLU networks with a linear skip</a><p>Shared topic · Neural networks</p></div></li>
 <li><div><a href="/math-brain/library/z24901373.html">Finite-time explosion of the covariance SDE of the shaped transformer</a><p>Shared topic · Neural networks</p></div></li>
 <li><div><a href="/math-brain/library/z24444096.html">The fat-shattering dimension of norm-bounded two-layer ReLU networks in fixed dimension</a><p>Shared topic · Neural networks</p></div></li>
-<li><div><a href="/math-brain/library/z24326594.html">Token uniformity in residual self-attention at random initialization comes from the mean token</a><p>Shared topic · Neural networks</p></div></li>
-<li><div><a href="/math-brain/library/z24286396.html">Tracy–Widom fluctuations for the row-centered conjugate kernel of a random network with polynomial activation</a><p>Shared topic · Neural networks</p></div></li>
-<li><div><a href="/math-brain/library/z24269293.html">The risk tail of minimum-norm ReLU interpolation on the sphere</a><p>Shared topic · Neural networks</p></div></li></ul>
+<li><div><a href="/math-brain/library/z24326594.html">Token uniformity in residual self-attention at random initialization comes from the mean token</a><p>Shared topic · Neural networks</p></div></li></ul>
 </section>
 <p class="shelf-note">Connections follow shared topics. Open the source record to check the exact version before citing it.</p>
 </article>
