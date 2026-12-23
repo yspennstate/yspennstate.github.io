@@ -15,6 +15,7 @@
   lets you build a few transactions and see what each rule says.</p>
   <p>Everything here is made up: the coins, the amounts and the flags. No real addresses or people appear, and nothing
   you type leaves your browser. <a href="#data">The public data and paper</a> are at the end.</p>
+  <p>For real amounts, see <a href="chain/">where the coins of the first 10,000 blocks came from</a>.</p>
 </header>
 
 <main>
@@ -73,7 +74,9 @@
     here.</dd>
     <dt>Pro rata, or haircut</dt>
     <dd>Every output, and the fee, gets each source in the same proportion as the inputs. Amounts are kept to whole
-    satoshis, so a share can differ from the exact proportion by a few satoshis.</dd>
+    satoshis, so a share can differ from the exact proportion by a few satoshis. Each source is
+    rounded on its own, so the sources listed under an output can add up to a few satoshis more or less than
+    the output.</dd>
     <dt>Poison</dt>
     <dd>If any input carries flagged value, every output and the fee are flagged in full. It records no sources, only
     yes or no, and the flagged total can grow. When fees carry on, one flagged fee flags the whole block reward, new

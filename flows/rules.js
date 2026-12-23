@@ -57,30 +57,28 @@
     });
   }
 
-  // pro rata (haircut): each part gets every source in the input proportion.
-  // Whole satoshis are kept by giving the leftovers to the largest remainders.
+  // pro rata (haircut): split T units over parts of the given sizes by largest
+  // remainders, ties to the earlier part. Needs 0 <= T <= sum(sizes).
+  function largestRemainder(T, sizes) {
+    const V = BigInt(sum(sizes));
+    const share = sizes.map((w) => Number((BigInt(T) * BigInt(w)) / V));
+    const rem = sizes.map((w) => (BigInt(T) * BigInt(w)) % V);
+    const order = sizes.map((_, j) => j).sort((a, b) => (rem[a] < rem[b] ? 1 : rem[a] > rem[b] ? -1 : a - b));
+    let extra = T - sum(share);
+    for (let k = 0; extra > 0; k++, extra--) share[order[k]]++;
+    return share;
+  }
+
+  // Each source is split on its own, so the sources listed in a part can add up
+  // to a few satoshis more or less than the part. The flagged total is split
+  // separately, as one amount (parcel.tau in trace).
   function splitProRata(runs, sizes) {
     const pool = new Map();
     for (const r of runs) pool.set(r.src, (pool.get(r.src) || 0) + r.v);
-    const srcs = [...pool.keys()];
-    const left = srcs.map((s) => pool.get(s));
-    let total = sum(left);
-    return sizes.map((size) => {
-      if (size === 0) return [];
-      const T = BigInt(total), S = BigInt(size);
-      const share = left.map((r) => Number((S * BigInt(r)) / T));
-      const rem = left.map((r) => (S * BigInt(r)) % T);
-      const order = srcs.map((_, i) => i).sort((a, b) => (rem[a] < rem[b] ? 1 : rem[a] > rem[b] ? -1 : a - b));
-      let extra = size - sum(share);
-      for (let k = 0; extra > 0; k++, extra--) share[order[k]]++;
-      const part = [];
-      share.forEach((v, i) => {
-        left[i] -= v;
-        if (v > 0) part.push({ src: srcs[i], v });
-      });
-      total -= size;
-      return part;
-    });
+    const parts = sizes.map(() => []);
+    for (const [src, total] of pool)
+      largestRemainder(total, sizes).forEach((v, j) => { if (v > 0) parts[j].push({ src, v }); });
+    return parts;
   }
 
   function trace(graph, rule, feeRule) {
@@ -111,7 +109,9 @@
       names.add(c.id);
       const flagged = !!c.flagged;
       sources.push({ id: c.id, value: c.value, flagged });
-      make(c.id, { value: c.value, tainted: flagged, runs: poison ? whole(c.value, flagged) : [{ src: c.id, v: c.value }] });
+      const parcel = { value: c.value, tainted: flagged, runs: poison ? whole(c.value, flagged) : [{ src: c.id, v: c.value }] };
+      if (rule === "prorata") parcel.tau = flagged ? c.value : 0;
+      make(c.id, parcel);
     }
 
     for (const step of graph.steps) {
@@ -141,7 +141,9 @@
           ended.push(...pending);
         }
         if (poison) runs = whole(value, tainted);
-        make(step.id, { value, tainted, runs });
+        const parcel = { value, tainted, runs };
+        if (rule === "prorata") parcel.tau = feeRule === "carry" ? sum(pending.map((p) => p.tau)) : 0;
+        make(step.id, parcel);
         rec.fees = fees;
         rec.collected = pending.map((p) => p.from);
         pending = [];
@@ -170,8 +172,13 @@
       else parts = split(ins.flatMap((p) => p.runs), step.outputs.concat(fee));
 
       step.inputs.forEach((ref) => live.delete(ref));
-      step.outputs.forEach((value, i) => make(step.id + "." + (i + 1), { value, tainted, runs: parts[i] }));
+      const made = step.outputs.map((value, i) => ({ value, tainted, runs: parts[i] }));
       const feeParcel = { from: step.id, value: fee, tainted, runs: parts[parts.length - 1] };
+      if (rule === "prorata") {
+        const shares = largestRemainder(sum(ins.map((p) => p.tau)), step.outputs.concat(fee));
+        made.concat(feeParcel).forEach((p, i) => { p.tau = shares[i]; });
+      }
+      made.forEach((parcel, i) => make(step.id + "." + (i + 1), parcel));
       if (fee > 0) pending.push(feeParcel);
       Object.assign(rec, { inValue, fee, feeParcel });
     }
@@ -181,6 +188,7 @@
 
   // how much of a parcel is flagged under the rule that produced it
   function flaggedValue(parcel, result) {
+    if (parcel.tau !== undefined) return parcel.tau;    // pro rata: the flagged set traced as one amount
     const bad = new Set(result.sources.filter((s) => s.flagged).map((s) => s.id));
     bad.add("tainted");
     return sum(parcel.runs.filter((r) => bad.has(r.src)).map((r) => r.v));

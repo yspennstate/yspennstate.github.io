@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where the coins of the first 10,000 blocks came from</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="chain.css">
+</head>
+<body>
+<header>
+  <h1>Where the coins of the first 10,000 blocks came from</h1>
+  <p class="by">Yitzchak Shmalo</p>
+  <p>These are real bitcoin. After block 9,999 (6 April 2009) there were 9,494 unspent outputs holding
+  500,000&nbsp;BTC. Pick one and see which blocks mined the coins in it.</p>
+  <p>A transaction does not record which input paid for which output, so the answer depends on a rule. Everything on
+  this page uses first in, first out (FIFO): the inputs are laid end to end in their order, the outputs take stretches
+  from the front, and a fee takes the end of the line and stops there. A coin starts at the reward of the block that
+  mined it, new coins and collected fees together. To compare other rules on small made-up examples, see
+  <a href="../">tracing bitcoin through transactions</a>.</p>
+  <p class="hint">The page shows blocks, transaction ids and amounts. It has no addresses or owners.</p>
+</header>
+
+<noscript><p class="bad">This page needs JavaScript.</p></noscript>
+
+<main hidden>
+<section aria-labelledby="pick-h">
+  <h2 id="pick-h">Pick an output</h2>
+  <form id="search">
+    <label for="query">Block height, or transaction id (with <code>:n</code> for output n)</label>
+    <span class="row">
+      <input id="query" type="search" autocomplete="off" spellcheck="false" placeholder="170">
+      <button type="submit">find</button>
+    </span>
+  </form>
+  <p class="row">
+    <button type="button" id="random">random</button>
+    <button type="button" id="random-moved">random, moved</button>
+    <button type="button" id="biggest">biggest</button>
+    <button type="button" id="mixed">most mixed</button>
+  </p>
+  <p class="hint">Most outputs are block rewards that had not moved, so <em>random, moved</em> picks among those made by
+  an ordinary transaction. Press <em>biggest</em> or <em>most mixed</em> again for the next one down.</p>
+  <p id="status" class="status" role="status"></p>
+  <ul id="matches"></ul>
+</section>
+
+<section aria-labelledby="output-h" id="output">
+  <h2 id="output-h" tabindex="-1">The output</h2>
+  <dl id="facts"></dl>
+  <figure>
+    <div id="drawing"></div>
+    <figcaption>FIFO, as of block 9,999. The top line is the block height where coins were mined. The bar below is the
+    output itself, its satoshis in FIFO order. Each band joins a stretch of the bar to the block it came from. Stretches too thin to see are listed in the table.</figcaption>
+  </figure>
+  <div class="scroll"><table id="parts"></table></div>
+</section>
+
+<section aria-labelledby="all-h">
+  <h2 id="all-h">All of them at once</h2>
+  <p class="hint">Each dot is a stretch of coins in an unspent output. Across is the block that mined it, up is the block
+  that made the output now holding it. Rewards that never moved lie on the diagonal; a dot above the diagonal has moved.
+  Tap or click near a dot to open its output.</p>
+  <figure>
+    <canvas id="map" role="img" aria-label="Scatter chart of mining block against the block that made each unspent output. The outputs it shows above the diagonal are listed below it."></canvas>
+    <figcaption>FIFO, unspent after block 9,999: <span id="counts"></span> The chosen output is marked in red.</figcaption>
+  </figure>
+  <details>
+    <summary>The <span id="moved-count"></span> outputs made by ordinary transactions, largest first</summary>
+    <div class="scroll"><table id="moved"></table></div>
+    <p class="hint">FIFO, as of block 9,999.</p>
+  </details>
+</section>
+
+<section aria-labelledby="data-h">
+  <h2 id="data-h">The data</h2>
+  <p>The same outputs, with every run of satoshis, are in
+  <a href="https://github.com/yspennstate/bitcoin-supply-provenance">bitcoin-supply-provenance</a> under
+  <code>examples/</code>. The page reads <a href="data.js">data.js</a> (about 420&nbsp;KB, 310&nbsp;KB compressed). The
+  output of the very first block is included, although nodes do not count it as spendable.</p>
+</section>
+</main>
+
+<script src="data.js"></script>
+<script src="chain.js"></script>
+</body>
+</html>
