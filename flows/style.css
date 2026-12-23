@@ -1,0 +1,46 @@
+:root { color-scheme: light; }
+body { margin: 0 auto; max-width: 62rem; padding: 1rem; font: 16px/1.5 system-ui, sans-serif; color: #1c1c1c; background: #fff; }
+h1 { font-size: 1.6rem; margin: .5rem 0 0; }
+h2 { font-size: 1.25rem; margin-top: 2rem; border-bottom: 1px solid #ddd; }
+h3 { font-size: 1rem; }
+.by { margin: 0 0 1rem; color: #555; }
+.hint { color: #555; font-size: .92rem; }
+fieldset { border: 1px solid #ccc; border-radius: 4px; margin: .5rem 0; min-width: 0; }
+fieldset label { margin-right: 1.2rem; white-space: nowrap; }
+button, select, input { font: inherit; font-size: .9rem; max-width: 100%; }
+input[type=number] { width: 7.5rem; }
+.scroll { overflow-x: auto; margin: .5rem 0; }
+
+svg .node { fill: #fafafa; stroke: #999; }
+svg text { font-size: 12px; fill: #1c1c1c; }
+svg .head { font-weight: 600; }
+svg .side { text-anchor: end; fill: #555; }
+svg .edge { fill: none; stroke: #999; stroke-width: 1.5; }
+svg .edge.fee { stroke-dasharray: 4 4; }
+svg .mark { fill: #000; }
+
+.key { display: inline-block; margin-right: 1rem; }
+.key i { display: inline-block; width: .9rem; height: .9rem; margin-right: .3rem; vertical-align: -.1rem; }
+
+table { border-collapse: collapse; font-size: .9rem; }
+th, td { border: 1px solid #ddd; padding: .2rem .5rem; text-align: left; vertical-align: top; }
+thead th { background: #f4f4f4; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+.on { background: #eef4fb; }
+.total { border-top: 2px solid #888; }
+
+ul#coins { list-style: none; padding: 0; }
+ul#coins li { margin: .3rem 0; }
+ul#coins label, ul#coins button { margin-left: .8rem; }
+.chip { display: inline-block; border: 1px solid #bbb; border-radius: 4px; padding: 0 .3rem; margin: 0 .4rem .3rem 0; }
+.chip button { margin-left: .3rem; }
+.out { display: inline-block; margin: 0 .8rem .3rem 0; }
+fieldset button { margin-right: .4rem; }
+.status { margin: .3rem 0; color: #555; font-size: .9rem; }
+.bad { color: #a32000; }
+
+@media (max-width: 30rem) {
+  table { font-size: .78rem; }
+  th, td { padding: .15rem .25rem; }
+  button, select { min-height: 2rem; min-width: 2rem; }
+}
