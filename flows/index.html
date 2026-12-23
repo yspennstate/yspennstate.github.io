@@ -16,6 +16,8 @@
   <p>A bitcoin transaction joins some amounts and splits them again. The ledger records how much goes in and how much
   comes out, but not which part of an input went to which output. These pages pick a rule, say which one, and show
   what follows from it.</p>
+  <a class="banner" href="wallet/"><strong>Trace money from one wallet to another</strong><br>Give the addresses on
+  both sides and see how much arrived, by which transactions, under four rules.</a>
 </header>
 
 <main>
@@ -45,7 +47,7 @@
 <section aria-labelledby="tools-h">
   <h2 id="tools-h">The tools</h2>
   <ul class="cards" id="cards"></ul>
-  <noscript><ul><li><a href="play/">Rule playground</a></li><li><a href="chain/">The first 10,000 blocks</a></li></ul></noscript>
+  <noscript><ul><li><a href="wallet/">Wallet to wallet</a></li><li><a href="play/">Rule playground</a></li><li><a href="chain/">The first 10,000 blocks</a></li></ul></noscript>
 </section>
 
 <section id="data" aria-labelledby="data-h">
@@ -61,7 +63,8 @@
     output followed back in detail, in <code>examples/</code>.</li>
   </ul>
   <p>The program that did the full computation is not part of that repository.</p>
-  <p class="hint">These pages show blocks, transaction ids and amounts. They have no addresses or owners.</p>
+  <p class="hint">The data served here is blocks, transaction ids and amounts, with no addresses or owners. The wallet
+  page looks up only the addresses you type, at a public explorer.</p>
 </section>
 </main>
 

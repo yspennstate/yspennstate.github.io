@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>From one wallet to another: tracing bitcoin</title>
+<meta name="description" content="Give the addresses of two wallets and see how much bitcoin went from the first to the second under four tracing rules.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%234cc9f0'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<nav id="nav" data-root="../" data-here="wallet/" aria-label="Pages"><a href="../">Flows</a></nav>
+<header>
+  <h1>From one wallet to another</h1>
+  <p class="by">Yitzchak Shmalo</p>
+  <p>Give the addresses of two wallets. The page reads the transactions that spend from wallet A, follows the money
+  forward, and shows how much of it reached wallet B under each of four rules.</p>
+  <p class="hint">Tracing real addresses sends them from your browser to the explorer you use: mempool.space, or
+  blockstream.info if that does not answer. A wallet here means the addresses you type. The page does not guess which
+  addresses belong together or who owns them. A rule is a convention for splitting mixed money, not proof of who paid
+  whom.</p>
+</header>
+
+<noscript><p class="bad">This page needs JavaScript.</p></noscript>
+
+<main>
+<form id="ask">
+  <div class="row" role="group" aria-label="What to trace">
+    <button type="button" id="real" aria-pressed="true">real transactions</button>
+    <button type="button" id="typed" aria-pressed="false">a ledger you type</button>
+    <button type="button" id="example">try an example</button>
+  </div>
+  <div id="ledgerbox" hidden>
+    <label for="ledger">The ledger, one transaction to a line</label>
+    <textarea id="ledger" rows="6" spellcheck="false"></textarea>
+    <p class="hint">Write <code>name: inputs -&gt; outputs</code>. Inputs are joined with <code>+</code>, outputs with
+    commas. An output is <code>address amount</code>. An input is <code>address amount</code> for a coin from outside,
+    or <code>name.2</code> for the second output of an earlier line. What goes in and does not come out is the fee.
+    Nothing typed here leaves your browser.</p>
+  </div>
+  <div class="pair">
+    <p><label for="walletA">Wallet A, where the money starts</label>
+    <textarea id="walletA" rows="3" spellcheck="false" autocomplete="off" placeholder="one or more addresses"></textarea></p>
+    <p><label for="walletB">Wallet B, where to look for it</label>
+    <textarea id="walletB" rows="3" spellcheck="false" autocomplete="off" placeholder="one or more addresses"></textarea></p>
+  </div>
+  <div class="row">
+    <label>follow at most <input type="number" id="hops" min="1" max="20" value="4"> payments deep</label>
+    <label>and <input type="number" id="budget" min="5" max="1000" value="150"> transactions</label>
+  </div>
+  <div class="row">
+    <button type="submit" id="go">trace</button>
+    <button type="button" id="stop" disabled>stop</button>
+  </div>
+  <p id="status" role="status"></p>
+</form>
+
+<section id="results" aria-labelledby="results-h" hidden>
+  <h2 id="results-h">What reached wallet B</h2>
+  <p id="verdict" class="verdict" role="status"></p>
+  <div id="notes"></div>
+  <fieldset>
+    <legend>Rule for the picture and the routes</legend>
+    <label><input type="radio" name="rule" value="fifo" checked> First in, first out</label>
+    <label><input type="radio" name="rule" value="lifo"> Last in, first out</label>
+    <label><input type="radio" name="rule" value="prorata"> Pro rata (haircut)</label>
+    <label><input type="radio" name="rule" value="poison"> Poison</label>
+  </fieldset>
+  <h3>The books, rule by rule</h3>
+  <div class="scroll"><table id="books"></table></div>
+  <p class="hint">The money traced is the coins wallet A spends, counted once: change that comes back to A and is spent
+  again is not counted twice. Under the first three rules the lines add to the traced amount exactly. Poison flags
+  whole outputs, so its lines can add to more. Fees count where they are paid. The rules are described on the
+  <a href="../play/#rules-h">playground</a>.</p>
+  <h3>The flow</h3>
+  <p class="hint">Only the money traced from A is drawn. A stream is as wide as its amount. Tap a stream for the figures,
+  and on a small screen scroll sideways.</p>
+  <div class="panel">
+    <div class="scroll"><div id="drawing"></div></div>
+    <p class="readout" id="detail" aria-live="polite"></p>
+    <div class="row" id="motion"></div>
+  </div>
+  <h3>Routes into wallet B</h3>
+  <div id="routes"></div>
+  <h3>What was not followed</h3>
+  <div id="missed"></div>
+</section>
+</main>
+
+<script src="../tools.js"></script>
+<script src="../nav.js"></script>
+<script src="../flow.js"></script>
+<script src="../play/rules.js"></script>
+<script src="sources.js"></script>
+<script src="walk.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

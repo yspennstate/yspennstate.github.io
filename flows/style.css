@@ -125,6 +125,26 @@ fieldset button { margin-right: .4rem; }
 .status { margin: .3rem 0; color: var(--muted); font-size: .9rem; }
 .bad { color: #ff8a6b; }
 
+/* wallet to wallet */
+textarea, input[type=number] {
+  font: .9rem/1.4 ui-monospace, Consolas, monospace; max-width: 100%; color: var(--text); background: #0a101d;
+  border: 1px solid var(--line); border-radius: 8px; padding: .35rem .5rem;
+}
+textarea { display: block; width: 100%; resize: vertical; }
+input[type=number] { width: 5.5rem; }
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); gap: 0 .8rem; }
+.pair p { margin: .5rem 0; }
+button[type=submit] { border-color: var(--accent); background: #12314a; padding: .25rem 1.4rem; }
+.verdict { font-size: 1.2rem; max-width: 60ch; border-left: 3px solid var(--warm); padding-left: .8rem; }
+.routes li { margin: .3rem 0; max-width: none; overflow-wrap: anywhere; }
+.banner {
+  display: block; margin: 1rem 0; padding: .9rem 1.1rem; border: 1px solid var(--accent); border-radius: 14px;
+  background: linear-gradient(120deg, #12314a, var(--panel) 75%); color: var(--text); text-decoration: none;
+}
+.banner:hover { border-color: var(--warm); color: var(--text); }
+.banner strong { color: #fff; }
+.banner strong::after { content: " \2192"; color: var(--accent); }
+
 @media (max-width: 30rem) {
   table { font-size: .78rem; }
   th, td { padding: .15rem .25rem; }

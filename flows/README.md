@@ -2,7 +2,8 @@
 
 Pages for following bitcoin from one transaction to the next, served at
 https://yspennstate.github.io/flows/. Plain HTML, CSS and JavaScript: no build step, no libraries,
-nothing loaded from other sites. Opening `index.html` from disk also works.
+nothing loaded from other sites (the wallet page reads transactions from a public explorer). Opening
+`index.html` from disk also works.
 
 ## Adding a page
 
@@ -45,7 +46,11 @@ page, edit `tools.js` only (and delete the folder if the page is going for good)
 | `models.js` | turns the block data or a made-up ledger into what `flow.js` draws |
 | `play/` | rule playground; the four tracing rules are in `play/rules.js` |
 | `chain/` | the first 10,000 blocks; `chain/data.js` is generated, do not edit it by hand |
-| `test/` | checks for the diagrams |
+| `wallet/` | from one wallet to another: `walk.js` follows the money and adds it up, `sources.js` reads the explorer or a typed ledger |
+| `test/` | checks for the diagrams and for the wallet trace |
+
+The wallet page is the one page that goes to another site: it asks mempool.space, or blockstream.info, about
+the addresses the visitor types.
 
 To draw a diagram of your own, load `flow.js` and call
 `Flow.sankey(element, { nodes, links }, { width, height })`. The comment at the top of `flow.js`
@@ -55,7 +60,10 @@ says what a node and a link are. Amounts are whole satoshis.
 
 ```
 node flows/test/flows.test.js
+node flows/test/wallet.test.js
 ```
+
+The second runs the wallet trace on made-up ledgers and a made-up explorer; it does not use the network.
 
 It checks that no diagram loses or makes up value, both in the amounts and in the drawn widths, over the
 block data and a few thousand random ledgers. Run it after changing `flow.js`, `models.js`,

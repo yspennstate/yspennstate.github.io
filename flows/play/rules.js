@@ -1,7 +1,8 @@
 // Tracing rules on a small transaction graph. All amounts are whole satoshis.
 //
 // graph = {
-//   coins: [{id, value, flagged}],                         starting coins
+//   coins: [{id, value, flagged, src}],                    starting coins; coins with the same src
+//                                                          count as one source (default: the id)
 //   steps: [{type: "tx", id, inputs: [ref], outputs: [value]},
 //           {type: "block", id, mint}]                     applied in order
 // }
@@ -138,7 +139,9 @@
     let pending = [];            // fees waiting for a block
     const ended = [];            // fees relabelled by a block (fee-stopping)
     const names = new Set();     // coin and step ids in use
-    const flaggedIds = new Set(graph.coins.filter((c) => c.flagged).map((c) => c.id));
+    const source = (c) => (c.src === undefined ? c.id : c.src);
+    const flaggedIds = new Set(graph.coins.filter((c) => c.flagged).map(source));
+    const bySource = new Map();
 
     // every amount stays exact as long as all value ever created does
     const created = graph.coins.map((c) => c.value).concat(graph.steps.map((s) => s.mint))
@@ -153,8 +156,13 @@
       if (!isAmount(c.value, 1) || names.has(c.id)) continue;
       names.add(c.id);
       const flagged = !!c.flagged;
-      sources.push({ id: c.id, value: c.value, flagged });
-      make(c.id, { value: c.value, tainted: flagged, runs: poison ? whole(c.value, flagged) : [{ src: c.id, v: c.value }] });
+      const src = source(c);
+      if (bySource.has(src)) bySource.get(src).value += c.value;
+      else {
+        bySource.set(src, { id: src, value: c.value, flagged });
+        sources.push(bySource.get(src));
+      }
+      make(c.id, { value: c.value, tainted: flagged, runs: poison ? whole(c.value, flagged) : [{ src, v: c.value }] });
     }
 
     for (const step of graph.steps) {
@@ -195,7 +203,7 @@
       if (!step.inputs.length) rec.error = "it has no inputs";
       else if (new Set(step.inputs).size !== step.inputs.length) rec.error = "the same coin is listed twice";
       else if (ins.some((p) => !p)) rec.error = "input " + step.inputs[ins.findIndex((p) => !p)] + " does not exist or is already spent";
-      else if (!step.outputs.length || !step.outputs.every((v) => isAmount(v, 1))) rec.error = "every output needs a value above zero";
+      else if ((!step.outputs.length && !step.allFee) || !step.outputs.every((v) => isAmount(v, 1))) rec.error = "every output needs a value above zero";
       if (rec.error) continue;
 
       const inValue = sum(ins.map((p) => p.value));
