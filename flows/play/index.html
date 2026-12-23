@@ -86,10 +86,11 @@
     front is the fee. Each stretch keeps its internal order. Other conventions are possible; this is the one used
     here.</dd>
     <dt>Pro rata, or haircut</dt>
-    <dd>Every output, and the fee, gets each source in the same proportion as the inputs. Amounts are kept to whole
-    satoshis, so a share can differ from the exact proportion by a few satoshis. Each source is
-    rounded on its own, so the sources listed under an output can add up to a few satoshis more or less than
-    the output.</dd>
+    <dd>Every output, and the fee, gets each source in the same proportion as the inputs. Amounts are whole
+    satoshis, so the shares are rounded: the flagged total first, then the sources inside it and outside it, with
+    the leftover satoshis going to the largest remainders. The sources under each output add up to the output, and
+    each source adds up to what came in, fees included. A share can be up to two satoshis away from the exact
+    proportion.</dd>
     <dt>Poison</dt>
     <dd>If any input carries flagged value, every output and the fee are flagged in full. It records no sources, only
     yes or no, and the flagged total can grow. When fees carry on, one flagged fee flags the whole block reward, new
