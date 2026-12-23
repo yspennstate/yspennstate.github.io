@@ -42,13 +42,9 @@
   const bySize = [...outputs].sort((a, b) => b.value - a.value || b.blocks - a.blocks || a.made - b.made);
   const byMix = [...outputs].sort((a, b) => b.blocks - a.blocks || b.value - a.value || a.made - b.made);
 
-  // blue for early blocks, through green, to orange for late ones
-  const STOPS = [[43, 89, 168], [18, 144, 122], [199, 119, 0]];
-  const colour = (h) => {
-    const t = (h / CUT) * (STOPS.length - 1);
-    const i = Math.min(Math.floor(t), STOPS.length - 2);
-    return "rgb(" + STOPS[i].map((c, k) => Math.round(c + (STOPS[i + 1][k] - c) * (t - i))).join(",") + ")";
-  };
+  const Flow = window.Flow;
+  const colour = (h) => window.Models.heightColour(h, CUT);   // blue early, green, orange late
+  let motion = null;
 
   function el(tag, attrs, ...children) {
     const svg = ["svg", "rect", "path", "text", "line", "title"].includes(tag);
@@ -171,27 +167,48 @@
     }
 
     let at = 0;
+    const streams = [];
     for (const [h, v] of o.runs) {
       const left = pad + (at / o.value) * span, right = pad + ((at + v) / o.value) * span, sx = x(h);
       at += v;
       const fill = colour(h);
+      streams.push({ v, fill, sx, left, right });
       const title = () => el("title", {}, btc(v) + " BTC mined in block " + num(h));
       svg.append(
         el("path", { fill, "fill-opacity": 0.4, stroke: fill, "stroke-width": 0.6, d: "M" + (sx - 1) + "," + axis + " C" + (sx - 1) + "," + mid + " " + left + "," + mid + " " + left + "," + bar +
           " L" + right + "," + bar + " C" + right + "," + mid + " " + (sx + 1) + "," + mid + " " + (sx + 1) + "," + axis + " Z" }, title()),
-        el("rect", { x: left, y: bar, width: right - left, height: barH, fill, stroke: "#fff", "stroke-width": right - left > 3 ? 1 : 0 }, title()));
+        el("rect", { x: left, y: bar, width: right - left, height: barH, fill, stroke: "#0e1524", "stroke-width": right - left > 3 ? 1 : 0 }, title()));
       const words = btc(v);
-      if (right - left > 8 * words.length + 8) svg.append(el("text", { x: (left + right) / 2, y: bar + 16, "text-anchor": "middle", style: "fill:#fff" }, words));
+      if (right - left > 8 * words.length + 8) svg.append(el("text", { x: (left + right) / 2, y: bar + 16, "text-anchor": "middle", style: "fill:#06101f" }, words));
     }
 
     const mx = x(o.made);
     svg.append(
-      el("path", { d: "M" + mx + "," + (axis - 1) + " l-6,-9 l12,0 z", fill: "#1c1c1c" }),
+      el("path", { d: "M" + mx + "," + (axis - 1) + " l-6,-9 l12,0 z", fill: "#e8eefb" }),
       text(Math.min(Math.max(mx, 66), W - 66), 14, "middle", "made in block " + num(o.made), "head"),
-      el("line", { x1: mx, x2: mx, y1: 19, y2: axis - 10, stroke: "#1c1c1c", "stroke-dasharray": "2 3" }),
+      el("line", { x1: mx, x2: mx, y1: 19, y2: axis - 10, stroke: "#e8eefb", "stroke-dasharray": "2 3" }),
       text(pad, bar + barH + 17, "start", "0", "side-label"),
       text(W - pad, bar + barH + 17, "end", btc(o.value) + " BTC", "side-label"));
-    box.replaceChildren(svg);
+    const canvas = el("canvas", { "aria-hidden": "true" });
+    box.replaceChildren(svg, canvas);
+    flow(canvas, W, H, streams, axis, mid, bar);
+  }
+
+  // dots running from the mining block down into the output, as many as the stretch is large
+  function flow(canvas, W, H, streams, axis, mid, bar) {
+    if (motion) motion.destroy();
+    const { counts } = Flow.dotCounts(streams.map((s) => s.v), 260);
+    const dots = [];
+    let serial = 0;
+    streams.forEach((s, i) => {
+      for (let j = 0; j < counts[i]; j++, serial++) {
+        const u = Flow.spread(j, 0.7548776662);
+        const top = s.sx - 1 + 2 * u, end = s.left + u * (s.right - s.left);
+        dots.push({ color: s.fill, phase: Flow.spread(serial, 0.6180339887),
+          at: (t) => [Flow.lerp(top, end, Flow.smooth(t)), Flow.bezier(axis, mid, mid, bar, t)] });
+      }
+    });
+    motion = Flow.animate(canvas, W, H, dots);
   }
 
   function parts(o) {
@@ -232,8 +249,8 @@
     const y = (h) => H - B - (h / CUT) * (H - T - B);
 
     g.font = "12px system-ui, sans-serif";
-    g.fillStyle = "#555";
-    g.strokeStyle = "#e4e4e4";
+    g.fillStyle = "#9daac6";
+    g.strokeStyle = "#25324f";
     for (const t of [0, 2500, 5000, 7500, CUT]) {
       g.beginPath(); g.moveTo(x(t), T); g.lineTo(x(t), H - B); g.moveTo(L, y(t)); g.lineTo(W - R, y(t)); g.stroke();
       const s = t === CUT ? "9,999" : num(t);
@@ -252,9 +269,9 @@
     for (const d of dots) if (d.o.reward) g.fillRect(d.x - 1, d.y - 1, 2, 2);
     for (const d of dots) if (!d.o.reward) { g.fillStyle = colour(d.h); g.beginPath(); g.arc(d.x, d.y, 2.6, 0, 2 * Math.PI); g.fill(); }
 
-    g.strokeStyle = "rgba(196,22,28,.35)";
+    g.strokeStyle = "rgba(255,77,94,.55)";
     g.beginPath(); g.moveTo(L, y(current.made)); g.lineTo(W - R, y(current.made)); g.stroke();
-    g.strokeStyle = "#c4161c";
+    g.strokeStyle = "#ff4d5e";
     g.lineWidth = 1.6;
     for (const [h] of current.runs) { g.beginPath(); g.arc(x(h), y(current.made), 4.5, 0, 2 * Math.PI); g.stroke(); }
   }
@@ -321,6 +338,7 @@
   });
 
   document.querySelector("main").hidden = false;
+  $("motion").append(Flow.pauseButton());
   $("counts").textContent = num(outputs.reduce((a, o) => a + o.runs.length, 0)) + " stretches in " + num(outputs.length) + " outputs, " +
     btc(outputs.reduce((a, o) => a + o.value, 0)) + " BTC.";
   $("moved-count").textContent = num(moved.length);

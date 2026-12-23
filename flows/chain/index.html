@@ -4,10 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Where the coins of the first 10,000 blocks came from</title>
+<meta name="description" content="Pick any bitcoin output unspent after block 9,999 and see which blocks mined the coins in it.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%234cc9f0'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="chain.css">
 </head>
 <body>
+<nav id="nav" data-root="../" data-here="chain/" aria-label="Pages"><a href="../">Flows</a></nav>
 <header>
   <h1>Where the coins of the first 10,000 blocks came from</h1>
   <p class="by">Yitzchak Shmalo</p>
@@ -17,7 +20,7 @@
   this page uses first in, first out (FIFO): the inputs are laid end to end in their order, the outputs take stretches
   from the front, and a fee takes the end of the line and stops there. A coin starts at the reward of the block that
   mined it, new coins and collected fees together. To compare other rules on small made-up examples, see
-  <a href="../">tracing bitcoin through transactions</a>.</p>
+  <a href="../play/">the rule playground</a>.</p>
   <p class="hint">The page shows blocks, transaction ids and amounts. It has no addresses or owners.</p>
 </header>
 
@@ -48,8 +51,9 @@
 <section aria-labelledby="output-h" id="output">
   <h2 id="output-h" tabindex="-1">The output</h2>
   <dl id="facts"></dl>
-  <figure>
-    <div id="drawing"></div>
+  <figure class="panel">
+    <div id="drawing" class="flow-wrap"></div>
+    <div class="row" id="motion"></div>
     <figcaption>FIFO, as of block 9,999. The top line is the block height where coins were mined. The bar below is the
     output itself, its satoshis in FIFO order. Each band joins a stretch of the bar to the block it came from. Stretches too thin to see are listed in the table.</figcaption>
   </figure>
@@ -61,7 +65,7 @@
   <p class="hint">Each dot is a stretch of coins in an unspent output. Across is the block that mined it, up is the block
   that made the output now holding it. Rewards that never moved lie on the diagonal; a dot above the diagonal has moved.
   Tap or click near a dot to open its output.</p>
-  <figure>
+  <figure class="panel">
     <canvas id="map" role="img" aria-label="Scatter chart of mining block against the block that made each unspent output. The outputs it shows above the diagonal are listed below it."></canvas>
     <figcaption>FIFO, unspent after block 9,999: <span id="counts"></span> The chosen output is marked in red.</figcaption>
   </figure>
@@ -81,6 +85,10 @@
 </section>
 </main>
 
+<script src="../tools.js"></script>
+<script src="../nav.js"></script>
+<script src="../flow.js"></script>
+<script src="../models.js"></script>
 <script src="data.js"></script>
 <script src="chain.js"></script>
 </body>

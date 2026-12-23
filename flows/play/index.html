@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rule playground: tracing bitcoin through transactions</title>
+<meta name="description" content="Make up a few bitcoin transactions and see where each coin goes under four tracing rules.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%234cc9f0'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<nav id="nav" data-root="../" data-here="play/" aria-label="Pages"><a href="../">Flows</a></nav>
+<header>
+  <h1>Tracing bitcoin through transactions</h1>
+  <p class="by">Yitzchak Shmalo</p>
+  <p>A bitcoin transaction joins some amounts and splits them again. The ledger records how much goes in and how much
+  comes out, but not which part of an input ended up in which output. To say that, one has to choose a rule. This page
+  lets you build a few transactions and watch what each rule says.</p>
+  <p class="hint">Everything here is made up: the coins, the amounts and the flags. No real addresses or people appear,
+  and nothing you type leaves your browser.</p>
+</header>
+
+<noscript><p class="bad">The playground needs JavaScript.</p></noscript>
+
+<main>
+<section aria-label="Choices">
+  <div class="row" role="group" aria-label="Examples"><span class="hint">Start from:</span><span id="examples" class="row"></span></div>
+  <div class="row">
+    <button type="button" id="reset">start this one again</button>
+    <button type="button" id="random">make up a random one</button>
+  </div>
+  <p id="note"></p>
+  <fieldset>
+    <legend>Rule</legend>
+    <label><input type="radio" name="rule" value="fifo"> First in, first out</label>
+    <label><input type="radio" name="rule" value="lifo"> Last in, first out</label>
+    <label><input type="radio" name="rule" value="prorata"> Pro rata (haircut)</label>
+    <label><input type="radio" name="rule" value="poison"> Poison</label>
+  </fieldset>
+  <fieldset>
+    <legend>Fees, when a block collects them</legend>
+    <label><input type="radio" name="fee" value="stop"> stop at the transaction</label>
+    <label><input type="radio" name="fee" value="carry"> carry on into the block reward</label>
+  </fieldset>
+</section>
+
+<section aria-labelledby="graph-h">
+  <h2 id="graph-h">The flow</h2>
+  <p class="hint">Starting coins are on the left. A stream is as wide as its amount and is coloured by where its value
+  came from. A dashed white line along a colour means it is flagged. The orange bars on the right are what exists at the
+  end. Tap or click a stream to see what is in it. On a small screen, scroll sideways.</p>
+  <p id="legend"></p>
+  <p id="warning" class="bad" role="status"></p>
+  <div class="panel">
+    <div class="scroll" id="scroller"><div id="drawing"></div></div>
+    <p class="readout" id="detail" aria-live="polite"></p>
+    <div class="row" id="motion"></div>
+  </div>
+  <p id="balance" class="hint"></p>
+  <div id="table" class="scroll"></div>
+  <div id="tablenote"></div>
+</section>
+
+<section aria-labelledby="edit-h">
+  <h2 id="edit-h">Change the transactions</h2>
+  <p class="hint">Amounts are in BTC, at most 1,000,000 in one field. Whatever goes in and does not come out is the fee.
+  Every output here has to be above zero, although Bitcoin also allows empty ones. The order of the inputs and outputs
+  matters for first in, first out and for last in, first out.</p>
+  <h3>Starting coins</h3>
+  <ul id="coins"></ul>
+  <p><button type="button" id="add-coin">add coin</button></p>
+  <h3>Transactions and blocks</h3>
+  <div id="steps"></div>
+  <p><button type="button" id="add-tx">add transaction</button> <button type="button" id="add-block">add block</button></p>
+</section>
+
+<section aria-labelledby="rules-h">
+  <h2 id="rules-h">The rules</h2>
+  <dl>
+    <dt>First in, first out</dt>
+    <dd>The inputs are laid end to end in the order the transaction lists them. The first output is filled from the
+    front, then the next, and what is left at the end is the fee. The idea goes back to Clayton's case (1816) on running
+    accounts. When fees carry on, this is also how ordinal theory moves individual satoshis.</dd>
+    <dt>Last in, first out</dt>
+    <dd>The same line of inputs, but the first output is filled from the back, then the next, and what is left at the
+    front is the fee. Each stretch keeps its internal order. Other conventions are possible; this is the one used
+    here.</dd>
+    <dt>Pro rata, or haircut</dt>
+    <dd>Every output, and the fee, gets each source in the same proportion as the inputs. Amounts are kept to whole
+    satoshis, so a share can differ from the exact proportion by a few satoshis. Each source is
+    rounded on its own, so the sources listed under an output can add up to a few satoshis more or less than
+    the output.</dd>
+    <dt>Poison</dt>
+    <dd>If any input carries flagged value, every output and the fee are flagged in full. It records no sources, only
+    yes or no, and the flagged total can grow. When fees carry on, one flagged fee flags the whole block reward, new
+    coins included.</dd>
+    <dt>Fees stop at the transaction</dt>
+    <dd>When a block collects fees, its reward counts as new coins of that block, fees included.</dd>
+    <dt>Fees carry on</dt>
+    <dd>The block reward is the newly made coins first, then the fees in the order of the transactions, and each part
+    keeps the history it had.</dd>
+  </dl>
+  <p>On bitcoin, for poison and haircut see M&ouml;ser, B&ouml;hme and Breuker,
+  "Towards risk scoring of Bitcoin transactions" (2014), and for first in, first out see Anderson, Shumailov, Ahmed and
+  Rietmann,
+  <a href="https://www.cl.cam.ac.uk/~rja14/Papers/bitcoin-redux-weis2018.pdf">"Bitcoin redux"</a> (2018). Ordinal
+  theory is described at <a href="https://docs.ordinals.com/overview.html">docs.ordinals.com</a>.</p>
+  <p>The page does not say which rule a court or an exchange should use. It is a small model written to show how the
+  rules differ, and it is not the program used for <a href="../#data">the paper on the real chain</a>.</p>
+</section>
+</main>
+
+<script src="../tools.js"></script>
+<script src="../nav.js"></script>
+<script src="../flow.js"></script>
+<script src="../models.js"></script>
+<script src="rules.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

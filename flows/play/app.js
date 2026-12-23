@@ -1,13 +1,14 @@
-// Page code: editor, drawing and tables. The rules themselves are in rules.js.
+// Page code: editor, flow diagram and tables. The rules themselves are in rules.js.
 (function () {
   "use strict";
   const { trace, flaggedValue, RULES } = window.Tracing;
+  const { el } = window.Flow;
   const SAT = 100000000;
   const MAX_AMOUNT = 1000000 * SAT;           // keeps every sum exact
   const MAX_COINS = 12, MAX_STEPS = 30, MAX_OUTPUTS = 6;
   const RULE_NAMES = { fifo: "First in, first out", lifo: "Last in, first out", prorata: "Pro rata", poison: "Poison" };
   const SHORT = { fifo: "FIFO", lifo: "LIFO", prorata: "Pro rata", poison: "Poison" };
-  const COLOURS = ["#0072b2", "#e69f00", "#009e73", "#cc79a7", "#56b4e9", "#d55e00", "#b8a800", "#6a3d9a", "#8c564b", "#17807e", "#7f7f00", "#444b8f"];
+  const COLOURS = ["#4cc9f0", "#ffb03b", "#2dd4a8", "#f77fbe", "#7aa2ff", "#ff6b4a", "#e5e05a", "#b48cff", "#d8a58f", "#39d0c8", "#a6c34c", "#8e9bff"];
 
   const coin = (id, v, flagged) => ({ id, value: v * SAT, flagged: !!flagged });
   const tx = (id, inputs, outputs) => ({ type: "tx", id, inputs, outputs: outputs.map((v) => v * SAT) });
@@ -45,7 +46,7 @@
     },
   ];
 
-  const state = { rule: "fifo", feeRule: "stop", example: 0, graph: null };
+  const state = { rule: "fifo", feeRule: "stop", example: 0, graph: null, made: null };
   const $ = (id) => document.getElementById(id);
   const clone = (x) => JSON.parse(JSON.stringify(x));
   // satoshis to a BTC string, by integer arithmetic so no satoshi is lost in printing
@@ -55,23 +56,13 @@
     return Math.floor(s / SAT) + (frac ? "." + frac : "");
   };
   const parse = (text) => {
+    if (!/^\s*(\d+(\.\d*)?|\.\d+)\s*$/.test(text)) return null;
     const v = Math.round(Number(text) * SAT);
-    return text.trim() !== "" && v >= 0 && v <= MAX_AMOUNT ? v : null;
+    return v >= 0 && v <= MAX_AMOUNT ? v : null;
   };
 
-  function el(tag, attrs, ...children) {
-    const svg = ["svg", "g", "rect", "path", "text", "title"].includes(tag);
-    const node = svg ? document.createElementNS("http://www.w3.org/2000/svg", tag) : document.createElement(tag);
-    for (const [k, v] of Object.entries(attrs || {})) {
-      if (k.startsWith("on")) node.addEventListener(k.slice(2), v);
-      else if (v !== false && v != null) node.setAttribute(k, v === true ? "" : v);
-    }
-    for (const c of children.flat()) if (c != null) node.append(c);
-    return node;
-  }
-
   const colourOf = (src, result) =>
-    src === "tainted" ? "#d55e00" : src === "clean" ? "#b5b5b5" : COLOURS[result.sources.findIndex((s) => s.id === src) % COLOURS.length];
+    src === "tainted" ? "#ff6b4a" : src === "clean" ? "#8b96ad" : COLOURS[result.sources.findIndex((s) => s.id === src) % COLOURS.length];
 
   function composition(parcel) {
     const by = new Map();
@@ -92,81 +83,45 @@
 
   // ---------- drawing ----------
 
+  let view = null;
+
   function draw(result) {
-    const W = 185, GAP = 65, ROW = 34, HEAD = 24;
-    const depthOfRef = new Map(), depthOfNode = new Map(), nodes = [];
-    for (const c of state.graph.coins) {
-      if (!result.outputs.has(c.id)) continue;
-      nodes.push({ id: c.id, title: "coin " + c.id + (c.flagged ? " (flagged)" : ""), depth: 0, inputs: [], refs: [c.id] });
-      depthOfRef.set(c.id, 0);
-    }
-    state.graph.steps.forEach((step, i) => {
-      const rec = result.steps[i];
-      if (rec.error) return;
-      let node;
-      if (step.type === "block") {
-        const depth = 1 + Math.max(0, ...rec.collected.map((id) => depthOfNode.get(id)));
-        node = { id: step.id, title: "block " + step.id, side: "fees " + amount(rec.fees), depth, inputs: [], fees: rec.collected, refs: [step.id] };
-      } else {
-        const depth = 1 + Math.max(...step.inputs.map((r) => depthOfRef.get(r)));
-        node = { id: step.id, title: step.id, side: "fee " + amount(rec.fee), depth, inputs: step.inputs, refs: step.outputs.map((_, k) => step.id + "." + (k + 1)) };
-      }
-      depthOfNode.set(step.id, node.depth);
-      node.refs.forEach((r) => depthOfRef.set(r, node.depth));
-      nodes.push(node);
-    });
-
-    const height = [], where = new Map(), byId = new Map();
-    for (const n of nodes) {
-      n.x = 10 + n.depth * (W + GAP);
-      n.y = height[n.depth] || 10;
-      n.h = HEAD + ROW * n.refs.length;
-      height[n.depth] = n.y + n.h + 16;
-      byId.set(n.id, n);
-      n.refs.forEach((r, k) => where.set(r, { x: n.x + W, y: n.y + HEAD + ROW * k + 20 }));
-    }
-
-    const width = Math.max(1, height.length) * (W + GAP) - GAP + 20;
-    const tall = Math.max(60, ...height.filter(Boolean));
-    const svg = el("svg", { width, height: tall, viewBox: "0 0 " + width + " " + tall, role: "img", "aria-label": "Transaction graph. The table below lists the unspent outputs." });
-    const curve = (a, b) => "M" + a.x + "," + a.y + " C" + (a.x + 50) + "," + a.y + " " + (b.x - 50) + "," + b.y + " " + b.x + "," + b.y;
-
-    for (const n of nodes) {
-      n.inputs.forEach((ref, k) => svg.append(el("path", { class: "edge", d: curve(where.get(ref), { x: n.x, y: n.y + 12 + 7 * k }) })));
-      for (const from of n.fees || []) {
-        const p = byId.get(from);
-        if (result.steps.find((s) => s.id === from).fee > 0)
-          svg.append(el("path", { class: "edge fee", d: curve({ x: p.x + W, y: p.y + 12 }, { x: n.x, y: n.y + 12 }) }));
-      }
-    }
-
-    const biggest = Math.max(...[...result.outputs.values()].map((p) => p.value), 1);
+    if (view) view.destroy();
     const flagged = new Set(result.sources.filter((s) => s.flagged).map((s) => s.id).concat("tainted"));
-    for (const n of nodes) {
-      const g = el("g", {}, el("rect", { class: "node", x: n.x, y: n.y, width: W, height: n.h, rx: 4 }));
-      g.append(el("text", { class: "head", x: n.x + 8, y: n.y + 16 }, n.title));
-      if (n.side) g.append(el("text", { class: "side", x: n.x + W - 8, y: n.y + 16 }, n.side));
-      n.refs.forEach((ref, k) => {
-        const parcel = result.outputs.get(ref), y = n.y + HEAD + ROW * k;
-        const label = (n.refs[0] === n.id ? "" : ref + ": ") + amount(parcel.value) + (result.live.has(ref) ? "  unspent" : "");
-        const show = () => { $("detail").textContent = ref + " (" + amount(parcel.value) + "): " + composition(parcel); };
-        const row = el("g", { style: "cursor:pointer", tabindex: 0, role: "button", "aria-label": "where " + ref + " came from", onclick: show,
-          onkeydown: (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); show(); } } },
-          el("rect", { x: n.x + 2, y, width: W - 4, height: ROW - 2, fill: "transparent" }),
-          el("text", { class: "label", x: n.x + 8, y: y + 11 }, label));
-        g.append(row);
-        const full = Math.max(8, ((W - 16) * parcel.value) / biggest);
-        let x = n.x + 8;
-        for (const run of parcel.runs) {
-          const w = (full * run.v) / parcel.value;
-          row.append(el("rect", { x, y: y + 16, width: w, height: 10, fill: colourOf(run.src, result) }, el("title", {}, run.src + " " + amount(run.v))));
-          if (flagged.has(run.src)) row.append(el("rect", { class: "mark", x, y: y + 27, width: w, height: 3 }));
-          x += w;
-        }
-      });
-      svg.append(g);
+    const paint = (run) => ({ color: colourOf(run.src, result), flag: flagged.has(run.src) });
+    const model = window.Models.ledgerFlow(state.graph, result, paint, amount);
+
+    const parcels = new Map(result.steps.filter((s) => s.feeParcel).map((s) => [s.id + " fee", s.feeParcel]));
+    const describe = (ref) => {
+      const parcel = parcels.get(ref) || result.outputs.get(ref);
+      const name = ref.endsWith(" fee") ? "fee of " + ref.slice(0, -4) : ref;
+      return name + " (" + amount(parcel.value) + " BTC): " + composition(parcel);
+    };
+    for (const l of model.links) {
+      l.name = "where " + (l.ref.endsWith(" fee") ? "the fee of " + l.ref.slice(0, -4) : l.ref) + " came from";
+      l.text = describe(l.ref);
+      l.label = l.to.startsWith("end:") || l.from === l.ref ? "" : l.ref.endsWith(" fee") ? "fee " + amount(l.value) : l.ref + ": " + amount(l.value);
     }
-    $("drawing").replaceChildren(svg, el("p", { id: "detail", "aria-live": "polite" }, "Tap or click an output to see where it came from."));
+
+    const perColumn = [];
+    for (const n of model.nodes) perColumn[n.col] = (perColumn[n.col] || 0) + 1;
+    const columns = Math.max(2, perColumn.length);
+    const room = $("scroller").clientWidth;
+    const width = Math.max(room, columns * 80, 240);
+    const height = Math.max(280, 52 * Math.max(1, ...perColumn.filter(Boolean)));
+    $("detail").textContent = "Tap or click a stream to see where its value came from." + (width > room ? " Swipe sideways for the rest of the diagram." : "");
+    view = model.nodes.length
+      ? window.Flow.sankey($("drawing"), model, { width, height, gap: 24, label: "Flow diagram of the transactions. The table below lists the unspent outputs.",
+          onLink: (l) => { $("detail").textContent = describe(l.ref); window.Flow.light($("drawing"), (d) => d.from === l.from && d.to === l.to); } })
+      : null;
+    if (!view) $("drawing").replaceChildren();
+
+    const coins = state.graph.coins.reduce((a, c) => a + (result.outputs.has(c.id) ? c.value : 0), 0);
+    const mint = model.nodes.reduce((a, n) => a + (n.made || 0), 0) - coins;
+    const held = model.nodes.reduce((a, n) => a + (n.end ? n.value : 0), 0);
+    $("balance").textContent = "Nothing is lost on the way: " + amount(coins) + " BTC in starting coins" +
+      (mint ? " and " + amount(mint) + " BTC of new coins" : "") + " make " + amount(held) + " BTC held at the end." +
+      (view ? " Each dot stands for about " + Number((view.perDot / SAT).toPrecision(1)) + " BTC." : "");
 
     const keys = state.rule === "poison"
       ? [["tainted", "tainted"], ["clean", "clean"]]
@@ -264,7 +219,7 @@
 
   function valueField(label, value, set) {
     return el("input", {
-      type: "number", min: "0", step: "any", inputmode: "decimal", "aria-label": label,
+      type: "text", inputmode: "decimal", autocomplete: "off", "aria-label": label,
       value: Number.isFinite(value) ? amount(value) : "",
       oninput: (e) => {
         const v = parse(e.target.value);
@@ -294,8 +249,10 @@
           k > 0 ? button("earlier", () => step.inputs.splice(k - 1, 2, step.inputs[k], step.inputs[k - 1]), { "aria-label": "move " + ref + " earlier" }) : null,
           button("x", () => step.inputs.splice(k, 1), { "aria-label": "drop input " + ref }))),
         choices.length
-          ? el("select", { "aria-label": "add an input to " + step.id, onchange: change(function () { step.inputs.push(box.querySelector("select").value); }) },
-              el("option", { value: "" }, "add input"), choices.map((r) => el("option", { value: r }, r)))
+          ? el("span", {},
+              el("select", { id: "pick-" + step.id, "aria-label": "input to add to " + step.id }, choices.map((r) => el("option", { value: r }, r))),
+              " ",
+              button("add input", () => step.inputs.push($("pick-" + step.id).value), { "aria-label": "add the chosen input to " + step.id }))
           : null));
       box.append(el("p", {}, "Outputs: ",
         step.outputs.map((v, k) => el("span", { class: "out" }, step.id + "." + (k + 1), " ", valueField("value of output " + step.id + "." + (k + 1), v, (x) => (step.outputs[k] = x)))),
@@ -337,17 +294,28 @@
     renderResults();
   }
 
-  function load(i) {
-    state.example = i;
-    $("example").value = i;          // a reload can restore an old choice
-    state.graph = clone(EXAMPLES[i].graph);
-    $("note").textContent = EXAMPLES[i].note;
+  function start(graph, note, example) {
+    state.example = example;
+    state.graph = clone(graph);
+    $("note").textContent = note;
+    [...$("examples").children].forEach((x, i) => x.setAttribute("aria-pressed", String(i === example)));
     renderAll();
   }
+  const load = (i) => start(EXAMPLES[i].graph, EXAMPLES[i].note, i);
 
-  $("example").append(...EXAMPLES.map((e, i) => el("option", { value: i }, e.name)));
-  $("example").addEventListener("change", (e) => load(Number(e.target.value)));
-  $("reset").addEventListener("click", () => load(state.example));
+  let drawn = 0;
+  $("examples").append(...EXAMPLES.map((e, i) => el("button", { type: "button", onclick: () => load(i) }, e.name)));
+  $("reset").addEventListener("click", () => (state.example < 0 ? start(state.made, $("note").textContent, -1) : load(state.example)));
+  $("random").addEventListener("click", () => {
+    state.made = window.Models.randomGraph(Math.random);
+    start(state.made, "A made-up ledger. Press the button again for another.", -1);
+  });
+  $("motion").append(window.Flow.pauseButton());
+  window.addEventListener("resize", () => {
+    if ($("scroller").clientWidth === drawn) return;
+    drawn = $("scroller").clientWidth;
+    renderResults();
+  });
   for (const input of document.querySelectorAll("input[name=rule], input[name=fee]")) {
     input.checked = input.value === state[input.name === "rule" ? "rule" : "feeRule"];
     input.addEventListener("change", () => {
@@ -359,4 +327,5 @@
   $("add-tx").addEventListener("click", change(addTx));
   $("add-block").addEventListener("click", change(() => state.graph.steps.push(block(nextId("K"), 6.25))));
   load(0);
+  drawn = $("scroller").clientWidth;
 })();
