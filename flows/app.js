@@ -149,19 +149,24 @@
       n.refs.forEach((ref, k) => {
         const parcel = result.outputs.get(ref), y = n.y + HEAD + ROW * k;
         const label = (n.refs[0] === n.id ? "" : ref + ": ") + amount(parcel.value) + (result.live.has(ref) ? "  unspent" : "");
-        g.append(el("text", { class: "label", x: n.x + 8, y: y + 11 }, label));
+        const show = () => { $("detail").textContent = ref + " (" + amount(parcel.value) + "): " + composition(parcel); };
+        const row = el("g", { style: "cursor:pointer", tabindex: 0, role: "button", "aria-label": "where " + ref + " came from", onclick: show,
+          onkeydown: (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); show(); } } },
+          el("rect", { x: n.x + 2, y, width: W - 4, height: ROW - 2, fill: "transparent" }),
+          el("text", { class: "label", x: n.x + 8, y: y + 11 }, label));
+        g.append(row);
         const full = Math.max(8, ((W - 16) * parcel.value) / biggest);
         let x = n.x + 8;
         for (const run of parcel.runs) {
           const w = (full * run.v) / parcel.value;
-          g.append(el("rect", { x, y: y + 16, width: w, height: 10, fill: colourOf(run.src, result) }, el("title", {}, run.src + " " + amount(run.v))));
-          if (flagged.has(run.src)) g.append(el("rect", { class: "mark", x, y: y + 27, width: w, height: 3 }));
+          row.append(el("rect", { x, y: y + 16, width: w, height: 10, fill: colourOf(run.src, result) }, el("title", {}, run.src + " " + amount(run.v))));
+          if (flagged.has(run.src)) row.append(el("rect", { class: "mark", x, y: y + 27, width: w, height: 3 }));
           x += w;
         }
       });
       svg.append(g);
     }
-    $("drawing").replaceChildren(svg);
+    $("drawing").replaceChildren(svg, el("p", { id: "detail", "aria-live": "polite" }, "Tap or click an output to see where it came from."));
 
     const keys = state.rule === "poison"
       ? [["tainted", "tainted"], ["clean", "clean"]]
