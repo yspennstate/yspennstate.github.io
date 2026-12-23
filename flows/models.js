@@ -110,6 +110,19 @@
     return { nodes, links };
   }
 
+  // The same drawing after only k of the steps: a stream is "off" if it does not exist yet, "waiting" if it
+  // exists and a later step will spend it, "now" if step k has just spent it, and "on" otherwise.
+  function reveal(graph, model, k) {
+    const done = new Set(graph.coins.map((c) => c.id).concat(graph.steps.slice(0, k).map((s) => s.id)));
+    const now = k > 0 && graph.steps[k - 1] ? graph.steps[k - 1].id : null;
+    const ends = new Set(model.nodes.filter((n) => n.end).map((n) => n.id));
+    const reached = new Set(model.links.filter((l) => done.has(l.from)).map((l) => l.to));
+    return {
+      link: (l) => (!done.has(l.from) ? "off" : !done.has(l.to) && !ends.has(l.to) ? "waiting" : l.to === now ? "now" : "on"),
+      node: (n) => (n.id === now ? "now" : (n.end ? reached.has(n.id) : done.has(n.id)) ? "on" : "off"),
+    };
+  }
+
   // A small random ledger for the playground. rand() returns a number in [0, 1). Amounts are quarters of a bitcoin.
   function randomGraph(rand) {
     const pick = (n) => Math.floor(rand() * n);
@@ -153,7 +166,7 @@
     return { coins, steps };
   }
 
-  const api = { SAT, heightColour, chainRuns, periodFlow, ledgerFlow, randomGraph };
+  const api = { SAT, heightColour, chainRuns, periodFlow, ledgerFlow, reveal, randomGraph };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.Models = api;
 })(this);

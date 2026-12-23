@@ -46,7 +46,7 @@
     },
   ];
 
-  const state = { rule: "fifo", feeRule: "stop", example: 0, graph: null, made: null };
+  const state = { rule: "fifo", feeRule: "stop", example: 0, graph: null, made: null, upto: null };
   const $ = (id) => document.getElementById(id);
   const clone = (x) => JSON.parse(JSON.stringify(x));
   // satoshis to a BTC string, by integer arithmetic so no satoshi is lost in printing
@@ -64,14 +64,14 @@
   const colourOf = (src, result) =>
     src === "tainted" ? "#ff6b4a" : src === "clean" ? "#8b96ad" : COLOURS[result.sources.findIndex((s) => s.id === src) % COLOURS.length];
 
-  function composition(parcel) {
+  function composition(parcel, rule = state.rule) {
     const by = new Map();
     for (const r of parcel.runs) by.set(r.src, (by.get(r.src) || 0) + r.v);
     if (by.has("tainted") && by.has("clean")) return "tainted " + amount(by.get("tainted")) + ", clean " + amount(by.get("clean"));
     if (by.has("tainted")) return "all of it tainted";
     if (by.has("clean")) return "all of it clean";
     // runs are listed in order for FIFO and LIFO, since that order matters later
-    if (state.rule === "prorata") return [...by].map(([s, v]) => s + " " + amount(v)).join(", ");
+    if (rule === "prorata") return [...by].map(([s, v]) => s + " " + amount(v)).join(", ");
     const joined = [];
     for (const r of parcel.runs) {
       const last = joined[joined.length - 1];
@@ -83,10 +83,10 @@
 
   // ---------- drawing ----------
 
-  let view = null;
+  let views = [];                             // the big drawing and the four small ones
 
-  function draw(result) {
-    if (view) view.destroy();
+  // Draws one rule's result into box, which sits in a scrolling frame.
+  function diagram(box, result, rule, small) {
     const flagged = new Set(result.sources.filter((s) => s.flagged).map((s) => s.id).concat("tainted"));
     const paint = (run) => ({ color: colourOf(run.src, result), flag: flagged.has(run.src) });
     const model = window.Models.ledgerFlow(state.graph, result, paint, amount);
@@ -95,26 +95,51 @@
     const describe = (ref) => {
       const parcel = parcels.get(ref) || result.outputs.get(ref);
       const name = ref.endsWith(" fee") ? "fee of " + ref.slice(0, -4) : ref;
-      return name + " (" + amount(parcel.value) + " BTC): " + composition(parcel);
+      return name + " (" + amount(parcel.value) + " BTC): " + composition(parcel, rule);
     };
     for (const l of model.links) {
       l.name = "where " + (l.ref.endsWith(" fee") ? "the fee of " + l.ref.slice(0, -4) : l.ref) + " came from";
       l.text = describe(l.ref);
-      l.label = l.to.startsWith("end:") || l.from === l.ref ? "" : l.ref.endsWith(" fee") ? "fee " + amount(l.value) : l.ref + ": " + amount(l.value);
+      l.label = small || l.to.startsWith("end:") || l.from === l.ref ? "" : l.ref.endsWith(" fee") ? "fee " + amount(l.value) : l.ref + ": " + amount(l.value);
     }
 
+    box.replaceChildren();
+    box.style.width = "";
+    if (!model.nodes.length) return { model, width: 0, room: 0, view: null };
     const perColumn = [];
     for (const n of model.nodes) perColumn[n.col] = (perColumn[n.col] || 0) + 1;
     const columns = Math.max(2, perColumn.length);
-    const room = $("scroller").clientWidth;
-    const width = Math.max(room, columns * 80, 240);
-    const height = Math.max(280, 52 * Math.max(1, ...perColumn.filter(Boolean)));
-    $("detail").textContent = "Tap or click a stream to see where its value came from." + (width > room ? " Swipe sideways for the rest of the diagram." : "");
-    view = model.nodes.length
-      ? window.Flow.sankey($("drawing"), model, { width, height, gap: 24, label: "Flow diagram of the transactions. The table below lists the unspent outputs.",
-          onLink: (l) => { $("detail").textContent = describe(l.ref); window.Flow.light($("drawing"), (d) => d.from === l.from && d.to === l.to); } })
-      : null;
-    if (!view) $("drawing").replaceChildren();
+    const most = Math.max(1, ...perColumn.filter(Boolean));
+    const room = box.parentNode.clientWidth;
+    const width = Math.max(room, columns * (small ? 46 : 80), 240);
+    const height = small ? Math.max(180, 34 * most) : Math.max(280, 52 * most);
+    const options = small
+      ? { width, height, gap: 18, dots: 110, name: (n) => n.id.replace(/^end:/, ""), label: "Flow diagram under " + RULE_NAMES[rule] }
+      : { width, height, gap: 24, label: "Flow diagram of the transactions. The table below lists the unspent outputs.",
+          onLink: (l) => { $("detail").textContent = describe(l.ref); window.Flow.light(box, (d) => d.from === l.from && d.to === l.to); } };
+    return { model, width, room, view: window.Flow.sankey(box, model, options) };
+  }
+
+  function draw(all) {
+    const result = all[state.rule];
+    for (const v of views) v.destroy();
+    const big = diagram($("drawing"), result, state.rule, false);
+    const { model, view } = big;
+    views = view ? [view] : [];
+    $("detail").textContent = "Tap or click a stream to see where its value came from." + (big.width > big.room ? " Swipe sideways for the rest of the diagram." : "");
+
+    for (const rule of RULES) {
+      const t = all[rule];
+      const small = diagram($("side-" + rule), t, rule, true);
+      if (small.view) views.push(small.view);
+      $("pick-" + rule).setAttribute("aria-pressed", String(rule === state.rule));
+      const held = [...t.live].map(([ref, p]) => [ref, flaggedValue(p, t)])
+        .concat([["fees waiting", t.pending.reduce((a, p) => a + flaggedValue(p, t), 0)]])
+        .filter(([, v]) => v > 0);
+      $("flagged-" + rule).textContent = held.length
+        ? "Flagged at the end: " + held.map(([ref, v]) => ref + " " + amount(v)).join(", ") + "."
+        : "Nothing is flagged at the end.";
+    }
 
     const coins = state.graph.coins.reduce((a, c) => a + (result.outputs.has(c.id) ? c.value : 0), 0);
     const mint = model.nodes.reduce((a, n) => a + (n.made || 0), 0) - coins;
@@ -168,6 +193,62 @@
     $("tablenote").replaceChildren(...lines.map((t) => el("p", {}, t)));
   }
 
+  // ---------- one step at a time ----------
+
+  let timer = 0, traced = null;
+
+  const stopPlaying = () => {
+    clearInterval(timer);
+    timer = 0;
+    $("play").textContent = "play step by step";
+  };
+
+  // k = how many steps are shown; null shows all of them
+  function goTo(k) {
+    state.upto = k === null ? null : Math.max(0, Math.min(state.graph.steps.length, k));
+    showStep();
+  }
+
+  function stepText(k) {
+    const steps = state.graph.steps, n = steps.length;
+    if (!n) return "There are no transactions yet.";
+    if (k === null) return n === 1 ? "The one step is shown." : "All " + n + " steps are shown.";
+    if (k === 0) return "Before the first step: only the starting coins.";
+    const step = steps[k - 1], rec = traced.steps[k - 1], head = "Step " + k + " of " + n + ": ";
+    if (rec.error) return head + step.id + " is left out, because " + rec.error + ".";
+    if (step.type === "block") return head + "block " + step.id + " adds " + amount(step.mint) + " new and collects " + amount(rec.fees) + " in fees.";
+    return head + step.id + " spends " + step.inputs.join(" and ") + " and makes " +
+      step.outputs.map((v, i) => step.id + "." + (i + 1) + " (" + amount(v) + ")").join(", ") + (rec.fee ? ", with a fee of " + amount(rec.fee) : "") + ".";
+  }
+
+  function showStep() {
+    const k = state.upto;
+    for (const v of views) v.show(k === null ? null : window.Models.reveal(state.graph, v.model, k));
+    for (const id of ["play", "back", "next", "all"]) $(id).disabled = !state.graph.steps.length;
+    $("stepline").textContent = stepText(k);
+  }
+
+  // does nothing while the page or the drawing cannot be seen
+  function tick() {
+    const onScreen = (id) => { const r = $(id).getBoundingClientRect(); return r.bottom > 0 && r.top < window.innerHeight; };
+    if (document.hidden || !(onScreen("scroller") || onScreen("side"))) return;
+    goTo(state.upto + 1);
+    if (state.upto === state.graph.steps.length) stopPlaying();
+  }
+
+  $("play").addEventListener("click", () => {
+    if (timer) return stopPlaying();
+    if (state.upto === null || state.upto >= state.graph.steps.length) goTo(0);
+    timer = setInterval(tick, 1700);
+    $("play").textContent = "stop";
+  });
+  $("back").addEventListener("click", () => { stopPlaying(); goTo((state.upto === null ? state.graph.steps.length : state.upto) - 1); });
+  $("next").addEventListener("click", () => { stopPlaying(); goTo(state.upto === null ? 0 : state.upto + 1); });
+  $("all").addEventListener("click", () => { stopPlaying(); goTo(null); });
+
+  // the transactions changed, so go back to showing all of them
+  const restart = () => { stopPlaying(); state.upto = null; };
+
   function renderResults() {
     const all = {};
     for (const r of RULES) all[r] = trace(state.graph, r, state.feeRule);
@@ -187,7 +268,9 @@
       else line.textContent = "In " + amount(rec.inValue) + ", out " + amount(rec.inValue - rec.fee) + ", fee " + amount(rec.fee) + ".";
     });
     $("warning").textContent = left.length ? "Not drawn, see the editor below: " + left.join(", ") + "." : "";
-    draw(result);
+    traced = result;
+    draw(all);
+    showStep();
     tables(all);
   }
 
@@ -209,6 +292,7 @@
   const change = (fn) => () => {
     const label = document.activeElement && document.activeElement.getAttribute("aria-label");
     fn();
+    restart();
     renderAll();
     if (label) {
       const again = document.querySelector('[aria-label="' + label + '"]');
@@ -224,6 +308,7 @@
       oninput: (e) => {
         const v = parse(e.target.value);
         set(v === null ? NaN : v);
+        restart();
         renderResults();
       },
     });
@@ -297,6 +382,7 @@
   function start(graph, note, example) {
     state.example = example;
     state.graph = clone(graph);
+    restart();
     $("note").textContent = note;
     [...$("examples").children].forEach((x, i) => x.setAttribute("aria-pressed", String(i === example)));
     renderAll();
@@ -311,6 +397,15 @@
     start(state.made, "A made-up ledger. Press the button again for another.", -1);
   });
   $("motion").append(window.Flow.pauseButton());
+  const pickRule = (rule) => {
+    state.rule = rule;
+    for (const input of document.querySelectorAll("input[name=rule]")) input.checked = input.value === rule;
+    renderResults();
+  };
+  $("side").append(...RULES.map((rule) => el("div", { class: "panel" },
+    el("button", { type: "button", id: "pick-" + rule, onclick: () => pickRule(rule) }, RULE_NAMES[rule]),
+    el("div", { class: "scroll" }, el("div", { id: "side-" + rule })),
+    el("p", { id: "flagged-" + rule }))));
   window.addEventListener("resize", () => {
     if ($("scroller").clientWidth === drawn) return;
     drawn = $("scroller").clientWidth;

@@ -72,6 +72,14 @@ button[aria-pressed="true"] { border-color: var(--accent); background: #12314a; 
 .flow-wrap .bar.end { fill: var(--warm); }
 .flow-wrap g[tabindex] { cursor: pointer; outline: none; }
 .flow-wrap g[tabindex]:focus-visible .bar { stroke: var(--warm); stroke-width: 3; }
+.flow-wrap .link, .flow-wrap g[data-node] { transition: opacity .4s, visibility .4s; }
+.flow-wrap .off { opacity: 0; visibility: hidden; }
+.flow-wrap .waiting .stream { fill-opacity: .2; }
+.flow-wrap .now .stream { fill-opacity: .82; }
+.flow-wrap g.now .bar { stroke: var(--warm); stroke-width: 3; }
+.quad { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(26rem, 100%), 1fr)); gap: .8rem; }
+.quad .panel { margin: 0; min-width: 0; }
+.quad p { margin: .3rem 0 0; font-size: .9rem; }
 .readout { min-height: 3.1em; margin: .4rem 0 0; font-size: .95rem; }
 @media (min-width: 40rem) { .readout { min-height: 1.6em; } }
 
@@ -124,6 +132,6 @@ fieldset button { margin-right: .4rem; }
   #nav a.home { margin-left: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .card { transition: none; }
+  .card, .flow-wrap .link, .flow-wrap g[data-node] { transition: none; }
   .card:hover { transform: none; }
 }

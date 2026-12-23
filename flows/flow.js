@@ -142,6 +142,7 @@
       g.clearRect(0, 0, width, height);
       g.globalCompositeOperation = "lighter";
       for (const d of dots) {
+        if (d.off) continue;
         const t = (d.phase + time * 0.14) % 1;
         const [x, y] = d.at(t);
         g.globalAlpha = Math.min(1, 6 * t, 6 * (1 - t));
@@ -172,6 +173,8 @@
     watchers.add(update);
     update();
     return {
+      // after dots are switched on or off while the picture is not moving
+      redraw() { if (!(reduced && reduced.matches)) paint(); },
       destroy() {
         watchers.delete(update);
         observer.disconnect();
@@ -184,12 +187,15 @@
   // spreads dots evenly without a random generator
   const spread = (i, step) => (0.5 + i * step) % 1;
 
-  // Draws the model into box. o: the layout options, plus label (for screen readers),
-  // onLink(link) and onNode(node) when a stream or a node is picked.
+  // Draws the model into box. o: the layout options, plus label (for screen readers), name(node) for
+  // other node labels, onLink(link) and onNode(node) when a stream or a node is picked.
+  // show(part) on the result hides or marks parts of the drawing: part.link(l) is "on", "now", "waiting"
+  // or "off", part.node(n) is "on", "now" or "off". show(null) brings everything back.
   function sankey(box, model, o) {
     const lay = layout(model, o);
     const svg = el("svg", { width: lay.width, height: lay.height, viewBox: "0 0 " + lay.width + " " + lay.height, role: "group", "aria-label": o.label });
     const press = (f) => ({ tabindex: 0, role: "button", onclick: f, onkeydown: (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); f(); } } });
+    const streams = [], bars = [];
     for (const l of lay.links) {
       const pick = o.onLink ? press(() => o.onLink(l)) : {};
       const g = el("g", Object.assign({ class: "link", "data-from": l.from, "data-to": l.to, "data-value": l.value, "aria-label": l.name }, pick),
@@ -203,14 +209,17 @@
       }
       if (l.label && l.w >= 11) g.append(el("text", { class: "halo sub", x: l.x0 + 5, y: l.y0 + l.w / 2 + 4 }, l.label));
       svg.append(g);
+      streams.push(g);
     }
     for (const n of lay.nodes) {
       const first = n.col === 0;
       const tx = first ? n.x : n.last ? n.x + n.w : n.x + n.w / 2;
       const attrs = o.onNode ? Object.assign({ "aria-label": n.label }, press(() => o.onNode(n))) : {};
-      svg.append(el("g", Object.assign({ "data-node": n.id }, attrs),
+      const g = el("g", Object.assign({ "data-node": n.id }, attrs),
         el("rect", { class: n.end ? "bar end" : "bar", x: n.x, y: n.y, width: n.w, height: Math.max(1, n.h), rx: 2 }),
-        el("text", { class: "halo", x: tx, y: n.y - 5, "text-anchor": first ? "start" : n.last ? "end" : "middle" }, n.label)));
+        el("text", { class: "halo", x: tx, y: n.y - 5, "text-anchor": first ? "start" : n.last ? "end" : "middle" }, o.name ? o.name(n) : n.label));
+      svg.append(g);
+      bars.push(g);
     }
 
     const { per, counts } = dotCounts(lay.links.map((l) => l.value), o.dots || 420);
@@ -224,7 +233,7 @@
         while (k < l.parts.length - 1 && want >= l.parts[k].v) want -= l.parts[k++].v;
         const p = l.parts[k];
         const d = p.from + (p.to - p.from) * spread(serial, 0.7548776662);
-        dots.push({ color: p.color, phase: spread(serial, 0.5698402909), at: (t) => point(l, t, d) });
+        dots.push({ link: i, color: p.color, phase: spread(serial, 0.5698402909), at: (t) => point(l, t, d) });
       }
     });
 
@@ -234,7 +243,18 @@
     box.style.width = lay.width + "px";
     box.replaceChildren(svg, canvas);
     const motion = animate(canvas, lay.width, lay.height, dots);
-    return { layout: lay, svg, perDot: per, destroy: motion.destroy };
+    const show = (part) => {
+      const state = lay.links.map((l) => (part ? part.link(l) : "on"));
+      streams.forEach((g, i) => { for (const c of ["off", "waiting", "now"]) g.classList.toggle(c, state[i] === c); });
+      bars.forEach((g, i) => {
+        const at = part ? part.node(lay.nodes[i]) : "on";
+        for (const c of ["off", "now"]) g.classList.toggle(c, at === c);
+      });
+      // value that is still waiting to be spent does not move
+      for (const d of dots) d.off = state[d.link] === "off" || state[d.link] === "waiting";
+      motion.redraw();
+    };
+    return { layout: lay, svg, model, perDot: per, show, destroy: motion.destroy };
   }
 
   // light the links that pass the test and fade the rest; null restores all

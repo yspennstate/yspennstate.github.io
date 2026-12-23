@@ -126,6 +126,22 @@ for (let i = 0; i < 200; i++) {
   }
 }
 
+// stepping through the drawing: after k steps, what waits or sits at the end is exactly what exists
+for (let i = 0; i < 300; i++) {
+  const graph = Models.randomGraph(rand);
+  const result = trace(graph, RULES[i % 4], FEE_RULES[i % 2]);
+  const model = Models.ledgerFlow(graph, result, paint, String);
+  const ends = new Set(model.nodes.filter((n) => n.end).map((n) => n.id));
+  for (let k = 0; k <= graph.steps.length; k++) {
+    const part = Models.reveal(graph, model, k);
+    const there = model.links.filter((l) => part.link(l) === "waiting" || (part.link(l) !== "off" && ends.has(l.to)));
+    const made = sum(graph.coins.map((c) => c.value)) + sum(graph.steps.slice(0, k).map((s) => s.mint || 0));
+    assert.strictEqual(sum(there.map((l) => l.value)), made, "after step " + k);
+  }
+  const all = Models.reveal(graph, model, graph.steps.length);
+  assert(model.links.every((l) => ["on", "now"].includes(all.link(l))) && model.nodes.every((n) => all.node(n) !== "off"));
+}
+
 // every parcel's sources add to its amount and every source keeps its amount, to the satoshi, fees included
 {
   const parcelOk = (p, where) => {

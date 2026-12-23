@@ -52,10 +52,21 @@
   <p id="legend"></p>
   <p id="warning" class="bad" role="status"></p>
   <div class="panel">
+    <div class="row" role="group" aria-label="Step through the transactions" id="stepper">
+      <button type="button" id="play">play step by step</button>
+      <button type="button" id="back">back</button>
+      <button type="button" id="next">next</button>
+      <button type="button" id="all">show all</button>
+    </div>
+    <p class="readout" id="stepline" aria-live="polite"></p>
     <div class="scroll" id="scroller"><div id="drawing"></div></div>
     <p class="readout" id="detail" aria-live="polite"></p>
     <div class="row" id="motion"></div>
   </div>
+  <h3>The four rules side by side</h3>
+  <p class="hint">The same transactions under each rule. The step buttons move all of them together. Pick a rule's name
+  to look at it closely above. Poison keeps no sources, so it has only two colours: red for tainted, grey for clean.</p>
+  <div id="side" class="quad"></div>
   <p id="balance" class="hint"></p>
   <div id="table" class="scroll"></div>
   <div id="tablenote"></div>
