@@ -28,14 +28,63 @@
 <p class="meta">Archive record · 2026</p>
 <h1>Growth and fluctuations of directed passage in dyadic fractal percolation</h1><p class="authors">Yitzchak Shmalo</p>
 </div>
-
+<section class="finding" aria-labelledby="key-result">
+    <div class="finding-copy">
+      <p class="finding-kicker">Main result<span aria-hidden="true"></span>Theorem 1.1</p>
+      <h2 id="key-result">In dyadic fractal percolation with 2^-d &lt; p &lt; 1 the largest number of retained sites on a directed path grows like 2^(γn), with 0 &lt; γ &lt; 1, on the event that the set survives.</h2>
+      <p class="in-words">The fluctuations of this maximum stay of the order of its mean at every level.</p>
+    </div>
+    <aside class="finding-side" aria-label="Explore this result">
+      <a href="/math-brain/read/#paper/z25157917?page=1"><b>Read the original</b><span>Interactive PDF · p. 1</span></a>
+      <a href="/math-brain/#paper/z25157917?step=1"><b>Follow the argument</b><span>5 steps with source links</span></a>
+      <a href="/math-brain/#paper/z25157917?lab=1"><b>Try the example</b><span>Change the inputs</span></a>
+      <a href="/math-brain/walks/dyadic-passage/"><b>Detailed guide</b><span>Figures and explanations</span></a>
+    </aside>
+    <div class="finding-formal">
+      <h3>Theorem 1.1 · Growth and continuity</h3>
+      <p class="result-text"><strong>For 2^(-d) &lt; p &lt; 1 there is γ in (0,1), with γ ≤ d + log2 p, such that log2 L_n / n tends to γ almost surely when the set survives. The same holds for the mean of L_n.</strong></p><p>It covers orthant paths and space-time paths. The exponent is Lipschitz in log2 p.</p>
+      <div class="formal-links"><a href="https://zenodo.org/records/25157917/files/growth-and-fluctuations-of-directed-passage-in-dyadic-fractal-percolation.pdf#page=1">Check the PDF · p. 1 ↗</a>
+        <a href="/math-brain/#paper/z25157917?pane=study&amp;result=1">Compare with the paper</a></div>
+    </div>
+  </section>
 <div class="entry-tools">
 <div class="chips"><a href="/math-brain/#topic/Percolation" class="chip">Percolation</a></div>
-<div class="actions"><a href="/math-brain/#paper/z25157917" class="button">Paper overview</a><a href="https://zenodo.org/records/25157917/files/growth-and-fluctuations-of-directed-passage-in-dyadic-fractal-percolation.pdf" class="button">Read PDF</a><a href="/math-brain/read/#paper/z25157917" class="button primary">Read interactively</a></div>
+<div class="actions"><a href="/math-brain/#paper/z25157917" class="button">Interactive proof guide</a><a href="https://zenodo.org/records/25157917/files/growth-and-fluctuations-of-directed-passage-in-dyadic-fractal-percolation.pdf" class="button">Read PDF</a><a href="/math-brain/read/#paper/z25157917" class="button primary">Read interactively</a><a href="/math-brain/results/#find?paper=z25157917" class="button">Results and proof steps</a></div>
 </div>
 
 <section class="shelf-section shelf-overview"><h2>Author abstract</h2><p class="paper-overview" dir="auto">Consider dyadic fractal percolation in a fixed dimension d &gt;= 2 with retention probability p. For 2^(-d) &lt; p &lt; 1 we prove that the maximum number L_n of retained sites on a directed path at level n is 2^(gamma n + o(n)) almost surely on survival, with a deterministic exponent 0 &lt; gamma &lt; 1, for coordinatewise increasing paths and for nearest-neighbour space-time paths with free spatial endpoints. The exponent is Lipschitz in log_2 p, and conditional on survival the fluctuations of log L_n are of order one. In dimension two the mean is comparable to 2^(gamma n), and gamma is the maximal Hausdorff dimension of the intersection of the limit set with a directed curve. We also obtain the exponential rate of lower deviations and the double-exponential rate of upper deviations.</p><p class="abstract-credit"><span>Abstract by Yitzchak Shmalo</span> · <a href="https://zenodo.org/records/25157917">Zenodo 25157917</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · DataCite metadata. </p></section>
-
+<section class="shelf-section paper-guide">
+<h2>How many retained sites can a directed path collect in dyadic fractal percolation at level n?</h2>
+<p>Find one finite depth at which the number of ordered blocks has mean above one, then repeat it through the levels below.</p>
+<p><a href="/math-brain/walks/dyadic-passage/">Sample a random fractal, trace its best directed path and watch the score grow level by level</a></p>
+<ol><li id="step-1"><h3>Round to closed cubes</h3>
+<p>The maximum over lattice sites agrees, within a constant depending only on the dimension, with a maximum over closed cubes.</p>
+<div class="actions"><a href="https://zenodo.org/records/25157917/files/growth-and-fluctuations-of-directed-passage-in-dyadic-fractal-percolation.pdf#page=3">Lemma 2.1 · PDF p. 3</a> <a href="/math-brain/#paper/z25157917?step=1">Interactive step 1</a>
+</div>
+</li>
+<li id="step-2"><h3>Join paths across scales</h3>
+<p>Paths inside ordered coarse cubes can be concatenated, which compares the mean at depth m+n with the means at depths m and n from both sides.</p>
+<div class="actions"><a href="https://zenodo.org/records/25157917/files/growth-and-fluctuations-of-directed-passage-in-dyadic-fractal-percolation.pdf#page=3">Lemma 2.2 · PDF p. 3</a> <a href="/math-brain/#paper/z25157917?step=2">Interactive step 2</a>
+</div>
+</li>
+<li id="step-3"><h3>Find a profitable block</h3>
+<p>When 2^d p exceeds one, some fixed depth has on average more than one ordered cube that a path can visit in sequence.</p>
+<div class="actions"><a href="https://zenodo.org/records/25157917/files/growth-and-fluctuations-of-directed-passage-in-dyadic-fractal-percolation.pdf#page=4">Lemma 2.3 · PDF p. 4</a> <a href="/math-brain/#paper/z25157917?step=3">Interactive step 3</a>
+</div>
+</li>
+<li id="step-4"><h3>Control the moments</h3>
+<p>The normalised maximum has a uniform exponential moment, which gives the exponent as a limit and as an infimum over finite depths.</p>
+<div class="actions"><a href="https://zenodo.org/records/25157917/files/growth-and-fluctuations-of-directed-passage-in-dyadic-fractal-percolation.pdf#page=6">Proposition 3.4 · PDF p. 6</a> <a href="/math-brain/#paper/z25157917?step=4">Interactive step 4</a>
+</div>
+</li>
+<li id="step-5"><h3>Save a power</h3>
+<p>Holes near chords give a fixed geometric saving, so the exponent is strictly below one.</p>
+<div class="actions"><a href="https://zenodo.org/records/25157917/files/growth-and-fluctuations-of-directed-passage-in-dyadic-fractal-percolation.pdf#page=7">Section 4 · PDF p. 7</a> <a href="/math-brain/#paper/z25157917?step=5">Interactive step 5</a>
+</div>
+</li></ol>
+<h3><a href="https://zenodo.org/records/25157917/files/growth-and-fluctuations-of-directed-passage-in-dyadic-fractal-percolation.pdf#page=1">Theorem 1.1 · Growth and continuity</a></h3><p><strong>For 2^(-d) &lt; p &lt; 1 there is γ in (0,1), with γ ≤ d + log2 p, such that log2 L_n / n tends to γ almost surely when the set survives. The same holds for the mean of L_n.</strong></p><p>It covers orthant paths and space-time paths. The exponent is Lipschitz in log2 p.</p>
+<p class="scope">No closed formula for the exponent is given, and the order 2^(γn) without subexponential factors is proved only in the plane.</p>
+</section>
 <section class="shelf-section editions">
 <h2>Sources and versions</h2>
 

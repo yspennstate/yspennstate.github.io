@@ -639,6 +639,21 @@ export const guides={
     limit:'One substitution is treated. The 29 states come from a computation and are not interpreted, and the two-word rewriting of the letter 1 is left open.',
     next:['z25164659','Look at the measure that lives on the same fractal.']
   },
+  'z25157917':{
+    rank:92.2,record:25157917,walk:'walks/dyadic-passage/',walkLabel:'Sample a random fractal, trace its best directed path and watch the score grow level by level',lab:'passage',title:'The richest path through a random fractal',kind:'Fractal percolation',
+    question:'How many retained sites can a directed path collect in dyadic fractal percolation at level n?',
+    insight:'Find one finite depth at which the number of ordered blocks has mean above one, then repeat it through the levels below.',
+    steps:[
+      ['Round to closed cubes','The maximum over lattice sites agrees, within a constant depending only on the dimension, with a maximum over closed cubes.',3,'Lemma 2.1'],
+      ['Join paths across scales','Paths inside ordered coarse cubes can be concatenated, which compares the mean at depth m+n with the means at depths m and n from both sides.',3,'Lemma 2.2'],
+      ['Find a profitable block','When 2^d p exceeds one, some fixed depth has on average more than one ordered cube that a path can visit in sequence.',4,'Lemma 2.3'],
+      ['Control the moments','The normalised maximum has a uniform exponential moment, which gives the exponent as a limit and as an infimum over finite depths.',6,'Proposition 3.4'],
+      ['Save a power','Holes near chords give a fixed geometric saving, so the exponent is strictly below one.',7,'Section 4']
+    ],
+    theorem:['Theorem 1.1 · Growth and continuity','For 2^(-d) < p < 1 there is γ in (0,1), with γ ≤ d + log2 p, such that log2 L_n / n tends to γ almost surely when the set survives. The same holds for the mean of L_n.','It covers orthant paths and space-time paths. The exponent is Lipschitz in log2 p.',1],
+    limit:'No closed formula for the exponent is given, and the order 2^(γn) without subexponential factors is proved only in the plane.',
+    next:['z25164881','Read the planar power saving that the fourth section extends.']
+  },
   'z25488296':{
     rank:92,record:25488296,walk:'walks/last-vertex/',walkLabel:'Work a small case and step through the five moves of the walk',lab:'lastvertex',title:'Where does a random walk finish?',kind:'Random walks',
     question:'On a large symmetric graph, is the last vertex visited close to a uniformly random one?',

@@ -615,7 +615,25 @@ function rauzyLab({k,seed},thumb=false){
   return [svg(art,label,h),letters.toLocaleString('en')+' letters, seed '+seed,
     'One word, with each 2 rewritten as 13 or 31 by a seeded coin. A point is the projected letter counts of a prefix, coloured by the letter that follows.'];
 }
+function passageLab({q,seed},thumb=false){
+  const n=thumb?5:6,N=1<<n,p=q/100;
+  let state=seed>>>0;
+  const rand=()=>{state=(state+0x6D2B79F5)>>>0;let t=Math.imul(state^(state>>>15),state|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296;};
+  let board=[1];
+  for(let k=1;k<=n;k++){const M=1<<k,next=[];for(let i=0;i<M;i++)for(let j=0;j<M;j++){const u=rand();next.push(board[(i>>1)*(M>>1)+(j>>1)]&&u<p?1:0);}board=next;}
+  const best=[];
+  for(let i=0;i<N;i++)for(let j=0;j<N;j++){const k=i*N+j;best[k]=board[k]+Math.max(i?best[k-N]:0,j?best[k-1]:0);}
+  const L=best[N*N-1],c=thumb?5:3.4,x0=thumb?120:91,y0=thumb?11:6,h=thumb?182:230;
+  let art='<rect x="'+x0+'" y="'+y0+'" width="'+round(N*c,1)+'" height="'+round(N*c,1)+'" fill="#f3f1ea"/>';
+  const cell=(i,j,w,colour)=>'<rect x="'+round(x0+j*c,2)+'" y="'+round(y0+(N-1-i)*c,2)+'" width="'+round(w*c+0.3,2)+'" height="'+round(c+0.3,2)+'" fill="'+colour+'"/>';
+  for(let i=0;i<N;i++)for(let j=0;j<N;j++)if(board[i*N+j]){let e=j;while(e+1<N&&board[i*N+e+1])e++;art+=cell(i,j,e-j+1,'#1f6f63');j=e;}
+  if(L>0){let i=N-1,j=N-1;for(;;){art+=cell(i,j,1,board[i*N+j]?'#e8641e':'#f4c6a5');if(!i&&!j)break;if(!i)j--;else if(!j)i--;else if(best[(i-1)*N+j]>=best[i*N+j-1])i--;else j--;}}
+  const label='A percolation sample and a directed path with the most retained sites.';
+  return [svg(art,label,h),'L = '+L+' at level '+n+', seed '+seed,
+    'Each square is kept with probability '+p.toFixed(2)+' at every one of '+n+' levels. The orange path goes up or right and meets the most retained sites.'];
+}
 export function figure(k){
+  if(k==='passage')return passageLab({q:75,seed:1},true)[0];
   if(k==='rauzy')return rauzyLab({k:14,seed:1},true)[0];
   if(k==='sandpile')return sandpileLab({c:8},true)[0];
   if(k==='colours')return colourCount({d:7},true)[0];
@@ -641,6 +659,7 @@ export function figure(k){
   return blocks(96,72,25,true);
 }
 const models={
+  passage:{title:'Best directed path in a random fractal',controls:[['q','Retention, in percent',40,100,5,75],['seed','Seed of the sample',1,12,1,1]],paint:passageLab},
   rauzy:{title:'Points of a random Rauzy fractal',controls:[['k','Letters, in hundreds',2,60,2,30],['seed','Seed of the coin',1,12,1,1]],paint:rauzyLab},
   sandpile:{title:'Insert a cross into the identity',controls:[['c','Half side c',1,10,1,5]],paint:sandpileLab},
   lastvertex:{title:'Step through the walk',controls:[['s','Stage',1,5,1,1]],paint:fiveStages},
@@ -690,6 +709,7 @@ const models={
   }}
 };
 const sampleSets={
+  passage:[['Sparse',[55,1]],['Dense',[90,1]],['Another sample',[75,2]]],
   rauzy:[['Short word',[6,1]],['Longer word',[60,1]],['Another toss',[60,2]]],
   sandpile:[['Smallest',[1]],['Sides 8 and 9',[4]],['Sides 18 and 19',[9]]],
   lastvertex:[['First sweep',[1]],['Cross the arc',[3]],['Cover the arc',[5]]],

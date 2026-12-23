@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>The longest directed path through a random fractal · Dyadic fractal percolation</title>
+<meta name="description" content="Simulate dyadic fractal percolation in the browser, trace the directed path that meets the most retained sites, and compare finite sizes with the theorem that the count grows like a power 2 to the γn with γ below one.">
+<link rel="canonical" href="https://yspennstate.github.io/math-brain/walks/dyadic-passage/">
+<link rel="icon" href="../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="walk.css">
+<script defer src="walk.js"></script>
+</head>
+<body>
+<header><div><a class="mark" href="../../#paper/z25157917"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="#006e61"><rect x="2" y="19" width="11" height="11"/><rect x="19" y="19" width="5" height="5"/><rect x="25" y="25" width="5" height="5"/><rect x="19" y="3" width="11" height="11"/><rect x="3" y="3" width="5" height="5"/></g><path d="M4 28L11 20H22V11L29 4" fill="none" stroke="#99421e" stroke-width="3"/></svg>Math Brain · Percolation</a><a href="https://doi.org/10.5281/zenodo.25157917">Read the paper</a></div></header>
+<main>
+<div class="intro">
+<p class="tag">A guide to a theorem</p>
+<h1>The richest path through a random fractal.</h1>
+<p class="lead">Cut a square into four, keep each quarter with probability <i>p</i>, and repeat inside every square you kept, <i>n</i> times. Now walk across the board taking only forward steps and collect one point for every kept site you pass. For 1/4 < <i>p</i> < 1 the paper shows that, whenever the fractal survives, the best score grows like 2<sup><i>γn</i></sup> for a number <i>γ</i> strictly below 1, while a path across the board visits of order 2<sup><i>n</i></sup> sites.</p>
+<p class="credit">The result is in Yitzchak Shmalo, <a href="#sources"><i>Growth and fluctuations of directed passage in dyadic fractal percolation</i></a>.</p>
+</div>
+<nav aria-label="Three parts">
+<a href="#sample"><svg viewBox="0 0 58 48" aria-hidden="true"><g fill="#006e61"><rect x="13" y="26" width="15" height="15"/><rect x="31" y="8" width="15" height="15"/><rect x="31" y="34" width="7" height="7"/></g><path d="M14 42L27 27H38V8" fill="none" stroke="#99421e" stroke-width="3"/></svg><span><b>1 · One sample</b><small>And its best path.</small></span></a>
+<a href="#growth-part"><svg viewBox="0 0 58 48" aria-hidden="true"><path d="M10 40L48 8M10 40L48 24M10 40H48M10 40V6" fill="none" stroke="#006e61" stroke-width="3"/></svg><span><b>2 · Growth</b><small>Level by level.</small></span></a>
+<a href="#spread-part"><svg viewBox="0 0 58 48" aria-hidden="true"><g fill="#99421e"><rect x="10" y="33" width="7" height="8"/><rect x="18" y="22" width="7" height="19"/><rect x="26" y="9" width="7" height="32"/><rect x="34" y="20" width="7" height="21"/><rect x="42" y="34" width="7" height="7"/></g></svg><span><b>3 · Spread</b><small>It does not shrink.</small></span></a>
+</nav>
+<noscript>The text and page links are available here. The pictures are computed by JavaScript.</noscript>
+
+<section id="sample" class="split"><div>
+<span class="num">01 / The model</span>
+<h2>Sample a fractal.</h2>
+<p>The board has <i>N</i> = 2<sup><i>n</i></sup> sites on a side. A site is retained when its square and all the larger squares containing it were kept, each with probability <i>p</i>, independently. The paper works in every dimension <i>d</i> ≥ 2; these pictures are in the plane, where the set survives with positive probability for <i>p</i> > 1/4.</p>
+<p>Two families of paths are allowed. In the <em>orthant</em> family a path goes up or right from the lower left corner to the upper right one. In the <em>space-time</em> family time goes up, the position moves one step left or right at each tick, and both ends are free. <i>L<sub>n</sub></i> is the largest number of retained sites on a path.</p>
+<div class="shelf"><button type="button" id="orthant" aria-pressed="true">Orthant paths</button><button type="button" id="spacetime" aria-pressed="false">Space-time paths</button></div>
+<div class="controls"><div class="flex"><label for="level">Level <i>n</i></label><output id="levelText" for="level"></output></div>
+<input id="level" type="range" min="3" max="9" step="1" value="8">
+<div class="flex"><label for="retain">Retention <i>p</i></label><output id="retainText" for="retain"></output></div>
+<input id="retain" type="range" min="0.3" max="1" step="0.01" value="0.75">
+<div class="shelf"><button type="button" id="again">New sample</button></div></div>
+<p class="credit">Seed <span id="seedText">1</span>. Moving <i>p</i> with the seed fixed only adds or removes squares. <a href="https://zenodo.org/records/25157917/files/growth-and-fluctuations-of-directed-passage-in-dyadic-fractal-percolation.pdf#page=1">The two path models · p. 1</a></p></div>
+<div class="interact"><h3>One sample and one best path</h3><figure><canvas id="board" width="512" height="512" role="img" aria-label="Retained sites of a percolation sample and a directed path with the most retained sites"></canvas>
+<figcaption>Simulated in your browser. Green: retained sites. Orange: a best directed path, pale where it crosses a removed site.</figcaption></figure>
+<p id="boardStatus" class="feedback" role="status"></p></div></section>
+
+<section id="growth-part">
+<span class="num">02 / The theorem</span>
+<h2>A power of the side, but not the whole side.</h2>
+<p class="lead">Theorem 1.1: for 2<sup>−<i>d</i></sup> < <i>p</i> < 1 there is a number <i>γ</i> with 0 < <i>γ</i> < 1 and <i>γ</i> ≤ <i>d</i> + log<sub>2</sub><i>p</i> such that, when the set survives, log<sub>2</sub><i>L<sub>n</sub></i> / <i>n</i> → <i>γ</i> almost surely.</p>
+<div class="interact wide"><h3>Mean score against level, <span id="familyName">orthant</span> paths</h3>
+<figure><canvas id="growth" width="680" height="440" role="img" aria-label="Base two logarithm of the mean score against the level for four retention probabilities"></canvas>
+<figcaption>Simulated in your browser: 80 independent samples to level 8 for each <i>p</i>, with a fixed seed; every level of a sample is scored.</figcaption></figure>
+<p id="growthStatus" class="feedback" role="status">Computing.</p>
+<div class="scroll"><table><caption>Sample means, with standard errors.</caption><thead><tr><th scope="col"></th><th scope="col"><i>p</i> = 0.5</th><th scope="col">0.6</th><th scope="col">0.75</th><th scope="col">0.9</th></tr></thead><tbody id="rows"></tbody></table></div></div>
+<div class="split below"><div>
+<h3>What a finite picture cannot show</h3>
+<p>At <i>p</i> = 0.9 the last ratio is close to 1, yet the theorem says <i>γ</i> < 1. Theorem 1.3 gives a saving of a power 2<sup>−<i>δn</i></sup> with some <i>δ</i> > 0, and boards of side 256 do not show it. The numbers in the table are finite-size values, not estimates of <i>γ</i> with error bars.</p></div>
+<div><h3>The exact order in the plane</h3>
+<p>For two-dimensional boards the paper removes the subexponential factors: the mean of <i>L<sub>n</sub></i> is between two constant multiples of 2<sup><i>γn</i></sup> (Theorem 7.1). The same <i>γ</i> is the largest Hausdorff dimension of the intersection of the limit set with a directed curve (Theorem 9.1).</p>
+<p class="credit"><a href="https://zenodo.org/records/25157917/files/growth-and-fluctuations-of-directed-passage-in-dyadic-fractal-percolation.pdf#page=12">Theorem 7.1 · p. 12</a>, <a href="https://zenodo.org/records/25157917/files/growth-and-fluctuations-of-directed-passage-in-dyadic-fractal-percolation.pdf#page=15">Theorem 9.1 · p. 15</a></p></div></div></section>
+
+<section id="spread-part" class="split"><div>
+<span class="num">03 / Fluctuations</span>
+<h2>The randomness stays.</h2>
+<p>Many maxima over random environments concentrate after scaling. This one does not: the first squares are decided by a few coins that affect everything below them. Theorem 1.2 says that, conditional on survival, the variance of <i>L<sub>n</sub></i> divided by its mean stays bounded above and bounded away from zero, and so does the variance of log <i>L<sub>n</sub></i>.</p>
+<div class="controls"><div class="flex"><label for="spreadRetain">Retention <i>p</i></label><output id="spreadText" for="spreadRetain"></output></div>
+<input id="spreadRetain" type="range" min="0.4" max="0.95" step="0.05" value="0.6"></div>
+<p class="credit"><a href="https://zenodo.org/records/25157917/files/growth-and-fluctuations-of-directed-passage-in-dyadic-fractal-percolation.pdf#page=2">Theorems 1.2 to 1.4 · p. 2</a></p></div>
+<div class="interact"><h3>Scores divided by their mean</h3><figure><canvas id="spread" width="640" height="400" role="img" aria-label="Histograms of the score divided by its mean at levels 5 and 8"></canvas>
+<figcaption>Simulated in your browser: 400 samples to level 8, fixed seed, samples that died out left out; the last bar collects all values from 1.95 on. Compare the two widths: the histogram does not collapse as the level grows.</figcaption></figure>
+<p id="spreadStatus" class="feedback" role="status"></p></div></section>
+
+<section id="sources"><span class="num">04 / Read the argument</span>
+<h2>What is proved, and what was known</h2>
+<p class="lead">The theorems hold in every dimension <i>d</i> ≥ 2 and for both path families, except the sharp order 2<sup><i>γn</i></sup> and the dimension formula, which are planar.</p>
+<dl>
+<div><dt>Problem</dt><dd>Ganguly, Ginsburg and Jing proved a planar bound of order 2<sup><i>n</i></sup> e<sup>−<i>cn</i>/log <i>n</i></sup> and predicted a growth exponent. Chayes studied directed curves in fractal percolation.</dd></div>
+<div><dt>Growth</dt><dd>The exponent exists, is below 1, and is Lipschitz in log<sub>2</sub><i>p</i>.</dd></div>
+<div><dt>Deviations</dt><dd>Lower deviations decay exponentially in <i>n</i> and upper deviations doubly exponentially, with exact rates (Theorem 1.4).</dd></div>
+<div><dt>Not given</dt><dd>A closed formula for <i>γ</i>. The paper gives an infimum formula over finite levels, which involves a constant.</dd></div>
+</dl>
+<div class="note"><p><b>About the pictures.</b> Everything here is a finite simulation with pseudorandom numbers. It illustrates the statements and proves nothing about the limit.</p>
+<p>The paper is a preprint. Its declaration on <a href="https://zenodo.org/records/25157917/files/growth-and-fluctuations-of-directed-passage-in-dyadic-fractal-percolation.pdf#page=17">p. 17</a> records how AI systems were used.</p></div>
+<h3>Related papers</h3>
+<ul class="related">
+<li><a href="../../#paper/z25164881">A power saving for directed paths in planar dyadic fractal percolation</a>.</li>
+<li><a href="../../#paper/z25550392">The exponent of directed last passage on the planar branching random walk</a>.</li>
+</ul>
+<p class="credit">Yitzchak Shmalo, <i>Growth and fluctuations of directed passage in dyadic fractal percolation</i> (2026). <a href="https://doi.org/10.5281/zenodo.25157917">Record and citation</a> · <a href="https://zenodo.org/records/25157917/files/growth-and-fluctuations-of-directed-passage-in-dyadic-fractal-percolation.pdf">PDF, 18 pages</a>.</p>
+</section></main>
+<footer><div><span class="small"><a href="../../#paper/z25157917">Back to the proof guide</a> · <a href="../../#guides">More guides</a></span><a href="#sample">Start again</a></div></footer>
+</body></html>
