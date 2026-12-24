@@ -645,7 +645,7 @@ export const guides={
     insight:'Find one finite depth at which the number of ordered blocks has mean above one, then repeat it through the levels below.',
     steps:[
       ['Round to closed cubes','The maximum over lattice sites agrees, within a constant depending only on the dimension, with a maximum over closed cubes.',3,'Lemma 2.1'],
-      ['Join paths across scales','Paths inside ordered coarse cubes can be concatenated, which compares the mean at depth m+n with the means at depths m and n from both sides.',3,'Lemma 2.2'],
+      ['Join paths across scales','Paths inside coarse cubes that are ordered point by point can be concatenated, so the mean at depth m+n is at least the mean length of the longest such chain of cubes at depth m times the mean at depth n. Adding the scores of all retained cubes gives a bound from above.',3,'Lemma 2.2'],
       ['Find a profitable block','When 2^d p exceeds one, some fixed depth has on average more than one ordered cube that a path can visit in sequence.',4,'Lemma 2.3'],
       ['Control the moments','The normalised maximum has a uniform exponential moment, which gives the exponent as a limit and as an infimum over finite depths.',6,'Proposition 3.4'],
       ['Save a power','Holes near chords give a fixed geometric saving, so the exponent is strictly below one.',7,'Section 4']
@@ -661,11 +661,11 @@ export const guides={
     steps:[
       ['Use resistances','Kemeny\'s constant is a sum over pairs of vertices of the product of their degrees times their effective resistance, divided by the total degree.',3,'Lemma 2.1'],
       ['Group the large degrees','The closed neighbourhoods of the vertices of degree at least D form s vertices whose components have small total diameter.',3,'Lemma 3.1'],
-      ['Compare with a tree','After the components are contracted, a spanning tree bounds the constant by a sum over its edges of the degree weight on one side times that on the other.',4,'Lemma 3.2'],
-      ['Bound each edge','Every tree edge contributes at most s^2/8 plus a term of order nD, and there are about n - s edges.',4,'Lemma 3.3'],
+      ['Compare with a tree','After the components are contracted, a spanning tree bounds the constant, up to an error term, by a sum over its edges of the degree weight on one side times that on the other, divided by the total degree.',4,'Lemma 3.2'],
+      ['Bound each edge','Every tree edge contributes at most s^2/8 plus a term of order nD, and there are at most about n - s edges.',4,'Lemma 3.3'],
       ['Test the barbell','A function equal to -1 on one clique, +1 on the other and linear on the path bounds the relaxation time of the barbell from below.',5,'Proposition 4.1']
     ],
-    theorem:['Theorem 1.1 · The largest values','Every connected simple graph on n ≥ 2 vertices has τ2 ≤ κ0 ≤ n^3/54 + (37/8) n^(5/2), and for n ≥ 6 a barbell has τ2 ≥ (n-2)(n-5)(n+3)/54.','So the maxima of both quantities are n^3/54 up to an error of order n^(5/2).',2],
+    theorem:['Theorem 1.1 · The largest values','Every connected simple graph on n ≥ 2 vertices has τ2 ≤ τ0 ≤ n^3/54 + (37/8) n^(5/2), and for n ≥ 6 a barbell has τ2 ≥ (n-2)(n-5)(n+3)/54.','So the maxima of both quantities are n^3/54 up to an error of order n^(5/2).',2],
     limit:'The exact maximiser for each n is not determined, and the size of the error term is open.',
     next:['z24201020','Read how Kemeny\'s constant compares with other times of a reversible chain.']
   },

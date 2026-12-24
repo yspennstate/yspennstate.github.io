@@ -89,7 +89,7 @@ export const leads={
   ],
   "z25015523": ["Main result","For every c ≥ 1, the potential of the sandpile identity on the square of side 2c + 1 is the potential for side 2c with the central row and column repeated.","So the odd identity is the even one cut into quarters and pulled apart, with a cross of heights read off the even potential and 0 at the centre."],
   "z25163681": ["Main result","The boundary of the Rauzy fractal of 1 → {12}, 2 → {13, 31}, 3 → {1} has Hausdorff dimension 2 log ψ / log λ ≈ 1.2545420790.","Here λ is the tribonacci number and ψ the real root of x³ − x² − 1. The boundary of the ordinary tribonacci fractal has dimension about 1.0933 (Ito and Kimura)."],
-  "z25157917": ["Main result","In dyadic fractal percolation with 2^-d < p < 1 the largest number of retained sites on a directed path grows like 2^(γn), with 0 < γ < 1, on the event that the set survives.","The fluctuations of this maximum stay of the order of its mean at every level."],
+  "z25157917": ["Main result","In dyadic fractal percolation with 2^-d < p < 1 the largest number of retained sites on a directed path grows like 2^(γn), with 0 < γ < 1, on the event that the set survives.","The fluctuations of this maximum are of the order of its mean at all large levels."],
   "z24338392": ["Main result","Every connected graph on n vertices has relaxation time at most its Kemeny constant, which is at most n^3/54 + (37/8) n^(5/2).","Two cliques on about n/3 vertices joined by a path attain the leading term."],
   "z25488296": [
     "Main result",

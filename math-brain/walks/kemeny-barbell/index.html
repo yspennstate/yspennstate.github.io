@@ -32,7 +32,7 @@
 <section id="barbell-part" class="split"><div>
 <span class="num">01 / The shape</span>
 <h2>Two cliques and a path.</h2>
-<p>The walk jumps to a uniformly chosen neighbour. With <i>π</i> its stationary distribution and <i>T<sub>v</sub></i> the time it reaches <i>v</i>, Kemeny's constant is <i>κ</i><sub>0</sub> = Σ<sub><i>v</i></sub> <i>π<sub>v</sub></i> E<sub><i>u</i></sub>[<i>T<sub>v</sub></i>]. The relaxation time <i>τ</i><sub>2</sub> is one over the spectral gap, and <i>τ</i><sub>2</sub> ≤ <i>κ</i><sub>0</sub>.</p>
+<p>The walk jumps to a uniformly chosen neighbour. With <i>π</i> its stationary distribution and <i>T<sub>v</sub></i> the time it reaches <i>v</i>, Kemeny's constant is <i>τ</i><sub>0</sub> = Σ<sub><i>v</i></sub> <i>π<sub>v</sub></i> E<sub><i>u</i></sub>[<i>T<sub>v</sub></i>]. The relaxation time <i>τ</i><sub>2</sub> is one over the spectral gap, and <i>τ</i><sub>2</sub> ≤ <i>τ</i><sub>0</sub>.</p>
 <p>A walker inside a large clique rarely finds the one vertex that leads out, and a long path between the cliques is slow to cross. Making the cliques larger shortens the path. Move the controls to see the trade.</p>
 <div class="controls"><div class="flex"><label for="vertices">Vertices <i>n</i></label><output id="verticesText" for="vertices"></output></div>
 <input id="vertices" type="range" min="12" max="150" step="3" value="60">
@@ -48,19 +48,19 @@
 <section id="theorem-part">
 <span class="num">02 / The theorem</span>
 <h2>No graph does better, to leading order.</h2>
-<p class="lead">Theorem 1.1: every connected simple graph on <i>n</i> ≥ 2 vertices satisfies <i>τ</i><sub>2</sub> ≤ <i>κ</i><sub>0</sub> ≤ <i>n</i><sup>3</sup>/54 + (37/8) <i>n</i><sup>5/2</sup>. For <i>n</i> ≥ 6 the barbell with <i>a</i> = ⌊<i>n</i>/3⌋ has <i>τ</i><sub>2</sub> ≥ (<i>n</i>−2)(<i>n</i>−5)(<i>n</i>+3)/54.</p>
-<p>So both maxima are <i>n</i><sup>3</sup>/54 + O(<i>n</i><sup>5/2</sup>) (Corollary 1.2). Aldous and Fill had conjectured this; the statement for the relaxation time was already proved by Aksoy, Chung, Tait and Tobin.</p>
+<p class="lead">Theorem 1.1: every connected simple graph on <i>n</i> ≥ 2 vertices satisfies <i>τ</i><sub>2</sub> ≤ <i>τ</i><sub>0</sub> ≤ <i>n</i><sup>3</sup>/54 + (37/8) <i>n</i><sup>5/2</sup>. For <i>n</i> ≥ 6 the barbell with <i>a</i> = ⌊<i>n</i>/3⌋ has <i>τ</i><sub>2</sub> ≥ (<i>n</i>−2)(<i>n</i>−5)(<i>n</i>+3)/54.</p>
+<p>So both maxima are <i>n</i><sup>3</sup>/54 + O(<i>n</i><sup>5/2</sup>) (Corollary 1.2). Aldous and Fill had conjectured this; the statement for the relaxation time was already proved by Aksoy, Chung, Tait and Tobin. The same upper bound for Kemeny's constant was stated first in an <a href="../../#paper/z24181327">earlier paper by the same author</a>.</p>
 <p class="credit"><a href="https://zenodo.org/records/24338392/files/largest-kemeny-constant.pdf#page=2">Theorem 1.1 and Corollary 1.2 · p. 2</a></p>
 <div class="interact wide"><h3>Balanced barbells approach 1/54 from above</h3>
 <figure><canvas id="limit" width="720" height="396" role="img" aria-label="Kemeny constant, relaxation time and the test function bound divided by n cubed for balanced barbells with 30 to 3000 vertices"></canvas>
 <figcaption>Computed for barbells with <i>a</i> = <i>n</i>/3 and 30 to 3000 vertices.</figcaption></figure>
-<div class="scroll"><table><caption>Values divided by <i>n</i><sup>3</sup>. The rows for 30 to 600 vertices are those of Table 1 of the paper.</caption><thead><tr><th scope="col"><i>n</i></th><th scope="col"><i>a</i></th><th scope="col">path edges</th><th scope="col">lower bound</th><th scope="col"><i>τ</i><sub>2</sub></th><th scope="col"><i>κ</i><sub>0</sub></th></tr></thead><tbody id="rows"></tbody></table></div></div>
+<div class="scroll"><table><caption>Values divided by <i>n</i><sup>3</sup>. The rows for 30 to 600 vertices are those of Table 1 of the paper.</caption><thead><tr><th scope="col"><i>n</i></th><th scope="col"><i>a</i></th><th scope="col">path edges</th><th scope="col">lower bound</th><th scope="col"><i>τ</i><sub>2</sub></th><th scope="col"><i>τ</i><sub>0</sub></th></tr></thead><tbody id="rows"></tbody></table></div></div>
 <div class="split below"><div>
 <h3>Where 1/54 comes from</h3>
 <p>Kemeny's constant is a sum of effective resistances weighted by degrees. In a barbell each path edge separates two sets of vertices with about <i>a</i><sup>2</sup> edge ends each, so it contributes about <i>a</i><sup>2</sup>/2. There are about <i>n</i> − 2<i>a</i> such edges, and (<i>n</i> − 2<i>a</i>) <i>a</i><sup>2</sup>/2 is largest at <i>a</i> = <i>n</i>/3.</p>
 <p class="credit"><a href="https://zenodo.org/records/24338392/files/largest-kemeny-constant.pdf#page=3">Lemma 2.1, the formulas · p. 3</a></p></div>
 <div><h3>Why no graph beats it</h3>
-<p>Collect the closed neighbourhoods of the vertices of degree at least √<i>n</i> into a set of <i>s</i> vertices. Its pieces have small diameter and every other vertex has small degree. Compare the graph with a tree: each tree edge contributes at most <i>s</i><sup>2</sup>/8 plus a smaller term, there are about <i>n</i> − <i>s</i> of them, and (<i>n</i> − <i>s</i>) <i>s</i><sup>2</sup>/8 ≤ <i>n</i><sup>3</sup>/54.</p>
+<p>Collect the closed neighbourhoods of the vertices of degree at least √<i>n</i> into a set of <i>s</i> vertices. Its pieces have small diameter and every other vertex has small degree. Contract each piece to a point and compare the result with a spanning tree: each tree edge contributes at most <i>s</i><sup>2</sup>/8 plus a smaller term, there are at most about <i>n</i> − <i>s</i> of them, and (<i>n</i> − <i>s</i>) <i>s</i><sup>2</sup>/8 ≤ <i>n</i><sup>3</sup>/54.</p>
 <p class="credit"><a href="https://zenodo.org/records/24338392/files/largest-kemeny-constant.pdf#page=4">Lemmas 3.2 and 3.3 · p. 4</a></p></div></div>
 <div class="interact wide"><h3>Two thousand random graphs on 30 vertices</h3>
 <figure><canvas id="random" width="720" height="324" role="img" aria-label="Histogram of the Kemeny constant of random connected graphs with the balanced barbell marked"></canvas>
@@ -68,7 +68,7 @@
 <p id="randomStatus" class="feedback" role="status"></p>
 <p class="credit">A sample is not a proof. The theorem leaves the exact maximiser for each <i>n</i> open.</p></div>
 <div class="interact wide"><h3>Without large cliques the constant changes</h3>
-<p>An <a href="../../#paper/z24181327">earlier paper by the same author</a> states the same bound and adds that over graphs with no clique on <i>r</i> + 1 vertices both maxima are (1 − 1/<i>r</i>) <i>n</i><sup>3</sup>/54 + O(<i>n</i><sup>5/2</sup>). For bipartite graphs this is <i>n</i><sup>3</sup>/108. The examples that reach this value replace each clique by a complete <i>r</i>-partite graph. <a href="https://zenodo.org/records/24181327/files/maximal-kemeny-constant.pdf#page=2">Theorem 1.2 there · p. 2</a></p>
+<p>An <a href="../../#paper/z24181327">earlier paper by the same author</a> states the same bound and adds that over graphs with no clique on <i>r</i> + 1 vertices both maxima are (1 − 1/<i>r</i>) <i>n</i><sup>3</sup>/54 + O(<i>n</i><sup>5/2</sup>). For bipartite graphs the leading term is <i>n</i><sup>3</sup>/108. The examples that reach this value replace each clique by a complete <i>r</i>-partite graph. <a href="https://zenodo.org/records/24181327/files/maximal-kemeny-constant.pdf#page=2">Theorem 1.2 there · p. 2</a></p>
 <figure><canvas id="turan" width="720" height="396" role="img" aria-label="Kemeny constant divided by n cubed for barbells with complete multipartite ends, approaching one minus one over r, divided by 54"></canvas>
 <figcaption>Computed for barbells whose two ends are complete <i>r</i>-partite graphs on <i>r</i>⌊<i>n</i>/(3<i>r</i>)⌋ vertices, 30 to 3000 vertices. Dashed lines: (1 − 1/<i>r</i>)/54 and 1/54. The wiggles come from rounding the part size to a whole number.</figcaption></figure></div></section>
 
@@ -94,13 +94,14 @@
 <h2>What is proved, and what was known</h2>
 <p class="lead">The upper bound holds for every connected simple graph. The leading constant is sharp; the error term and the exact maximiser are open.</p>
 <dl>
-<div><dt>Problem</dt><dd>Aldous and Fill, Open Problem 6.13: the largest <i>κ</i><sub>0</sub> and <i>τ</i><sub>2</sub> are asymptotic to <i>n</i><sup>3</sup>/54.</dd></div>
+<div><dt>Problem</dt><dd>Aldous and Fill, Open Problem 6.13: to prove that the largest <i>τ</i><sub>0</sub> and <i>τ</i><sub>2</sub> are asymptotic to <i>n</i><sup>3</sup>/54.</dd></div>
 <div><dt>Barbells</dt><dd>Breen, Butler, Day, DeArmond, Lorenzen, Qian and Riesen showed that barbell-type graphs have constants of order <i>n</i><sup>3</sup>. Faught, Kempton and Knudson found that the best barbell has cliques of about <i>n</i>/3 vertices and constant <i>n</i><sup>3</sup>/54 + O(<i>n</i><sup>2</sup>).</dd></div>
 <div><dt>Relaxation time</dt><dd>Aksoy, Chung, Tait and Tobin proved the maximum is asymptotic to <i>n</i><sup>3</sup>/54.</dd></div>
-<div><dt>In this paper</dt><dd>The matching upper bound for Kemeny's constant.</dd></div>
+<div><dt>Kemeny's constant</dt><dd>The matching upper bound appeared first in <a href="../../#paper/z24181327">The maximal Kemeny constant of an <i>n</i>-vertex graph</a>, by the same author.</dd></div>
+<div><dt>In this paper</dt><dd>A proof of that bound and the barbell lower bound for the relaxation time.</dd></div>
 </dl>
 <div class="note"><p><b>About the pictures.</b> Barbell values are computed from exact formulas in floating point, random graphs by solving the linear system, and walks with pseudorandom numbers. They illustrate the statements and prove nothing about general graphs.</p>
-<p>The paper is a preprint. Its declaration on <a href="https://zenodo.org/records/24338392/files/largest-kemeny-constant.pdf#page=7">p. 7</a> records how AI systems were used.</p></div>
+<p>The paper is a preprint.</p></div>
 <h3>Related papers</h3>
 <ul class="related">
 <li><a href="../../#paper/z24181327">The maximal Kemeny constant of an <i>n</i>-vertex graph</a>.</li>
