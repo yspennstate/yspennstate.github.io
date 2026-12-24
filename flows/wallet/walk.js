@@ -11,6 +11,7 @@
 
   const LIMITS = { hops: 4, budget: 150, large: 200, pages: 20 };
   const WHY = ["hops", "budget", "large", "error", "stopped"];
+  const LOST = 3;      // failed requests in a row after which the walk asks no more
   const sum = (xs) => xs.reduce((a, b) => a + b, 0);
   const stopped = (e) => e && e.name === "AbortError";
 
@@ -29,19 +30,32 @@
     const queue = [];
     const add = (tx, hop) => { data.txs.set(tx.txid, { tx, hop }); queue.push(tx.txid); say(); };
     const problem = (text) => { data.problems.push(text); data.complete = false; };
+    // an explorer that is down or limiting us would otherwise be asked about every transaction left
+    let failed = 0, told = false;
+    const fail = (e, text) => {
+      if (e.status !== 400 && e.status !== 404) failed++;
+      problem(text + " (" + e.message + ").");
+    };
+    const gaveUp = () => {
+      if (failed < LOST) return false;
+      if (!told) problem("Several requests in a row failed, so the page stopped asking. Trace again later.");
+      return (told = true);
+    };
 
     try {
       // every transaction that spends a coin of A, oldest first
       const found = new Map();
       for (const a of A) {
+        if (gaveUp()) break;
         try {
           spent.set(a, (await source.stats(a)).spent);
           const h = await source.history(a, opt.pages);
+          failed = 0;
           for (const tx of h.txs) if (tx.vin.some((v) => A.has(v.address))) found.set(tx.txid, tx);
           if (!h.complete) problem("Only part of the history of " + a + " was read.");
         } catch (e) {
           if (stopped(e)) throw e;
-          problem("The history of " + a + " could not be read (" + e.message + ").");
+          fail(e, "The history of " + a + " could not be read");
         }
       }
       const order = (tx) => (tx.confirmed ? tx.height : Infinity);
@@ -54,12 +68,13 @@
 
       // forward, nearest first
       for (let at = 0; at < queue.length; at++) {
+        if (gaveUp()) break;
         const { tx, hop } = data.txs.get(queue[at]);
         let spends;
-        try { spends = await source.outspends(tx.txid); }
+        try { spends = await source.outspends(tx.txid); failed = 0; }
         catch (e) {
           if (stopped(e)) throw e;
-          problem("The spending of " + tx.txid + " could not be read (" + e.message + ").");
+          fail(e, "The spending of " + tx.txid + " could not be read");
           continue;
         }
         data.outs.set(tx.txid, spends);
@@ -74,13 +89,15 @@
             if (!data.why.has(s.txid)) data.why.set(s.txid, why);
             continue;
           }
+          if (gaveUp()) { data.why.set(s.txid, "error"); continue; }
           try {
             add(await source.tx(s.txid), mine ? 1 : hop + 1);
             data.why.delete(s.txid);
+            failed = 0;
           } catch (e) {
             if (stopped(e)) throw e;
             data.why.set(s.txid, "error");
-            problem("Transaction " + s.txid + " could not be read (" + e.message + ").");
+            fail(e, "Transaction " + s.txid + " could not be read");
           }
         }
       }

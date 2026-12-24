@@ -47,7 +47,7 @@
     }
 
     async function request(path, plain) {
-      let last = "";
+      let last = "", status = 0;
       for (let i = 0; i < opt.tries; i++) {
         if (opt.signal && opt.signal.aborted) throw stopError();
         const wait = next - Date.now();
@@ -57,13 +57,14 @@
         const r = await ask(HOSTS[host] + path, plain);
         if (opt.signal && opt.signal.aborted) throw stopError();
         if (r.status === 200) return r.body;
-        last = r.status ? "the explorer answered " + r.status : "no answer from the explorer";
+        status = r.status;
+        last = status ? "the explorer answered " + status : "no answer from the explorer";
         if (r.status === 400) break;               // a mistyped address is mistyped everywhere
         host = 1 - host;
         const backoff = Math.min(16000, 500 * 2 ** i);
         if (i + 1 < opt.tries) await pause(Math.max(backoff, Math.min(60000, r.after * 1000)), opt.signal);
       }
-      throw new Error(last);
+      throw Object.assign(new Error(last), { status });
     }
 
     const spendsFrom = (address) => (t) => t.vin.some((v) => v.prevout && v.prevout.scriptpubkey_address === address);

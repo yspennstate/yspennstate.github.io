@@ -247,6 +247,17 @@ async function explorerChecks() {
   const down = Sources.explorer({ fetch: async () => { throw new Error("offline"); }, pause: async () => {}, gap: 0, tries: 3 });
   await assert.rejects(down.stats("a"), /no answer/);
 
+  // an explorer that keeps refusing is not asked about every transaction left
+  let asked = 0;
+  const refusing = Object.assign({}, source, {
+    stats: async () => ({ spent: 130 }),
+    outspends: async () => { asked++; throw Object.assign(new Error("the explorer answered 429"), { status: 429 }); },
+  });
+  refusing.history = async () => ({ txs: h.txs, complete: true });
+  const gave = await Walk.walk(refusing, ["a"], ["b"]);
+  assert.strictEqual(asked, 3);
+  assert(!gave.complete && gave.problems.some((p) => /stopped asking/.test(p)));
+
   const stop = new AbortController();
   const stopping = Sources.explorer({ signal: stop.signal, fetch: async () => { stop.abort(); throw new Error("aborted"); }, pause: async () => {}, gap: 0 });
   await assert.rejects(stopping.stats("a"), { name: "AbortError" });
