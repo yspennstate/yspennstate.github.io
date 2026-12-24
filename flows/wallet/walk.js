@@ -89,6 +89,7 @@
       data.stopped = true;
       data.complete = false;
     }
+    dropReplaced(data, problem);
     // what A spent in transactions that are not among those read, address by address
     const seen = new Map();
     for (const { tx } of data.txs.values()) {
@@ -97,6 +98,37 @@
     }
     for (const [a, v] of spent) data.unread += Math.max(0, v - (seen.get(a) || 0));
     return data;
+  }
+
+  // An unconfirmed spend can be replaced while the walk is reading, and then both versions are in
+  // hand. Keep the confirmed one, else the one the explorer names as the spender, else the one read
+  // last, and leave out the other with everything that spends from it.
+  function dropReplaced(data, problem) {
+    const taken = new Map(), gone = new Set();
+    const rank = (tx, v) => {
+      if (tx.confirmed) return 2;
+      const spends = data.outs.get(v.txid);
+      return spends && spends[v.vout] && spends[v.vout].txid === tx.txid ? 1 : 0;
+    };
+    for (const { tx } of data.txs.values()) {
+      for (const v of tx.vin) {
+        if (!v.value) continue;               // a coinbase input spends no earlier output
+        const key = v.txid + ":" + v.vout, other = taken.get(key);
+        if (!other) taken.set(key, tx);
+        else if (rank(tx, v) >= rank(other, v)) { gone.add(other.txid); taken.set(key, tx); }
+        else gone.add(tx.txid);
+      }
+    }
+    if (!gone.size) return;
+    for (let more = true; more;) {
+      more = false;
+      for (const [id, { tx }] of data.txs) {
+        if (!gone.has(id) && tx.vin.some((v) => gone.has(v.txid))) { gone.add(id); more = true; }
+      }
+    }
+    for (const id of gone) data.txs.delete(id);
+    problem("A payment was replaced while it was being read; " + gone.size +
+      (gone.size === 1 ? " transaction was" : " transactions were") + " left out.");
   }
 
   // The transactions read, in the form the rules take. Every coin A spends is A's money from then on;

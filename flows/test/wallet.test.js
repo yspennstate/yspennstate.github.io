@@ -182,6 +182,40 @@ async function main() {
     assert.strictEqual(Sources.satoshis("0.00000001"), 1);
   }
 
+  // a spend replaced between two requests: the history has the old version, the parent's
+  // outspends names the new one, and only the new one is kept
+  {
+    const spend = (txid, confirmed, from, address, to) => ({ txid, confirmed, height: confirmed ? 1 : 0,
+      vin: [{ txid: from, vout: 0, value: 10, address }], vout: [{ value: 10, address: to, type: "" }] });
+    const t1 = spend("t1", true, "seed", "a", "a");
+    const old = spend("old", false, "t1", "a", "y"), neu = spend("new", false, "t1", "a", "b");
+    const racing = {
+      stats: async () => ({ spent: 10 }),
+      history: async () => ({ txs: [t1, old], complete: true }),
+      tx: async () => neu,
+      outspends: async (id) => [id === "t1" ? { spent: true, txid: "new" } : { spent: false, txid: "" }],
+    };
+    const data = await Walk.walk(racing, ["a"], ["b"]);
+    assert.deepStrictEqual([...data.txs.keys()].sort(), ["new", "t1"]);
+    for (const rule of RULES) assert.strictEqual(Walk.books(data, rule).reached, 10);
+  }
+  {
+    const spend = (txid, confirmed, to) => ({ txid, confirmed, height: confirmed ? 2 : 0,
+      vin: [{ txid: "seed", vout: 0, value: 10, address: "a" }], vout: [{ value: 10, address: to, type: "" }] });
+    const child = { txid: "child", confirmed: false, height: 0,
+      vin: [{ txid: "old", vout: 0, value: 10, address: "x" }], vout: [{ value: 10, address: "z", type: "" }] };
+    const both = {
+      stats: async () => ({ spent: 10 }),
+      history: async () => ({ txs: [spend("old", false, "x"), spend("new", true, "b")], complete: true }),
+      tx: async () => child,
+      outspends: async (id) => [id === "old" ? { spent: true, txid: "child" } : { spent: false, txid: "" }],
+    };
+    const data = await Walk.walk(both, ["a"], ["b"]);
+    assert.deepStrictEqual([...data.txs.keys()], ["new"]);
+    assert(!data.complete && data.problems.some((p) => /replaced/.test(p)));
+    for (const rule of RULES) assert.strictEqual(Walk.books(data, rule).reached, 10);
+  }
+
   await explorerChecks();
   console.log("wallet: all checks passed");
 }
