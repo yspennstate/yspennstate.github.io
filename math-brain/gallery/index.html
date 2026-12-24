@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Pictures computed from the papers · Math Brain</title>
+<meta name="description" content="Simulations and exact computations drawn from posted papers: sandpiles, stable allocations, random matrices and dynamical systems.">
+<link rel="canonical" href="https://yspennstate.github.io/math-brain/gallery/">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+<header><a href="../">Math Brain</a><a href="../library/">Paper library</a></header>
+<main>
+<h1>Pictures computed from the papers</h1>
+<p class="lead">Each picture was computed from the definitions in the paper named above it. A picture illustrates a statement and does not prove it.</p>
+<section id="z25015523">
+<h2>Sandpile identities of two consecutive squares</h2>
+<p class="paper"><a href="../#paper/z25015523">Odd square sandpile identities from even ones by duplicating the central cross of the potential</a> · <a href="https://doi.org/10.5281/zenodo.25015523">Record</a></p>
+<figure><a href="img/fig01-sandpile-identity-even-odd.webp"><img src="img/fig01-sandpile-identity-even-odd.webp" width="1400" height="506" loading="lazy" alt="Sandpile identity elements on squares of side 384 and 385, with the central cross of the larger one enlarged"></a>
+<figcaption>Identity elements of the abelian sandpile on the squares of side 384 and 385, computed exactly (no randomness), with the centre of the larger one enlarged. Theorem 1.1 of the paper says that for every c the odometer of the identity on side 2c+1 is the odometer on side 2c with its central row and column repeated. For this pair, c = 192, the two computed odometers agree in that way at every site. One pair of sizes illustrates the theorem and does not prove it.</figcaption></figure>
+</section>
+<section id="z24143547">
+<h2>Sandpiles on a background of holes</h2>
+<p class="paper"><a href="../#paper/z24143547">Corner angles of sandpile aggregates on a background of holes</a> · <a href="https://doi.org/10.5281/zenodo.24143547">Record</a></p>
+<figure><a href="img/fig02-sandpile-on-holes.webp"><img src="img/fig02-sandpile-on-holes.webp" width="1400" height="1293" loading="lazy" alt="Four sandpile aggregates on backgrounds with H = -1, 0, 1, 2"></a>
+<figcaption>One pile of 900,000, 1,600,000, 2,400,000 and 3,200,000 chips at the origin of Z², stabilised on backgrounds with H = −1, 0, 1 and 2 (no randomness), coloured by the final height above the filled hole. The paper proves that for H ≥ −1 every corner of a subsequential limit shape has an interior angle α &gt; π/2 with sin α ≤ 1/(H+3), so no such limit is a regular (4H+12)-gon. Each panel is one finite pile: it does not show that a limit exists, and angles cannot be measured from it reliably.</figcaption></figure>
+</section>
+<section id="z24972602">
+<h2>Stable allocation of area to random points</h2>
+<p class="paper"><a href="../#paper/z24972602">Percolation of claimed sites in the planar Poisson stable allocation: a finite criterion and Monte Carlo evidence at appetite 0.9</a> · <a href="https://doi.org/10.5281/zenodo.24972602">Record</a></p>
+<figure><a href="img/fig03-stable-allocation-territories.webp"><img src="img/fig03-stable-allocation-territories.webp" width="1400" height="1400" loading="lazy" alt="Coloured territories of a stable allocation, with unclaimed area in white"></a>
+<figcaption>Each centre claims area 0.9 by the stable allocation rule. Simulated on a torus of side 32 with 1,035 Poisson centres (seed 7) on 1920 × 1920 pixels; each colour is the territory of one centre, white is unclaimed, and the claimed fraction is 0.910.</figcaption></figure>
+<figure><a href="img/fig04-stable-allocation-claimed-clusters.webp"><img src="img/fig04-stable-allocation-claimed-clusters.webp" width="1400" height="496" loading="lazy" alt="Connected clusters of claimed area at appetites 0.5, 0.7 and 0.9"></a>
+<figcaption>The same centres at appetites 0.5, 0.7 and 0.9, with each connected cluster of claimed pixels in one colour. The largest cluster holds about 10%, 88% and 99.8% of the claimed area. The paper reduces percolation for every appetite in [0.9, 1) to a finite criterion, which was tested by Monte Carlo and has not been verified exactly. A finite torus cannot show percolation.</figcaption></figure>
+</section>
+<section id="z25159810">
+<h2>Self-overlaps of real Ginibre eigenvalues</h2>
+<p class="paper"><a href="../#paper/z25159810">Self-overlaps of complex eigenvalues of real Ginibre matrices</a> · <a href="https://doi.org/10.5281/zenodo.25159810">Record</a></p>
+<figure><a href="img/fig05-real-ginibre-self-overlaps.webp"><img src="img/fig05-real-ginibre-self-overlaps.webp" width="1400" height="1092" loading="lazy" alt="Eigenvalues of real Ginibre matrices in the unit disc, coloured by self-overlap"></a>
+<figcaption>Eigenvalues of six real Ginibre matrices of size 1200 (independent standard normal entries, seeds 100 to 105), divided by √n and coloured by the self-overlap O/n. Of the 7,200 eigenvalues 182 are real. The median of O/n is 0.61 for |w| &lt; 0.3 and 0.051 for |w| &gt; 0.9.</figcaption></figure>
+<figure><a href="img/fig06-self-overlap-bulk-law.webp"><img src="img/fig06-self-overlap-bulk-law.webp" width="1400" height="645" loading="lazy" alt="Histogram of rescaled self-overlaps against an inverse Gamma density"></a>
+<figcaption>O/(n(1−|w|²)) for the eigenvalues w with Im w &gt; 0.1 and |w| &lt; 0.9 in 600 matrices of size 500 (seeds 1000 to 1599), against the density t⁻³e<sup>−1/t</sup> of 1/γ₂. The sample median is 0.605 and the median of the limit is 0.596. The paper’s theorem concerns one eigenvalue conditioned at a given point; the histogram pools many eigenvalues at finite n.</figcaption></figure>
+</section>
+<section id="z24833542">
+<h2>Heavy-tailed matrices with atomic entries</h2>
+<p class="paper"><a href="../#paper/z24833542">Almost sure convergence of the eigenvalue distribution of heavy-tailed random matrices without a density assumption</a> · <a href="https://doi.org/10.5281/zenodo.24833542">Record</a></p>
+<figure><a href="img/fig07-heavy-tailed-spectra.webp"><img src="img/fig07-heavy-tailed-spectra.webp" width="1400" height="896" loading="lazy" alt="Eigenvalues of heavy-tailed matrices for three tail exponents and their radial distributions"></a>
+<figcaption>Eigenvalues of n<sup>−1/α</sup>X where the entries of X are a random sign times ⌊U<sup>−1/α</sup>⌋, an atomic law with P(|x| ≥ t) ∼ t<sup>−α</sup>. Top: α = 0.8, 1.2, 1.7 at n = 4000, coloured by argument. Bottom: the fraction of eigenvalues in the disc of radius r for n = 500 to 4000 (one matrix each, seed 31 + n). The paper proves almost sure convergence of these distributions without assuming a density; a few finite matrices cannot show it.</figcaption></figure>
+</section>
+<section id="z25157681">
+<h2>The Hénon attractor</h2>
+<p class="paper"><a href="../#paper/z25157681">A rigorous upper bound for the topological entropy of the Hénon attractor</a> · <a href="https://doi.org/10.5281/zenodo.25157681">Record</a></p>
+<figure><a href="img/fig08-henon-attractor.webp"><img src="img/fig08-henon-attractor.webp" width="1400" height="844" loading="lazy" alt="The Henon attractor inside its trapping quadrilateral, with an enlargement near the fixed point"></a>
+<figcaption>The Hénon attractor for a = 1.4 and b = 0.3 from 20,000 orbits of 6,000 steps (seed 3), coloured by the mean logarithmic expansion over the last 12 steps, with the trapping quadrilateral S and its image; on the right, an enlargement around the fixed point. The paper proves that the topological entropy on the maximal invariant set in S is less than 0.66. The fixed point has Lyapunov exponent 0.6543, below which the method cannot go; the average along these orbits is 0.419. Pictures of orbits give no rigorous bound on the entropy.</figcaption></figure>
+</section>
+<section id="z25546490">
+<h2>Increasing subsequences of a random walk</h2>
+<p class="paper"><a href="../#paper/z25546490">Longest increasing subsequences of random walks with finite variance</a> · <a href="https://doi.org/10.5281/zenodo.25546490">Record</a></p>
+<figure><a href="img/fig09-increasing-subsequence-random-walk.webp"><img src="img/fig09-increasing-subsequence-random-walk.webp" width="1400" height="840" loading="lazy" alt="A random walk with a longest weakly increasing subsequence marked, and mean lengths against n"></a>
+<figcaption>Top: a Gaussian random walk of 200,000 steps (seed 11) with one longest weakly increasing subsequence, of 1,266 positions. Bottom: the length over 200 walks for n from 2¹⁰ to 2¹⁹, for Gaussian and ±1 steps. The paper proves E L<sub>n</sub> = O(√n log³n) for steps with mean zero and finite variance. Over this range the ratio of the mean to √n rises.</figcaption></figure>
+</section>
+<section id="z25550392">
+<h2>Last passage on the planar branching random walk</h2>
+<p class="paper"><a href="../#paper/z25550392">The exponent of directed last passage on the planar branching random walk</a> · <a href="https://doi.org/10.5281/zenodo.25550392">Record</a></p>
+<figure><a href="img/fig10-last-passage-branching-random-walk.webp"><img src="img/fig10-last-passage-branching-random-walk.webp" width="1400" height="779" loading="lazy" alt="A field of cell weights with a maximising up-right path, and two rescalings of the mean maximum"></a>
+<figcaption>Left: the weights of the 2¹¹ × 2¹¹ cells built from independent standard normal labels on all dyadic squares (seed 5), with a maximising up-right path. Right: the mean of the maximum L<sub>n</sub> for n = 4 to 13 (200 repetitions up to n = 10, then 60, 60 and 24), divided by 2<sup>n</sup>n<sup>3/4</sup> and by 2<sup>n</sup>n<sup>1/2</sup>. The paper proves that the mean lies between constant multiples of 2<sup>n</sup>n<sup>3/4</sup> and 2<sup>n</sup>(n log n)<sup>3/4</sup>. Sizes up to n = 13 do not separate the two exponents by themselves.</figcaption></figure>
+</section>
+<section id="z25160414">
+<h2>An activated random walk aggregate</h2>
+<p class="paper"><a href="../#paper/z25160414">Density, aggregate shape and relaxation for activated random walk</a> · <a href="https://doi.org/10.5281/zenodo.25160414">Record</a></p>
+<figure><a href="img/fig11-activated-random-walk-aggregate.webp"><img src="img/fig11-activated-random-walk-aggregate.webp" width="1400" height="471" loading="lazy" alt="Sleeping particles, jump counts and density profile of an activated random walk started at one point"></a>
+<figcaption>Activated random walk on Z² with sleep rate 1: 100,000 particles released at the origin and run until all are asleep (seed 1). Left, the sleepers; middle, the number of jumps made from each site; right, the fraction of sites holding a sleeper against distance. The paper proves that such aggregates fill a ball of volume m/ρ<sub>c</sub> with density ρ<sub>c</sub>, given that the stationary density on wired cubes converges to ρ<sub>c</sub>; the author’s <a href="../#paper/z25160335">companion preprint</a> states that convergence as a theorem. One run shows a round aggregate and does not prove its shape.</figcaption></figure>
+</section>
+<section id="z25551771">
+<h2>Synchronisation of a random automaton</h2>
+<p class="paper"><a href="../#paper/z25551771">The synchronization time of a random automaton under random words</a> · <a href="https://doi.org/10.5281/zenodo.25551771">Record</a></p>
+<figure><a href="img/fig12-random-automaton-coalescence.webp"><img src="img/fig12-random-automaton-coalescence.webp" width="1400" height="782" loading="lazy" alt="Tree of merging blocks of states and the size of the image against time"></a>
+<figcaption>One random automaton with 3,000 states and 2 letters (two distinct uniform targets for each state, seed 4) read along uniform random letters. Left: the blocks of states with a common image, from the first time at most 40 images remain, for one word (seed 9); all states agree after 16,456 letters, so τ/n = 5.49. Right: the size of the image for 12 other words, with the curve 2n/t.</figcaption></figure>
+<figure><a href="img/fig13-synchronisation-time-law.webp"><img src="img/fig13-synchronisation-time-law.webp" width="1400" height="596" loading="lazy" alt="Histogram of the synchronisation time against the Kingman coalescent law"></a>
+<figcaption>τ/n for 20,000 words on one automaton with 10,000 states (seed 4), against the law of the time to the most recent common ancestor in Kingman’s coalescent, which has mean 2 and variance 1.16. The sample mean is 2.00 and the variance 1.18; automata with seeds 5 to 9 give means from 1.96 to 2.10. The paper proves that the mean of τ over the letters, divided by n, tends to 2 in probability, and that for most automata the law of τ/n is close to the coalescent law.</figcaption></figure>
+</section>
+<section id="z24884527">
+<h2>Geodesic spanning trees in the hyperbolic plane</h2>
+<p class="paper"><a href="../#paper/z24884527">Geodesic spanning trees of planar graphs and the homesick random walk</a> · <a href="https://doi.org/10.5281/zenodo.24884527">Record</a></p>
+<figure><a href="img/fig14-geodesic-spanning-trees.webp"><img src="img/fig14-geodesic-spanning-trees.webp" width="1400" height="729" loading="lazy" alt="Two random geodesic spanning trees of a ball in the 7-regular triangulation, drawn in the disc"></a>
+<figcaption>Two random geodesic spanning trees (seeds 1 and 2) of the ball of radius 8 in the 7-regular triangulation of the hyperbolic plane, 11,173 vertices, coloured by the first step from the centre. The paper proves that in an infinite connected planar graph of bounded degree, drawn with finitely many vertices in each bounded region, every geodesic spanning tree has the same branching number as the graph. A finite ball cannot show a branching number.</figcaption></figure>
+</section>
+<section id="z25503849">
+<h2>A five-cycle of outer contact billiards</h2>
+<p class="paper"><a href="../#paper/z25503849">A regular five-cycle on a smooth cubic outer contact billiard table</a> · <a href="https://doi.org/10.5281/zenodo.25503849">Record</a></p>
+<figure><a href="img/fig15-contact-billiard-five-cycle.webp"><img src="img/fig15-contact-billiard-five-cycle.webp" width="1400" height="692" loading="lazy" alt="Two views of a cubic surface with a closed five-sided billiard orbit"></a>
+<figcaption>The paper’s cubic F = Re(z²w − w²z̄) and its five-cycle, lifted to the 3-sphere and seen from two directions in stereographic projection (an exact construction, no randomness). White balls are the five vertices, coloured balls the points of contact with the table {F = 0}, coloured arcs the sides; the symplectic form is dx∧dy + b du∧dv with b = √5 − 2. The paper proves that the cubic surface is smooth and that the orbit has least period five with every vertex off the table. See also the <a href="../walks/five-cycle/">interactive page on this orbit</a>.</figcaption></figure>
+</section>
+</main>
+</body></html>
