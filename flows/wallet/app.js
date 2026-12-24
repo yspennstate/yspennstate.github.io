@@ -210,9 +210,12 @@
       l.text = l.name;
     }
     const room = box.parentElement.clientWidth || 600;
+    // many payments at one depth need a taller picture, or the gaps use up all the height
+    const inColumn = {};
+    for (const n of model.nodes) inColumn[n.col] = (inColumn[n.col] || 0) + 1;
     state.drawn = Flow.sankey(box, model, {
       width: Math.max(room, model.columns * (model.grouped ? 90 : 120)),
-      height: 360, gap: 30, label: "Where wallet A's money went",
+      height: Math.max(360, 48 * Math.max(...Object.values(inColumn))), gap: 30, label: "Where wallet A's money went",
       name: (n) => n.label + " " + amount(n.value),
       onLink: (l) => { $("detail").textContent = l.text; },
     });
