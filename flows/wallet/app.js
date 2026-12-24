@@ -148,15 +148,15 @@
     }
     if (b.reached) {
       return (all ? "" : "At least ") + btc(b.reached) + " reached wallet B, of " + btc(b.traced) +
-        (all ? " that wallet A spent" : " traced from wallet A") + under + "." +
+        " traced from wallet A" + under + "." +
         (all ? "" : " Part of the money was not followed, so the true figure may be higher.") + pending;
     }
-    if (all) return "None of the " + btc(b.traced) + " that wallet A spent reached wallet B" + under + ". Every transaction that carried it was read." + pending;
+    if (all) return "None of the " + btc(b.traced) + " traced from wallet A reached wallet B" + under + ". Every transaction that carried it was read." + pending;
     const open = [];
     if (b.notFollowed) open.push(btc(b.notFollowed) + " was not followed");
     if (data.unread) open.push("wallet A spent " + btc(data.unread) + " more in transactions that were not read");
     if (!open.length) open.push("part of what was asked for could not be read");
-    return "No payment to wallet B was found in the transactions read" + under + ". That does not mean none of the money got there: " +
+    return "None of wallet A's money was found at wallet B in the transactions read" + under + ". That does not mean none of the money got there: " +
       open.join(", and ") + ".";
   }
 
@@ -167,7 +167,7 @@
     if (b.rule === "poison" && b.reached) notes.push("Poison counts a whole output as A's as soon as any of A's money is in it, so its figure can be larger than what wallet A spent.");
     if (data.unread) notes.push("Wallet A spent a further " + btc(data.unread) + " in transactions that were not read. That money is not in the figures below.");
     notes.push(...data.problems.slice(0, 5));
-    if (data.problems.length > 5) notes.push("And " + (data.problems.length - 5) + " more requests failed.");
+    if (data.problems.length > 5) notes.push("And " + (data.problems.length - 5) + " more such messages are not shown.");
     $("notes").replaceChildren(...notes.map((t) => el("p", { class: "bad" }, t)));
     table();
     picture(data, b);
@@ -250,9 +250,11 @@
     }
     if (data.unread) out.push(el("p", {}, "Spent by wallet A in transactions that were not read: " + btc(data.unread) + "."));
     if (!out.length) out.push(el("p", { class: "hint" }, data.complete
-      ? "Nothing. Every output that carried the money is unspent, was followed, or ended in wallet B or in fees."
-      : "No money is listed here, but some requests failed (see above)."));
-    else out.push(el("p", { class: "hint" }, "Raise the depth or the transaction limit and trace again to go further."));
+      ? "Nothing. Every output that carried the money is unspent, cannot be spent, was followed, or ended in wallet B or in fees."
+      : "No money is listed here, but not everything was read (see above)."));
+    else if ([...data.why.values()].some((w) => w === "hops" || w === "budget")) {
+      out.push(el("p", { class: "hint" }, "Raise the depth or the transaction limit and trace again to go further."));
+    }
     $("missed").replaceChildren(...out);
   }
 
