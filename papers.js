@@ -9,10 +9,245 @@
 //          top    = topology, K-theory, operator algebras
 //          comb   = combinatorics and fixed points
 //          data   = measurements on public blockchain records
+//          stat   = statistical mechanics and the Ising model
+//          quantum = quantum theory and mathematical physics
 
 const RG_PROFILE = "https://www.researchgate.net/profile/Yitzchak-Shmalo-2";
 
 const PAPERS = [
+  // ---------- preprints of autumn 2026 ----------
+  {
+    id: "z25190341", theme: "stat", year: 2026,
+    title: "Strict power decay of critical Ising correlations in three dimensions",
+    authors: "Yitzchak Shmalo",
+    zenodo: "25190341",
+    note: "The critical Ising two-point function in three dimensions decays by a power strictly faster than 1/|x|.",
+    abstract: "We prove that the zero-field nearest-neighbour Ising two-point function on Z^3 at criticality satisfies G(x) ≤ C(1+|x|)^(-1-ε) for some ε>0. If the bound fails, reflection positivity gives scales with a Coulomb two-point limit and Wick four-point limits. On these scales the normalized capacity of a source trail must vanish in expectation. We obtain a positive lower bound by predicting the location of the trail in flat regions and estimating the capacity remaining at each successive scale. Together with a lower bound of Duminil-Copin and Panis, the result gives c(1+|x|)^(-2+ε) ≤ G(x) ≤ C(1+|x|)^(-1-ε). A separate argument, which predicts spin averages across the boundary of a cube, improves the lower bound to G(x) ≥ c(1+|x|)^(-3/2)."
+  },
+  {
+    id: "z25618591", theme: "stat", year: 2026,
+    title: "Differentiability of the first passage percolation time constant at the coordinate directions",
+    authors: "Yitzchak Shmalo",
+    zenodo: "25618591",
+    note: "The time constant of first passage percolation is differentiable in the coordinate directions when the fastest edges do not percolate.",
+    abstract: "The time constant of first passage percolation on Z^d, d≥2, is differentiable at the coordinate directions when the passage times are independent with a common law that has a finite exponential moment and gives its essential infimum a mass smaller than the critical probability of Bernoulli bond percolation on Z^d. Equivalently, the limit shape has only one supporting hyperplane at each point where its boundary meets a coordinate axis. For d=2 this is contained in recent work of Armstrong and Bou-Rabee, and in a recent preprint for Gamma passage times. The new cases are d≥3."
+  },
+  {
+    id: "z24937729", theme: "stat", year: 2026,
+    title: "Exponential local relaxation of the one-dimensional Fredrickson-Andersen model at every density",
+    authors: "Yitzchak Shmalo",
+    zenodo: "24937729",
+    note: "The one-dimensional Fredrickson-Andersen model relaxes exponentially at every density, proving both conjectures of Martinelli, Shapira and Toninelli.",
+    abstract: "In the one-spin facilitated Fredrickson-Andersen model on Z with equilibrium infection density q in (0,1), we show that the process seen in a fixed finite window converges to equilibrium exponentially fast, up to the probability that no infection starts within distance v_0 t of the origin. Hence both conjectures of Martinelli, Shapira and Toninelli hold at every density: the process converges from every initial law that has an infection almost surely, and exponentially fast when the distance from the origin to the nearest infection has an exponential tail. The new ingredient is an entropy production argument for the process seen from the rightmost infection of a front advancing into a healthy half-line: every stationary law of this process has mean speed at least an explicit L_q > 0, of order q^2 as q tends to 0. This gives a drift towards the nearest infection, uniform in the configuration, and the rest follows the block argument of Blondel, Cancrini, Martinelli, Roberto and Toninelli."
+  },
+  {
+    id: "z25483532", theme: "stat", year: 2026,
+    title: "Reflection positivity of the inverse two-point function of the Ising model",
+    authors: "Yitzchak Shmalo",
+    zenodo: "25483532",
+    note: "Minus the inverse of the Ising two-point function is reflection positive, at every temperature.",
+    abstract: "Let D be the inverse, in infinite volume, of the truncated two-point function of the nearest-neighbour ferromagnetic Ising model on ℤ^d. We prove that -D(x,θ y) is a positive semidefinite kernel on each side of every coordinate or diagonal reflection plane, at every temperature. Consequently -D is nonnegative on the coordinate axes and on the diagonals of the coordinate planes, and along these rays it is the moment sequence of a positive measure on [0,1]. When one spin is predicted linearly from all the others, the coefficients on the 2d coordinate half-axes have sum at most one, and in the plus state the coefficient of a nearest neighbour is strictly less than 1/(2d). At the critical point of the cubic lattice this coefficient lies strictly between 1/8 and 1/6."
+  },
+  {
+    id: "z24947259", theme: "stat", year: 2026,
+    title: "Uniqueness of the Gibbs state of the one-dimensional Riesz gas at fixed activity",
+    authors: "Yitzchak Shmalo",
+    zenodo: "24947259",
+    note: "The one-dimensional Riesz gas has a unique Gibbs state for every s > 1; the range 1 < s ≤ 2 was open.",
+    abstract: "We prove that for the one-dimensional Riesz gas with pair energy r^{-s}, s > 1, at every inverse temperature beta > 0 and every activity z > 0, the grand-canonical Gibbs state in the class considered by Lewin is unique. Uniqueness was known for s > 2, and Lewin's survey lists the range 1 < s <= 2 as open. The proof works with the gaps between consecutive particles under the Palm measure. In these coordinates the free-energy functional, multiplied by the mean gap, becomes an entropy plus an energy minus a term that is linear in the mean gap, so two states of different densities can be compared. A displacement-convexity interpolation of gap sequences with unequal means, and strict convexity of the nearest-neighbour energy, then exclude two distinct minimizers."
+  },
+  {
+    id: "z24768716", theme: "stat", year: 2026,
+    title: "Number non-rigidity in bulk limits of canonical Riesz gases",
+    authors: "Yitzchak Shmalo",
+    zenodo: "24768716",
+    note: "In canonical Riesz gases with d ≥ 2 and d−2 < s ≤ d−1, the number of particles in a cube cannot be read off from the configuration outside it.",
+    abstract: "Consider particles in d dimensions with pair potential |x|^(-s) at displacement x, a uniform neutralizing background at unit density, and a fixed positive inverse temperature. In dimension d at least 2, for s greater than d-2 and at most d-1, every predictor of the number of particles in a unit cube from the configuration outside the cube has an error probability bounded below by a positive constant. The bound holds for every local limit of the periodic gas and for every spatially averaged bulk limit of the gas confined by hard walls. This answers, in this range of s, the question left open by Thoma (arXiv:2303.11486). The proof compares all allocations of a bounded number of particles between two distant cubes while keeping the exterior potential level in each cube."
+  },
+  {
+    id: "z25008927", theme: "stat", year: 2026,
+    title: "The binary row-addition walk on GL(n,2) mixes in O(n^2) steps",
+    authors: "Yitzchak Shmalo",
+    zenodo: "25008927",
+    note: "The random row-addition walk on invertible binary n×n matrices mixes in O(n²) steps.",
+    abstract: "Consider the random walk on GL(n,2) that at each step adds a uniformly chosen row to a different uniformly chosen row. We show that there are absolute constants C, c > 0 such that, for all large n and from every starting matrix, the squared L^2 distance of the density from the uniform density is at most e^(-cn) after ceil(C n^2) steps. Consequently the total variation mixing time is O(n^2), which improves the bound O(n^2 log n) of Ben-Hamou, and the L^2 mixing time is of exact order n^2; for every p in (1, infinity] the L^p distance has a cutoff with window O_p(n), at a location of order n^2 that we do not identify. The total variation mixing time is therefore between order n^2/log n and order n^2. The proof has two parts. The first is an energy estimate for functions of k columns that are orthogonal to all functions of fewer columns, valid for k up to a small multiple of n. The second treats the remaining irreducible representations by induction on n, through restriction to copies of GL(n-1,2)."
+  },
+  {
+    id: "z25051222", theme: "stat", year: 2026,
+    title: "The mixing time of the Aldous-Fill particle process on the circle",
+    authors: "Yitzchak Shmalo",
+    zenodo: "25051222",
+    note: "The mixing bound O(m³ log m) conjectured by Aldous and Fill for their particle process on a circle.",
+    abstract: "Place m balls in K boxes arranged in a circle, at most one ball to a box. At each step a box and a direction are chosen uniformly at random; if the box is empty, the first ball met from the box in that direction is moved to the box. We prove that two copies of this chain that use the same box and the same direction and differ in the position of one ball meet after at most (3/4)(m+1)^2(3m+2) steps in expectation, for every K. Consequently the variation threshold time satisfies tau_1 <= (3/2)(m+1)^2(3m+2)(log_2 m + 3) uniformly in K, which is the bound tau_1 = O(m^3 log m) conjectured by Aldous and Fill."
+  },
+  {
+    id: "z25620987", theme: "quantum", year: 2026,
+    title: "Equilibrium states of Kitaev's quantum double models: uniqueness and anyon statistics",
+    authors: "Yitzchak Shmalo",
+    zenodo: "25620987",
+    note: "Kitaev's quantum double models have exactly one equilibrium state at every positive temperature, for every finite group.",
+    abstract: "Kitaev's quantum double model of a finite group G is a commuting projector Hamiltonian on the square lattice whose excitations are anyons. We prove that it has exactly one Kubo–Martin–Schwinger (KMS) state at every inverse temperature β ∈ [0,∞), with exponential decay of correlations; for abelian G uniqueness is a theorem of Polo Ojito and Prodan. The proof is short and allows arbitrary bounded energies for the charges and fluxes, varying from site to site. For Kitaev's Hamiltonian we give a closed formula for the probability that the total anyon charge in a square is of a given type, with its limit and an error exponentially small in the area. We write out the predictions for the symmetric group on three letters, whose anyons have been prepared on a quantum processor, and construct a C^*-diagonal containing all vertex charges and plaquette fluxes."
+  },
+  {
+    id: "z25608423", theme: "quantum", year: 2026,
+    title: "Ground states of Kitaev's quantum double models for every finite group",
+    authors: "Yitzchak Shmalo",
+    zenodo: "25608423",
+    note: "All infinite-volume ground states of Kitaev's quantum double model, for every finite group.",
+    abstract: "We determine all infinite-volume ground states of Kitaev's quantum double model on the square lattice for an arbitrary finite group G. They are the mixtures, over the irreducible representations Q = (C,π) of the quantum double D(G), of states in an irreducible representation of the quasi-local algebra whose number of violated constraints takes the smallest value possible there, namely [C≠{1}]+[π≠triv]. This answers for non-abelian G a question left open after the abelian classification of Cha, Naaijkens and Nachtergaele, and recorded recently by Polo Ojito and Prodan. We also determine when two constraints of the same kind can be violated together. In a ground state two vertex constraints are never violated together. Two face constraints are never violated together when G is abelian, while for every non-abelian G there are pure ground states with exactly two violated faces placed arbitrarily far apart. We state what this suggests for experiments on devices that realize non-abelian topological order."
+  },
+  {
+    id: "z25621886", theme: "quantum", year: 2026,
+    title: "Hausdorff dimension of the critical almost Mathieu spectrum and the irrationality exponent",
+    authors: "Yitzchak Shmalo",
+    zenodo: "25621886",
+    note: "The spectrum of the critical almost Mathieu operator has Hausdorff dimension at most the reciprocal of the irrationality exponent of the frequency.",
+    abstract: "Let Σ_α be the spectrum of the critical almost Mathieu operator with irrational frequency α. We prove that the Hausdorff dimension of Σ_α is at most 1/μ(α), where μ(α) is the irrationality exponent of α, and that its 1/2-dimensional Hausdorff measure vanishes when the partial quotients of α are unbounded, hence for Lebesgue almost every α. Jitomirskaya and Krasovsky had shown that the dimension never exceeds 1/2, and Becker, Jitomirskaya and Krasovsky that the 1/2-measure is finite. Avila, Last, Shamis and Zhou had shown that the dimension is zero when q_(n+1) grows exponentially in q_n along a subsequence, q_n being the denominators of the convergents. The proof starts from the singular Jacobi representation of Jitomirskaya and Krasovsky and a commutator identity of Becker, Jitomirskaya and Krasovsky. It then compares blocks of lengths q_(n+1) and q_n: outside q_n short intervals, long-block eigenvectors are exponentially small at both ends."
+  },
+  {
+    id: "z25608246", theme: "quantum", year: 2026,
+    title: "A disproof of Prodan's conjecture on square-lattice disclinations",
+    authors: "Yitzchak Shmalo",
+    zenodo: "25608246",
+    note: "Prodan's conjecture on the disclinations of the square lattice is false: the algebra at infinity is a mapping torus.",
+    abstract: "E. Prodan described the disclinations of the square lattice, with one, two or three quarters removed, by extensions of groupoid C^*-algebras, and conjectured that the defect with n quarters removed corresponds to n times the top generator of KK^1(C^*(Z^3),C). We show that this is not so. The algebra at infinity is the algebra of functions on the mapping torus of the rotation of the two-torus by n quarter turns, not C(𝕋^3). Its K_1-group is Z^2. The index map vanishes on one generator and takes on the other the same value ±1 as for the flat lattice. For the chiral model of that paper the net number of zero modes is therefore the same for one, two and three quarters removed. We describe what an experiment would measure."
+  },
+  {
+    id: "z25608177", theme: "quantum", year: 2026,
+    title: "Absolutely continuous entanglement spectrum of two-dimensional topological insulators in a mobility gap",
+    authors: "Yitzchak Shmalo",
+    zenodo: "25608177",
+    note: "In a mobility gap with a nonzero Chern number or Z₂ index, the half-plane entanglement spectrum has absolutely continuous spectrum filling [0,1].",
+    abstract: "Let P be a weakly local projection on ℓ^2(Z^2;C^N) in the sense of Bols, Schenker and Shapiro, for instance the Fermi projection at an energy in a mobility gap. If P has nonzero Chern number, or is odd time reversal invariant with nontrivial Z_2 index, then the compression of P to a half-plane has absolutely continuous spectrum equal to [0,1]. This is a corollary of results of Bols–Schenker–Shapiro, Asch–Bourget–Joye and Bols–Cedzich, with one interpolation step of the first paper replaced. As an example we treat a disordered Kane–Mele model with Rashba coupling which has no spectral gap. We also describe what an experiment could look for and what the result does not predict."
+  },
+  {
+    id: "z25595897", theme: "quantum", year: 2026,
+    title: "Finite-Box Chern Markers and the Separation of Chern Plateaux in Disordered Lattice Models",
+    authors: "Yitzchak Shmalo",
+    zenodo: "25595897",
+    note: "When fractional moments of the Green function decay, a Chern marker computed in one finite box equals the bulk Chern number with high probability.",
+    abstract: "We consider Hamiltonians on the square lattice with finite-range magnetic hopping and a random potential with finite Fisher information. We assume that fractional moments of the Green function in the plane decay over a length ξ with a fixed prefactor. We show that under this assumption the integer nearest to a local Chern marker computed in a single open box of side proportional to ξ log ξ equals the bulk Chern number with high probability. It follows that two energies with different bulk Chern numbers are separated by at least a constant times 1/(ξ log ξ), so that, if such a length diverges like a power of the distance to a single transition energy, the larger of the two exponents is at least one. This is the value of the Harris criterion in two dimensions; the statements are conditional and concern the length in the assumed bound, not the asymptotic localization length."
+  },
+  {
+    id: "z25595402", theme: "quantum", year: 2026,
+    title: "Infinite Stabilizer States, Clifford Automorphisms and the C*-Diagonal of the Toric Code",
+    authors: "Yitzchak Shmalo",
+    zenodo: "25595402",
+    note: "Every stabilizer state on countably many qubits is a graph state up to local Clifford operations, answering two questions from Cleve's lecture notes.",
+    abstract: "We prove that every stabilizer state on countably many qubits is the graph state of a locally finite graph, up to a Clifford operation on each qubit, and that every Clifford automorphism of the CAR algebra is a composition of at most ten layers of commuting controlled-Z gates, of possibly unbounded range, and eleven layers of one-qubit Clifford operations. This answers the first two open questions in Cleve's lecture notes on infinite stabilizer states. The toric code on the plane is an explicit example. Polo Ojito and Prodan proved that its star and face operators generate a C^*-diagonal equivalent to the canonical one, and wrote that finding the explicit equivalence remains an open problem. We write one down for every spanning tree of the square lattice in which the removal of any edge leaves a finite component. The construction works on every infinite, connected, locally finite graph with one end, and only on those. On the lattice no automorphism that implements the equivalence has bounded range, even approximately, or commutes with the translations."
+  },
+  {
+    id: "z25619366", theme: "quantum", year: 2026,
+    title: "The Haagerup norm and communication through a unitary gate",
+    authors: "Yitzchak Shmalo",
+    zenodo: "25619366",
+    note: "With unlimited shared entanglement, the best chance of sending one of many messages through a unitary gate is given exactly by its Haagerup norm.",
+    abstract: "Alice and Bob share any amount of entanglement and can act on each other only through a unitary gate U. After k uses of the gate, the state of Bob and of Alice's message reference is at most h(U)^(2k) times a product state, where h(U) is the Haagerup norm of U. The bound is attained: with parallel uses the best probability of sending one of N messages is exactly h(U)^(2k)/N for large N, and h(U)^2 is the exponential of the one-way max-relative entropy of communication of Zhu, Zhao and Wang. For the two-sided coupling of a traversable wormhole model with strength g, the entanglement fidelity of a D-dimensional message is at most e^(2|g|)/D^2 for every scrambler. For Clifford scramblers, in the protocol where Alice applies the inverse scrambler, acts on her message and a register of the same size, and applies the scrambler again, the largest fidelity over her encoder and Bob's decoder is computed exactly."
+  },
+  {
+    id: "z25610502", theme: "quantum", year: 2026,
+    title: "Two-sided bounds and the first quantum correction for the chord number in double-scaled SYK",
+    authors: "Yitzchak Shmalo",
+    zenodo: "25610502",
+    note: "Two-sided bounds and the first quantum correction for the chord number, or wormhole length, in double-scaled SYK.",
+    abstract: "In the chord description of the double-scaled Sachdev–Ye–Kitaev model at infinite temperature, the chord number, which is the bulk wormhole length and the spread complexity of the initial state, is the position of a quantum walk on a q-oscillator chain. With λ=-log q, we prove for all times t and all 0<q<1 that its mean lies between (2/λ) log cosh(J√λ t) and (2/(1-q)) log cosh(J√(1-q) t). As q→1 with τ=J√λ t bounded, the mean is (2/λ) log cosh τ+(τ tanh τ-tanh^2τ)/4+O(λ) and the variance is tanh^2τ/λ+O(1). The correction to the mean agrees with the one-loop formula of the physics literature. We also give an exact integral for ⟨q^(-n(t))⟩, the limit law of n(t)/t at late times with the constant term in the linear growth of the mean, and the limit law for the chain cut off after L sites."
+  },
+  {
+    id: "z25622588", theme: "quantum", year: 2026,
+    title: "Operator weight in mirror circuits with random pairing, and data from a 56-qubit processor",
+    authors: "Yitzchak Shmalo",
+    zenodo: "25622588",
+    note: "Exact formulas for noisy mirror circuits with random pairing, compared with published counts from the Quantinuum H2 processor.",
+    abstract: "A mirror circuit applies a random circuit and then its inverse. We treat layers of random one-qubit gates and ZZ rotations by π/2 on randomly paired qubits, with depolarising gate noise, memory noise and readout errors. The mean parities and return probability are then given exactly by a Markov chain on the weight of an operator. For the single-qubit echo we find the limit at fixed depth and, for noise rates of order one over the number of qubits, a limit profile at logarithmic depth. We compare the formulas with published counts from the Quantinuum H2 processor, taking the noise rates from separate calibration runs. The circuits which were run do not pair the qubits independently from layer to layer, so we give predictions both for the average over random pairings and, under the same noise model, for the pairings of the circuits. The return probability and a 16-qubit parity agree with both within the errors. The single-qubit echo fits only weakly with the pairings of the circuits and does not fit the average over random pairings. The comparison does not separate these formulas from earlier descriptions of noisy echoes through operator size."
+  },
+  {
+    id: "z25546128", theme: "dyn", year: 2026,
+    title: "Exponential Mixing at Zero Topological Entropy",
+    authors: "Joshua Paik, Yitzchak Shmalo",
+    zenodo: "25546128",
+    note: "A smooth diffeomorphism with zero topological entropy can mix exponentially; the possible Lyapunov spectra are classified.",
+    abstract: "A smooth diffeomorphism of the three-sphere can have zero topological entropy, no periodic points and exactly two ergodic probabilities, one exponentially mixing at every order. We classify the possible Lyapunov spectra and obtain matching bounds on word counts and the largest word probability in the symbolic construction. For a smooth flow, exponential mixing of a nonatomic flow-invariant probability forces positive entropy. For each admissible spectrum the supremum of rates is the Hölder exponent times the smaller magnitude of the two extreme exponents. One diffeomorphism realizes every strictly smaller rate. We compare the mass of an orbit ball at any exponential precision with the mass of an ordinary ball at the same scale, including in the presence of zero exponents."
+  },
+  {
+    id: "z25160115", theme: "dyn", year: 2026,
+    title: "Totally integrable outer length billiards are ellipses",
+    authors: "Yitzchak Shmalo",
+    zenodo: "25160115",
+    note: "A strictly convex table whose outer length billiard is totally integrable is an ellipse, answering a question of Bialy and Mironov.",
+    abstract: "We prove that a smooth strictly convex plane oval of positive curvature is an ellipse if the phase cylinder of its outer length billiard is foliated by continuous invariant curves winding once around the table. This answers a question of Bialy and Mironov. The proof follows Bialy's integral-geometric method. In an angular coordinate adapted to the directional width, total integrability makes an integrated second variation nonnegative. The parts of the support function that are even and odd under the half-turn contribute two nonpositive terms, computed by a Fourier sum and by a sum of squares. Their equality cases force an elliptic width and a translation."
+  },
+  {
+    id: "z25343582", theme: "dyn", year: 2026,
+    title: "Endpoint estimates for cohomology-free dynamics and Katok's conjecture in dimension four",
+    authors: "Joshua Paik, Yitzchak Shmalo",
+    zenodo: "25343582",
+    note: "Cohomology-free systems have zero entropy and zero exponents; in dimension four Katok's conjecture is reduced to flows with first Betti number one.",
+    abstract: "A smooth diffeomorphism or flow of a closed connected manifold is cohomology free if every smooth function is a constant plus a smooth coboundary. We show that two orbit segments of such a system whose endpoints are close stay close, with a loss polynomial in their length, and that the derivative has polynomially growing L^p norms for small p. Hence the topological entropy and all Lyapunov exponents of the invariant volume vanish. The system is smoothly conjugate to a Diophantine translation or linear flow if and only if a determinant formed from the derivative stays bounded along one sequence of orbit segments for each of the tangent and cotangent cocycles. On a closed connected oriented four-manifold a cohomology-free flow forces the first Betti number to be one or four. For first Betti number two, the return map to a global section would preserve a smooth field transverse to a surface fibration. This would give two commuting surface diffeomorphisms whose joint minimality contradicts their action on cohomology. If the first Betti number is four, the flow is smoothly conjugate to a Diophantine linear flow. The case of first Betti number one remains open."
+  },
+  {
+    id: "z25542087", theme: "dyn", year: 2026,
+    title: "Pointwise polynomial ergodic averages in nilpotent groups of arbitrary class",
+    authors: "Joshua Paik, Yitzchak Shmalo",
+    zenodo: "25542087",
+    note: "One-parameter polynomial ergodic averages converge almost everywhere for actions of nilpotent groups of any class.",
+    abstract: "For every probability-preserving action of a nilpotent group of finite class, we prove almost everywhere convergence and a strong maximal inequality for one-parameter polynomial averages of a single function in L^p, 1<p≤∞. The group may have torsion. On a free model of class c, the exponential averages of sufficiently long words are bounded by an arbitrary negative power of a simultaneous rational approximation height. After j-1 applications of Cauchy–Schwarz, a single inverse estimate detects all length-j iterated brackets. An integral reduction by the lower central series transfers the result to polynomial sequences."
+  },
+  {
+    id: "z25617491", theme: "dyn", year: 2026,
+    title: "Minimal diffeomorphisms with bounded derivatives and translations of the torus",
+    authors: "Yitzchak Shmalo",
+    zenodo: "25617491",
+    note: "A minimal diffeomorphism with bounded derivatives lives on a torus and is a limit of conjugates of translations.",
+    abstract: "Let f be a minimal C^∞ diffeomorphism of a closed connected manifold M whose iterates have bounded first derivatives. We show that M is diffeomorphic to the torus T^d, and that f is a C^∞ limit of diffeomorphisms C^∞ conjugate to translations. If the translation vector α is Diophantine, f is C^∞ conjugate to the translation R_α; hence a bi-Lipschitz conjugacy between a smooth diffeomorphism of T^d and a Diophantine translation is smooth. Let f be a smooth diffeomorphism of T^d homotopic to the identity with Diophantine mean rotation vector α. If f is not smoothly conjugate to R_α, the first derivatives of f^k, |k|≤ n, grow at least like a power of log n. If they grow slower than a small power of n, f is Hölder conjugate to R_α. The arithmetic conditions on α for smooth and C^1 conjugacy are exact."
+  },
+  {
+    id: "z25157681", theme: "dyn", year: 2026,
+    title: "A rigorous upper bound for the topological entropy of the Hénon attractor",
+    authors: "Yitzchak Shmalo",
+    zenodo: "25157681",
+    note: "A rigorous upper bound below log 2 for the topological entropy of the Hénon attractor at the classical parameters.",
+    abstract: "For the Hénon map with the classical parameters a = 1.4 and b = 0.3, let Λ be the maximal invariant set of Hénon's trapping quadrilateral, the set that contains the Hénon attractor. We prove that the topological entropy of the map on Λ is less than 0.66, below the general bound log 2 ≈ 0.693. A recent list of open problems on Hénon maps asks for rigorous non-trivial upper bounds for the entropy on the whole plane; the bound here is for the attractor. The proof bounds the growth of the derivative in a varying metric and checks the resulting inequalities on a finite graph of boxes in integer arithmetic; two certificates with different norm bounds are given. The method cannot go below 0.6542, the largest Lyapunov exponent of the fixed point in Λ, while the entropy is known to exceed 0.4646."
+  },
+  {
+    id: "z25596516", theme: "rmt", year: 2026,
+    title: "The circular law for random band matrices with discrete entries and diverging bandwidth",
+    authors: "Yitzchak Shmalo",
+    zenodo: "25596516",
+    note: "The circular law for random band matrices with sign entries, with no condition on how fast the band width grows.",
+    abstract: "Let X be an n× n periodic band matrix of half-width W whose entries on the band are independent signs divided by √2W+1. We prove that the empirical eigenvalue distribution of X converges to the uniform law on the unit disk, weakly in probability, whenever W→∞ and 2W<n. No rate of growth of W relative to n is needed. The theorem holds for every centered atom of variance one whose modulus is bounded above and away from zero, in particular for all centered two-point laws, and for unequal weights on the band which are O(W^(-1/2)) and at least a fixed inverse power of W. This settles the scalar band case of a question of Han on band matrices with Bernoulli entries. For every complex z we also obtain the limit of n^(-1)log|det(X-z)|. The proof compares determinants on long and short rings through exterior powers of transfer matrices. Its main estimate bounds from below the determinant of a short interval of the band with arbitrary orthonormal boundary conditions. The short rings are treated directly, so no circular law for wide bands is assumed."
+  },
+  {
+    id: "z25622156", theme: "rmt", year: 2026,
+    title: "Independence of local eigenvalue statistics at distinct energies for quadratic polynomials in Gaussian matrices",
+    authors: "Yitzchak Shmalo",
+    zenodo: "25622156",
+    note: "For quadratic polynomials in Gaussian matrices, local eigenvalue statistics at distinct energies are asymptotically independent.",
+    abstract: "Let p be a self-adjoint polynomial of degree at most two, with real coefficients, in independent GUE or GOE matrices, and suppose that p is not a polynomial of degree at least two in another polynomial. We prove that a microscopic window at an energy with sine process statistics is asymptotically independent of all eigenvalues at a fixed distance from it. With the universality theorem of Guionnet, Huang and Wang this gives independent sine processes at distinct bulk energies outside a finite set and, for the anticommutator XY+YX, at all distinct energies inside its limiting support. For F(q), with q of the above kind, we obtain at regular energies superpositions of independent sine processes, one for each preimage under F of the energy that lies in the bulk of q. The proof moves only the eigenvalues near one energy, using a lower bound for the adjoint of the differential of p."
+  },
+  {
+    id: "z25619995", theme: "rmt", year: 2026,
+    title: "Tracy-Widom fluctuations for the cubic polynomial XYZ+ZYX",
+    authors: "Yitzchak Shmalo",
+    zenodo: "25619995",
+    note: "Tracy-Widom fluctuations at both edges for the cubic matrix polynomial XYZ+ZYX.",
+    abstract: "We prove that the largest eigenvalue of M_n=XYZ+ZYX, where X, Y, Z are independent n× n GUE matrices, has Tracy–Widom fluctuations of order n^(-2/3): the variable (β n)^(2/3)(λ_(max)(M_n)/E-1) converges to the Tracy–Widom law of the unitary ensemble, where E≈3.7445 is the right edge of the limiting spectrum and β≈1.0681 is explicit. More precisely, the rescaled extreme eigenvalues at the two ends of the spectrum converge jointly to two independent Airy point processes, so that the rescaled operator norm converges to the maximum of two independent Tracy–Widom variables. The proof compares the genus expansion of the joint moments of M_n with that of a single GUE matrix. Plane trees are summed by a 5×5 matrix resolvent, each edge of the remaining finite graph becomes a chain operator with a rank-one singularity at the spectral edge, and an identity at the trivalent vertices makes every constant of the model cancel."
+  },
+  {
+    id: "z25527738", theme: "rmt", year: 2026,
+    title: "Mean Off-Diagonal Eigenvector Overlap at Two Distinct Real Eigenvalues of a Real Ginibre Matrix",
+    authors: "Yitzchak Shmalo",
+    zenodo: "25527738",
+    note: "An exact finite-size formula for the eigenvector overlap of real Ginibre matrices at two real eigenvalues.",
+    abstract: "We compute the exact finite-n mean off-diagonal eigenvector overlap density K_n(x,y) at two distinct real eigenvalues x≠ y of an n× n real Ginibre matrix (n≥ 2), solving the real–real case of the off-diagonal overlap problem posed by Würfel, Crumpton, and Fyodorov. A real Schur decomposition with (x,y) placed first, paired with an alternating exterior-algebra Pfaffian identity, yields a closed Pfaffian formula for the unique continuous representative of K_n(x,y) on {x≠ y} for all parities of n≥ 2, using quadratures of dimension at most two. A companion partial-Schur resolvent derivation confirms the formula, gives closed expressions for n=2 and n=3, proves a negative |x-y|^(-1) collision singularity in every dimension with explicit adjugate-plus-determinant boundary expectation (value 6, giving collision residue -3/(2√2π), at n=4,x=0), and exhibits strictly positive conditional overlap means."
+  },
+  {
+    id: "z24286396", theme: "rmt", year: 2026,
+    title: "Tracy–Widom fluctuations for the row-centered conjugate kernel of a random network with polynomial activation",
+    authors: "Yitzchak Shmalo",
+    zenodo: "24286396",
+    note: "Tracy-Widom fluctuations for the largest eigenvalue of the centred kernel of a random network with polynomial activation.",
+    abstract: "Let Y = σ(WX/√d), where W is an m×d matrix with independent standard Gaussian entries, the N columns of X are independent and uniform on the sphere of radius √d, and σ is a fixed polynomial with E σ(Z) = E[Z σ(Z)] = 0 for a standard Gaussian Z. Let m, d, N → ∞ proportionally with m/N → b ≠ 1, and let K = Y P Y^T/N, where P removes the mean of each row of Y over the N data points. We prove that the largest eigenvalue of K has Tracy–Widom fluctuations of order N^(−2/3) around v(1+√(m/N))^2, where v = E σ(Z)^2. The same holds for the largest eigenvalue of Y Y^T/N when the limit of a_2^2 N/d is smaller than the limit of v√(N/m), where a_2 is the second Hermite coefficient of σ. The proof applies, conditionally on the data, the edge universality theorem of Chen and Lyu for sample covariance matrices whose sample vectors satisfy a bound on quadratic forms, a bound that Fan, Ma, Paquette and Wang proved for polynomial random features. The new steps are an estimate of the covariance of a row after the row means are removed, with its trace and Hilbert–Schmidt norm controlled, and a bound of order N^(−1) on the resulting displacement of the right edge."
+  },
   // ---------- random matrices and deep learning ----------
   {
     id: "2310.03165", theme: "rmtdl", year: 2024,
@@ -364,9 +599,12 @@ const PAPERS = [
 
 // group "main" is the focus of the site; group "other" is listed separately.
 const THEMES = {
+  stat:    { group: "main", name: "Statistical mechanics and the Ising model", blurb: "Critical Ising correlations, first passage percolation, kinetically constrained models, Riesz gases and the mixing of Markov chains." },
+  quantum: { group: "main", name: "Quantum theory and mathematical physics", blurb: "Kitaev quantum double models, the almost Mathieu operator, topological insulators and Chern numbers, stabilizer states and quantum circuits." },
   rmtdl: { group: "main", name: "Random matrices and deep learning", blurb: "A weight matrix is signal plus noise, and the Marchenko-Pastur law says which part is which. That observation gives pruning methods for networks up to Vision Transformers, theorems on the stability of accuracy and on adversarial examples, and a way to read what training does to a network." },
   rmt:   { group: "main", name: "Random matrices and high-dimensional probability", blurb: "Least singular values of row submatrices and phase retrieval, spikes of growing rank, the Matrix Spencer conjecture for Toeplitz and Hankel families, the moments of their limit laws, and the capacity of the binary perceptron." },
-  top:   { group: "main", name: "Operator algebras, K-theory, dynamics and combinatorics", blurb: "Bulk-boundary correspondence for resonator arrays patterned by a dynamical system, and universal Chern Hamiltonians extended to surfaces with boundary, through the K-theory of C*-algebras and Roe algebras. Alongside: horseshoes and Baire category in non-autonomous dynamics, and Sperner-type proofs of fixed-point theorems." },
+  dyn:     { group: "main", name: "Dynamical systems", blurb: "Mixing and entropy of smooth systems, billiard rigidity, cohomology-free dynamics and ergodic averages along polynomials." },
+  top:   { group: "main", name: "Operator algebras, K-theory and combinatorics", blurb: "Bulk-boundary correspondence for resonator arrays patterned by a dynamical system, and universal Chern Hamiltonians extended to surfaces with boundary, through the K-theory of C*-algebras and Roe algebras. Alongside: horseshoes and Baire category in non-autonomous dynamics, and Sperner-type proofs of fixed-point theorems." },
   data:  { group: "main", name: "Ledger data", blurb: "Measurements on public blockchain records: where value comes from and how far a payment can reach." },
 };
 

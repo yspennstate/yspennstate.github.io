@@ -97,6 +97,8 @@
   }
 
   const GLYPH = {
+    stat: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 12H52V52H12ZM12 32H52M32 12V52"/><g fill="currentColor"><circle cx="12" cy="12" r="4"/><circle cx="32" cy="12" r="4"/><circle cx="32" cy="32" r="4"/><circle cx="52" cy="52" r="4"/><circle cx="12" cy="52" r="4"/></g></svg>',
+    quantum: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="32" cy="32" rx="26" ry="10"/><ellipse cx="32" cy="32" rx="26" ry="10" transform="rotate(60 32 32)"/><ellipse cx="32" cy="32" rx="26" ry="10" transform="rotate(120 32 32)"/><circle cx="32" cy="32" r="3" fill="currentColor"/></svg>',
     rmtdl: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 52 C 12 52, 14 10, 24 10 S 36 52, 44 52 S 56 30, 60 30"/><circle cx="56" cy="20" r="3" fill="currentColor"/></svg>',
     rmt: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="32" cy="32" r="22"/><g fill="currentColor" stroke="none"><circle cx="20" cy="28" r="1.6"/><circle cx="30" cy="40" r="1.6"/><circle cx="38" cy="22" r="1.6"/><circle cx="44" cy="36" r="1.6"/><circle cx="26" cy="18" r="1.6"/><circle cx="36" cy="46" r="1.6"/><circle cx="58" cy="12" r="2.4"/></g></svg>',
     top: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 32a20 20 0 1 0 40 0a20 20 0 1 0-40 0"/><path d="M22 32a10 6 0 1 0 20 0a10 6 0 1 0-20 0"/><path d="M8 32h8M48 32h8"/></svg>',
