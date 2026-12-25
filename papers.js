@@ -17,6 +17,102 @@ const RG_PROFILE = "https://www.researchgate.net/profile/Yitzchak-Shmalo-2";
 const PAPERS = [
   // ---------- preprints of autumn 2026 ----------
   {
+    id: "z25630018", theme: "stat", year: 2026,
+    title: "Upper volume fluctuations of the incipient infinite cluster in high dimensions",
+    authors: "Yitzchak Shmalo",
+    zenodo: "25630018",
+    note: "Almost sure upper fluctuations of ball volumes in the high-dimensional incipient infinite cluster.",
+    abstract: "Let B(r) be the ball of radius r, in the graph distance, of the incipient infinite cluster of critical bond percolation on Z^d, for nearest-neighbor bonds with d≥11 and spread-out bonds with d>8. Its volume has growth exponent 2. We prove that limsup_(r→∞)|B(r)|/(r^2log log r) is almost surely a positive finite constant, and that the probability of |B(r)|≥ tr^2 decays exponentially in t, with bounds on both sides. Consequently, resistance balls satisfy Assumption B(1) of Fan, Huang and Kumagai, and the random walk has liminf_(t→∞)t^(2/3)(log log t)^(1/3)p_t(0,0)<∞. The lower bounds come from trees of disjoint critical clusters. A marked cluster which preserves the sizes of smaller balls gives independence between scales."
+  },
+  {
+    id: "z25629526", theme: "rmt", year: 2026,
+    title: "Large-distance asymptotics of the correlation functions of the Sine_β process",
+    authors: "Yitzchak Shmalo",
+    zenodo: "25629526",
+    note: "How the correlation functions of the Sine-beta process decorrelate when points are far apart.",
+    abstract: "Let ρ_n be the n-point correlation function of the Sine_β process of unit intensity and let h(r)=ρ_2(0,r)-1. For every β>0, every n≥2 and every configuration y of n distinct points we prove ρ_n(ry)=1+Σ_(i<j) h(r|y_i-y_j|)+O(r^(-τ)log r), τ=min{3, 1+4/β, κ_n/β}, where κ_3=12 and κ_n=8 for n≥4. The remainder is smaller than the amplitude of the leading term of h, so the asymptotics of the pair function due to Assiotis give the first correction to ρ_n→1 for all n. For β>2 we also find an explicit oscillating term of order r^(-1-4/β). It is the next term when β<8 for n=3, and when β<4 for n≥4. Pointwise decay rates for the truncated three- and four-point functions follow. The main ingredient is a bound, uniform in the distance, on the Fourier coefficients of the joint density of several phases of the stochastic sine equation, proved by Malliavin calculus."
+  },
+  {
+    id: "z25629153", theme: "rmt", year: 2026,
+    title: "Spectral edges of random graphs with bounded degrees",
+    authors: "Yitzchak Shmalo",
+    zenodo: "25629153",
+    note: "Where the second eigenvalue of a random graph with bounded degrees goes.",
+    abstract: "We study the second eigenvalue of the normalised adjacency matrix of a random multigraph with given bounded degrees. If all degrees are at least δ≥3 and a positive proportion equal δ, it converges to 2√(δ-1)/δ, as conjectured by Dogon and Maor. When few half-edges are at vertices of degree δ the second order term is of order (log log n)^(-2), and we find its constant. With vertices of degree two the spectral gap of the largest component is of order (log n)^(-2), again with an explicit constant. For degrees two and four we bound the error and the tails of the fluctuations. For a family of gadgets which includes the six-cycle we prove their conjecture on zig-zag products."
+  },
+  {
+    id: "z25628488", theme: "dyn", year: 2026,
+    title: "Metric entropy of incompressible flows with velocity fields of bounded variation",
+    authors: "Yitzchak Shmalo",
+    zenodo: "25628488",
+    note: "Finite metric entropy for incompressible flows whose velocity has bounded variation.",
+    abstract: "The time-one map of an incompressible flow on the torus 𝕋^d, driven by a time periodic velocity field b of bounded variation, has finite metric entropy, at most d∫_0^1|Db_t|(𝕋^d) dt. For velocity fields in the Sobolev space W^(1,1) we also prove the Ruelle inequality for the derivative in measure of the flow, and a bound by the positive eigenvalues of the symmetric part of ∇ b. This answers a question of Brué, Colombo and Johansson, except for the Ruelle inequality for BV fields, which remains open. The proof adds independent noise to the initial and final positions and follows the differential entropy of the pair in time."
+  },
+  {
+    id: "z25628294", theme: "rmt", year: 2026,
+    title: "Spread complexity of Gaussian random matrices at times of order the dimension",
+    authors: "Yitzchak Shmalo",
+    zenodo: "25628294",
+    note: "Mean spread complexity of Gaussian random matrices at times of the order of the dimension.",
+    abstract: "For a Gaussian β-ensemble of dimension N and a starting vector whose spectral weights are independent of the eigenvalues and either equal or independent gamma variables, we show that the mean Lanczos index at time Ns, divided by N, converges in probability and in mean, locally uniformly in s, to a deterministic curve C(s), which is given by a formula in terms of band-limited projections on the Sine_β process. The curve starts linearly with slope 16/(3π), has a limit L at large times, and attains a maximum strictly above L. For the orthogonal and unitary ensembles with a Haar distributed starting vector the curve is described by birth and death walks, and it has exactly one peak: it increases strictly up to a time s_* and decreases strictly afterwards."
+  },
+  {
+    id: "z25628161", theme: "data", year: 2026,
+    title: "How far and how fast value travels on public blockchains",
+    authors: "Yitzchak Shmalo",
+    zenodo: "25628161",
+    note: "How often and how soon large receipts move on seventeen public blockchains.",
+    abstract: "We follow randomly drawn large receipts forward through the public ledgers of seventeen chains under two tracing rules, and report totals only: how often the value moves, how soon, and where it is when the window ends. On seven chains read in detail between 70 and 99.8 per cent of the traced value moves at least once, while the share that makes five moves ranges from 4 to 58 per cent. On these seven the proportional rule and first in, first out agree within one point on whether value moved. Two assumptions matter far more: the balances held before the window, and when a busy account is treated as a pool. We show that a large enough opening balance stops all value under first in, first out, and that what one recipient gets is not monotone in it. Joining the records of three bridge protocols raises the share of bridged receipts that make five moves from 8 to 12 per cent."
+  },
+  {
+    id: "z25626877", theme: "top", year: 2026,
+    title: "Interface states between mobility-gapped insulators with different strong invariants",
+    authors: "Yitzchak Shmalo",
+    zenodo: "25626877",
+    note: "States forced at an interface between two mobility-gapped insulators with different invariants.",
+    abstract: "Take two short-range Hamiltonians on Z^d of the same Altland–Zirnbauer class, each with a mobility gap at an energy E, and an interface Hamiltonian which agrees with each of them on balls of polynomially growing radius. We prove that if the strong topological invariants of the two bulk Hamiltonians differ, then the Fermi projection of the interface Hamiltonian at E cannot obey an off-diagonal decay bound of high polynomial order with a polynomial weight. The statement is deterministic, allows interfaces of general shape in every dimension, and locates the failure of the bound at the region separating the two bulks. For random families on Z^d it recovers Stoiber's theorem that such an interface has no mobility gap. The proof compares index pairings at centres lying deep inside each bulk region. Absolutely continuous spectrum is not addressed."
+  },
+  {
+    id: "z25626589", theme: "quantum", year: 2026,
+    title: "Convex Wehrl inequalities for minuscule and Hermitian symmetric representations, and uniform stability of the Wehrl entropy",
+    authors: "Yitzchak Shmalo",
+    zenodo: "25626589",
+    note: "Convex Wehrl inequalities for further families of representations, with stability.",
+    abstract: "Let v be a highest weight vector of an irreducible unitary representation of a compact group and F_ψ(g)=|⟨gv, ψ⟩|^2. We prove that E Φ(F_ψ)≤ E Φ(F_v), E the Haar average, for every convex Φ and unit vector ψ in the exterior powers of C^N under SU(N), spin representations, isotropy representations of compact Hermitian symmetric spaces, and external tensor products of these. This covers every minuscule representation except the 56-dimensional one of E_7. For every compact connected semisimple group G we also prove that the Wehrl entropy of a pure state exceeds its minimum by at least c(G)>0 times the infidelity to the nearest coherent state, in all irreducible representations. The constant cannot be chosen independently of G. For tensor products of symmetric powers of defining representations of special unitary and symplectic groups one may take 1/6. For spin 3/2 the best constant is 9/5(3/2-log3)."
+  },
+  {
+    id: "z25625717", theme: "top", year: 2026,
+    title: "Quantisation of weak Chern numbers and weak winding numbers in a mobility gap",
+    authors: "Yitzchak Shmalo",
+    zenodo: "25625717",
+    note: "Why weak Chern and winding numbers are integers when there is only a mobility gap.",
+    abstract: "A weak Chern number of a d-dimensional topological insulator uses derivations in only n<d directions, and the known index formulas for it are semifinite, so they do not show that it is an integer. We consider finite-range Hamiltonians on Z^d with local independent disorder, in a magnetic field without flux through the transverse planes, and assume that the fractional moments of the resolvent decay exponentially at the Fermi energy. We prove that every even weak Chern number of the Fermi projection is then an integer, and so is every odd weak winding number of a chiral Hamiltonian. Both are constant along paths of Hamiltonians with uniform decay, and the even numbers along intervals of energies. The integer is the Chern number, over a torus of twists, of an almost projection which is built on a large torus from windows of the infinite system. For example, a gapped model with constant hoppings and rare impurities of bounded density keeps the even weak numbers of the clean model, even when the impurities put spectrum at the Fermi level."
+  },
+  {
+    id: "z25624876", theme: "quantum", year: 2026,
+    title: "The operator weight law of a single random circuit",
+    authors: "Yitzchak Shmalo",
+    zenodo: "25624876",
+    note: "How an operator's weight is distributed in a single random quantum circuit.",
+    abstract: "A Pauli operator evolves under an all-to-all circuit of Haar random two-qubit gates on n qubits. We study the distribution of its squared Pauli coefficients over string weight at the times 5/3(log n+s), when the weight becomes macroscopic. Averaged over circuits it converges to the image of an exponential variable under z↦ H(e^sz), where H(z)=z/(1+4z/3). For a single circuit the limit is random: the exponential law is replaced by a random probability measure ν with that mean, uniformly in s. The measure ν is a dilation by W^(3/5), where W is the amplitude of the light cone, of a random measure independent of W. Almost surely it has a continuous positive density on (0,∞), the mean squared modulus of its Fourier transform decays like |u|^(-10/7), and the variance of a weight drawn from the operator splits into explicit shares."
+  },
+  {
+    id: "z25623913", theme: "quantum", year: 2026,
+    title: "Krylov spread of a Haar random unitary at the Heisenberg time",
+    authors: "Yitzchak Shmalo",
+    zenodo: "25623913",
+    note: "The Krylov complexity of a random unitary at very long times.",
+    abstract: "Let U be a Haar random unitary of size N and ψ a unit vector. The Krylov, or spread, complexity C(t) is the mean position of U^tψ in the orthonormal basis built from ψ,Uψ,U^2ψ,…. We prove that at times t=τ N, of the order of the Heisenberg time, the average of C(t)/N has a continuous limit c(τ), with τ-τ^2≤ c(τ)≤ τ, and we give its Laplace transform through the sine process and a diffusion in the unit disc. For every N the squared deviation of the average of C(t)/N from its long time value, summed over all integer times, is at most N/4. Hence the limits of large size and long time commute, and c(τ) tends to the long time value of the large system, for which Medina-Guerra, Gornyi and Gefen obtained 0.3762, below the value 1/2 of a uniformly spread state."
+  },
+  {
+    id: "z25623800", theme: "stat", year: 2026,
+    title: "Smoothness of the speed on percolation clusters: mirrored graphs and hyperbolic metrics",
+    authors: "Yitzchak Shmalo",
+    zenodo: "25623800",
+    note: "When the speed of a random walk on a percolation cluster depends smoothly on p.",
+    abstract: "How does the speed of simple random walk on a supercritical percolation cluster depend on the parameter p? We treat Bernoulli bond percolation on nonamenable transitive unimodular graphs. We give a criterion for the speed to be infinitely differentiable on (p_c,1), of Gevrey class 2. It asks that the increments of the distance, measured from two neighbouring starting points, differ little after a long time. We verify it for the graph distance on graphs in which every edge is crossed by a reflection and a wall through the base point has e^o(r^(1/3)) vertices within distance r, among them surface groups with their standard generators, hyperbolic tilings with faces of even degree and free products of lattices. We also verify it for every strongly hyperbolic distance of exponential growth, such as the Green distance on a hyperbolic group. For surface groups with the standard generators this shows that the speed is smooth on (p_c,1). This answers part of a question of Sakamoto, which concerns all Cayley graphs of non-elementary hyperbolic groups and includes the endpoint p=1."
+  },
+  {
     id: "z25160414", theme: "stat", year: 2026,
     title: "Density, aggregate shape and relaxation for activated random walk",
     authors: "Yitzchak Shmalo",
