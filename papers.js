@@ -201,6 +201,30 @@ const PAPERS = [
     abstract: "Let f be a minimal C^∞ diffeomorphism of a closed connected manifold M whose iterates have bounded first derivatives. We show that M is diffeomorphic to the torus T^d, and that f is a C^∞ limit of diffeomorphisms C^∞ conjugate to translations. If the translation vector α is Diophantine, f is C^∞ conjugate to the translation R_α; hence a bi-Lipschitz conjugacy between a smooth diffeomorphism of T^d and a Diophantine translation is smooth. Let f be a smooth diffeomorphism of T^d homotopic to the identity with Diophantine mean rotation vector α. If f is not smoothly conjugate to R_α, the first derivatives of f^k, |k|≤ n, grow at least like a power of log n. If they grow slower than a small power of n, f is Hölder conjugate to R_α. The arithmetic conditions on α for smooth and C^1 conjugacy are exact."
   },
   {
+    id: "z25544309", theme: "dyn", year: 2026,
+    title: "Unique ergodicity and positive entropy in dimension four",
+    authors: "Joshua Paik, Yitzchak Shmalo",
+    zenodo: "25544309",
+    note: "A smooth flow on a four-manifold whose nonzero time maps are uniquely ergodic with positive entropy; four is the least possible dimension.",
+    abstract: "We construct a smooth flow on a closed connected four-manifold for which every nonzero time map is uniquely ergodic with positive entropy. Four is the least possible dimension for such a flow. On this same manifold we realize every nonempty compact metrizable Choquet simplex as the invariant probabilities of a smooth flow, with any prescribed bounded nonnegative affine upper semicontinuous entropy function. Smooth observables can simultaneously realize any finite list of continuous affine averages. We answer a question of Kucherenko and Quas in the negative when the prescribed sets are understood as sets of probability measures. We characterize the pressures and equilibrium sets that a continuous potential can realize simultaneously when the reciprocals of the positive inverse temperatures form a compact set. We approximate these flows by nonsingular Morse–Smale flows and prescribe limits of the measures on their closed orbits."
+  },
+  {
+    id: "z25107982", theme: "dyn", year: 2026,
+    title: "Exponential complexity of a polygonal symplectic billiard and positive entropy in the stadium",
+    authors: "Yitzchak Shmalo",
+    zenodo: "25107982",
+    note: "Two explicit planar symplectic billiards with positive entropy: a convex hexagon and a stadium.",
+    abstract: "We give two explicit examples of chaotic behaviour in planar symplectic billiards. The first is a strictly convex hexagon with integer vertices whose number of edge words of length n, taken over the regular orbits, is at least 2^⌊(n−2)/22⌋. Two affine return maps on one rectangle of phase space form a horseshoe, and an exact rational computation verifies the inclusions. The second is the stadium formed by two unit half-discs joined by straight sides of length 20. It has a compact invariant set of collision states on which the billiard map has topological entropy at least (log 2)/5. The orbits in this set move between the two circular caps and never touch the straight sides. The construction uses only two arcs of the caps, so it also works in a convex table with smooth boundary of positive curvature that contains these arcs."
+  },
+  {
+    id: "z25478571", theme: "dyn", year: 2026,
+    title: "Invariant chaos at every finite order",
+    authors: "Yitzchak Shmalo",
+    zenodo: "25478571",
+    note: "Compact exact maps with a fixed point have dense invariant sets that are distributionally scrambled at every finite order.",
+    abstract: "For a compact exact map with a fixed point, we construct a dense forward-invariant set that is distributionally scrambled at every finite order and uniformly mean chaotic. The same conclusion holds for a surjective map with specification. The separation constant can be chosen polynomially small in the order for Lipschitz maps. The main estimate separates an arbitrary finite list of time lags. Its observation window grows logarithmically in the number of lags and is independent of their size."
+  },
+  {
     id: "z25157681", theme: "dyn", year: 2026,
     title: "A rigorous upper bound for the topological entropy of the Hénon attractor",
     authors: "Yitzchak Shmalo",
