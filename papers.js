@@ -8,6 +8,7 @@
 //          dyn    = dynamical systems and chaos
 //          top    = topology, K-theory, operator algebras
 //          comb   = combinatorics and fixed points
+//          data   = measurements on public blockchain records
 
 const RG_PROFILE = "https://www.researchgate.net/profile/Yitzchak-Shmalo-2";
 
@@ -340,6 +341,24 @@ const PAPERS = [
     pdf: "1708.07175.pdf", arxiv: "1708.07175",
     note: "A five-page proof of a conjectured generalization of Sperner's lemma, plus a few more generalizations for free.",
     abstract: "We prove a conjecture of Atanassov generalizing Sperner's lemma to labelings with more labels than the dimension, and derive several further generalizations of Sperner's lemma by the same method."
+  },
+
+  // ---------- ledger data ----------
+  {
+    id: "bitcoin-value-flow", theme: "data", year: 2026,
+    title: "How value moves through the Bitcoin ledger: fragmentation, large outputs and reach",
+    authors: "Yitzchak Shmalo",
+    zenodo: "25617782",
+    note: "Follow every satoshi first in, first out, and measure how finely coins are cut up and how far a payment can reach.",
+    abstract: "We trace every satoshi of the Bitcoin ledger first in, first out, from the coinbase output that created it. At block 973,528 the unspent outputs consist of 1.97×10^9 runs of common origin, about 12 per output. Of the value spent from outputs of 10 BTC or more in blocks 541,250 to 624,999, 97.6% passed directly into outputs of that size. Of the value in such outputs created between blocks 541,250 and 976,249 by transactions spending at least one of them, at least 73.6% had passed through more than 60 of them in succession. Finally, at thirteen heights from 269,486 to 590,000, we estimate from samples that 76.1% to 83.4% of the pairs made of an earlier and a later transaction are joined by a chain of at most 60 spends."
+  },
+  {
+    id: "utxo-tracing-rules", theme: "data", year: 2026,
+    title: "Tracing value through a UTXO ledger: integer pro rata and first-in-first-out",
+    authors: "Yitzchak Shmalo",
+    zenodo: "25617711",
+    note: "Two tracing rules in exact integer arithmetic, and how far rounding can move the pro rata answer.",
+    abstract: "A tracing rule says how much of the value of a chosen set of coins sits in each output of a transaction ledger. For ledgers of unspent transaction outputs, as in Bitcoin, we treat two known rules in exact integer arithmetic, pro rata division with largest remainder rounding and first-in-first-out. We show that at each output the integer pro rata rule differs from its rational form by at most a quarter of the number of outputs and fees in the history of that output, and that the constant is best possible. Under first-in-first-out a path through the ledger certifies the origin of particular units. Under pro rata the records along a path need not determine the traced amount, but iterated floors and ceilings over any set of transactions give certified bounds. In a single pass over the ledger, first-in-first-out stores linearly many runs, while the lists kept for pro rata can hold quadratically many entries."
   }
 ];
 
@@ -347,7 +366,8 @@ const PAPERS = [
 const THEMES = {
   rmtdl: { group: "main", name: "Random matrices and deep learning", blurb: "A weight matrix is signal plus noise, and the Marchenko-Pastur law says which part is which. That observation gives pruning methods for networks up to Vision Transformers, theorems on the stability of accuracy and on adversarial examples, and a way to read what training does to a network." },
   rmt:   { group: "main", name: "Random matrices and high-dimensional probability", blurb: "Least singular values of row submatrices and phase retrieval, spikes of growing rank, the Matrix Spencer conjecture for Toeplitz and Hankel families, the moments of their limit laws, and the capacity of the binary perceptron." },
-  top:   { group: "main", name: "Operator algebras, K-theory, dynamics and combinatorics", blurb: "Bulk-boundary correspondence for resonator arrays patterned by a dynamical system, and universal Chern Hamiltonians extended to surfaces with boundary, through the K-theory of C*-algebras and Roe algebras. Alongside: horseshoes and Baire category in non-autonomous dynamics, and Sperner-type proofs of fixed-point theorems." }
+  top:   { group: "main", name: "Operator algebras, K-theory, dynamics and combinatorics", blurb: "Bulk-boundary correspondence for resonator arrays patterned by a dynamical system, and universal Chern Hamiltonians extended to surfaces with boundary, through the K-theory of C*-algebras and Roe algebras. Alongside: horseshoes and Baire category in non-autonomous dynamics, and Sperner-type proofs of fixed-point theorems." },
+  data:  { group: "main", name: "Ledger data", blurb: "Measurements on public blockchain records: where value comes from and how far a payment can reach." },
 };
 
 const THESES = [
@@ -361,5 +381,6 @@ const CODE = [
   { name: "Four-type fixed point solver", url: "https://github.com/yspennstate/four-type-quadratic-fixed-point-iteration/tree/main/code", what: "Exact rational iteration with a residual certificate, examples and tests." },
   { name: "RMT_pruning_ViT", url: "https://github.com/yspennstate/RMT_pruning_ViT", what: "Marchenko-Pastur pruning of Vision Transformers, the code behind the pruning papers and the dissertation." },
   { name: "RMT_pruning_2", url: "https://github.com/yspennstate/RMT_pruning_2", what: "The fully connected and convolutional pruning experiments, as a notebook." },
-  { name: "DNNaic canonical simulation dataset", url: "https://doi.org/10.5281/zenodo.21233067", what: "Simulated data for ADZE-based introgression prediction with deep networks (Zenodo)." }
+  { name: "DNNaic canonical simulation dataset", url: "https://doi.org/10.5281/zenodo.21233067", what: "Simulated data for ADZE-based introgression prediction with deep networks (Zenodo)." },
+  { name: "Tracing value on a transaction ledger", url: "https://github.com/yspennstate/bitcoin-value-tracing", what: "Code and data for tracing value through Bitcoin transactions, with checks of the tracing rules." }
 ];
