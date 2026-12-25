@@ -17,6 +17,94 @@ const RG_PROFILE = "https://www.researchgate.net/profile/Yitzchak-Shmalo-2";
 const PAPERS = [
   // ---------- preprints of autumn 2026 ----------
   {
+    id: "z25635218", theme: "quantum", year: 2026,
+    title: "Bounds on the chaos exponent of the large-N Sachdev-Ye-Kitaev model",
+    authors: "Yitzchak Shmalo",
+    zenodo: "25635218",
+    note: "Proven bounds on how fast chaos grows in the large-N SYK model.",
+    abstract: "The chaos exponent λ_L of the large-N Sachdev–Ye–Kitaev model is read from the retarded ladder operator, which is built from the solution of the Schwinger–Dyson equation at inverse temperature β. We prove that for every even q≥ 4 the exponent is at most C_q/β at low temperature and at most 2^(2-q/2)√(q-1) at every temperature. We also prove that the spectral measure of the two-point function gives mass at most Cr^(2/q) to every window of half-width r with c_0/β≤ r≤ 1. Using two results of a recent preprint of Li, Tan and Yao on the zero-temperature solution, we show that the two-point function converges to the conformal solution as β→∞, that liminfβλ_L≥ 2π, and that limsupβλ_L≤ 2.14× 2π for q=4. Whether the last constant can be replaced by 1 is left open."
+  },
+  {
+    id: "z25633888", theme: "quantum", year: 2026,
+    title: "Pulse calibration in size-pulse teleportation across a spin glass transition",
+    authors: "Yitzchak Shmalo",
+    zenodo: "25633888",
+    note: "How to set the teleportation pulse when the system passes through a spin glass transition.",
+    abstract: "Size-pulse teleportation recovers a message with a pulse that multiplies each Pauli string by a phase proportional to its size. We subtract from the Hamiltonian a random Ising energy on m qubits with coupling strength c/√m, which changes the thermal state but cancels from the evolved message operators. For couplings ±c/√m, c≤1 and a bound on the density of the unperturbed thermal state, the message channel is asymptotically the unperturbed one at the pulse multiplied by exp(-c²/2). For c>1 this rescaling fails, in one model in the mean and in another through sample-to-sample fluctuations. For Gaussian couplings with a generic mixed p-spin covariance, a bounded unperturbed Hamiltonian and o(m) undisturbed qubits, the factor becomes the mean hyperbolic secant of the Parisi local field, and the disordered qubits are weighted by the Gibbs measure of the disorder. The models are qubit systems with Pauli size; no gravity dual is involved."
+  },
+  {
+    id: "z25633161", theme: "quantum", year: 2026,
+    title: "A local limit law for chord length in double-scaled SYK",
+    authors: "Yitzchak Shmalo",
+    zenodo: "25633161",
+    note: "How the chord length, a wormhole-length stand-in, fluctuates in double-scaled SYK.",
+    abstract: "In the double-scaled Sachdev–Ye–Kitaev (SYK) model at infinite temperature the chord number of the evolved vacuum plays the role of a wormhole length, and to leading order its mean is 2 log cosh t. We determine the law of this number value by value. Let q be the chord parameter, h=1-q and s=t√ h. The centred and scaled chord number converges site by site, with a full asymptotic expansion, to an explicit density given by an exponentially weighted square of the Airy function, uniformly for bounded s, as h → 0 with t/√h → ∞. The limit is Gaussian at s=0 and has zeros for s>0. Next to a zero the probability is at most of order h^(3/2), instead of h^(1/2). We also write the velocity of the chord number in closed form, and we extend the first quantum correction to the mean and the variance, known for bounded t, to all times of order h^(-1/2)."
+  },
+  {
+    id: "z25632195", theme: "quantum", year: 2026,
+    title: "Circuit complexity of random all-to-all circuits and of their precursors",
+    authors: "Yitzchak Shmalo",
+    zenodo: "25632195",
+    note: "How many two-qubit gates a random circuit and its precursors really need.",
+    abstract: "We study circuits of T Haar random two-qubit gates on uniformly random pairs of n qubits. Write V for such a circuit and C for the least number of two-qubit gates that implement a unitary exactly. When T/n→∞ and T≤ 2^n/n^2 we show that C(V)≥ (1-o(1))T-n/3 with high probability. For the precursor P=V^(†)Z_1V we show that 2|I_T|-4≤ C(P)≤ 2M_T-1, where I_T is the light cone of the first qubit, assumed to have at least four elements, and M_T is the number of gates inside it. It follows that C(P)=(2+o(1))M_T with high probability when T/n→∞ and 2T/n-log n→-∞, that is, before the scrambling time n/2 log n. When T/(n log n)→∞ and T≤ 2^n/n^2 we show that (1-o(1))T-n/3≤ C(P)≤ 2T-n log n+O_(P)(n). The upper bound has the form predicted by the switchback effect, but the lower bounds after the scrambling time do not prove the delay n log n. For programs which call unknown gates forwards and backwards we determine the least number of calls exactly, also with several insertions, and there the delay is a theorem. Finally, for a fixed error smaller than one, with high probability when T/(n log n) → ∞ and T ≤ 4^n, the approximate complexity of the precursor is at least of order T/log T."
+  },
+  {
+    id: "z25632077", theme: "quantum", year: 2026,
+    title: "A sharp critical Lieb-Thirring inequality with a winding correction on a magnetic ring",
+    authors: "Yitzchak Shmalo",
+    zenodo: "25632077",
+    note: "A sharp eigenvalue inequality on a ring threaded by a magnetic flux.",
+    abstract: "For one-dimensional Schrödinger operators on a magnetic ring of circumference L > 0 at any nonintegral flux a not in Z (theta = 2 pi dist(a, Z) in (0, pi], c = cos(theta)), we prove the sharp critical half-moment Lieb-Thirring constant sum_j kappa_j <= (1/2) k(a) M (k(a) = 1 for c <= 0, k(a) = 1/sin(theta) for c > 0) with complete rigidity for all positive finite real symmetric matrix measures of any size r. Throughout -1 <= c <= 2/3 (and for complex Hermitian matrix measures at half flux c = -1), we prove the exact winding-corrected bound sum_j W_c(kappa_j) <= M, classify all equality cases, establish sharp fixed-mass envelopes and trace concentration for c <= 0, and, when M > N W_c(0), obtain an N-level energy ceiling that is sharp for matrix size r >= N (and for two levels at half flux). For c > 2/3, the full winding bound holds whenever L kappa_1 <= 11/2 and at arbitrary depth on <= 3 sites or any closed semicircle, while the (1 +/- c)/2-averaged Fourier representation loses positivity past c = 2/3 and an ordered-sum increment can turn negative on ten sites. We add numerical checks and a rotating 6Li optical-ring spectroscopy forecast."
+  },
+  {
+    id: "z25631553", theme: "stat", year: 2026,
+    title: "An Exponential Tail for the Planar Cauchy Percolation Time",
+    authors: "Yitzchak Shmalo",
+    zenodo: "25631553",
+    note: "Moving random discs with heavy-tailed jumps percolate after a time with an exponential tail.",
+    abstract: "In the planar dynamic Boolean model whose centers start as a homogeneous Poisson point process of supercritical intensity λ>λ_c and move according to independent isotropic planar Cauchy processes, let T be the first time at which the origin belongs to an unbounded connected component of the union of open unit disks. Gracar, Jahnel, Lüchtrath, and Vu (2026) established the sub-exponential upper bound P(T>t)≤ exp(-ct/f(t)) for any diverging correction f(t)→∞ and remarked that the factor f may be removable. We prove an exponential tail P(T>t)≤ e^(-ct) for all t≥ 0 at every supercritical intensity λ>λ_c. The proof combines an exponential static reveal-radius tail derived from continuum sharpness with an adaptive Poisson-trajectory thinning schedule driven by the O(k^(-2)) planar Cauchy transition-density decay. The same bound holds for every deterministic moving target, and for isotropic α-stable motion with α≤ 1."
+  },
+  {
+    id: "z25631372", theme: "rmt", year: 2026,
+    title: "Local limits of the two-dimensional one-component plasma at every bulk point for β≤2",
+    authors: "Yitzchak Shmalo",
+    zenodo: "25631372",
+    note: "What the charged particles of a two-dimensional plasma look like up close, at every bulk point.",
+    abstract: "We study the two-dimensional one-component plasma at inverse temperature β≤2. A stationary point process that satisfies the canonical DLR equations and a variance bound for smooth linear statistics is the state Gin_β of Boursier and Leblé. Consequently, for the gas confined to a disk, the configuration seen from any sequence of bulk points converges to Gin_β. The same holds, after rescaling by the local density, in the inner part of the droplet for smooth radial confining potentials whose Laplacian is bounded below by a positive constant. For β≤2 this answers the question of Boursier and Leblé on other centres, and in part their question on radial potentials. The main estimate bounds the mean interaction between a disk of radius R and its exterior by O(R log R). For the potential (|x|^2+t|x|^4)/2 with 0 ≤ t ≤ 1 we also show that at the centre the Laplace functionals differ from those for t=0 by O(N^(-1/2))."
+  },
+  {
+    id: "z25631351", theme: "quantum", year: 2026,
+    title: "Bose-Einstein condensation and neutral equilibrium uniqueness in the simple cubic hard-core Bose gas in a uniform field",
+    authors: "Yitzchak Shmalo",
+    zenodo: "25631351",
+    note: "Bose-Einstein condensation for hard-core bosons on a cubic lattice in a uniform field.",
+    abstract: "We prove off-diagonal long-range order (Bose-Einstein condensation) in the nearest-neighbor hard-core Bose gas on the three-dimensional simple cubic torus (Z/LZ)^3 throughout the entire non-saturated uniform chemical-potential interval |mu| < 6t at positive temperature 0 <= k_B T_phys / t <= 0.015 ((6 - |mu|/t)/12)^{4/5}, including both odd and even side lengths L >= 3, together with strict density shift away from half filling for mu ≠ 0 and spontaneous U(1) symmetry breaking in the quasiaverage sense. The proof combines a new two-copy thermal current inequality that retains negative spectral transition frequencies, a free-boson kinetic entropy bound, folded density-covariance control, spatial reflection monotonicity, and a self-contained exact integer-arithmetic upper sum on [0, pi]^3 for minority fillings r > 1/8. Without any numerical certificate, purely analytic proofs establish the same uniform-field condensation for 5.88 <= |mu|/t < 6 and establish asymptotically complete minority condensation m/r -> 1 at prescribed grand canonical minority filling r <= 10^{-6} up to the three-dimensional ideal-gas thermal scale T <= r^{2/3} (with T = o(r^{2/3}) for completeness). Combining these analytic regimes (r <= 1/8) with the exact integer-arithmetic certificate on 1/8 < r <= 1/2 gives condensation at every prescribed minority filling 0 < r <= 1/2 for 0 < T <= 0.004 r^{2/3}. Furthermore, in all dimensions d >= 2, at any finite uniform field and any temperature T >= 0, we prove via a short-time imaginary-time Duhamel sign comparison and extremal spatial averaging that all translation-invariant equilibrium states agree on every local number-conserving observable and that the infinite-volume free energy per site is continuously differentiable in the field. A buffered canonical trial state transfers the positive-temperature off-diagonal long-range order to every fixed canonical filling q in (0, 1) in dimension three. We also record a conditional finite-volume moment certification bound and an experimental detection forecast for three-dimensional metastable-helium optical-lattice time-of-flight measurements."
+  },
+  {
+    id: "z25630461", theme: "quantum", year: 2026,
+    title: "Hayden–Preskill recovery with erasures in all-to-all random Clifford circuits",
+    authors: "Yitzchak Shmalo",
+    zenodo: "25630461",
+    note: "Recovering a qubit from a scrambling circuit while qubits keep being erased.",
+    abstract: "A qubit entangled with a reference is one of N qubits which evolve by random two-qubit Clifford gates on random pairs, while qubits are erased at total rate κ. A decoder knows the circuit and the erasures. We determine the limit law, as N→∞, of the information which d of the qubits and the early radiation carry about the reference at time 5/3ln N+τ: it is a difference of ranks of random binary matrices built from Poisson variables whose means are products of squared Gaussians, and we express its distribution through Gaussian expectations and one-dimensional integrals. If κ→∞, the probability of recovering anything tends to zero, uniformly in the time. For large κ, the largest probability over τ of recovering anything in the limit law is asymptotic to 0.2965… d/κ."
+  },
+  {
+    id: "z25629202", theme: "quantum", year: 2026,
+    title: "Fast scrambling near the quantum Singleton bound",
+    authors: "Yitzchak Shmalo",
+    zenodo: "25629202",
+    note: "Short circuits that hide information nearly as well as any quantum code can.",
+    abstract: "We construct quantum circuits of logarithmic depth, with unrestricted connectivity and no auxiliary qubits, which hide information from large sets of outputs. If R+2f<1, there is a circuit on n qubits such that every set of at most fn outputs is independent of a message of Rn qubits and of its reference, up to an exponentially small error, for every product state on the remaining inputs. The range R+2f<1 is optimal up to its boundary. For basis states on the remaining inputs, one layer of identical small rotations between two Clifford circuits gives two-sided completely positive bounds on every such marginal. Clifford circuits alone cannot do this for large f. The gates can be placed on a graph of bounded degree, logarithmic time is necessary at bounded interaction strength, and a conserved observable of sublinear locality rules out exponential accuracy."
+  },
+  {
+    id: "z25628296", theme: "quantum", year: 2026,
+    title: "Uniform bounds for Wigner integrals over convex quadric regions and polyhedra",
+    authors: "Yitzchak Shmalo",
+    zenodo: "25628296",
+    note: "Uniform bounds on how much of a Wigner distribution a convex region can hold.",
+    abstract: "We study the norm on L^2(R^n) of the operator whose Weyl symbol is the indicator function of a convex set C⊂R^(2n), equivalently the largest absolute value of the integral over C of the Wigner distribution of a unit vector. When C is a connected component of a set {q<0} with q a real polynomial of degree at most two, the norm is at most 140, for every q and every n. This covers solid ellipsoids, paraboloids and convex quadratic cones. When C is a convex polyhedron with at most N facets, the norm is at most a constant depending only on n and N. We also treat the product of a planar set with interval sections and a quadrant of frequencies, where the bilinear Hilbert transform theorem of Lacey and Thiele gives a uniform bound, and we show that no bound holds for general planar sets."
+  },
+  {
     id: "z25634815", theme: "quantum", year: 2026,
     title: "Global Count of Growing Massive Scalar Modes Above Kerr Synchronization, Sharp Dipole Ceiling, and Validated Near-Extremal Growth Laws",
     authors: "Yitzchak Shmalo",
