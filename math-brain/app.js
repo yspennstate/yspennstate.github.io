@@ -2,7 +2,7 @@ import { longRead } from './long-reads.js';
 import { resultHead } from './results.js';
 import { gallery, bindGallery, exercise, bindExercise } from './examples.js';
 import { firstReading, firstRead } from './first-reading.js';
-import { bibliography, referencePage, labels as citationLabels } from './citations.js';
+import { bibliography, referencePage, labels as citationLabels, referencesFor } from './citations.js';
 import { normalizeSearch, passage, searchTerms } from './search.js';
 import { mathParts, projectLinks, typeset } from './notation.js';
 import { $, $$, db, home, loadData, esc, slug, fold, plural, icon, iconBtn, subjectDot, ext, paperHref, topicHref, areaHref, zenURL, pdfURL, pdfLink, repoLink, recordURL, hits, related, areaLink, chip, paperLine, choose, searchBox, notify, modal, copy, download, entry, inBook, updateEntry, saveButton, editionText, abstractCredit } from './core.js';
@@ -546,8 +546,8 @@ function route(){
   else if(view==='collaborate')collaborate();
   else if(view==='about')about();
   else if(view==='citations'){
-    if(id&&!citationLabels.has(id))notFound();
-    else setPage(id?'Citations · '+citationLabels.get(id):'Citation map',referencePage(id));
+    if(id&&!citationLabels.has(id)&&!referencesFor(id).length)notFound();
+    else setPage(id?'Citations · '+(citationLabels.get(id)||db.byId.get(id).title):'Citation map',referencePage(id));
   }
   else if(view==='connect')connect(query(qs));
   else notFound();
