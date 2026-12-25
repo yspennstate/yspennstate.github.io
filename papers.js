@@ -17,6 +17,62 @@ const RG_PROFILE = "https://www.researchgate.net/profile/Yitzchak-Shmalo-2";
 const PAPERS = [
   // ---------- preprints of autumn 2026 ----------
   {
+    id: "z25634815", theme: "quantum", year: 2026,
+    title: "Global Count of Growing Massive Scalar Modes Above Kerr Synchronization, Sharp Dipole Ceiling, and Validated Near-Extremal Growth Laws",
+    authors: "Yitzchak Shmalo",
+    zenodo: "25634815",
+    note: "How many massive scalar modes grow around a rotating black hole, and how fast near extremality.",
+    abstract: "For a free massive scalar field on asymptotically flat subextremal Kerr spacetime, we fix azimuthal number m >= 1 and mass mu above the horizon synchronization frequency k = m Omega_H. A holomorphic contour product over angular eigenvalues proves that the total multiplicity of growing separated frequencies equals the number of real synchronized scalar clouds at strictly higher mass, confirming global persistence without assuming simple angular eigenvalues. Square completion and a trial state enclose the top cloud through two small-spin orders, while all-spin monotonicity determines the sharp uniform ceiling, certified for the dipole within 2e-9 around M mu_sup ~= 0.5255087900. Near extremality we prove a uniform relative dipole growth asymptotic, a convergent three-variable expansion in (d^nu, d log(1/d), d), an explicit <0.9% error bound on 0 < d <= 2e-6, the sharp single-mode uniqueness threshold, and a 768-bit validated one-percent crossing near d ~= 1.312e-4, confronted with GWTC-3 and X-ray binary catalogs."
+  },
+  {
+    id: "z25634772", theme: "stat", year: 2026,
+    title: "Monotonicity in the loop weight for the interchange process on a star",
+    authors: "Yitzchak Shmalo",
+    zenodo: "25634772",
+    note: "Changing the weight per cycle in a shuffling model on a star moves the chance that two points meet in one direction.",
+    abstract: "Reweight the interchange process on the star K_(1,d), with all edge rates equal, by θ^(#cycles). We show that for every time t>0 and every two distinct vertices, the probability that the two vertices lie on the same cycle is strictly decreasing in θ>0. In particular it is smaller at θ=2, the spin-1/2 Heisenberg ferromagnet, than at θ=1, the interchange process itself. The proof rests on a theorem of Goulden and Jackson on factorisations into star transpositions."
+  },
+  {
+    id: "z25633198", theme: "quantum", year: 2026,
+    title: "Near-Horizon Resonance Placement, Flux Exclusion, and Coincident Cutoff Laws for Schwarzschild and Kerr Black Holes",
+    authors: "Yitzchak Shmalo",
+    zenodo: "25633198",
+    note: "The smallest potential change that moves black-hole ringing frequencies to chosen places.",
+    abstract: "We determine the exact minimum real-potential cost of placing prescribed quasinormal resonances using a compact near-horizon layer for both Schwarzschild and Kerr black holes. For a real additive Regge-Wheeler potential supported at tortoise depth L, a finite real Gram matrix yields the sharp joint multi-target and higher-multiplicity cost L^(m-1/2) e^(-2bL), an outgoing resolvent gain, and an echo-spacing pair-to-single reduction of order L^(-1) at frequency separation pi/L. For a real local zeroth-order coupling in the spin -2 Kerr Teukolsky equation (0 <= a <= 3/4), radial current conservation establishes an exact flux-exclusion cutoff D_c for damping 0 < b < 2 kappa and sharp rotating pole-confinement discs. Approaching D_c, we prove three distinct blow-up laws: squared-logarithmic concentration at a sign change, a uniform projective transition over [4/3, 12 + 8 sqrt(3)] across current crossings, and unique positive coincident-cutoff optimizers enclosed in exact rational arithmetic by F(0) in (3.5481621585898698, 3.5481621585898702) and C_n in (1.83734591536522527, 1.83734591536522530). We confront all laws with GW250114 ringdown spectroscopy."
+  },
+  {
+    id: "z25632013", theme: "quantum", year: 2026,
+    title: "A spin-one test for positivity of repaired AdS_3 Poincare densities",
+    authors: "Yitzchak Shmalo",
+    zenodo: "25632013",
+    note: "When a repaired partition density in three-dimensional gravity stays positive.",
+    abstract: "We determine exact all-spin positivity thresholds for regularized Maloney-Witten-Keller AdS3 Poincare densities repaired by one or two unit parity-symmetric spinning Virasoro primary pairs or one scalar primary across reduced central charges X = (c-1)/24 > 1. We prove an effective Kloosterman-zeta continuation |Z_{j,k}(1/2)| <= 4096 sqrt(|jk|) sigma_{-1}(gcd(|j|,|k|)) via a uniform Banach contraction on the fundamental domain. For any single unit spinning pair, positivity of the entire continuous spectrum is equivalent to the spin-one edge test F_1(0) >= 0 across all X > J; without bosons, spin two uniquely maximizes the twist gap for every X > 2, detaching from p_2 = 2 at X_c ~= 7.75577135. For the scalar repair at A = X/4, two is the least integer multiplicity for all X >= 1, with unique minimum n_*(X_min) ~= 1.144390. We optimize the primary dimension gap, classify two-pair spectra and isolated exceptions, map odd-spin switching, skipping, and triple-tie boundaries, and determine exact integrated microcanonical bin-mass cutoffs."
+  },
+  {
+    id: "z25631596", theme: "quantum", year: 2026,
+    title: "The critical almost Mathieu spectrum at the golden mean has zero half-dimensional measure",
+    authors: "Yitzchak Shmalo",
+    zenodo: "25631596",
+    note: "The golden-mean critical almost Mathieu spectrum has zero measure in dimension one half.",
+    abstract: "We prove that the spectrum of the critical almost Mathieu operator with golden mean frequency has zero Hausdorff measure of dimension 1/2. The proof has two steps. First, for every irrational frequency this measure vanishes if the spectral measure of the singular Jacobi matrix of Jitomirskaya and Krasovsky at its end point is singular with respect to the density of states. Second, at the golden mean these two measures are mutually singular: the characteristic polynomials of Fibonacci size have asymptotically constant square against the density of states, while against the end measure their square has a smaller total mass and does not change the measure in the limit. The second step uses an exact expansion of these polynomials and the asymptotics of Sudler products at the golden mean due to Aistleitner, Technau and Zafeiropoulos."
+  },
+  {
+    id: "z25630098", theme: "quantum", year: 2026,
+    title: "Electron scattering and the thickness dependence of free-electron X-ray emission from crystalline films",
+    authors: "Yitzchak Shmalo",
+    zenodo: "25630098",
+    note: "Why X-ray output from fast electrons in thin crystals grows more slowly than the thickness.",
+    abstract: "The X-ray yield of free electrons in van der Waals crystals grows more slowly than the thickness, and simulations predict that it saturates. At constant electron energy, without absorption and with nearly grazing flights cut off, we show that the incoherent segment model behind those simulations is a linear transport problem with an explicit emission weight, up to at most one boundary term for each electron. In our tests the estimated mean bound on that term was equivalent to about 1–2 nm of beam path at line centre, for an energy-dispersive detector. In the transport problem the yield starts linearly and, with a finite electron range, saturates, on a length that depends on the detection bandwidth. With no fitted parameter our lengths for graphite and h-BN differ from published simulated values, read from a figure, by at most about 9%. If crystal electrons respond as free, the parametric and coherent bremsstrahlung amplitudes add at every beam energy, although some deposited simulated fluxes are closer to their difference. A relative thick h-BN measurement can decide: the predicted yield within two detector widths of the line, at 300 keV over 30 keV, is 1.3 if the amplitudes add and 2.4 if they subtract."
+  },
+  {
+    id: "z25629367", theme: "quantum", year: 2026,
+    title: "Sharp enclosed-mass bounds, finite-band plateau transitions, and pure-wave inversion for self-gravitating dark-matter halos",
+    authors: "Yitzchak Shmalo",
+    zenodo: "25629367",
+    note: "How much mass a self-gravitating halo can enclose, with sharp bounds and an inversion.",
+    abstract: "We establish an unconditional enclosed-mass comparison and inverse theory for spherical stationary Vlasov-Poisson halos with bounded measurable energy phase density 0 <= F_* <= F and isolated stationary Schrodinger-Poisson pure-wave ground states. Matching the filled index-3/2 Lane-Emden sphere to a halo's mass yields a nondecreasing central parameter, simultaneously minimizing every exterior mass, sharpening core bounds with quantitative 2/9 filling rigidity, and leaving all infima unchanged at arbitrary outer dispersion sigma_inf > 0. For finite observations, we prove bounded-support finite-band replacement, a cap-independent positive-mixture obstruction, plateau compactness, and an infinitely switching least-cap minimizer. At unrestricted cap, the index-1/2 polytrope gives the sharp minimal vacuum edge, inverse-distance cap divergence, and unique single-band optimality near threshold. On the plateau branch, we characterize the uniqueness transition at energy-band contact and a discontinuous jump in optimal free total mass, testing both theories directly against all 175 SPARC galaxies and three Gaia DR3 curves."
+  },
+  {
     id: "z25630018", theme: "stat", year: 2026,
     title: "Upper volume fluctuations of the incipient infinite cluster in high dimensions",
     authors: "Yitzchak Shmalo",
