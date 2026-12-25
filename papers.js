@@ -17,6 +17,22 @@ const RG_PROFILE = "https://www.researchgate.net/profile/Yitzchak-Shmalo-2";
 const PAPERS = [
   // ---------- preprints of autumn 2026 ----------
   {
+    id: "z25160414", theme: "stat", year: 2026,
+    title: "Density, aggregate shape and relaxation for activated random walk",
+    authors: "Yitzchak Shmalo",
+    zenodo: "25160414",
+    note: "Consequences of density convergence for activated random walk: concentration, aggregate shape and relaxation.",
+    abstract: "For symmetric activated random walk, we derive several consequences of convergence of the stationary density on wired cubes to the infinite-volume critical density ρ_c. On finite lattice sets with sufficiently small boundary fraction, stationary density and the driven mass curve have exponentially small probabilities of a fixed error, at volume scale. In dimensions d ≥ 2, the sites visited by m particles released at the origin fill an asymptotic ball of volume m/ρ_c, and the rescaled sleepers have density ρ_c in this ball. We obtain a quadrature inequality for distributed sources. On cubes in d ≥ 4, after any fixed positive number of additions per site from empty, observations at O(log L) sites suffice to distinguish the configuration from stationarity with vanishing error, even after the density has reached its plateau. The distinguishing test is independent of the cube hypothesis. A separate argument on the line gives almost sure activity at the critical density for independent Poisson input."
+  },
+  {
+    id: "z24465361", theme: "stat", year: 2026,
+    title: "Constant-time perfect marginal sampling for the hard-core model below the tree threshold",
+    authors: "Yitzchak Shmalo",
+    zenodo: "24465361",
+    note: "Perfect marginal sampling for the hard-core model below the tree threshold in constant expected time.",
+    abstract: "For every fixed Δ ≥ 3 and every fixed rational activity λ below the uniqueness threshold λ_c(Δ) of the infinite Δ-regular tree we give an algorithm that, on any finite graph of maximum degree Δ with any feasible pinning, outputs a vertex spin with exactly its conditional hard-core marginal law, using O_{Δ,λ}(1) expected time. The algorithm runs a branching recursion on the self-avoiding-walk tree in which each node is resolved by an exact rejection step between the endpoints of a short interval around an approximate value of its ratio. The Li–Lu–Yin potential makes the expected number of recursive calls of each node less than one. Combined with the reduction of Chen, Chen, Liu and Zhang, this gives a randomized approximation of the hard-core partition function to any fixed relative accuracy in expected time n^(2−x), up to factors polylogarithmic in n, for some x = x(Δ,λ) > 0 and every such λ."
+  },
+  {
     id: "z25190341", theme: "stat", year: 2026,
     title: "Strict power decay of critical Ising correlations in three dimensions",
     authors: "Yitzchak Shmalo",
@@ -79,6 +95,14 @@ const PAPERS = [
     zenodo: "25051222",
     note: "The mixing bound O(m³ log m) conjectured by Aldous and Fill for their particle process on a circle.",
     abstract: "Place m balls in K boxes arranged in a circle, at most one ball to a box. At each step a box and a direction are chosen uniformly at random; if the box is empty, the first ball met from the box in that direction is moved to the box. We prove that two copies of this chain that use the same box and the same direction and differ in the position of one ball meet after at most (3/4)(m+1)^2(3m+2) steps in expectation, for every K. Consequently the variation threshold time satisfies tau_1 <= (3/2)(m+1)^2(3m+2)(log_2 m + 3) uniformly in K, which is the bound tau_1 = O(m^3 log m) conjectured by Aldous and Fill."
+  },
+  {
+    id: "z25617880", theme: "quantum", year: 2026,
+    title: "The first finite-size correction to the chord formulas of double-scaled SYK, and the partition function at low temperature",
+    authors: "Yitzchak Shmalo",
+    zenodo: "25617880",
+    note: "The first finite-size correction to the chord formulas of double-scaled SYK.",
+    abstract: "In the Sachdev–Ye–Kitaev model with n Majorana fermions and interaction order k of size c√ n, the normalised moments of the Hamiltonian converge to sums over chord diagrams. We compute the first correction to the chord formulas taken at the finite-model parameter q_n, the expected sign from exchanging two interaction terms. It is of order n^(-1/2), it is carried by triples of chords that cross each other, and it is seen in a single sample of the couplings. We also prove that the partition function of the finite model is asymptotic to the chord-diagram partition function at inverse temperatures β=o((n/log n)^(1/5)), and in the range k^2/n→0, k^2/n^(9/10)→∞ we obtain an explicit formula with the Schwarzian prefactor. The proofs use a representation of the moments on a twisted Fock space."
   },
   {
     id: "z25620987", theme: "quantum", year: 2026,
@@ -231,6 +255,30 @@ const PAPERS = [
     zenodo: "25157681",
     note: "A rigorous upper bound below log 2 for the topological entropy of the Hénon attractor at the classical parameters.",
     abstract: "For the Hénon map with the classical parameters a = 1.4 and b = 0.3, let Λ be the maximal invariant set of Hénon's trapping quadrilateral, the set that contains the Hénon attractor. We prove that the topological entropy of the map on Λ is less than 0.66, below the general bound log 2 ≈ 0.693. A recent list of open problems on Hénon maps asks for rigorous non-trivial upper bounds for the entropy on the whole plane; the bound here is for the attractor. The proof bounds the growth of the derivative in a varying metric and checks the resulting inequalities on a finite graph of boxes in integer arithmetic; two certificates with different norm bounds are given. The method cannot go below 0.6542, the largest Lyapunov exponent of the fixed point in Λ, while the entropy is known to exceed 0.4646."
+  },
+  {
+    id: "z24990603", theme: "rmt", year: 2026,
+    title: "Strong convergence with matrix coefficients fails at every positive quadratic exponent",
+    authors: "Yitzchak Shmalo",
+    zenodo: "24990603",
+    note: "Strong convergence with matrix coefficients fails once the coefficient dimension is exponential in N squared.",
+    abstract: "Let X^N = (X^N_1, X^N_2) be two independent N x N GUE matrices or two independent Haar unitary matrices, and let x = (x_1, x_2) be the corresponding free semicircular or free Haar unitary pair. For every c > 0 we construct deterministic noncommutative *-polynomials P_N in two variables, of degree bounded in terms of c alone, with matrix coefficients of dimension D_N <= exp(cN^2), such that almost surely liminf ||P_N(X^N)|| / ||P_N(x)|| > 2. Consequently, strong convergence for all bounded-degree polynomials with coefficients of dimension D_N forces log D_N = o(N^2). Previously failure was known for D_N >= exp(CN^2) with a large constant C, by a net argument of Pisier. We run Pisier's argument on a corner of size delta N and use the conjugates X_1^j X_2 X_1^(-j) (or a unitary function of X_1 in the Gaussian case) as r ~ 100/delta asymptotically free inputs; all constants are explicit. We also record that coefficients which are block diagonal with blocks of size o(N^(1/2)) (of size o(N^(1/2)/log N) for Haar unitaries) give strong convergence at arbitrary total dimension. Whether strong convergence holds for some D_N with N << log D_N << N^2 remains open."
+  },
+  {
+    id: "z24364114", theme: "rmt", year: 2026,
+    title: "The least singular value of polynomials in Ginibre matrices at the constant term",
+    authors: "Yitzchak Shmalo",
+    zenodo: "24364114",
+    note: "A polynomial tail bound for the least singular value of a polynomial in Ginibre matrices, at its constant term.",
+    abstract: "Let P be a nonconstant polynomial in k noncommuting variables and let X_1, …, X_k be independent N × N complex Ginibre matrices. We prove that the least singular value of P(X)-P(0)I_N satisfies P(s_min ≤ t) ≤ C(N^κ t^b + e^(−cN)) for all t>0 and all large N, with constants depending only on P. Han proved this bound at every z≠ P(0) and asked whether it holds at z = P(0); Collins, Kitagawa, Miyagawa, Yuan and Zhong answered this when P is not constant on ℂ^k. The polynomials left open are those that are constant on ℂ^k; in degree two they are covered by a theorem of Cook, Guionnet and Husson, and an example of degree three is x_1²x_2-x_2 x_1². For these polynomials we use a tuple of d × d matrices, d=deg P, at which P-P(0) is invertible. Sizes N = M+s with d dividing M and d ≤ s ≤ 2d-1 are treated by bounding the determinant of a Schur complement of bounded size with the Carbery–Wright inequality."
+  },
+  {
+    id: "z25482619", theme: "rmt", year: 2026,
+    title: "A moment obstruction to rates of convergence in the circular law",
+    authors: "Yitzchak Shmalo",
+    zenodo: "25482619",
+    note: "With only 2+epsilon moments the circular law cannot converge faster than the rate n to the minus epsilon over 2.",
+    abstract: "Tao and Vu proved that if the entries of an i.i.d. matrix have a finite moment of order 2 + ε, the eigenvalue distribution of the matrix divided by √n approaches the circular law at a rate n−δ for some δ = δ(ε) > 0, and remarked that the dependence of δ on ε is not clear. We show that δ(ε) ≤ ε/2 for 0 < ε < 2. There are an entry law with finite moment of order 2 + ε and a smooth radial test function g supported in the unit disk such that nδ|∫ g dμn − ∫ g dμcirc| is almost surely unbounded for every δ > ε/2. The same holds for the expected distribution, the rectangle distance and the discrepancy on centred disks. Under a second moment alone no rate holds for all entry laws. The entries are a Gaussian variable plus rare spikes of modulus about √n log n. Whether ε/2 is optimal remains open."
   },
   {
     id: "z25596516", theme: "rmt", year: 2026,
