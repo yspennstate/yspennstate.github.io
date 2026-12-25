@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What the ground states of the quantum double models are &middot; Math Brain</title>
+<meta name="description" content="All infinite-volume ground states of Kitaev's quantum double model on the square lattice, for every finite group.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://yspennstate.github.io/math-brain/articles/quantum-double-ground-states/">
+<link rel="icon" href="/math-brain/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/math-brain/articles/paper.css">
+<style>main.guide{max-width:44rem;margin:0 auto;padding:32px 20px 80px;font:var(--font)/1.6 var(--serif)}
+main.guide h1{font-family:var(--display);line-height:1.15;margin:12px 0 16px}
+main.guide h2{font-family:var(--display);margin:28px 0 8px}
+main.guide p{margin:0 0 14px}
+main.guide figure{margin:18px 0}
+main.guide figcaption{font:15px/1.45 var(--ui);color:var(--hint)}</style>
+</head>
+<body>
+<main class="guide">
+<p><a href="/math-brain/">Math Brain</a></p>
+<h1>What the ground states of the quantum double models are</h1>
+<p>A guide to <a href="https://doi.org/10.5281/zenodo.25608423">Ground states of Kitaev&rsquo;s quantum double models for
+every finite group</a> by Yitzchak Shmalo.</p>
+<p><a href="https://doi.org/10.5281/zenodo.25608423">Read the paper (PDF on Zenodo)</a> &middot; <a href="https://github.com/yspennstate/quantum-double-ground-states">Source on GitHub</a></p>
+
+<h2>The question</h2>
+<p>Kitaev&rsquo;s model puts a finite group G on the edges of a square lattice, with one constraint at each vertex and one
+at each face. On an infinite lattice, which states are ground states? Cha, Naaijkens and Nachtergaele classified them for
+abelian G. The non-abelian case, recorded recently by Polo Ojito and Prodan, was open.</p>
+
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 262" width="100%" style="max-width:440px" role="img" aria-label="A square lattice with one vertex and one face highlighted" font-family="Georgia,serif" font-size="14"><rect x="198" y="86" width="56" height="56" fill="#b2482c" fill-opacity="0.22" stroke="none"/><line x1="30" y1="30" x2="30" y2="198" stroke="#9aa3ad" stroke-width="1.2"/><line x1="86" y1="30" x2="86" y2="198" stroke="#9aa3ad" stroke-width="1.2"/><line x1="142" y1="30" x2="142" y2="198" stroke="#9aa3ad" stroke-width="1.2"/><line x1="198" y1="30" x2="198" y2="198" stroke="#9aa3ad" stroke-width="1.2"/><line x1="254" y1="30" x2="254" y2="198" stroke="#9aa3ad" stroke-width="1.2"/><line x1="310" y1="30" x2="310" y2="198" stroke="#9aa3ad" stroke-width="1.2"/><line x1="30" y1="30" x2="310" y2="30" stroke="#9aa3ad" stroke-width="1.2"/><line x1="30" y1="86" x2="310" y2="86" stroke="#9aa3ad" stroke-width="1.2"/><line x1="30" y1="142" x2="310" y2="142" stroke="#9aa3ad" stroke-width="1.2"/><line x1="30" y1="198" x2="310" y2="198" stroke="#9aa3ad" stroke-width="1.2"/><line x1="198" y1="86" x2="254" y2="86" stroke="#b2482c" stroke-width="3.5"/><line x1="254" y1="86" x2="254" y2="142" stroke="#b2482c" stroke-width="3.5"/><line x1="254" y1="142" x2="198" y2="142" stroke="#b2482c" stroke-width="3.5"/><line x1="198" y1="142" x2="198" y2="86" stroke="#b2482c" stroke-width="3.5"/><line x1="86" y1="142" x2="142" y2="142" stroke="#285be8" stroke-width="3.5"/><line x1="86" y1="142" x2="30" y2="142" stroke="#285be8" stroke-width="3.5"/><line x1="86" y1="142" x2="86" y2="198" stroke="#285be8" stroke-width="3.5"/><line x1="86" y1="142" x2="86" y2="86" stroke="#285be8" stroke-width="3.5"/><circle cx="86" cy="142" r="7" fill="#285be8"/><text x="30" y="228" text-anchor="start" font-size="14" fill="#285be8">vertex constraint: four edges at a point</text><text x="274" y="250" text-anchor="middle" font-size="14" fill="#b2482c">face constraint: four edges round a square</text></svg>
+<figcaption>A group element sits on each edge. A vertex constraint asks for invariance under the group acting at that point; a face constraint asks that the product round the square is the identity.</figcaption>
+</figure>
+<h2>The answer</h2>
+<p>For every finite group, the ground states are the mixtures, over the irreducible representations Q = (C, &pi;) of the
+quantum double D(G), of states in an irreducible representation of the quasi-local algebra in which the number of violated
+constraints takes the smallest value possible there. That number is 0, 1 or 2: one for a nontrivial conjugacy class C,
+plus one for a nontrivial &pi;.</p>
+
+<h2>Where non-abelian groups differ</h2>
+<p>In a ground state two vertex constraints are never violated together. For abelian G the same holds for two face
+constraints. For every non-abelian G there are pure ground states with exactly two violated faces placed arbitrarily far
+apart.</p>
+<figure>
+<svg viewBox="0 0 360 200" width="100%" style="max-width:360px" role="img" aria-label="A square lattice with two violated faces far apart">
+<rect x="20" y="60" width="40" height="40" fill="currentColor" fill-opacity="0.35"/>
+<rect x="300" y="100" width="40" height="40" fill="currentColor" fill-opacity="0.35"/>
+<path d="M20 20V180M60 20V180M100 20V180M140 20V180M180 20V180M220 20V180M260 20V180M300 20V180M340 20V180M20 20H340M20 60H340M20 100H340M20 140H340M20 180H340" stroke="currentColor" stroke-width="1" fill="none"/></svg>
+<figcaption>A schematic: two violated faces, shaded, far apart on the lattice.</figcaption>
+</figure>
+</main>
+</body>
+</html>

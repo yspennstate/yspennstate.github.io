@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How fast a wormhole grows in double-scaled SYK &middot; Math Brain</title>
+<meta name="description" content="The mean chord number, which is the length of the wormhole and the spread complexity, lies between two log cosh curves for all times and all 0 &lt; q &lt; 1.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://yspennstate.github.io/math-brain/articles/dssyk-chord-number/">
+<link rel="icon" href="/math-brain/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/math-brain/articles/paper.css">
+<style>main.guide{max-width:44rem;margin:0 auto;padding:32px 20px 80px;font:var(--font)/1.6 var(--serif)}
+main.guide h1{font-family:var(--display);line-height:1.15;margin:12px 0 16px}
+main.guide h2{font-family:var(--display);margin:28px 0 8px}
+main.guide p{margin:0 0 14px}
+main.guide figure{margin:18px 0}
+main.guide figcaption{font:15px/1.45 var(--ui);color:var(--hint)}</style>
+</head>
+<body>
+<main class="guide">
+<p><a href="/math-brain/">Math Brain</a></p>
+<h1>How fast a wormhole grows in double-scaled SYK</h1>
+<p>A guide to <a href="https://doi.org/10.5281/zenodo.25610502">Two-sided bounds and the first quantum
+correction for the chord number in double-scaled SYK</a> by Yitzchak Shmalo.</p>
+<p><a href="https://doi.org/10.5281/zenodo.25610502">Read the paper (PDF on Zenodo)</a> &middot; <a href="https://github.com/yspennstate/dssyk-chord-number-bounds">Source on GitHub</a></p>
+
+<h2>The question</h2>
+<p>Susskind and Stanford compared the growth of a black hole's interior with the growth of
+computational complexity. The double-scaled SYK model is a place where both can be written down. Its
+states are counted by the number <i>n</i> of open chords. That number is the length of the wormhole,
+and its average in the evolved empty state is the spread complexity. So one question stands for both:
+how does the average of <i>n</i> grow with time?</p>
+
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="100%" style="max-width:480px" role="img" aria-label="A chord diagram cut by a line which crosses three chords" font-family="Georgia,serif" font-size="14"><circle cx="180" cy="150" r="130" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M67.4 85.0 Q180 150 135.5 272.2" fill="none" stroke="#285be8" stroke-width="2.5"/><path d="M135.5 27.8 Q180 150 213.6 275.6" fill="none" stroke="#285be8" stroke-width="2.5"/><path d="M254.6 43.5 Q180 150 279.6 233.6" fill="none" stroke="#285be8" stroke-width="2.5"/><path d="M105.4 43.5 Q180 150 241.0 35.2" fill="none" stroke="#9aa3ad" stroke-width="2"/><path d="M93.0 246.6 Q180 150 260.0 252.4" fill="none" stroke="#9aa3ad" stroke-width="2"/><circle cx="67.4167" cy="85" r="3.5" fill="currentColor"/><circle cx="135.537" cy="272.16" r="3.5" fill="currentColor"/><circle cx="135.537" cy="27.84" r="3.5" fill="currentColor"/><circle cx="213.646" cy="275.57" r="3.5" fill="currentColor"/><circle cx="254.565" cy="43.5102" r="3.5" fill="currentColor"/><circle cx="279.586" cy="233.562" r="3.5" fill="currentColor"/><circle cx="105.435" cy="43.5102" r="3.5" fill="currentColor"/><circle cx="241.031" cy="35.2168" r="3.5" fill="currentColor"/><circle cx="93.013" cy="246.609" r="3.5" fill="currentColor"/><circle cx="260.036" cy="252.441" r="3.5" fill="currentColor"/><line x1="26" y1="150" x2="334" y2="150" stroke="#b2482c" stroke-width="2" stroke-dasharray="7 5"/><text x="340" y="155" text-anchor="start" font-size="14" fill="#b2482c">a cut: here n = 3</text></svg>
+<figcaption>A chord diagram. Cutting it gives a state, labelled by the number <i>n</i> of chords which the cut crosses (here three, in blue).</figcaption>
+</figure>
+<h2>The model</h2>
+<p>A particle moves on the sites <i>n</i> = 0, 1, 2, &hellip; with Hamiltonian <i>H</i> = <i>a</i> + <i>a</i>*,
+where <i>a</i> takes site <i>n</i> to <i>n</i>&minus;1 with weight <i>b<sub>n</sub></i>, and
+<i>b<sub>n</sub></i><sup>2</sup> = <i>J</i><sup>2</sup>(1&minus;<i>q<sup>n</sup></i>)/(1&minus;<i>q</i>) for a
+parameter 0 &lt; <i>q</i> &lt; 1. It starts at <i>n</i> = 0. Write &lambda; = &minus;log <i>q</i>.</p>
+
+<h2>The answer</h2>
+<p>For every time and every <i>q</i> the average &lang;<i>n</i>(<i>t</i>)&rang; lies between</p>
+<p style="text-align:center">(2/&lambda;) log cosh(<i>J</i>&radic;&lambda; <i>t</i>) &nbsp;and&nbsp;
+(2/(1&minus;<i>q</i>)) log cosh(<i>J</i>&radic;(1&minus;<i>q</i>) <i>t</i>).</p>
+<p>Both curves start quadratically and end linearly. At large times their slopes differ by the factor
+&radic;(&lambda;/(1&minus;<i>q</i>)), which tends to 1 as <i>q</i> tends to 1.</p>
+<figure><svg role="img" style="width:100%;height:auto" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" font-family="Georgia,serif" font-size="14">
+<title>Mean chord number for q = 0.5, J = 1, with the lower and upper bounds</title>
+<rect width="640" height="420" fill="#fff"/>
+<path d="M60,20 V370 H620" fill="none" stroke="#333"/>
+<text x="60.0" y="388" text-anchor="middle">0</text>
+<text x="153.3" y="388" text-anchor="middle">1</text>
+<text x="246.7" y="388" text-anchor="middle">2</text>
+<text x="340.0" y="388" text-anchor="middle">3</text>
+<text x="433.3" y="388" text-anchor="middle">4</text>
+<text x="526.7" y="388" text-anchor="middle">5</text>
+<text x="620.0" y="388" text-anchor="middle">6</text>
+<text x="52" y="375.0" text-anchor="end">0</text>
+<text x="52" y="331.2" text-anchor="end">2</text>
+<text x="52" y="287.5" text-anchor="end">4</text>
+<text x="52" y="243.8" text-anchor="end">6</text>
+<text x="52" y="200.0" text-anchor="end">8</text>
+<text x="52" y="156.2" text-anchor="end">10</text>
+<text x="52" y="112.5" text-anchor="end">12</text>
+<text x="52" y="68.8" text-anchor="end">14</text>
+<text x="52" y="25.0" text-anchor="end">16</text>
+<text x="340" y="410" text-anchor="middle">time t</text>
+<text x="16" y="195" transform="rotate(-90 16 195)" text-anchor="middle">mean chord number</text>
+<path d="M60.0,370.0 L64.7,369.9 L69.3,369.8 L74.0,369.5 L78.7,369.1 L83.3,368.6 L88.0,368.0 L92.7,367.3 L97.3,366.5 L102.0,365.6 L106.7,364.6 L111.3,363.5 L116.0,362.4 L120.7,361.1 L125.3,359.7 L130.0,358.2 L134.7,356.7 L139.3,355.1 L144.0,353.4 L148.7,351.6 L153.3,349.7 L158.0,347.8 L162.7,345.8 L167.3,343.8 L172.0,341.7 L176.7,339.5 L181.3,337.3 L186.0,335.0 L190.7,332.7 L195.3,330.3 L200.0,327.9 L204.7,325.5 L209.3,323.0 L214.0,320.5 L218.7,317.9 L223.3,315.3 L228.0,312.7 L232.7,310.0 L237.3,307.3 L242.0,304.6 L246.7,301.9 L251.3,299.1 L256.0,296.3 L260.7,293.5 L265.3,290.7 L270.0,287.9 L274.7,285.0 L279.3,282.2 L284.0,279.3 L288.7,276.4 L293.3,273.5 L298.0,270.5 L302.7,267.6 L307.3,264.7 L312.0,261.7 L316.7,258.7 L321.3,255.8 L326.0,252.8 L330.7,249.8 L335.3,246.8 L340.0,243.8 L344.7,240.8 L349.3,237.8 L354.0,234.7 L358.7,231.7 L363.3,228.7 L368.0,225.7 L372.7,222.6 L377.3,219.6 L382.0,216.5 L386.7,213.5 L391.3,210.4 L396.0,207.4 L400.7,204.3 L405.3,201.3 L410.0,198.2 L414.7,195.1 L419.3,192.1 L424.0,189.0 L428.7,185.9 L433.3,182.9 L438.0,179.8 L442.7,176.7 L447.3,173.6 L452.0,170.6 L456.7,167.5 L461.3,164.4 L466.0,161.3 L470.7,158.2 L475.3,155.2 L480.0,152.1 L484.7,149.0 L489.3,145.9 L494.0,142.8 L498.7,139.7 L503.3,136.7 L508.0,133.6 L512.7,130.5 L517.3,127.4 L522.0,124.3 L526.7,121.2 L531.3,118.1 L536.0,115.0 L540.7,112.0 L545.3,108.9 L550.0,105.8 L554.7,102.7 L559.3,99.6 L564.0,96.5 L568.7,93.4 L573.3,90.3 L578.0,87.2 L582.7,84.1 L587.3,81.0 L592.0,78.0 L596.7,74.9 L601.3,71.8 L606.0,68.7 L610.7,65.6 L615.3,62.5 L620.0,59.4" fill="none" stroke="#b2482c" stroke-width="2" stroke-dasharray="7 4"/>
+<path d="M80,36 h34" stroke="#b2482c" stroke-width="2" stroke-dasharray="7 4"/>
+<text x="122" y="41">upper bound</text>
+<path d="M60.0,370.0 L64.7,369.9 L69.3,369.8 L74.0,369.5 L78.7,369.1 L83.3,368.6 L88.0,368.0 L92.7,367.3 L97.3,366.5 L102.0,365.6 L106.7,364.6 L111.3,363.5 L116.0,362.4 L120.7,361.1 L125.3,359.7 L130.0,358.2 L134.7,356.7 L139.3,355.1 L144.0,353.4 L148.7,351.6 L153.3,349.8 L158.0,347.9 L162.7,345.9 L167.3,343.9 L172.0,341.8 L176.7,339.6 L181.3,337.4 L186.0,335.2 L190.7,332.9 L195.3,330.6 L200.0,328.2 L204.7,325.8 L209.3,323.3 L214.0,320.8 L218.7,318.3 L223.3,315.8 L228.0,313.2 L232.7,310.6 L237.3,308.0 L242.0,305.4 L246.7,302.7 L251.3,300.1 L256.0,297.4 L260.7,294.7 L265.3,292.0 L270.0,289.2 L274.7,286.5 L279.3,283.7 L284.0,281.0 L288.7,278.2 L293.3,275.4 L298.0,272.6 L302.7,269.8 L307.3,267.0 L312.0,264.2 L316.7,261.4 L321.3,258.6 L326.0,255.8 L330.7,252.9 L335.3,250.1 L340.0,247.2 L344.7,244.4 L349.3,241.6 L354.0,238.7 L358.7,235.9 L363.3,233.0 L368.0,230.2 L372.7,227.3 L377.3,224.4 L382.0,221.6 L386.7,218.7 L391.3,215.9 L396.0,213.0 L400.7,210.1 L405.3,207.3 L410.0,204.4 L414.7,201.5 L419.3,198.7 L424.0,195.8 L428.7,192.9 L433.3,190.1 L438.0,187.2 L442.7,184.3 L447.3,181.4 L452.0,178.6 L456.7,175.7 L461.3,172.8 L466.0,169.9 L470.7,167.1 L475.3,164.2 L480.0,161.3 L484.7,158.4 L489.3,155.6 L494.0,152.7 L498.7,149.8 L503.3,146.9 L508.0,144.1 L512.7,141.2 L517.3,138.3 L522.0,135.4 L526.7,132.5 L531.3,129.7 L536.0,126.8 L540.7,123.9 L545.3,121.0 L550.0,118.2 L554.7,115.3 L559.3,112.4 L564.0,109.5 L568.7,106.6 L573.3,103.8 L578.0,100.9 L582.7,98.0 L587.3,95.1 L592.0,92.3 L596.7,89.4 L601.3,86.5 L606.0,83.6 L610.7,80.7 L615.3,77.9 L620.0,75.0" fill="none" stroke="#111" stroke-width="2"/>
+<path d="M80,56 h34" stroke="#111" stroke-width="2"/>
+<text x="122" y="61">computed mean</text>
+<path d="M60.0,370.0 L64.7,369.9 L69.3,369.8 L74.0,369.5 L78.7,369.1 L83.3,368.6 L88.0,368.1 L92.7,367.4 L97.3,366.6 L102.0,365.7 L106.7,364.7 L111.3,363.6 L116.0,362.4 L120.7,361.2 L125.3,359.8 L130.0,358.4 L134.7,356.9 L139.3,355.4 L144.0,353.7 L148.7,352.0 L153.3,350.3 L158.0,348.4 L162.7,346.6 L167.3,344.6 L172.0,342.7 L176.7,340.6 L181.3,338.6 L186.0,336.5 L190.7,334.3 L195.3,332.1 L200.0,329.9 L204.7,327.7 L209.3,325.4 L214.0,323.1 L218.7,320.8 L223.3,318.5 L228.0,316.1 L232.7,313.7 L237.3,311.3 L242.0,308.9 L246.7,306.4 L251.3,304.0 L256.0,301.5 L260.7,299.0 L265.3,296.5 L270.0,294.0 L274.7,291.5 L279.3,289.0 L284.0,286.5 L288.7,283.9 L293.3,281.4 L298.0,278.9 L302.7,276.3 L307.3,273.7 L312.0,271.2 L316.7,268.6 L321.3,266.0 L326.0,263.4 L330.7,260.9 L335.3,258.3 L340.0,255.7 L344.7,253.1 L349.3,250.5 L354.0,247.9 L358.7,245.3 L363.3,242.7 L368.0,240.1 L372.7,237.5 L377.3,234.9 L382.0,232.3 L386.7,229.6 L391.3,227.0 L396.0,224.4 L400.7,221.8 L405.3,219.2 L410.0,216.6 L414.7,214.0 L419.3,211.3 L424.0,208.7 L428.7,206.1 L433.3,203.5 L438.0,200.9 L442.7,198.2 L447.3,195.6 L452.0,193.0 L456.7,190.4 L461.3,187.7 L466.0,185.1 L470.7,182.5 L475.3,179.9 L480.0,177.2 L484.7,174.6 L489.3,172.0 L494.0,169.4 L498.7,166.7 L503.3,164.1 L508.0,161.5 L512.7,158.9 L517.3,156.2 L522.0,153.6 L526.7,151.0 L531.3,148.4 L536.0,145.7 L540.7,143.1 L545.3,140.5 L550.0,137.9 L554.7,135.2 L559.3,132.6 L564.0,130.0 L568.7,127.4 L573.3,124.7 L578.0,122.1 L582.7,119.5 L587.3,116.8 L592.0,114.2 L596.7,111.6 L601.3,109.0 L606.0,106.3 L610.7,103.7 L615.3,101.1 L620.0,98.5" fill="none" stroke="#2c5f8a" stroke-width="2" stroke-dasharray="2 4"/>
+<path d="M80,76 h34" stroke="#2c5f8a" stroke-width="2" stroke-dasharray="2 4"/>
+<text x="122" y="81">lower bound</text>
+</svg>
+<figcaption><i>q</i> = 0.5, <i>J</i> = 1. The solid curve is the mean computed from the walk on 200
+sites; the dashed and dotted curves are the upper and lower bounds.</figcaption></figure>
+
+<h2>Why the lower bound holds</h2>
+<p>Two exact identities give &lang;<i>n</i>&rang;&Prime; = 2<i>J</i><sup>2</sup>&lang;<i>q<sup>n</sup></i>&rang;. The function
+<i>q<sup>n</sup></i> is convex in <i>n</i>, so &lang;<i>q<sup>n</sup></i>&rang; is at least <i>q</i><sup>&lang;<i>n</i>&rang;</sup>.
+The curve that solves the equation with equality is (2/&lambda;) log cosh(<i>J</i>&radic;&lambda; <i>t</i>).
+The velocity is never negative, so one can multiply by it, integrate once and see that the true
+average stays above that curve.</p>
+
+<h2>Why the upper bound holds</h2>
+<p>This side uses the uncertainty relation. Let <i>m</i> be the average velocity,
+<i>g</i> = &lang;<i>q<sup>n</sup></i>&rang; and <i>s</i> = 1&minus;<i>q</i>. Applied to <i>H</i> and the velocity
+operator it gives <i>m</i><sup>2</sup>/<i>J</i><sup>2</sup> &le; 4(1&minus;<i>g</i>)/<i>s</i> &minus; (1&minus;<i>g</i>)<sup>2</sup>.
+Dropping the last term and using <i>m</i>&prime; = 2<i>J</i><sup>2</sup><i>g</i> leaves
+<i>m</i>&prime; &le; 2<i>J</i><sup>2</sup> &minus; <i>s m</i><sup>2</sup>/2. The equality case is
+<i>m</i> = (2<i>J</i>/&radic;<i>s</i>) tanh(<i>J</i>&radic;<i>s</i> <i>t</i>), and integrating it gives the upper curve.</p>
+
+<h2>Close to the classical limit</h2>
+<p>As <i>q</i> tends to 1 with &tau; = <i>J</i>&radic;&lambda; <i>t</i> bounded, the average is
+(2/&lambda;) log cosh &tau; + (&tau; tanh &tau; &minus; tanh<sup>2</sup>&tau;)/4 + O(&lambda;), and the variance is
+tanh<sup>2</sup>&tau;/&lambda; + O(1). The correction to the average agrees with the one-loop formula of the
+physics literature; the paper proves it with an error bound.</p>
+
+<h2>Late times</h2>
+<p>Keep <i>q</i> fixed and let <i>t</i> grow. Then <i>n</i>(<i>t</i>)/<i>t</i> has a limit law, that of
+<i>c</i> sin &theta; with <i>c</i> = 2<i>J</i>/&radic;(1&minus;<i>q</i>) and &theta; distributed with the q-Hermite
+density. The particle does not settle on one speed. The average is <i>v<sub>q</sub>t</i> &minus; <i>C<sub>q</sub></i> + o(1),
+with series for both constants, and for every time it lies between <i>v<sub>q</sub>t</i> &minus; <i>C<sub>q</sub></i>
+and <i>v<sub>q</sub>t</i>. At <i>q</i> = 0.5 and <i>t</i> = 6 the computed average is already 13.4866 against
+13.4855 from the line.</p>
+
+<h2>What is not claimed</h2>
+<p>Nothing about SYK at finite <i>N</i>, and nothing about states with matter. The statements concern
+the chord Hamiltonian at infinite temperature.</p>
+<h2>Related papers</h2>
+<ul>
+<li><a href="https://doi.org/10.5281/zenodo.25619076">A local limit law for chord length in double-scaled SYK</a></li>
+<li><a href="https://doi.org/10.5281/zenodo.25628041">The first finite-size correction to the chord formulas of double-scaled SYK</a></li>
+</ul>
+</main>
+</body>
+</html>

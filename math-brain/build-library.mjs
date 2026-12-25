@@ -170,7 +170,7 @@ export function buildPages(catalog){
   add(prefix+'index.html',index());
   for(const a of db.areas)add(areaPath(a.id),areaPage(a));
   for(const p of db.papers)add(titlePath(p),paperPage(p));
-  const urls=['','updates.html','read/','workbench/','walks/work-with-the-brain/','articles/','results/','gallery/',...readPaths,...[...pages.keys()].map(k=>k.replace(/index\.html$/,'')),...Object.values(guides).map(g=>g.walk).filter(Boolean)];
+  const urls=['','updates.html','read/','workbench/','walks/work-with-the-brain/','articles/','articles/dssyk-chord-number/','articles/hayden-preskill-erasures/','articles/fast-scrambling-singleton-bound/','articles/quantum-double-ground-states/','results/','gallery/',...readPaths,...[...pages.keys()].map(k=>k.replace(/index\.html$/,'')),...Object.values(guides).map(g=>g.walk).filter(Boolean)];
   const xml=`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(k=>`  <url><loc>${esc(url(k))}</loc></url>`).join('\n')}

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hiding information with a circuit of logarithmic depth &middot; Math Brain</title>
+<meta name="description" content="Circuits of logarithmic depth that keep a message hidden from every set of at most fn outputs whenever R + 2f &lt; 1.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://yspennstate.github.io/math-brain/articles/fast-scrambling-singleton-bound/">
+<link rel="icon" href="/math-brain/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/math-brain/articles/paper.css">
+<style>main.guide{max-width:44rem;margin:0 auto;padding:32px 20px 80px;font:var(--font)/1.6 var(--serif)}
+main.guide h1{font-family:var(--display);line-height:1.15;margin:12px 0 16px}
+main.guide h2{font-family:var(--display);margin:28px 0 8px}
+main.guide p{margin:0 0 14px}
+main.guide figure{margin:18px 0}
+main.guide figcaption{font:15px/1.45 var(--ui);color:var(--hint)}</style>
+</head>
+<body>
+<main class="guide">
+<p><a href="/math-brain/">Math Brain</a></p>
+<h1>Hiding information with a circuit of logarithmic depth</h1>
+<p>A guide to <a href="https://doi.org/10.5281/zenodo.25609483">the paper on fast scrambling up to the quantum
+Singleton bound</a> by Yitzchak Shmalo.</p>
+<p><a href="https://doi.org/10.5281/zenodo.25609483">Read the paper (PDF on Zenodo)</a> &middot; <a href="https://github.com/yspennstate/fast-scrambling-singleton-bound">Source on GitHub</a></p>
+
+<h2>The question</h2>
+<p>How quickly can a system with few-body interactions spread information so well that no small part of it reveals
+anything? Sekino and Susskind conjectured that the time is at least logarithmic in the number of degrees of freedom.
+Brown and Fawzi asked whether depth O(log n) is enough for random circuits.</p>
+
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 226" width="100%" role="img" aria-label="A circuit with a message entering and a few observed outputs" font-family="Georgia,serif" font-size="14"><rect x="210" y="16" width="180" height="196" fill="#285be8" fill-opacity="0.12" stroke="#285be8"/><line x1="140" y1="30" x2="210" y2="30" stroke="#b2482c" stroke-width="3"/><line x1="390" y1="30" x2="460" y2="30" stroke="#9aa3ad" stroke-width="1.5"/><line x1="140" y1="54" x2="210" y2="54" stroke="#b2482c" stroke-width="3"/><line x1="390" y1="54" x2="460" y2="54" stroke="#285be8" stroke-width="3"/><circle cx="462" cy="54" r="5" fill="#285be8"/><line x1="140" y1="78" x2="210" y2="78" stroke="#b2482c" stroke-width="3"/><line x1="390" y1="78" x2="460" y2="78" stroke="#9aa3ad" stroke-width="1.5"/><line x1="140" y1="102" x2="210" y2="102" stroke="#9aa3ad" stroke-width="1.5"/><line x1="390" y1="102" x2="460" y2="102" stroke="#9aa3ad" stroke-width="1.5"/><line x1="140" y1="126" x2="210" y2="126" stroke="#9aa3ad" stroke-width="1.5"/><line x1="390" y1="126" x2="460" y2="126" stroke="#285be8" stroke-width="3"/><circle cx="462" cy="126" r="5" fill="#285be8"/><line x1="140" y1="150" x2="210" y2="150" stroke="#9aa3ad" stroke-width="1.5"/><line x1="390" y1="150" x2="460" y2="150" stroke="#9aa3ad" stroke-width="1.5"/><line x1="140" y1="174" x2="210" y2="174" stroke="#9aa3ad" stroke-width="1.5"/><line x1="390" y1="174" x2="460" y2="174" stroke="#285be8" stroke-width="3"/><circle cx="462" cy="174" r="5" fill="#285be8"/><line x1="140" y1="198" x2="210" y2="198" stroke="#9aa3ad" stroke-width="1.5"/><line x1="390" y1="198" x2="460" y2="198" stroke="#9aa3ad" stroke-width="1.5"/><text x="300" y="108" text-anchor="middle" font-size="14" fill="currentColor">circuit of depth</text><text x="300" y="128" text-anchor="middle" font-size="14" fill="currentColor">O(log n)</text><text x="130" y="59" text-anchor="end" font-size="14" fill="#b2482c">message: Rn qubits</text><text x="130" y="155" text-anchor="end" font-size="14" fill="currentColor">other inputs</text><text x="474" y="104" text-anchor="start" font-size="14" fill="#285be8">observed: at most fn outputs,</text><text x="474" y="128" text-anchor="start" font-size="14" fill="#285be8">independent of the message</text></svg>
+<figcaption>What the circuit does. Any choice of at most <i>fn</i> outputs carries, up to an exponentially small error, nothing about the message.</figcaption>
+</figure>
+<h2>What is proved</h2>
+<p>The paper does not treat random circuits. It builds circuits of depth O(log n), with unrestricted connectivity and no
+extra qubits. A message of Rn qubits goes in, and an observer looks at any set of at most fn outputs. If R + 2f &lt; 1,
+the observed qubits are independent of the message and its reference up to an exponentially small error, for every
+product state on the other inputs. One circuit works for all of these inputs and all of these observed sets.</p>
+<figure>
+<svg viewBox="0 0 520 300" width="100%" role="img" aria-label="The region R plus 2f below 1">
+<path d="M60 250 L60 30 L460 250 Z" fill="currentColor" fill-opacity="0.12" stroke="none"/>
+<path d="M60 250 H500 M60 250 V12.4" stroke="currentColor" fill="none"/>
+<path d="M60 30 L460 250" stroke="currentColor" stroke-width="2" stroke-dasharray="6 4"/>
+<path d="M60 250v5" stroke="currentColor"/><text x="60" y="269" text-anchor="middle" font-size="13" fill="currentColor">0</text>
+<path d="M260 250v5" stroke="currentColor"/><text x="260" y="269" text-anchor="middle" font-size="13" fill="currentColor">0.25</text>
+<path d="M460 250v5" stroke="currentColor"/><text x="460" y="269" text-anchor="middle" font-size="13" fill="currentColor">0.5</text>
+<path d="M60 140h-5" stroke="currentColor"/><text x="52" y="144" text-anchor="end" font-size="13" fill="currentColor">0.5</text>
+<path d="M60 30h-5" stroke="currentColor"/><text x="52" y="34" text-anchor="end" font-size="13" fill="currentColor">1</text>
+<text x="268" y="134" font-size="13" fill="currentColor">R + 2f = 1</text>
+<text x="156" y="292" font-size="13" fill="currentColor">f, fraction of outputs observed</text>
+<text x="60" y="20" font-size="13" fill="currentColor">R, message qubits per qubit</text></svg>
+<figcaption>Circuits exist for every pair (f, R) in the shaded region. Its edge, R + 2f = 1, is the limit set by the quantum Singleton bound.</figcaption>
+</figure>
+<p>With no message (R = 0) this gives scrambling on every fixed fraction below one half. For basis states on the other
+inputs, one layer of identical small rotations between two Clifford circuits already gives two-sided bounds on each
+observed marginal, while Clifford circuits alone cannot do this when f is large.</p>
+
+<h2>Limits</h2>
+<p>The gates can be placed on a graph of bounded degree. Logarithmic time is necessary at bounded interaction strength,
+and a conserved observable of sublinear locality rules out exponentially small error.</p>
+</main>
+</body>
+</html>
