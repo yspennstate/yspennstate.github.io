@@ -17,6 +17,14 @@ const RG_PROFILE = "https://www.researchgate.net/profile/Yitzchak-Shmalo-2";
 const PAPERS = [
   // ---------- preprints of autumn 2026 ----------
   {
+    id: "z25628360", theme: "dyn", year: 2026,
+    title: "A minimal proximal action of the lamplighter group",
+    authors: "Joshua Paik, Yitzchak Shmalo",
+    zenodo: "25628360",
+    note: "A concrete minimal proximal action of the lamplighter group, answering a question of Yair Hartman.",
+    abstract: "We construct an explicit nontrivial minimal proximal binary subshift of the lamplighter group, answering a question of Yair Hartman. Each step of the construction is a finite rule, so the language of the subshift is decidable. Changes of lamps alone give every point a dense orbit, and for each finite window two positions of the lamplighter suffice to bring any two points into any prescribed cylinder. For finite lamps over a countably infinite group we construct free minimal proximal binary subshifts with nearly as many patterns as the full shift, in which any k points can be brought into a common cylinder from k positions and no fewer. For the lamplighter group we determine the word length this requires up to a lower-order term. Over an amenable base, the invariant measures of these subshifts form a Poulsen simplex in which measures mixing of all orders are dense."
+  },
+  {
     id: "z25635218", theme: "quantum", year: 2026,
     title: "Bounds on the chaos exponent of the large-N Sachdev-Ye-Kitaev model",
     authors: "Yitzchak Shmalo",
