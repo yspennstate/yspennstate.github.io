@@ -20,7 +20,19 @@ export const citations = [
   {"from":"dissertation","to":"2503.01922","page":66,"ref":"10"},
   {"from":"dissertation","to":"2303.08986","page":69,"ref":"54"},
   {"from":"dissertation","to":"2210.08415","page":69,"ref":"53"},
-  {"from":"roe-reduction","to":"doubling-jamming","page":17,"ref":"9"}
+  {"from":"roe-reduction","to":"doubling-jamming","page":17,"ref":"9"},
+  {"from":"z25631596","to":"z25621886","page":13,"ref":"Sh26"},
+  {"from":"z25617782","to":"z24708106","page":10,"ref":"7"},
+  {"from":"z25620987","to":"z25616628","page":15,"ref":"24"},
+  {"from":"z25628294","to":"z25606774","page":20,"ref":"19"},
+  {"from":"z25628161","to":"z25617711","page":12,"ref":"19"},
+  {"from":"z25628161","to":"z25617782","page":12,"ref":"20"},
+  {"from":"z25600619","to":"z25600676","page":20,"ref":"6"},
+  {"from":"z25600676","to":"z25600619","page":14,"ref":"8"},
+  {"from":"z25609159","to":"z24973142","page":18,"ref":"16"},
+  {"from":"z25624876","to":"z25632195","page":16,"ref":"8"},
+  {"from":"z25624876","to":"z25614358","page":16,"ref":"9"},
+  {"from":"z25633161","to":"z25610502","page":15,"ref":"20"}
 ];
 export const referencesFor=id=>citations.filter(e=>e.from===id||e.to===id);
 export const citationHref=id=>id?'#citations/'+slug(id):'#citations';
@@ -79,6 +91,7 @@ const groups=[
  ]}
 ];
 export const labels=new Map(groups.flatMap(g=>g.cells.map(([id,,,a,b])=>[id,a+' '+b])));
+const shortLink=id=>labels.has(id)?`<a class="cite-label" href="${citationHref(id)}">${esc(labels.get(id))}</a>`:'';
 const half=84;
 // The longer curves turn around the outside of intervening nodes.
 const curves={
@@ -119,7 +132,7 @@ export function citationPlot(group,i,active=''){
    <g aria-hidden="true">${arrows}</g>${nodes}</svg><div class="citation-mobile">${mobile}</div></article>`;
 }
 export function referencePage(id=''){
-  const focused=labels.has(id),p=focused?db.byId.get(id):null;
+  const focused=referencesFor(id).length>0,p=focused?db.byId.get(id):null;
   const plots=groups.map((g,i)=>!focused||g.cells.some(n=>n[0]===id)?citationPlot(g,i,id):'');
   const overview=`<div class="diagram-grid">
     <div>${plots[0]}${plots[2]}</div><div>${plots[1]}${plots[3]}${plots[4]}</div>
@@ -127,17 +140,17 @@ export function referencePage(id=''){
   const index=`<div class="table-head"><h2>Check the references</h2><span>${citations.length} entries</span></div>
   <p class="meta">Each arrow goes from a citing paper to one entry in its bibliography. Open the PDF at that page to confirm the reference.</p>
   <ol class="reference-index">${citations.map(e=>`<li>
-    <div><a class="cite-label" href="${citationHref(e.from)}">${esc(labels.get(e.from))}</a>${titleLink(e.from)}</div>
+    <div>${shortLink(e.from)}${titleLink(e.from)}</div>
     <span class="cite-arrow"><span>cites</span> →</span>
-    <div><a class="cite-label" href="${citationHref(e.to)}">${esc(labels.get(e.to))}</a>${titleLink(e.to)}</div>
+    <div>${shortLink(e.to)}${titleLink(e.to)}</div>
     ${evidence(e)}</li>`).join('')}</ol>`;
   return `<section class="wrap library cite-page">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="#atlas">Atlas</a> <span>/</span> ${p?'<a href="#citations">Citation map</a>':'Citation map'}</nav>
-    <div class="heading-row"><h1>${p?esc(labels.get(id)):'Citation map'}</h1>
+    <div class="heading-row"><h1>${p?esc(labels.get(id)||'Citations'):'Citation map'}</h1>
       <div class="actions"><button class="button compact" data-act="copy">${icon('link',16)}Copy link</button>
       <button class="button compact" data-act="export-map">${icon('download',16)}Export graph</button></div>
     </div>
-    ${p?`<p class="lead">${titleLink(id)}</p>`:`<p class="lead">Follow ${citations.length} references across ${labels.size} works. Arrows point to the work being cited. Choose a title to follow its references or see which papers cite it.</p>`}
+    ${p?`<p class="lead">${titleLink(id)}</p>`:`<p class="lead">Follow ${citations.length} references across ${new Set(citations.flatMap(e=>[e.from,e.to])).size} works. Arrows point to the work being cited. Choose a title to follow its references or see which papers cite it.</p>`}
     <div class="cite-nav">
       ${p?`<a class="button primary" href="${paperHref(p)}">Read this paper</a><a class="button" href="#citations">Show all citations</a>`:''}
       <a class="text-btn" href="#connect${p?'?from='+slug(id):''}">${icon('path',17)}Trace a path through topics</a>
